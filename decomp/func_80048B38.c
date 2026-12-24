@@ -15,8 +15,6 @@ extern u16 D_800F0FB0[];
 extern u16 D_800F7910[];
 extern Obj D_800F7D28[];
 extern Link6 D_80102850[];
-#define D_80102854 ((u8 (*)[6])0x80102854)
-#define D_80102855 ((u8 (*)[6])0x80102855)
 void player_task_start(s32, s32, u8);
 void match_event_push(u8, u8, u8);
 void pass_to_receiver_task(int, u8);
@@ -32,7 +30,6 @@ void special19_pass_chain(Obj *obj, u8 id) {
     s32 side;
     u8 nw;
     s32 flag;
-    s32 t;
     s32 i;
 
     if (id < 11) {
@@ -67,28 +64,22 @@ void special19_pass_chain(Obj *obj, u8 id) {
             task_sleep(1);
         }
         flag = 0;
-        if (D_800F0F42 == 0x17) {
-            do {
-                if (pidx >= 0) {
-                    do { do { do { do { t = D_800F0FB0[pidx]; } while (0); } while (0); } while (0); t &= D_800F7910[pidx]; } while (0);
-                    if (t == 0) {
-                        goto skip;
-                    }
-                }
+        while (D_800F0F42 == 0x17) {
+            if (pidx < 0) {
                 flag = 1;
-            skip:
-                if (player_team_has_restart(id) == -1) {
-                    goto end;
-                }
-                task_sleep(1);
-            } while (D_800F0F42 == 0x17);
+            } else if (D_800F0FB0[pidx] & D_800F7910[pidx]) {
+                flag = 1;
+            }
+            if (player_team_has_restart(id) == -1) {
+                goto end;
+            }
+            task_sleep(1);
         }
         if (nw != D_800F0F42) {
             break;
         }
-        i = 0;
         if (!flag) {
-            for (; i < 15; i++) {
+            for (i = 0; i < 15; i++) {
                 if (player_team_has_restart(id) == -1) {
                     goto end;
                 }
@@ -102,10 +93,10 @@ void special19_pass_chain(Obj *obj, u8 id) {
                 break;
             }
         }
-id = nw; do { } while (0); obj = &D_800F7D28[id];
+        id = nw;
+        obj = &D_800F7D28[id];
     }
 end:
     special_shot_finish(id);
     task_exit();
-    nw = 0;
 }

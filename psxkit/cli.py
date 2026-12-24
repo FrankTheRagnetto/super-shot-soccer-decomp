@@ -324,7 +324,7 @@ def main(argv=None):
     s = sub.add_parser("match", help="F4: does a C function rebuild to the original words? (exit 0 = MATCH)")
     s.add_argument("work", help="split work folder of the program (psx-kit split)")
     s.add_argument("c_file", help="C file; the function is named like the file unless --func")
-    s.add_argument("--func"); s.add_argument("--cc", default="2.7.2", choices=["2.7.2", "2.8.1", "2.91.66", "2.95.2"])
+    s.add_argument("--func"); s.add_argument("--cc", default="2.7.2", choices=["2.6.3", "2.7.2", "2.8.1", "2.91.66", "2.95.2"])
     s.add_argument("--flags", help='compiler flags, default "-O2 -G8"'); s.add_argument("--maspsx", action="store_true")
     s.add_argument("--maspsx-args", default="", help='extra maspsx options, e.g. "--dont-expand-li"')
     s.add_argument("--include", "-I", action="append", default=[], help="extra header folder (repeatable)")

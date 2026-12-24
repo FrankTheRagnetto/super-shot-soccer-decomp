@@ -29,7 +29,6 @@ void formation_targets_set(s32 arg0, s32 arg1, Zone *arg2, u8 arg3) {
     Obj *p;
     u16 i;
     u16 k;
-    s32 j;
 
     p = (Obj *)((arg3 << 8) + (u32)D_800F7D28);
     for (i = 0; i < 11; p++, i++) {
@@ -55,15 +54,14 @@ void formation_targets_set(s32 arg0, s32 arg1, Zone *arg2, u8 arg3) {
         if (arg1 < c) y = c;
         else if (d < arg1) y = d;
         x = fixed_mul(fixed_div(x - b, a - b), e4 - e5) + e5;
-        j = arg3 + i;
-        if (i != 0) x = pitch_clamp_x(x, D_800E9668[j].x);
+        if (i != 0) x = pitch_clamp_x(x, D_800E9668[arg3 + i].x);
         p->target_x = x;
-        p->target_y = pitch_clamp_y(fixed_mul(fixed_div(y - c, d - c), e7 - e6) + e6, D_800E9668[j].y);
-k = D_800E9668[0].x;
+        p->target_y = pitch_clamp_y(fixed_mul(fixed_div(y - c, d - c), e7 - e6) + e6, D_800E9668[arg3 + i].y);
         if (p->formation >= 0x55) {
             Zone *e;
-            s8 w;
-            s32 y, v;
+            u8 w, iw;
+            s8 t;
+            s32 y, r;
             x = arg0;
             y = arg1;
             k = p->formation - 0x55;
@@ -82,11 +80,13 @@ k = D_800E9668[0].x;
             else if (d < arg1) y = d;
             x = fixed_mul(fixed_div(x - b, a - b), e4 - e5) + e5;
             y = fixed_mul(fixed_div(y - c, d - c), e7 - e6) + e6;
-            { u8 w2; c = *(u8 *)&p->unkCB; c <<= 4; v = x; x = p->unkCB; w2 = -x;
-            d = fixed_mul(v, c);
-            p->target_x = d + fixed_mul(p->target_x, w2 << 4);
-            d = fixed_mul(y, c);
-            p->target_y = d + fixed_mul(p->target_y, w2 << 4); }
+            w = p->unkCB;
+            t = p->unkCB;
+            iw = -t;
+            r = fixed_mul(x, w << 4);
+            p->target_x = r + fixed_mul(p->target_x, iw << 4);
+            r = fixed_mul(y, w << 4);
+            p->target_y = r + fixed_mul(p->target_y, iw << 4);
         }
         } else if (p->formation < 2) {
             player_target_follow_ball(p);
