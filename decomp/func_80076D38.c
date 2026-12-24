@@ -1,0 +1,20 @@
+#include "m2c_macros.h"
+extern void *D_800DAFC4[];
+extern char D_801028D2;
+extern short D_80102918;
+extern char D_80102940;
+extern signed char D_80102974;
+extern void D_80076E2C();
+void func_80076F50(void);
+void func_80014590(void *, int, int);
+
+void func_80076D38(unsigned short arg0, unsigned char arg1) {
+    if (D_800DAFC4[arg0] != 0 && D_80102974 == 0) {
+        D_801028D2 = arg0 + 0x80;
+        D_80102918 = arg0;
+        func_80076F50();
+        D_80102974 = 1;
+        D_80102940 = arg1;
+        func_80014590(D_80076E2C, 5, arg0);
+    }
+}

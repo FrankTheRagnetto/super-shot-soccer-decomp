@@ -11,8 +11,3 @@ void func_8007436C(void) {
     D_800F7D28[11].st = 4;
     func_8007425C();
 }
-void func_800743AC(void) {
-    D_8010284C = 1;
-    func_80073FB4();
-    func_8007425C();
-}

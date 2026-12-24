@@ -1,0 +1,23 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#define NULL 0
+#include "m2c_macros.h"
+extern u8 D_800F0F42;
+
+void func_8002ED04(void *arg0, s32 arg1) {
+    s32 temp_s1;
+
+    temp_s1 = arg1 & 0xFF;
+    if (M2C_FIELD(arg0, u8 *, 3) == 8) {
+        do {
+            if (D_800F0F42 == temp_s1) {
+                M2C_FIELD(arg0, s32 *, 0xCC) = 1;
+                func_80030138(arg0, temp_s1);
+            } else {
+                M2C_FIELD(arg0, s32 *, 0xCC) = 2;
+                func_8002FE50(arg0, temp_s1);
+            }
+        } while (M2C_FIELD(arg0, u8 *, 3) == 8);
+    }
+    M2C_FIELD(arg0, u8 *, 2) = (u8) M2C_FIELD(arg0, u8 *, 3);
+}

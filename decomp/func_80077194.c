@@ -75,4 +75,3 @@ extern s16 D_801029BA;
 void func_80077194(s16 arg0) {
     D_801029BA = arg0;
 }
-

@@ -1,0 +1,15 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+#include "m2c_macros.h"
+
+typedef struct { s16 v; } Word;
+
+extern Word D_800FBE50;
+extern u16 D_800FBE52;
+
+void func_8002D0D0(Word);
+
+void func_8002CCC0(void) {
+    D_800FBE50.v = D_800FBE52 << 8;
+    func_8002D0D0(D_800FBE50);
+}

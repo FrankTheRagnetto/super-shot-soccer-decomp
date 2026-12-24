@@ -1,0 +1,20 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#define NULL 0
+#include "m2c_macros.h"
+
+void func_800149AC(s32);
+void func_80045ADC(u8);
+void func_80014AE0(void);
+
+void func_8004B4F8(u8 arg0) {
+    s32 var_s0;
+
+    var_s0 = 0x12B;
+    do {
+        func_800149AC(1);
+        var_s0 -= 1;
+    } while (var_s0 >= 0);
+    func_80045ADC(arg0);
+    func_80014AE0();
+}

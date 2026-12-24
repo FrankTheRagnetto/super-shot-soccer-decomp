@@ -1,0 +1,19 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#define NULL 0
+#include "m2c_macros.h"
+extern s16 D_800F9328;
+extern s8 D_800FA4A6;
+extern s8 D_8010C7B4;
+
+void func_80092C38(void);
+void func_80014AE0(void);
+
+void func_80092BA0(void) {
+    D_8010C7B4 = 1;
+    func_80092C38();
+    D_8010C7B4 = 0;
+    D_800FA4A6 = 3;
+    D_800F9328 = 0;
+    func_80014AE0();
+}

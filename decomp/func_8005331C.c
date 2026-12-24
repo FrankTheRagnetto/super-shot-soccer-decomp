@@ -1,0 +1,36 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+int func_8005B084();
+int func_8005D090();
+int func_8005EBB4();
+int func_8006CFFC();
+int func_8006FCEC();
+int func_8006FE68();
+int func_80070E9C();
+
+#define W(o) (*(void **)((u8 *)arg0 + (o)))
+#define ID (*(u16 *)((u8 *)arg0 + 0x24F8))
+
+void func_8005331C(u8 *arg0, u8 *arg1, s32 arg2, u8 arg3) {
+    ID = arg2;
+    W(0xF54) = (void *)0x1F800000;
+    W(0xF58) = (void *)0x1F800020;
+    W(0xF5C) = (void *)0x1F800040;
+    W(0xF60) = (void *)0x1F800060;
+    W(0xF64) = (void *)0x1F800070;
+    W(0xF68) = (void *)0x1F800078;
+    W(0x8) = (void *)0x1F800084;
+    W(0xC) = (void *)0x1F8000A4;
+    W(0xB44) = (void *)0x1F8000C4;
+    W(0xB4C) = (void *)0x1F8000E8;
+    W(0xB54) = (void *)0x1F80010C;
+    W(0x0) = (void *)0x1F800130;
+    func_8006FCEC(arg0, ID, arg1[2], arg3);
+    func_8005D090(arg0 + 0x8, ID, arg1[3], arg3);
+    func_8006CFFC(arg0 + 0xB44, ID, arg1[4], arg3);
+    func_8006CFFC(arg0 + 0xB4C, ID, arg1[5], arg3);
+    func_8005B084(arg0 + 0xB54, ID, arg1[6], arg3);
+    func_8006FE68(arg0 + 0xB5C, ID, arg1[7], arg3);
+    func_8005EBB4(arg0 + 0xB60, ID, arg1[8], arg3);
+    func_80070E9C(arg0 + 0xF54, ID, arg1[9], arg3);
+}

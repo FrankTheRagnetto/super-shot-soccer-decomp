@@ -6,7 +6,6 @@ No AI: what an automatic draft (m2c) already gets byte-identical. Output: one TS
 """
 import argparse
 import os
-import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -15,7 +14,6 @@ from . import match
 SETS = [("-O2", "-G0"), ("-O2", "-G8")]
 ASSEMBLERS = ("as", "llvm")  # llvm: no hazard nop before mult under noreorder (as 2.6 adds one, Sony's did not)
 
-LINE = re.compile(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ([0-9A-F]{8}) \*/")
 
 
 def index(work):
@@ -25,23 +23,21 @@ def index(work):
         for fn in sorted(files):
             if not fn.endswith(".s"):
                 continue
-            name, words = None, []
+            name, body = None, []
             for line in open(os.path.join(root, fn)):
                 s = line.strip()
                 if s.startswith("glabel "):
                     if name:
-                        out[name] = words
-                    name, words = s.split()[1], []
+                        out[name] = match.body_words(body)[1]
+                    name, body = s.split()[1], []
                 elif s.startswith("endlabel "):
                     if name:
-                        out[name] = words
+                        out[name] = match.body_words(body)[1]
                     name = None
                 elif name:
-                    m = LINE.search(line)
-                    if m:
-                        words.append(int.from_bytes(bytes.fromhex(m.group(2)), "little"))
+                    body.append(line)
             if name:
-                out[name] = words
+                out[name] = match.body_words(body)[1]
     return out
 
 

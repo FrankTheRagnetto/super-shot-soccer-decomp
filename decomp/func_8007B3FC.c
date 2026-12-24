@@ -1,0 +1,41 @@
+#include "m2c_macros.h"
+typedef unsigned char u8; typedef short s16; typedef int s32;
+typedef struct {
+    char pad0[0x1704];
+    s16 a1704; s16 a1706;
+    char pad1708[0x1718 - 0x1708];
+    s32 a1718; s32 a171C; s32 a1720; s32 a1724; s32 a1728; s32 pad172C; s32 a1730;
+    char pad1734[0x178C - 0x1734];
+    s32 a178C; s32 a1790;
+} G;
+extern G D_800F7D28;
+s32 rcos_v3(s32);
+s32 rsin(s32);
+void func_8007B4F0(void);
+void func_8008DFF0(s32);
+void func_8007CA80(void);
+void func_8007A478(u8, s32, s32);
+s32 func_80075D48(s32, s32);
+void func_8002DB80(void);
+void func_80014550(void (*)(void), s32);
+
+void func_8007B3FC(u8 arg0, s16 arg1) {
+    G *g;
+
+    func_8008DFF0(0xB);
+    func_8007CA80();
+    func_8007A478(arg0, 0, 0x11);
+    g = &D_800F7D28;
+    if (g->a1720 <= 0) {
+        g->a1720 = 0x1000;
+    }
+    g->a1730 = 0x4B000;
+    g->a1724 = 0;
+    g->a1728 = 0;
+    g->a178C = g->a1718 - func_80075D48(rsin(arg1), 0x666664);
+    g->a1790 = g->a171C - func_80075D48(rcos_v3(arg1), 0x666664);
+    g->a1704 = (arg1 + 0x400) & 0xFFF;
+    g->a1706 = -0x38;
+    func_8002DB80();
+    func_80014550(func_8007B4F0, 0x27);
+}

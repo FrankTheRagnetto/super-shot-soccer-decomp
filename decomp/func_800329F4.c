@@ -1,0 +1,38 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+
+extern s16 D_800F9560[];
+extern int func_80030BCC(void *obj, u8 idx);
+extern int func_8004CB38(s32 a, s32 b);
+extern void func_8001C3B0(void *obj, u8 idx, s32 a, s32 b, s32 c, s32 d);
+extern void func_80033F40(void *obj, s32 n);
+
+void func_800329F4(u8 *obj, u8 idx)
+{
+    s16 *h;
+    s16 *t = D_800F9560;
+    s16 d;
+    s32 v;
+
+    h = &t[idx];
+    *(s32 *)(obj + 0x34) = 0;
+    *(s32 *)(obj + 0x30) = 0;
+    *(s16 *)(obj + 6) = *h;
+    if (func_80030BCC(obj, idx) != 0) {
+        d = func_8004CB38(*(s16 *)(obj + 6), *h);
+        *(s16 *)(obj + 6) = *h;
+        if (d < 0x100 || (*(u16 *)(obj + 0x6E) & 0xFFFE) != 4) {
+            v = (s16)func_8004CB38(*(s16 *)(obj + 0xA), *h);
+            v /= 8;
+            func_8001C3B0(obj, idx, 4, 0x100, v, 0);
+        } else {
+            func_8001C3B0(obj, idx, 0, 0x100, 0xE3, 0);
+        }
+    } else {
+        *(s16 *)(obj + 6) = *h;
+        v = (s16)func_8004CB38(*(s16 *)(obj + 0xA), *h);
+        v /= 8;
+        func_8001C3B0(obj, idx, 0, 0x100, v, 0);
+    }
+    func_80033F40(obj, 8);
+}

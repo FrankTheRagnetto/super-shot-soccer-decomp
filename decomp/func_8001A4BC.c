@@ -1,0 +1,41 @@
+typedef unsigned char u8;
+extern u8 D_800E9621;
+extern u8 D_8010C538[];
+extern u8 D_800FA298[];
+extern u8 D_800FA288[];
+extern int D_8010C558[];
+extern u8 D_800E971C;
+extern u8 D_800E971E;
+extern u8 D_800F9550;
+int func_8001A4BC(void) {
+    return 0;
+}
+int func_8001A4C4(u8 *dst) {
+    int i;
+    int n;
+    u8 *src;
+    if (D_800E9621 == 1) {
+        src = D_8010C538;
+        for (i = 0; i < 20; i++) {
+            *dst++ = *(src + i);
+        }
+        n = 0x17;
+    } else {
+        src = D_800FA298;
+        for (i = 0; i < 0xA0; i++) {
+            *dst++ = *(src + i);
+        }
+        src = D_800FA288;
+        for (i = 0; i < 0xE; i++) {
+            *dst++ = *(src + i);
+        }
+        n = 0x11;
+        *dst++ = D_800E971C;
+        *dst++ = D_800E971E;
+        *dst++ = D_800F9550;
+        for (i = 0; i < 16; i++) {
+            *dst++ = D_8010C558[i];
+        }
+    }
+    return n & 0x14;
+}

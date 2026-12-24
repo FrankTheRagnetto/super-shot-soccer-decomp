@@ -1,0 +1,28 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
+#define NULL 0
+#include "m2c_macros.h"
+extern u8 D_80102BA8;
+void func_800149AC(s32);
+
+u8 func_8008059C(u8 *arg0, s32 arg1, u16 arg2) {
+    u8 r;
+    u16 i;
+
+    if (arg2 != 0) {
+        for (i = 0; i < arg2; i++) {
+            if ((r = D_80102BA8) != 0) {
+                break;
+            }
+            func_800149AC(1);
+        }
+    } else {
+        while (!(arg0[0x70] & 0x80)) {
+            if ((r = D_80102BA8) != 0) {
+                break;
+            }
+            func_800149AC(1);
+        }
+    }
+    return r;
+}

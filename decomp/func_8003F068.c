@@ -1,0 +1,25 @@
+typedef unsigned char u8; typedef unsigned short u16;
+extern u16 D_800F77BC[]; extern u16 D_800F0FB0[]; extern u16 D_800F7D0C[]; extern u16 D_800F7910[]; extern u16 D_800F77C4[];
+u8 func_8004478C(u8, int, int);
+
+int func_8003F068(u16 arg0, u16 arg1) {
+    u8 ret = 0;
+    u8 r;
+    if (D_800F77BC[arg1] & 4) {
+        if (D_800F0FB0[arg1] & 0x10) {
+            r = func_8004478C(arg0, 0, 1);
+            if (r != 0x6A) ret = r | 0x80;
+        } else if (D_800F0FB0[arg1] & 0x80) {
+            r = func_8004478C(arg0, 1, 1);
+            if (r != 0x6A) ret = r | 0x80;
+        } else if (D_800F0FB0[arg1] & 0x40) {
+            r = func_8004478C(arg0, 2, 1);
+            if (r != 0x6A) ret = r | 0x80;
+        }
+    } else {
+        if (D_800F0FB0[arg1] & D_800F7D0C[arg1]) ret = 1;
+        else if (D_800F0FB0[arg1] & D_800F7910[arg1]) ret = 2;
+        else if (D_800F0FB0[arg1] & D_800F77C4[arg1]) ret = 3;
+    }
+    return ret;
+}

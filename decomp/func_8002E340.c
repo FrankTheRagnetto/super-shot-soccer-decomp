@@ -1,0 +1,22 @@
+#include "m2c_macros.h"
+int func_8002E340(int *p, unsigned short n) {
+    int i;
+    int cur = p[0x30/4];
+    int step = p[0x34/4];
+    int lim = p[0x2C/4];
+    int nx;
+    for (i = 0; i < n; i++) {
+        nx = cur + step;
+        if (lim < nx) {
+            if (step < nx - lim) {
+                if (step > 0) nx -= step * 2;
+            } else {
+                nx = lim;
+            }
+        } else if (nx < 0) {
+            break;
+        }
+        cur = nx;
+    }
+    return cur;
+}

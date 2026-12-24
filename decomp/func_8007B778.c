@@ -1,0 +1,86 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+typedef struct { s32 x, y; } Vec2;
+typedef struct Obj {
+    u16 flags; u8 unk02; u8 action;
+    u8  pad04[0x18 - 0x04];
+    s32 x; s32 y;
+    u8  pad20[0xC0 - 0x20];
+    u8  shot_power;
+    u8  padC1[0x100 - 0xC1];
+} Obj;
+extern Obj D_800F7D28[24];
+u8 func_80026070(short);
+s16 func_8004B5D0(void *, s32, s32);
+s32 func_8004B600(void *, s32, s32);
+void func_8004B680(u16 *, s16, s32, u16 **);
+s32 func_8004B758(void *, u8);
+u8 func_8004EB10(u8, u8, s32, s32, s32, s32);
+u8 func_8004EBE4(s32);
+u8 func_80074FF8(void);
+
+Vec2 func_8007B778(Obj *arg1, u8 arg2) {
+    Vec2 pt;
+    s32 gx;
+    u8 n;
+    u8 best;
+    u8 p;
+    s32 i;
+    u32 d;
+    u32 bd;
+    s32 dx;
+    s32 dy;
+
+    if (func_80026070(arg2) == 0) {
+        gx = -0x170A3D4;
+    } else {
+        gx = 0x170A3D4;
+    }
+    n = func_8004EB10(arg2 < 11 ? 1 : 12, arg2, gx, 0, 0x4F5C2B, 0xB83C10);
+    if (n != 0) {
+        if (n == 1) {
+            p = func_8004EBE4(0);
+            pt.x = D_800F7D28[p].x;
+            pt.y = D_800F7D28[p].y;
+            goto done;
+        }
+        best = 0x1F;
+        if (arg1->shot_power < 10) {
+            bd = -1;
+            for (i = 0; i < n; i++) {
+                p = func_8004EBE4((u8)i);
+                d = func_8004B758(arg1, p);
+                if (d > 0xA3C29 && d < bd) {
+                    bd = d;
+                    best = p;
+                }
+            }
+        } else {
+            bd = 0;
+            for (i = 0; i < n; i++) {
+                p = func_8004EBE4((u8)i);
+                d = func_8004B758(arg1, p);
+                if (bd < d) {
+                    bd = d;
+                    best = p;
+                }
+            }
+        }
+        if (best != 0x1F) {
+            pt.x = D_800F7D28[best].x;
+            pt.y = D_800F7D28[best].y;
+            goto done;
+        }
+    }
+    pt.x = gx;
+    pt.y = 0;
+done:
+    if ((u32)func_8004B600(arg1, pt.x, pt.y) <= 0x523320) {
+        func_8004B680((u16 *)arg1, func_8004B5D0(arg1, pt.x, pt.y), 0x91110E, (u16 **)&pt);
+    }
+    dx = func_80074FF8() * 0x3333 - 0x111110;
+    dy = func_80074FF8() * 0x3333 - 0x111110;
+    pt.x += dx;
+    pt.y += dy;
+    return pt;
+}

@@ -1,0 +1,91 @@
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+extern u8 D_800F9AD0;
+extern u8 D_800F9AD8[];
+extern u8 D_800F9AC2[];
+extern u8 D_800F9AC4[];
+extern u8 D_800F9AC8[];
+int func_8001691C();
+int func_80016828();
+void func_800165B8(s32 arg0)
+{
+  u8 buf[16];
+  u8 c;
+  s32 n;
+  s32 j;
+  s32 k;
+  s32 off;
+  for (n = 0x10; n != D_800F9AD0; n >>= 1)
+  {
+    off = (arg0 == 1) * 8;
+    for (j = 0; j < 8; j++)
+    {
+      buf[j] = 0;
+    }
+
+    switch (n)
+    {
+      case 0x10:
+        for (j = 0; j < 8; j++)
+      {
+        c = D_800F9AD8[j + off];
+        for (k = 0; k < 8; k++)
+        {
+          if (c == D_800F9AC8[k])
+          {
+            buf[j] = (j + off) + 0x64;
+          }
+        }
+
+      }
+
+        func_8001691C(0x44, 8, buf);
+        func_80016828(0x20, 8, buf, 1);
+        break;
+
+      case 8:
+        for (j = 0; j < 8; j++)
+      {
+        c = D_800F9AD8[j + off];
+        for (k = 0; k < 4; k++)
+        {
+          if (c == D_800F9AC4[k])
+          {
+            buf[j] = (j + off) + 0x64;
+          }
+        }
+
+      }
+
+        func_8001691C(0x38, 8, buf);
+        func_80016828(0x40, 8, buf, 2);
+        break;
+
+      case 4:
+        for (j = 0; j < 8; j++)
+      {
+        c = D_800F9AD8[j + off];
+        for (k = 0; k < 2; k++)
+        {
+          if (c == D_800F9AC2[k])
+          {
+            buf[j] = (j + off) + 0x64;
+          }
+        }
+
+      }
+
+        func_8001691C(0x44, 8, buf);
+        func_80016828(0x80, 8, buf, 4);
+        break;
+
+    }
+
+  }
+
+}

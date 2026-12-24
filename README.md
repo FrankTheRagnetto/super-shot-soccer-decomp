@@ -8,15 +8,18 @@ You need your own copy of the disc; the tools read it (read-only) and check ever
 
 ## Progress
 
-| program | functions | of which Sony libraries | identical in C |
+| program | functions | game code | identical in C |
 |---|---|---|---|
-| `SLUS_014.64` | 2,011 | 209 | **589** |
+| `SLUS_014.64` | 2,237 | 1,507 | **1,261 / 1,507** |
 
-Game code is the first 1,283 functions (below `0x80096904`); above that are Sony's PsyQ libraries.
+Game code is everything below `0x80096904`; above that are Sony's PsyQ libraries.
+16 of the 1,507 game functions were hand-written assembly in the original (GTE math, task switching):
+they have no C to recover and stay assembly, so the C count can reach 1,491.
 Disc used: the single `.bin`, sha1 `319c17b8e5dcd05d73804fcd74f42a9feb814333`.
 
 ## What's here
 
+- `split-starts.txt` — 24 function starts the splitter cannot see on its own (leaf functions glued after a `jr ra`).
 - `decomp/` — one `<function>.c` per matched function, `matched.tsv` (name, size in words, flags), `m2c_macros.h`.
 - `psxkit/`, `bin/psx-kit` — the toolkit: read the disc, split the executable into assembly (splat),
   rebuild it and prove the rebuild is byte-identical, then compile each C file and compare word by word.
@@ -44,11 +47,11 @@ curl -L https://github.com/decompals/old-gcc/releases/download/0.17/gcc-2.95.2-p
 git clone https://github.com/mkst/maspsx $TC/maspsx
 
 # split your disc (the work folder holds game bytes: keep it OUTSIDE the repo)
-bin/psx-kit split "/path/to/Super Shot Soccer (USA).cue" --disc /SLUS_014.64 /tmp/sss_SLUS
+bin/psx-kit split "/path/to/Super Shot Soccer (USA).cue" --disc /SLUS_014.64 /tmp/sss_SLUS --starts split-starts.txt
 
 # compile every C file and compare with the original
 .venv/bin/python -m psxkit.batch /tmp/sss_SLUS decomp /tmp/check.tsv
-# expected: 589 MATCH of 589 drafts
+# expected: 1261 MATCH of 1261 drafts
 ```
 
 `split` exits 0 only if its own rebuild of the executable has the same sha1 as the one on your disc,

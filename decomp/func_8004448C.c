@@ -1,0 +1,52 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef int s32;
+typedef unsigned int u32;
+
+extern u32 D_800EC598[][22];
+extern u16 D_800F7D28[];
+extern u32 D_800E9780[24];
+extern s16 D_800F9560[24];
+int SquareRoot0_v3();
+int func_80075D48();
+int func_8004B708();
+int func_8004CB38();
+
+s32 func_8004448C(s32 arg0, u8 arg1)
+{
+    u16 i;
+    s32 d;
+    s32 v;
+
+    i = 0;
+    if (arg1 < 11) {
+        i = 11;
+    }
+    if (D_800EC598[arg1][i] > 0x71B8E3) {
+        return -1;
+    }
+    d = func_80075D48(SquareRoot0_v3(D_800EC598[arg1][i]) << 12, 0xB33) >> 12;
+    v = func_8004B708(arg0, i);
+    d = d * d;
+    for (i = 0; i < 22; i++) {
+        if ((D_800F7D28[i * 0x80] & 0xA000) != 0x8000) {
+            continue;
+        }
+        if (i == 0) {
+            continue;
+        }
+        if (i == 11) {
+            continue;
+        }
+        if (i == arg1) {
+            continue;
+        }
+        if (D_800E9780[i] < (u32)d) {
+            if ((s16)func_8004CB38(v, D_800F9560[i]) >= 0x556) {
+                return -1;
+            }
+        }
+    }
+    return 0;
+}

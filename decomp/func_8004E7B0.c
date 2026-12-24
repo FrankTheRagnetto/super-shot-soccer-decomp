@@ -1,0 +1,22 @@
+#include "m2c_macros.h"
+typedef unsigned short u16; typedef unsigned int u32;
+typedef struct { int x; int z; char pad[0xF8]; } Pl;
+extern Pl D_800F7D40[];
+typedef struct { u16 idx; u32 dist; } Res;
+Res func_8004E7B0(u16 start, int x, int z) {
+    Res r;
+    u16 i;
+    int dx, dz;
+    u32 d;
+    r.dist = -1;
+    for (i = start; i < start + 10; i++) {
+        dx = (x - D_800F7D40[i].x) >> 12;
+        dz = (z - D_800F7D40[i].z) >> 12;
+        d = dx * dx + dz * dz;
+        if (d < r.dist) {
+            r.dist = d;
+            r.idx = i;
+        }
+    }
+    return r;
+}

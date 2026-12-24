@@ -1,0 +1,36 @@
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef long long s64;
+typedef unsigned long long u64;
+typedef float f32;
+typedef double f64;
+s32 CdControl_v4(s32, u8 *, s32 *);
+s32 CdPosToInt(u8 *);
+s32 CdSearchFile_v4(u8 *, s32 (*)());
+extern void *D_80104778;
+int func_8008D67C();
+int func_800A4C48();
+int func_800A50F8();
+s32 func_8008D5A0(s32 (*arg0)())
+{
+    u8 file[24];
+    s32 i;
+
+    D_80104778 = (void *) 0x801F4C00;
+    for (i = 0; i < 10; i++) {
+        if (CdSearchFile_v4(file, arg0) == 0) continue;
+        CdControl_v4(2, file, 0);
+        if (func_8008D67C(0x800, 0x801F4C00, 0x80) != 0) continue;
+        func_800A4C48(CdPosToInt(file) + 1, file);
+        func_800A50F8(2, file, 0);
+        if (func_8008D67C(((s32 *) D_80104778)[7], ((s32 *) D_80104778)[6], 0x80) == 0) {
+            return 0;
+        }
+    }
+    return 0;
+}

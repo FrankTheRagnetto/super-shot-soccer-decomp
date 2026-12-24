@@ -1,0 +1,48 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+typedef struct {
+    char pad0[4];
+    u16 unk4;
+    s16 unk6;
+    char pad8[2];
+    s16 unkA;
+    char padC[0x2C - 0xC];
+    s32 unk2C;
+    char pad30[4];
+    s32 unk34;
+    char pad38[0x48 - 0x38];
+    s32 unk48;
+    s32 unk4C;
+    char pad50[0x6B - 0x50];
+    u8 unk6B;
+    char pad6C[0x80 - 0x6C];
+    s16 unk80;
+} Obj;
+extern u16 D_800F9560[];
+void func_800340E8();
+void func_8001C3F0();
+void func_800149AC();
+void func_80030324();
+void func_800306B0();
+
+void func_80031374(Obj *arg0, u8 arg1) {
+    s32 var_s3;
+    s16 temp_s2;
+    s16 temp_s4;
+
+    var_s3 = 0x29;
+    temp_s2 = arg0->unk80;
+    temp_s4 = arg0->unkA;
+    if (arg0->unk6B == 0) {
+        var_s3 = 0x28;
+    }
+    arg0->unk6 = temp_s2;
+    func_800340E8(arg0, arg1, 4, 0, 0);
+    func_8001C3F0(arg0, arg1, 0x24, 0x180, 0xE3, var_s3);
+    func_800149AC(3);
+    arg0->unk4 = D_800F9560[arg1];
+    arg0->unk2C = arg0->unk4C;
+    arg0->unk34 = arg0->unk48;
+    func_80030324(arg0, arg1, temp_s2, 0xF, 0x1CCC, 0x28F5C);
+    func_800306B0(arg0, arg1, 1, temp_s2, temp_s4, 0x10, 8);
+}

@@ -1,0 +1,15 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+#include "m2c_macros.h"
+
+typedef struct { u8 b[8]; } Rec8;
+
+extern Rec8 D_800FA298[];
+
+void func_80019698(s32 arg0, s32 arg1) {
+    Rec8 tmp;
+    tmp = D_800FA298[arg0];
+    D_800FA298[arg0] = D_800FA298[arg1];
+    D_800FA298[arg1] = tmp;
+}
+

@@ -78,5 +78,3 @@ void func_80045058(void) {
     M2C_FIELD(&D_800FC374, s8 *, 3) = 0x6A;
     M2C_FIELD(&D_800FC374, s8 *, 5) = 0x6A;
 }
-
-

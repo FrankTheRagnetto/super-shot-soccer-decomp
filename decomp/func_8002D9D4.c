@@ -1,0 +1,12 @@
+#include "m2c_macros.h"
+extern char *D_800FBE70;
+void func_8002D9D4(int *a0, int *a1) {
+    unsigned short idx;
+    int i;
+    char *p;
+    char pad[8];
+    if (idx == 0) i = 0x77; else i = (unsigned short)(idx - 1);
+    p = D_800FBE70 + (i * 0x180 + 2) + 0x170;
+    *a0 = *(unsigned char *)(p + 0xC);
+    a1[1] = *(signed char *)(p + 0xD);
+}

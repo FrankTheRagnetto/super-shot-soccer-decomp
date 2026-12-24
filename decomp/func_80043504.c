@@ -1,0 +1,59 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+
+typedef struct {
+    u8 pad0[0x80];
+    u16 x80;
+    u8 pad82[0xC9 - 0x82];
+    u8 xC9;
+} Obj;
+
+typedef struct {
+    u8 pad0[0x12];
+    u8 x12;
+} Obj2;
+
+extern u8 D_800FC377;
+extern u8 D_800FC374;
+extern u16 D_800FB536;
+extern u32 D_800E9780[];
+extern u16 D_800E9750[];
+
+int func_80043634();
+int func_8004392C();
+int func_80043BF0();
+int func_8001A4BC();
+
+void func_80043504(Obj *arg0, u8 arg1, Obj2 *arg2) {
+    u8 v;
+
+    if (arg1 < 11) {
+        v = D_800FC377;
+    } else {
+        v = D_800FC374;
+    }
+    if (D_800FB536 == 9 && v != 0xF) {
+        if (D_800E9780[arg1] <= 0x37B950) {
+            switch (arg2->x12) {
+            case 0:
+                func_80043634(arg0, arg1, arg2);
+                break;
+            case 1:
+                func_8004392C(arg0, arg1, arg2);
+                break;
+            case 2:
+                func_80043BF0(arg0, arg1, arg2);
+                break;
+            }
+        } else {
+            arg0->x80 = D_800E9750[arg1];
+            if (func_8001A4BC(arg1) == 0) {
+                arg0->xC9 = 2;
+            } else {
+                arg0->xC9 = 1;
+            }
+        }
+    } else {
+        arg0->xC9 = 0;
+    }
+}

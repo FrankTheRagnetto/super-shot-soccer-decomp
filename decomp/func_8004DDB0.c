@@ -3,7 +3,6 @@ typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"
 
 void func_800149AC(int);
-void func_8001C3F0(void *, u8, int, int, int, u8);
 
 typedef struct {
     u8 pad[0x73];
@@ -24,9 +23,3 @@ void func_8004DDB0(Obj73 *arg0, u8 arg1) {
     }
 }
 
-void func_8004DDFC(Obj2C *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, u16 arg5) {
-    func_8001C3F0(arg0, arg1, 0x30, 0x159, 0xE3, arg5);
-    arg0->f30 = arg2;
-    arg0->f2C = arg4;
-    arg0->f34 = arg3;
-}

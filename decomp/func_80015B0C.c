@@ -87,4 +87,3 @@ void func_80015B0C(u16 arg0) {
         return;
     }
 }
-

@@ -1,0 +1,20 @@
+#include "m2c_macros.h"
+typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
+void func_8005BBFC(void *, u16, u8, u8);
+void func_80065B14(void *, u16, u8, u8);
+
+void func_80054A70(s32 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
+    *(u16 *)((char *)arg0 + 0xABC) = arg2;
+    arg0[0] = 0x1F800000;
+    arg0[1] = 0x1F800020;
+    arg0[0x148] = 0x1F800030;
+    arg0[0x149] = 0x1F800050;
+    arg0[0x14A] = 0x1F800070;
+    arg0[0x14B] = 0x1F800090;
+    arg0[0x14C] = 0x1F8000B0;
+    arg0[0x14D] = 0x1F8000C0;
+    arg0[0x14F] = 0x1F8000D0;
+    arg0[0x14E] = 0x1F8000DC;
+    func_8005BBFC(arg0, *(u16 *)((char *)arg0 + 0xABC) , arg1[2], arg3);
+    func_80065B14(arg0 + 0x148, *(u16 *)((char *)arg0 + 0xABC), arg1[3], arg3);
+}

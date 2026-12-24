@@ -1,0 +1,74 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+typedef struct {
+    char pad0[4];
+    s16 unk4;
+    s16 unk6;
+    char pad8[2];
+    s16 unkA;
+    char padC[0x2C - 0xC];
+    s32 unk2C;
+    s32 unk30;
+    s32 unk34;
+    char pad38[0x4C - 0x38];
+    s32 unk4C;
+    char pad50[0x80 - 0x50];
+    s16 unk80;
+} Obj;
+typedef struct {
+    char pad0[4];
+    s16 unk4;
+    char pad6[0x18 - 0x6];
+    s32 pos[6];
+    s32 unk30;
+    char pad34[0x100 - 0x34];
+} Player;
+
+extern Player D_800F7D28[];
+extern s16 D_800F9560[];
+
+s32 func_8004CB70();
+s32 func_8004CA70();
+s32 func_80030B24();
+s32 func_8004CB38();
+s32 func_8004B708();
+s32 func_8004CAC8();
+void func_8004B680();
+void func_8004CC2C();
+void func_8001C3F0();
+void func_8004DDB0();
+void func_8004DD58();
+void func_80030324();
+void func_800306B0();
+
+void func_8003148C(Obj *arg0, u8 arg1) {
+    s16 temp_s3;
+    s16 temp_s7;
+    s32 temp_s6;
+    s32 idx;
+    s16 d;
+
+    temp_s3 = arg0->unk80;
+    temp_s7 = arg0->unkA;
+    temp_s6 = func_8004CB70(arg0->unk6, temp_s3) > 0;
+    idx = func_80030B24(arg0, arg1);
+    d = func_8004CB38(arg0->unkA, D_800F9560[idx]);
+    if (idx != 0x1F && d < 0x300) {
+        if ((u32)func_8004CB38(arg0->unkA, D_800F7D28[idx].unk4) < 0x400) {
+            D_800F7D28[idx].unk30 = 0;
+            func_8004B680(arg0, func_8004CAC8(func_8004B708(arg0, idx), (s16)(arg0->unkA + 0x800), 8), 0x51EB8, D_800F7D28[idx].pos);
+        }
+    }
+    arg0->unk30 = 0x8000;
+    arg0->unk4 = arg0->unk6 = temp_s3;
+    arg0->unk34 = 0x1000;
+    arg0->unk2C = arg0->unk4C;
+    func_8004CC2C(arg1);
+    func_8001C3F0(arg0, arg1, 0x60, 0x180, 0x4F, temp_s6);
+    func_8004DDB0(arg0, 6);
+    func_80030324(arg0, arg1, temp_s3, 0xC, 0x1CCC, 0x369D0);
+    func_8004DD58(arg0);
+    func_8001C3F0(arg0, arg1, 0x24, 0x180, 0xE3, temp_s6 + 0xC);
+    arg0->unk4 = arg0->unk6 = temp_s3;
+    func_800306B0(arg0, arg1, 1, temp_s3, (s16)func_8004CA70(temp_s3, temp_s7), 8, 8);
+}

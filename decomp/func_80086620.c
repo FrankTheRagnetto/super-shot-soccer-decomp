@@ -1,0 +1,58 @@
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef short s16;
+typedef unsigned short u16;
+typedef int s32;
+typedef unsigned int u32;
+typedef struct 
+{
+  u8 pad[4];
+  s16 x;
+  s16 y;
+} Arg;
+typedef struct 
+{
+  u8 pad[6];
+  s16 y;
+  u8 rest[0xF8];
+} Obj;
+s32 func_80046084(u8);
+s32 func_8004CB38(s16, s16);
+u8 func_80046804(u8);
+void func_80035F08(u8, u8, s16, s32, s32, s32);
+void func_8002E9EC(s32, u8, s32);
+void func_8002EB78(u8, u8);
+void func_80086544(Arg *, u8);
+extern u8 D_800F0F42;
+extern u8 D_800F0EE5;
+extern Obj D_800F7D28[];
+s32 func_80086620(Arg *arg0, u8 arg1)
+{
+  s32 near;
+  s32 n;
+  if ((func_80046084(arg1) == 0) || (D_800F0F42 < 0x17))
+  {
+    if (D_800F0F42 < 0x17)
+    {
+      near = (near = (s16) func_8004CB38(arg0->x, (D_800F7D28 + D_800F0F42)->y)) < 0x401;
+      n = near;
+      if (func_80046804(arg1) == 0x1E)
+      {
+        n = near + 6;
+      }
+      else
+      {
+        n++;
+      }
+      func_80035F08(arg1, D_800F0F42, arg0->x, n, 1, 1);
+    }
+    D_800F0EE5 = arg1;
+    D_800F0F42 = arg1;
+    func_8002E9EC(8, arg1, 0);
+    func_8002EB78(arg1, 0);
+    return 0;
+  }
+  func_80086544(arg0, arg1);
+  return -1;
+}

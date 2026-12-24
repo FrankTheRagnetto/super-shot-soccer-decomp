@@ -9,19 +9,34 @@ import os, re, sys
 DECL = re.compile(r"^[A-Za-z_][^;{}]*?\b(\w+)\s*(?:\(|\[|;|=)")  # one-line declaration: its first declared name
 
 
+M2C_CRASH = re.compile(r"\n/\*\nInternal error in function .*?\*/\n?", re.S)  # m2c's traceback on a glued neighbour: not code
+
+
 def trim(src, name):
+    src = M2C_CRASH.sub("\n", src)
     m = re.search(rf"^[^\n;]*\b{name}\s*\([^\n;]*$", src, re.M)
     if not m:
         return src
     head, body = src[:m.start()], src[m.start():]
     used = set(re.findall(r"\w+", body))
-    keep = []
+    # a name used only inside a macro the function expands is used too (1/12: 65D94's DRAW lost D_800D5950)
+    cont = False
+    for line in head.splitlines():
+        if cont or line.lstrip().startswith("#define"):
+            used |= set(re.findall(r"\w+", line))
+        cont = (cont or line.lstrip().startswith("#define")) and line.rstrip().endswith("\\")
+    keep, depth = [], 0
     for line in head.splitlines(keepends=True):
         s = line.strip()
+        # several declarations on one line: the line stays if any of them is used
+        names = [m.group(1) for m in (DECL.match(x.strip() + ";") for x in s.split(";") if x.strip()) if m]
         d = DECL.match(s)
-        if (s.startswith(("typedef", "#")) or not s.endswith(";") or not d or s.startswith("struct")
-                or d.group(1) in used):
+        # inside braces (a struct's fields, an earlier function) every line stays: a dropped field changes the
+        # struct's size (29/11: Slot lost `s32 pad[4];`, the build went 16/29)
+        if (depth or s.startswith(("typedef", "#")) or not s.endswith(";") or not d or s.startswith("struct")
+                or any(n in used for n in names)):
             keep.append(line)
+        depth += line.count("{") - line.count("}")
     return "".join(keep) + body
 
 

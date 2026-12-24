@@ -1,0 +1,28 @@
+# Super Shot Soccer SLUS_014.64: functions the split cannot see on its own.
+# Leaf functions right after a jr ra + delay slot that nothing in the piece branches to.
+# Used as: bin/psx-kit split <cue> --disc /SLUS_014.64 <work> --starts split-starts.txt
+# One hex address per line; the comment says the piece it was glued to.
+80013530  # in func_80013324
+80017BAC  # in func_80017B5C
+80017D58  # in func_80017B5C
+8001EBEC  # in func_8001DE8C
+80024618  # in func_800244AC
+8002485C  # in func_80024814
+80024888  # in func_80024814
+80024A50  # in func_800248A8
+800263E8  # in func_80026178
+8002F9DC  # in func_8002F4EC
+80039314  # in func_80039128
+80049A68  # in func_80049748
+8005E084  # in func_8005DC64
+80074590  # in func_80074420
+800745C4  # in func_80074420
+80074E3C  # in func_80074D6C
+80074EE0  # in func_80074D6C
+80076234  # in func_8007614C
+80079A94  # in func_80079988
+80079B4C  # in func_80079988
+8008C6CC  # in func_8008C660
+8008C7B0  # in func_8008C660
+8008C808  # in func_8008C660
+80092288  # in func_800921EC (identical glued in decomp/, switch on jtbl_80011978)
