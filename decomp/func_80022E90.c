@@ -58,7 +58,7 @@ void func_80022E90(u8 arg0, u16 arg1)
     func_80024B1C(1);
 loop:
         D_800FB536 = 2;
-        D_800E9620 = D_800F7C70 = arg0;
+        D_800F7C70 = D_800E9620 = arg0;
         func_80026B18();
         home = arg1 < 11;
         func_80023ED4();

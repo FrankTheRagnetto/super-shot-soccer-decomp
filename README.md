@@ -10,7 +10,7 @@ You need your own copy of the disc; the tools read it (read-only) and check ever
 
 | program | functions | game code | identical in C |
 |---|---|---|---|
-| `SLUS_014.64` | 2,237 | 1,507 | **1,373 / 1,507** |
+| `SLUS_014.64` | 2,237 | 1,507 | **1,408 / 1,507** |
 
 Game code is everything below `0x80096904`; above that are Sony's PsyQ libraries.
 16 of the 1,507 game functions were hand-written assembly in the original (GTE math, task switching):
@@ -27,6 +27,7 @@ Disc used: the single `.bin`, sha1 `319c17b8e5dcd05d73804fcd74f42a9feb814333`.
   find register-only near misses (`near_regs.py`), set up and run decomp-permuter (`permute_setup.py`,
   `permute_night.sh`), one folder per piece for hand work (`ai_prep.py`, `ai_next.sh`, `ai_check.sh`,
   `ai_collect.py`), and keep a matched piece small (`save_matched.py`).
+  - `strict_syms.py` — checks that every call and every global in a matched piece points to the same address as in the original.
 
 ## Compiler
 
@@ -53,7 +54,11 @@ bin/psx-kit split "/path/to/Super Shot Soccer (USA).cue" --disc /SLUS_014.64 /tm
 
 # compile every C file and compare with the original
 .venv/bin/python -m psxkit.batch /tmp/sss_SLUS decomp /tmp/check.tsv
-# expected: 1373 MATCH of 1373 drafts
+# expected: 1408 MATCH of 1408 drafts
+
+# stricter: also resolve every symbol and compare the full words (which function is called, which global is read)
+.venv/bin/python tools/strict_syms.py /tmp/sss_SLUS decomp /tmp/strict.tsv
+# expected: every piece STRICT-OK, 0 DIFF
 ```
 
 `split` exits 0 only if its own rebuild of the executable has the same sha1 as the one on your disc,

@@ -28,7 +28,7 @@ void func_8003943C(Obj *o, u8 n) {
     o->x18 = o->x8C = v;
     o->x1C = o->x90 = 0;
     o->h4 = o->h6 = o->hA = D_800F9560[n];
-    D_800F0F42 = D_800F0EE5 = n;
+    D_800F0EE5 = D_800F0F42 = n;
     while (D_800ECDC8 != 1) func_800149AC(1);
     if (o->flags & 4) {
         k = o->flags & 3;
