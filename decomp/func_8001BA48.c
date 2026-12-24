@@ -1,0 +1,61 @@
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef short s16;
+typedef int s32;
+
+typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;
+typedef struct { s16 vx, vy, vz, pad; } SVECTOR;
+typedef struct { s32 vx, vy, vz, pad; } VECTOR;
+
+typedef struct { s32 unk0; s32 unk4; void *unk8; u8 padC[0xC]; } E98A0;
+typedef struct { s32 x; s32 y; s32 z; s16 rx; s16 ry; s32 pad; } DB420;
+
+extern E98A0 D_800E98A0[];
+extern void *D_800FA600[];
+extern MATRIX D_800FA4B8[];
+extern DB420 D_800DB420[][10];
+extern u16 D_800FA630[];
+extern u16 D_800FA648[];
+void *func_8001C398(void *);
+void func_80075EBC(MATRIX *, VECTOR *);
+void RotMatrix_gte(SVECTOR *, MATRIX *);
+int RotMatrixY(s32, MATRIX *);
+u8 func_80074FF8(void);
+void func_8001BBC8(void);
+
+void func_8001BA48(void)
+{
+    SVECTOR sv;
+    VECTOR v;
+    MATRIX *m;
+    s32 i;
+    s32 n;
+    E98A0 *e;
+    void *p;
+
+    m = (MATRIX *)&&top;
+top:
+    do {
+    for (i = 0, e = D_800E98A0; i < 10; e++, i++) {
+        D_800FA600[i] = func_8001C398(e->unk8);
+    }
+    n = 0;
+    for (i = 0; i < 10; i++) {
+        m = &D_800FA4B8[i];
+        v.vx = D_800DB420[n][i].x;
+        v.vy = D_800DB420[n][i].y;
+        v.vz = D_800DB420[n][i].z;
+        func_80075EBC(m, &v);
+        sv.vx = D_800DB420[n][i].rx;
+        sv.vy = sv.vz = 0;
+        RotMatrix_gte(&sv, m);
+        sv.vy = D_800DB420[n][i].ry;
+        RotMatrixY(sv.vy, m);
+    }
+    } while (0);
+    for (i = 0; i < 10; i++) {
+        D_800FA630[i] = func_80074FF8() << 7;
+        D_800FA648[i] = ((func_80074FF8() >> 2) & 0xFF) + 0x100;
+    }
+    func_8001BBC8();
+}
