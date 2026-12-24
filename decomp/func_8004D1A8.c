@@ -25,7 +25,6 @@ typedef struct {
 
 extern u32 D_800EC598[][22];
 extern Obj D_800F7D28[24];
-extern s32 D_800F7D44[];
 extern Found D_800FC3C8;
 int ratan2_v4();
 int angle_diff();
@@ -36,33 +35,16 @@ s32 obstacle_ahead_find_unused(Obj *arg0, u8 arg1)
     u16 i;
     s16 ang;
     s16 d;
-    u32 *p;
-    s32 row;
-    Obj *base;
-    Found *f;
-    Obj *o;
-    u32 z;
 
     for (i = 0; i < 22; i++) {
-        row = arg1 * 0x58;
-        base = D_800F7D28;
-        f = &D_800FC3C8;
-        if (arg1 != i) {
-            p = (u32 *)((i << 2) + row + (u32)D_800EC598);
-            if (*p < 0x1000 && *p <= arg0->unkB8) {
-                z = i << 8;
-                do { o = (Obj *)((s32)base - -z); } while (0);
-                z += (u32)D_800F7D44;
-                ang = ratan2_v4(arg0->x - o->x, arg0->y - *(s32 *)z);
-                d = angle_diff(ang, arg0->heading);
-                if ((u16)d < 0x400) {
-                    if (rsin(d) * *p < 0x4000000) {
-                    D_800FC3C8.idx = i;
-                    f->dist = *p;
-                    f->angle = ang;
-                        return 1;
-                    }
-                }
+        if (arg1 != i && D_800EC598[arg1][i] < 0x1000 && D_800EC598[arg1][i] <= arg0->unkB8) {
+            ang = ratan2_v4(arg0->x - D_800F7D28[i].x, arg0->y - D_800F7D28[i].y);
+            d = angle_diff(ang, arg0->heading);
+            if ((u16)d < 0x400 && rsin(d) * D_800EC598[arg1][i] < 0x4000000) {
+                D_800FC3C8.idx = i;
+                D_800FC3C8.dist = D_800EC598[arg1][i];
+                D_800FC3C8.angle = ang;
+                return 1;
             }
         }
     }

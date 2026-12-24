@@ -49,18 +49,18 @@ void fx27_beams_init(W *w, u16 arg1, u8 arg2) {
     b = w->xCC8;
     o = &D_800F7D28[w->xD52];
     w->xD40 = arg1;
-    for (; i < 2; i++) {
-            for (j = 0; j < 8; j++) {
-                for (k = 0; k < 5; k++) {
-                    SetPolyFT4(&w->p[i][j][k]);
-                    SetSemiTrans(&w->p[i][j][k], 1);
-                    w->p[i][j][k].r0 = e->r;
-                    w->p[i][j][k].g0 = e->g;
-                    w->p[i][j][k].b0 = e->b;
-                }
+    while (i < 2) {
+        for (j = 0; j < 8; j++) {
+            for (k = 0; k < 5; k++) {
+                SetPolyFT4(&w->p[i][j][k]);
+                SetSemiTrans(&w->p[i][j][k], 1);
+                w->p[i][j][k].r0 = e->r;
+                w->p[i][j][k].g0 = e->g;
+                w->p[i][j][k].b0 = e->b;
             }
+        }
+        i++;
     }
-    if (w) k = 0;
     w->xCDA = o->x >> 12;
     w->xCDC = -e->x8 >> 12;
     w->xCDE = o->y >> 12;
@@ -72,5 +72,4 @@ void fx27_beams_init(W *w, u16 arg1, u8 arg2) {
         a[i] = rand16() & 0xFFF;
         b[i] = rand16() % 300 - 150;
     }
-
 }

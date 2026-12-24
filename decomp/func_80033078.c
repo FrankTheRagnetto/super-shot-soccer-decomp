@@ -22,7 +22,7 @@ typedef struct {
 } Obj;
 
 extern s16 D_800F9560[];
-int angle_diff();
+u16 angle_diff(s16, s16);
 void run_turnaround();
 void run_straight_move();
 void obj_anim_change();
@@ -33,14 +33,11 @@ void player_stop_stand();
 void jog_back_facing_ball(Obj *arg0, u8 arg1) {
     s16 temp_s3;
     u16 i;
-    int r;
+    s16 r;
 
     temp_s3 = arg0->unk80;
     r = angle_diff(arg0->unkA, D_800F9560[arg1]);
-    if (arg1) {
-        i = 0; /* artificial: a dead store behind a branch; it only ends the basic block after the call */
-    }
-    if ((s16)r >= 0x239) {
+    if (r >= 0x239) {
         run_turnaround(arg0, arg1);
         run_straight_move(arg0, arg1, arg0->unk80, 0x30, 0x180, 4, 0xFF);
         return;
@@ -54,7 +51,8 @@ void jog_back_facing_ball(Obj *arg0, u8 arg1) {
     task_sleep(8);
     i = 0;
     do {
-        if ((s16)angle_diff(arg0->unk80, temp_s3) > 0x100 || arg0->unkC9 != 1) {
+        r = angle_diff(arg0->unk80, temp_s3);
+        if (r > 0x100 || arg0->unkC9 != 1) {
             player_stop_stand(arg0, arg1);
             return;
         }
@@ -67,7 +65,8 @@ void jog_back_facing_ball(Obj *arg0, u8 arg1) {
     arg0->unk6 = temp_s3;
     i = 0;
     do {
-        if ((s16)angle_diff(arg0->unk80, temp_s3) > 0x100) {
+        r = angle_diff(arg0->unk80, temp_s3);
+        if (r > 0x100) {
             return;
         }
         if (arg0->unkC9 != 1) {

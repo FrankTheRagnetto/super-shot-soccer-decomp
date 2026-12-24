@@ -14,6 +14,7 @@ void ball_trail_reset();
 s32 foul_spot_set_unused(u16 arg0)
 {
     s32 x;
+    s32 y;
     s16 a;
 
     if (ball_in_attacked_box(arg0) == 1) {
@@ -32,16 +33,16 @@ s32 foul_spot_set_unused(u16 arg0)
     if (player_attack_dir(arg0) == 0) {
         a = ratan2_v4(D_800F7D28[23].x + 0x1C00000, D_800F7D28[23].y);
         x = D_800F7D28[23].x + rsin(a) * 0xFFF;
-        rcos_v3(a);
+        y = D_800F7D28[23].y + rcos_v3(a) * 0xFFF;
         if (x < -0x1C00000) {
             x = -0x1C00000;
         }
     } else {
         a = ratan2_v4(D_800F7D28[23].x - 0x1C00000, D_800F7D28[23].y);
-        rsin(a);
-        rcos_v3(a);
-        if ((s32)D_800F7D28 < 0) {
-            x = 0;
+        x = D_800F7D28[23].x + rsin(a) * 0xFFF;
+        y = D_800F7D28[23].y + rcos_v3(a) * 0xFFF;
+        if (x > 0x1C00000) {
+            x = 0x1C00000;
         }
     }
     ball_trail_reset();

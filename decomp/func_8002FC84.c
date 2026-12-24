@@ -27,7 +27,6 @@ void task_sleep(int);
 s32 player_reach_ball_for_kick(Obj *arg0, u8 arg1, u32 arg2) {
     s32 s;
     s32 i;
-    s32 ret;
 
     if (arg0->unk6E >= 0x30 && arg0->unk6E < 0x3C) {
         if (arg1 == D_800F0F42) {
@@ -38,24 +37,21 @@ s32 player_reach_ball_for_kick(Obj *arg0, u8 arg1, u32 arg2) {
             ball_push_keep_dir_if_owner(arg1, s, -(s / 15));
         }
         for (i = 0; i < 8; i++) {
-            if (arg1 != D_800F0F42) goto fail;
-            if (arg1 != D_800F0F42) goto fail;
-            if (arg1 != D_800F0F42) goto fail;
-            if (arg2 >= D_800E9780[arg1]) break;
+            if (arg1 != D_800F0F42) {
+                return -1;
+            }
+            if (arg2 >= D_800E9780[arg1]) {
+                break;
+            }
             arg0->heading = arg0->spin = D_800F9560[D_800F0F42];
             task_sleep(1);
         }
-        goto ok;
-fail:
-        return -1;
-ok:
-        return 0;
     } else {
         s = D_800F9458;
         if (arg0->speed < s) {
             s = arg0->speed;
         }
         ball_push_keep_dir_if_owner(arg1, s, -(s / 10));
-        return 0;
     }
+    return 0;
 }
