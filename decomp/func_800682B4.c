@@ -1,5 +1,4 @@
 /* fx27_ray_cone_draw - Draws, each frame, eight flickering beams that spread from a point high above the player's spot down to a circle on the ground and turn slowly, for special-move kind 27, and says when they are finished. */
-#include "m2c_macros.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 
@@ -68,19 +67,19 @@ s32 fx27_ray_cone_draw(Obj *p, u8 idx, u8 mode)
     s16 pts[6][3];
     u16 scr[6][3];
     s16 quad[4][3];
-    u16 start, timer;
-    s32 i, c, d;
+    s32 i;
+    s32 c;
+    s32 d;
     u8 r;
-    u32 *o;
     u8 *pd;
-    s32 n0, n1;
-    Anim *e;
+    s32 z;
+    s32 otz;
+    Anim *e = &D_800D5008[idx];
     u32 *ot;
     s32 t;
-    s32 n2, n3, n4, n5, n6;
     s32 j;
 
-    e = &D_800D5008[idx];
+
     pd = D_800F7D28[p->pl];
     ot = D_800ECE78[D_800E9628];
     if (p->timer >= e->start + e->len) {
@@ -158,8 +157,9 @@ s32 fx27_ray_cone_draw(Obj *p, u8 idx, u8 mode)
             point_project_to_screen(p->m14, scr[i], D_800F0FA8);
         }
         for (i = 0; i < 5; i++) {
-            if (((s16)scr[i][2] >> 4) > 0) {
-                quad_around_segment(out, scr[i], 5000 / ((s16)scr[i][2] >> 4));
+            z = (s16)scr[i][2] >> 4;
+            if (z > 0) {
+                quad_around_segment(out, scr[i], 5000 / z);
                 p->prim[D_800E9628][j][i].x0 = out[0].vx;
                 p->prim[D_800E9628][j][i].y0 = out[0].vy;
                 p->prim[D_800E9628][j][i].x1 = out[3].vx;
@@ -183,8 +183,8 @@ s32 fx27_ray_cone_draw(Obj *p, u8 idx, u8 mode)
                     quad[2][1] = out[2].vy;
                     quad[2][2] = out[2].vz;
                     if (screen_quad_visible(quad[0]) != 0) {
-                        if ((d = ((s16)scr[i][2] + (s16)scr[i + 1][2]) >> 6) >= 0) {
-                            addPrim(&ot[d], &p->prim[D_800E9628][j][i]);
+                        if ((otz = ((s16)scr[i][2] + (s16)scr[i + 1][2]) >> 6) >= 0) {
+                            addPrim(&ot[otz], &p->prim[D_800E9628][j][i]);
                         }
                     }
                 }
