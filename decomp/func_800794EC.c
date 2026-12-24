@@ -12,7 +12,7 @@ typedef struct
   s32 e;
 } E;
 extern E D_800FA338[][20];
-s8 func_800794EC(u8 arg0)
+s8 player_off_status_get(u8 arg0)
 {
   s32 team = 0;
   E *p;

@@ -29,13 +29,13 @@ typedef struct {
     u8 pad2A4[2];
     u8 who;
 } Ent;
-void func_80075EBC();
+void matrix_set_translation();
 int RotMatrixZYX_gte();
-int func_80075F1C();
-void func_80075DB8();
-int func_800A0F88();
+int matrix_compose_gte();
+void matrix_position_get();
+int memset();
 
-void func_80066A28(Ent *e, u16 arg1, u8 mode)
+void shotfx_spark_stream_init(Ent *e, u16 arg1, u8 mode)
 {
     Mode *md = &D_800D4E64[mode];
     Obj *p;
@@ -55,11 +55,11 @@ void func_80066A28(Ent *e, u16 arg1, u8 mode)
         *e->m3 = e->mat;
         *e->m4 = e->mat;
         *e->m5 = e->mat;
-        func_80075EBC(e->m0, e->vec);
-        func_80075EBC(e->m2, &D_800FB128[e->who]);
-        func_80075EBC(e->m3, &D_800DB384[0]);
-        func_80075EBC(e->m4, &D_800DB384[1]);
-        func_80075EBC(e->m5, &D_800DB384[2]);
+        matrix_set_translation(e->m0, e->vec);
+        matrix_set_translation(e->m2, &D_800FB128[e->who]);
+        matrix_set_translation(e->m3, &D_800DB384[0]);
+        matrix_set_translation(e->m4, &D_800DB384[1]);
+        matrix_set_translation(e->m5, &D_800DB384[2]);
         r = D_800FA660[e->who];
         RotMatrixZYX_gte(&p->rot, e->m0);
         r += 8;
@@ -67,12 +67,12 @@ void func_80066A28(Ent *e, u16 arg1, u8 mode)
         RotMatrixZYX_gte(r++, e->m3);
         RotMatrixZYX_gte(r++, e->m4);
         RotMatrixZYX_gte(r, e->m5);
-        func_80075F1C(e->m0, &D_800D0CF8[e->who], e->m0);
-        func_80075F1C(e->m0, e->m2, e->m0);
-        func_80075F1C(e->m0, e->m3, e->m0);
-        func_80075F1C(e->m0, e->m4, e->m0);
-        func_80075F1C(e->m0, e->m5, e->m0);
-        func_80075DB8(e->m0, e->out);
+        matrix_compose_gte(e->m0, &D_800D0CF8[e->who], e->m0);
+        matrix_compose_gte(e->m0, e->m2, e->m0);
+        matrix_compose_gte(e->m0, e->m3, e->m0);
+        matrix_compose_gte(e->m0, e->m4, e->m0);
+        matrix_compose_gte(e->m0, e->m5, e->m0);
+        matrix_position_get(e->m0, e->out);
         o = e->out;
         e->sv.vx = o->vx >> 12;
         e->sv.vy = o->vy >> 12;
@@ -84,7 +84,7 @@ void func_80066A28(Ent *e, u16 arg1, u8 mode)
         e->sv.vz = p->y >> 12;
     }
     e->sv.pad = arg1;
-    func_800A0F88(&e->mat, 0, 0x20);
+    memset(&e->mat, 0, 0x20);
     one = 0x1000;
     for (i = 2; i >= 0; i--) {
         e->mat.m[i][i] = one;

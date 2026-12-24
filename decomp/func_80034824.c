@@ -4,11 +4,11 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-void func_80034868(void *, u8);
-void func_8002E960(u8);
+void player_lunge_tackle(void *, u8);
+void player_task_restart(u8);
 
-void func_80034824(void *arg0, u8 arg1) {
-    func_80034868(arg0, arg1);
+void player_auto_tackle_task(void *arg0, u8 arg1) {
+    player_lunge_tackle(arg0, arg1);
     M2C_FIELD(arg0, s8 *, 0xBD) = 8;
-    func_8002E960(arg1);
+    player_task_restart(arg1);
 }

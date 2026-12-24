@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern s32 D_800FC3E0;
 
 
-void func_8004F690(void) {
+void ball_trap_cooldown_reset(void) {
     D_800FC3E0 = 0;
 }

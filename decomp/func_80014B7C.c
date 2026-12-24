@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80014B7C(s32 arg0) {
-    func_8008CACC(arg0 & 0xFFFF);
+void archive_read_entry(s32 arg0) {
+    archive_read_entry_cd(arg0 & 0xFFFF);
 }

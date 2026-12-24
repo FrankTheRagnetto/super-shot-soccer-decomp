@@ -12,7 +12,7 @@ typedef float f32;
 typedef double f64;
 extern u8 D_800F0FA7;
 extern u8 D_800F7C70;
-s32 func_800292D4(void)
+s32 attack_dir_of_side_in_play(void)
 {
   u8 new_var;
   if (D_800F7C70 != 0)

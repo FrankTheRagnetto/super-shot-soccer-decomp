@@ -20,13 +20,13 @@ typedef struct {
     s16 unk80;
 } Obj;
 extern u16 D_800F9560[];
-void func_800340E8();
-void func_8001C3F0();
-void func_800149AC();
-void func_80030324();
-void func_800306B0();
+void player_steer_to_ball_trail();
+void player_anim_start_turned();
+void task_sleep();
+void dribble_push_ball_ahead();
+void dribble_follow_through();
 
-void func_80031374(Obj *arg0, u8 arg1) {
+void dribble_start_touch(Obj *arg0, u8 arg1) {
     s32 var_s3;
     s16 temp_s2;
     s16 temp_s4;
@@ -38,12 +38,12 @@ void func_80031374(Obj *arg0, u8 arg1) {
         var_s3 = 0x28;
     }
     arg0->unk6 = temp_s2;
-    func_800340E8(arg0, arg1, 4, 0, 0);
-    func_8001C3F0(arg0, arg1, 0x24, 0x180, 0xE3, var_s3);
-    func_800149AC(3);
+    player_steer_to_ball_trail(arg0, arg1, 4, 0, 0);
+    player_anim_start_turned(arg0, arg1, 0x24, 0x180, 0xE3, var_s3);
+    task_sleep(3);
     arg0->unk4 = D_800F9560[arg1];
     arg0->unk2C = arg0->unk4C;
     arg0->unk34 = arg0->unk48;
-    func_80030324(arg0, arg1, temp_s2, 0xF, 0x1CCC, 0x28F5C);
-    func_800306B0(arg0, arg1, 1, temp_s2, temp_s4, 0x10, 8);
+    dribble_push_ball_ahead(arg0, arg1, temp_s2, 0xF, 0x1CCC, 0x28F5C);
+    dribble_follow_through(arg0, arg1, 1, temp_s2, temp_s4, 0x10, 8);
 }

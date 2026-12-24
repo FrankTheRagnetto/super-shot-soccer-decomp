@@ -12,11 +12,11 @@ extern s32 D_800FB298[][4];
 extern u16 D_800D0A5C[];
 extern u8 D_800D0A70[];
 extern u16 D_800FB4F2;
-s16 func_8001D768(s16, s16, s32);
+s16 angle_blend(s16, s16, s32);
 int rsin();
 int rcos_v3();
 
-void func_8001D7D8(Obj *o, Key *k, u8 slot)
+void pose_blend_step(Obj *o, Key *k, u8 slot)
 {
     s16 (*p)[4] = D_800FA660[slot];
     u16 w = D_800D0A5C[o->unk79];
@@ -39,9 +39,9 @@ void func_8001D7D8(Obj *o, Key *k, u8 slot)
         r[2] = (r[2] * inv + rsin(ang) * k->len * w) >> 4;
         r[3] = (r[3] * inv + rcos_v3(ang) * k->len * w) >> 4;
         for (i = 0; i < 15; i++, p++) {
-            (*p)[0] = func_8001D768((*p)[0], k->rot[i][0] << 4, w);
-            (*p)[1] = func_8001D768((*p)[1], k->rot[i][1] << 4, w);
-            (*p)[2] = func_8001D768((*p)[2], k->rot[i][2] << 4, w);
+            (*p)[0] = angle_blend((*p)[0], k->rot[i][0] << 4, w);
+            (*p)[1] = angle_blend((*p)[1], k->rot[i][1] << 4, w);
+            (*p)[2] = angle_blend((*p)[2], k->rot[i][2] << 4, w);
         }
         if (o->unk70 & 0x10) {
             D_800FB408[8][0] = D_800FA660[slot][8][0] = k->rot[8][0] << 4;
@@ -60,9 +60,9 @@ void func_8001D7D8(Obj *o, Key *k, u8 slot)
         r[3] = (r[3] * inv + rcos_v3(ang) * k->len * w) >> 4;
         for (i = 0; i < 15; i++, p++) {
             j = D_800D0A70[i];
-            (*p)[0] = func_8001D768((*p)[0], k->rot[j][0] << 4, w);
-            (*p)[1] = func_8001D768((*p)[1], -(k->rot[j][1] << 4), w);
-            (*p)[2] = func_8001D768((*p)[2], -(k->rot[j][2] << 4), w);
+            (*p)[0] = angle_blend((*p)[0], k->rot[j][0] << 4, w);
+            (*p)[1] = angle_blend((*p)[1], -(k->rot[j][1] << 4), w);
+            (*p)[2] = angle_blend((*p)[2], -(k->rot[j][2] << 4), w);
         }
         if (o->unk70 & 0x10) {
             D_800FB408[8][0] = D_800FA660[slot][8][0] = k->rot[8][0] << 4;

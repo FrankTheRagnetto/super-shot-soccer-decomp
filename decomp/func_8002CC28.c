@@ -11,28 +11,28 @@ extern u16 D_800FBE52;
 extern u8 D_800FBE75;
 extern u8 D_800FC1C4;
 
-void func_8002D0D0(Word);
-void func_8002D810(void);
-void func_8008BCCC(void);
-void func_80014728(s32);
-void func_8002E8E4(void);
+void replay_frame_show(Word);
+void match_state_restore(void);
+void goal_net_reset_wrap(void);
+void task_resume(s32);
+void match_resume_object_tasks(void);
 
-void func_8002CC28(void) {
+void match_unfreeze(void) {
     Word w;
     w.v = D_800FBE52 << 8;
-    func_8002D0D0(w);
-    func_8002D810();
+    replay_frame_show(w);
+    match_state_restore();
     D_800F7852 = 0;
-    func_8008BCCC();
-    func_80014728(2);
-    func_80014728(3);
-    func_80014728(0xC);
-    func_80014728(0xD);
-    func_80014728(5);
-    func_80014728(0xE);
-    func_80014728(0xF);
-    func_8002E8E4();
-    func_80014728(9);
+    goal_net_reset_wrap();
+    task_resume(2);
+    task_resume(3);
+    task_resume(0xC);
+    task_resume(0xD);
+    task_resume(5);
+    task_resume(0xE);
+    task_resume(0xF);
+    match_resume_object_tasks();
+    task_resume(9);
     D_800FBE75 = 0;
     D_800ECDF8 = D_800FC1C4;
 }

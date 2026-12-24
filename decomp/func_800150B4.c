@@ -72,17 +72,17 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_800150B4(s32 arg0, s32 arg1) {
+void load_keeper_kit(s32 arg0, s32 arg1) {
     s32 temp_s0;
     s32 var_a1;
 
     temp_s0 = arg0 & 0xFFFF;
     if ((arg1 & 0xFFFF) == 1) {
-        func_80015298((temp_s0 + 0xAD) & 0xFFFF, 0);
+        tim_load_side((temp_s0 + 0xAD) & 0xFFFF, 0);
         var_a1 = 0x84;
     } else {
-        func_80015298((temp_s0 + 0xAD) & 0xFFFF, 1);
+        tim_load_side((temp_s0 + 0xAD) & 0xFFFF, 1);
         var_a1 = 0x129;
     }
-    func_80015354((temp_s0 + 0xBD) & 0xFFFF, var_a1);
+    model_load_slot((temp_s0 + 0xBD) & 0xFFFF, var_a1);
 }

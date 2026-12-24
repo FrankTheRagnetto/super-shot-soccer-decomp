@@ -73,6 +73,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8008BC44(void) {
-    func_80014550(&D_8008B024, 9);
+void own_goal_scene_start(void) {
+    task_start(&D_8008B024, 9);
 }

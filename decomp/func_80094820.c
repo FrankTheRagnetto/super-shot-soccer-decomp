@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern s32 D_801163F8;
-void func_80094820(void *arg0, void *arg1)
+void script_pen_pos_take(void *arg0, void *arg1)
 {
   s32 *new_var;
   u16 temp_v0;

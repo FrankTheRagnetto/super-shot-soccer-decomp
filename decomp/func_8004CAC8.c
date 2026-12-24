@@ -5,7 +5,7 @@ static inline s16 mulfix(s32 x, u16 t) {
     return (x * t) >> 8;
 }
 
-s16 func_8004CAC8(s16 a, s16 b, u16 t) {
+s16 angle_blend_shortest(s16 a, s16 b, u16 t) {
     s16 d = (a - b) & 0xFFF;
     s16 r;
 

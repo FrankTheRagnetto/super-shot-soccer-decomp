@@ -74,7 +74,7 @@ extern u16 D_800E971C;
 extern u16 D_800E971E;
 
 
-void func_8001557C(void) {
-    func_80015608((D_800E971C + 0xF4) & 0xFFFF, 0, 0, 0, 0);
-    func_80015608((D_800E971E + 0xF4) & 0xFFFF, 0, 0x80, 0x10, 0);
+void load_team_textures(void) {
+    tim_load_at((D_800E971C + 0xF4) & 0xFFFF, 0, 0, 0, 0);
+    tim_load_at((D_800E971E + 0xF4) & 0xFFFF, 0, 0x80, 0x10, 0);
 }

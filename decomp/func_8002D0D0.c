@@ -32,9 +32,9 @@ extern s16 D_800FC1BC[];
 extern u8 D_800FC1C0[];
 extern u8 D_800FC1C2[];
 extern u8 D_80102850[];
-void func_8007FC4C(s32);
+void goal_net_replay_set(s32);
 
-void func_8002D0D0(Tick arg)
+void replay_frame_show(Tick arg)
 {
     u32 f0, f1;
     s32 frac, inv;
@@ -103,7 +103,7 @@ void func_8002D0D0(Tick arg)
     D_800F0F42 = p0->bE;
     D_800F0F41 = p0->b9;
     D_800F0F40 = p0->bB;
-    func_8007FC4C(p0->bC);
+    goal_net_replay_set(p0->bC);
     D_800FBE4C = p0->flags;
     p0++;
     D_800FC388[0] = p0->x;

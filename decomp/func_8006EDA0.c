@@ -67,16 +67,16 @@ extern MATRIX D_800FBE18;
 extern LXYZ D_800D5998[][3];
 extern s32 D_800F0FA8;
 
-void func_8006F4D4();
-int func_8005982C();
-int func_8005A2BC();
+void fx_debris_spawn_a();
+int fx_timer_tick();
+int screen_tri_visible();
 int RotMatrixYXZ_gte();
-int func_80075EBC();
-int func_80075F1C();
-int func_80075DB8();
-int func_80075E38();
+int matrix_set_translation();
+int matrix_compose_gte();
+int matrix_position_get();
+int point_project_to_screen();
 
-s32 func_8006EDA0(Fx *p, u8 kind, u8 speed)
+s32 fx00_debris_draw(Fx *p, u8 kind, u8 speed)
 {
     SVECTOR sv;
     VECTOR v;
@@ -107,7 +107,7 @@ s32 func_8006EDA0(Fx *p, u8 kind, u8 speed)
         if (p->count + 1 < 30) {
             for (j = 0, part = p->parts; j < 30; j++, part++) {
                 if (part->active == 0) {
-                    func_8006F4D4(part, &pos, kind);
+                    fx_debris_spawn_a(part, &pos, kind);
                     p->count++;
                     break;
                 }
@@ -138,13 +138,13 @@ s32 func_8006EDA0(Fx *p, u8 kind, u8 speed)
                 v.vx = D_800D5998[part->type][j].vx;
                 v.vy = D_800D5998[part->type][j].vy;
                 v.vz = D_800D5998[part->type][j].vz;
-                func_80075EBC(p->m3, &v);
-                func_80075EBC(p->m0, p->vec);
+                matrix_set_translation(p->m3, &v);
+                matrix_set_translation(p->m0, p->vec);
                 RotMatrixYXZ_gte(&sv, p->m0);
-                func_80075F1C(p->m0, p->m3, p->m0);
-                func_80075F1C(p->m1, p->m0, p->m0);
-                func_80075DB8(p->m0, p->m6);
-                func_80075E38(p->m6, &out[j], D_800F0FA8);
+                matrix_compose_gte(p->m0, p->m3, p->m0);
+                matrix_compose_gte(p->m1, p->m0, p->m0);
+                matrix_position_get(p->m0, p->m6);
+                point_project_to_screen(p->m6, &out[j], D_800F0FA8);
             }
             prim = &part->prim[D_800E9628];
             prim->x0 = out[0].vx;
@@ -154,14 +154,14 @@ s32 func_8006EDA0(Fx *p, u8 kind, u8 speed)
             prim->x2 = out[2].vx;
             prim->y2 = out[2].vy;
             prim->r0 = prim->g0 = prim->b0 = part->t * 255 / def->c;
-            if (func_8005A2BC(out)) {
+            if (screen_tri_visible(out)) {
                 z = ((out[0].vz + out[1].vz + out[2].vz) / 3 * 0x800) >> 16;
                 if (z > 0) {
                     addPrim(&ot[z], &part->prim[D_800E9628]);
                 }
             }
-            func_8005982C(&part->t, speed);
-            func_8005982C(&part->age, speed);
+            fx_timer_tick(&part->t, speed);
+            fx_timer_tick(&part->age, speed);
             if (bounce) {
                 part->t = 0;
                 part->t = 0;
@@ -176,6 +176,6 @@ s32 func_8006EDA0(Fx *p, u8 kind, u8 speed)
     }
     if (flag) return 1;
 end:
-    func_8005982C(&p->cnt, speed);
+    fx_timer_tick(&p->cnt, speed);
     return 0;
 }

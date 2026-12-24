@@ -1,14 +1,14 @@
 /* special_fx_33_setup - Prepares the pieces of the common follow-up effect (routine 33) played at the ball when most special shots finish: one 3D piece, a marker at the ball's spot and three bursts of flying bits. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
-int func_8005FEF4();
-int func_80062150();
-int func_8006FF18();
+int shotfx_debris_burst_init();
+int fx_pos_at_ball();
+int fx33_debris_init();
 
 #define W(o) (*(void **)((u8 *)arg0 + (o)))
 #define ID (*(u16 *)((u8 *)arg0 + 0x1A34))
 
-void func_80058E14(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
+void special_fx_33_setup(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     ID = arg2;
     W(0x0) = (void *)0x1F800000;
     W(0x4) = (void *)0x1F800024;
@@ -37,9 +37,9 @@ void func_80058E14(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     W(0x980) = (void *)0x1F80027C;
     W(0x11E8) = (u8 *)W(0x11E4) + 0x10;
     W(0x11EC) = (u8 *)W(0x11E4) + 0x18;
-    func_8005FEF4(arg0, ID, arg1[2], arg3);
-    func_80062150(arg0 + 0xEC, ID, arg1[3], arg3);
-    func_8006FF18(arg0 + 0x108, ID, arg1[4], arg3);
-    func_8006FF18(arg0 + 0x96C, ID, arg1[5], arg3);
-    func_8006FF18(arg0 + 0x11D0, ID, arg1[6], arg3);
+    shotfx_debris_burst_init(arg0, ID, arg1[2], arg3);
+    fx_pos_at_ball(arg0 + 0xEC, ID, arg1[3], arg3);
+    fx33_debris_init(arg0 + 0x108, ID, arg1[4], arg3);
+    fx33_debris_init(arg0 + 0x96C, ID, arg1[5], arg3);
+    fx33_debris_init(arg0 + 0x11D0, ID, arg1[6], arg3);
 }

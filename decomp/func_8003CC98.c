@@ -23,13 +23,13 @@ extern Zone D_800D2608[];
 extern Zone D_800D27E8[];
 extern u8 D_800FC1E8[];
 
-int func_80079340();
-int func_8003E308();
-int func_8004CB38();
-int func_8007A084();
-u32 func_8004B908();
+int player_jump_reach_get();
+int ball_forecast_rate_touches();
+int angle_diff();
+int shot_direction_get();
+u32 dist2_to_attacked_goal();
 
-int func_8003CC98(Obj *obj, u8 idx, u8 *out) {
+int first_time_shot_move_find(Obj *obj, u8 idx, u8 *out) {
     Zone *tbl;
     Zone *e;
     u32 off;
@@ -44,13 +44,13 @@ int func_8003CC98(Obj *obj, u8 idx, u8 *out) {
     int ang;
     int r;
 
-    r = func_80079340(idx);
-    ang = func_8007A084(obj, idx, 0);
-    if (func_8003E308(obj, idx, ang, r) == 0) {
+    r = player_jump_reach_get(idx);
+    ang = shot_direction_get(obj, idx, 0);
+    if (ball_forecast_rate_touches(obj, idx, ang, r) == 0) {
         return -1;
     }
-    diff = func_8004CB38(obj->unk0A, ang);
-    if (func_8004B908(obj, idx) <= 0x1C6E38U) {
+    diff = angle_diff(obj->unk0A, ang);
+    if (dist2_to_attacked_goal(obj, idx) <= 0x1C6E38U) {
         if (diff < 0x200) {
             tbl = D_800D23B0;
             off = 0;

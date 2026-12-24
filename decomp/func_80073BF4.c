@@ -6,7 +6,7 @@ extern P D_800F7D28[];
 extern u8 D_800E974D;
 extern s8 D_800F955D;
 /* own body matches 24/24; target span (34 words) also holds an unnamed next function at 0x80073C54, written below */
-void func_80073BF4(u8 id, s8 v) {
+void controlled_set_team1(u8 id, s8 v) {
     u16 f;
     D_800F7D28[id].v = v;
     D_800E974D = id;
@@ -17,7 +17,7 @@ void func_80073BF4(u8 id, s8 v) {
         D_800F7D28[id].flags = (f & 0xFFF8) | t;
     }
 }
-void func_80073C54(u8 id, s8 v) {
+void player_set_requested_action(u8 id, s8 v) {
     D_800F7D28[id].v = v;
     D_800F7D28[id].flags &= 0xDFFF;
 }

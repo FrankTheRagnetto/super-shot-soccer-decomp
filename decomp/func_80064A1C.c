@@ -40,11 +40,11 @@ extern Anim D_800D4C54[];
 extern SpriteFrame D_800D5CC8[];
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
-void func_8005982C(u16 *, u8);
-void func_80059E9C(GsSPRITE *, SpriteFrame *, s32);
+void fx_timer_tick(u16 *, u8);
+void fx_sprite_from_def(GsSPRITE *, SpriteFrame *, s32);
 void GsSortSprite_v3();
 
-s32 func_80064A1C(Ctl *c, u8 id, u8 arg2) {
+s32 fx32_picture_spin_draw(Ctl *c, u8 id, u8 arg2) {
     Anim *e;
     u16 start;
     u16 len1;
@@ -58,7 +58,7 @@ s32 func_80064A1C(Ctl *c, u8 id, u8 arg2) {
     s32 pad[10];
 
     e = &D_800D4C54[id];
-    func_80059E9C(c->spr, &D_800D5CC8[e->frame], arg2);
+    fx_sprite_from_def(c->spr, &D_800D5CC8[e->frame], arg2);
     br = 0xFF;
     start = e->start;
     len1 = e->len1;
@@ -103,6 +103,6 @@ s32 func_80064A1C(Ctl *c, u8 id, u8 arg2) {
     c->spr->rotate = rot2;
     GsSortSprite_v3(c->spr, &D_800ECE48[D_800E9628], 1);
 end:
-    func_8005982C(&c->t, arg2);
+    fx_timer_tick(&c->t, arg2);
     return 0;
 }

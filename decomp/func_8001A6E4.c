@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern s8 D_800FA628;
 
 
-void func_8001A6E4(void) {
+void stadium_draw_off(void) {
     D_800FA628 = 0;
-    func_80013300(0, 0, 0);
+    set_clear_color(0, 0, 0);
 }

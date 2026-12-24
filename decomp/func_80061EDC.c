@@ -19,15 +19,15 @@ extern u8 D_800ECE78[];
 extern MATRIX D_800FBE18;
 extern Obj D_800F7D28[];
 
-int func_80075EBC();
+int matrix_set_translation();
 int RotMatrixYXZ_gte();
-int func_800A0F88();
-int func_80075F1C();
-int func_80075ED8();
-int func_8001C0D0();
-int func_8005982C();
+int memset();
+int matrix_compose_gte();
+int gte_set_matrix();
+int model_draw_all();
+int fx_timer_tick();
 
-s32 func_80061EDC(Thing *p, u8 arg1, u8 arg2) {
+s32 fx_ball_model_tumble_draw(Thing *p, u8 arg1, u8 arg2) {
     Ent10 *e;
     Ent18 *t;
     Obj *o;
@@ -50,7 +50,7 @@ s32 func_80061EDC(Thing *p, u8 arg1, u8 arg2) {
         return 1;
     }
     if (p->cnt < e->start) {
-        func_8005982C(&p->cnt, arg2);
+        fx_timer_tick(&p->cnt, arg2);
         return 0;
     }
     r.vz = 0;
@@ -59,8 +59,8 @@ s32 func_80061EDC(Thing *p, u8 arg1, u8 arg2) {
     v.vz = b->y >> 12;
     r.vx = p->cnt << 8;
     r.vy = o->unk0A;
-    func_800A0F88(p->m1, 0, 0x20);
-    func_80075EBC(p->m0, &v);
+    memset(p->m1, 0, 0x20);
+    matrix_set_translation(p->m0, &v);
     RotMatrixYXZ_gte(&r, p->m0);
     if (e->len != 0) {
         for (i = 0; i < 3; i++) {
@@ -71,10 +71,10 @@ s32 func_80061EDC(Thing *p, u8 arg1, u8 arg2) {
             p->m1->m[i][i] = e->base;
         }
     }
-    func_80075F1C(p->m0, p->m1, p->m0);
-    func_80075F1C(&D_800FBE18, p->m0, p->m0);
-    func_80075ED8(p->m0);
-    func_8001C0D0(buf, D_800E9628, t->c, 0xB);
-    func_8005982C(&p->cnt, arg2);
+    matrix_compose_gte(p->m0, p->m1, p->m0);
+    matrix_compose_gte(&D_800FBE18, p->m0, p->m0);
+    gte_set_matrix(p->m0);
+    model_draw_all(buf, D_800E9628, t->c, 0xB);
+    fx_timer_tick(&p->cnt, arg2);
     return 0;
 }

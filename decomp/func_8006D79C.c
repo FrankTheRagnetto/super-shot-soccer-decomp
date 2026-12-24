@@ -21,9 +21,9 @@ typedef struct {
 } Obj;
 
 extern Entry D_800D52B8[];
-u16 func_80075088(void);
+u16 rand16(void);
 
-void func_8006D79C(Obj *arg0, s16 *arg1, u8 arg2) {
+void fx28_falling_bit_spawn(Obj *arg0, s16 *arg1, u8 arg2) {
     Entry *e;
     s32 half;
     s32 i;
@@ -35,11 +35,11 @@ void func_8006D79C(Obj *arg0, s16 *arg1, u8 arg2) {
     arg0->unk17 = 1;
     arg0->unk14 = 0;
     arg0->unk6 = 0x400;
-    func_80075088();
+    rand16();
     arg0->unk8 = 0;
-    arg0->unkC = (func_80075088() % (half = e->unk4 >> 1) + half) * 15;
+    arg0->unkC = (rand16() % (half = e->unk4 >> 1) + half) * 15;
     arg0->unk10 = 0;
     for (i = 0; i < 3; i++) {
-        t = func_80075088() % 200; t -= 100; arg0->pos[i] = t + arg1[i];
+        t = rand16() % 200; t -= 100; arg0->pos[i] = t + arg1[i];
     }
 }

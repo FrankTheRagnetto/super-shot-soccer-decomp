@@ -72,11 +72,11 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80021388(void) {
-    func_80096710(8);
-    func_80092988(0x1C, 0xF, 0, 1);
-    func_800895E0();
-    func_80092BE8();
-    func_80096930(8);
-    func_80024B1C(0);
+void half_time_break(void) {
+    fade_in_black(8);
+    match_scene_play(0x1C, 0xF, 0, 1);
+    result_screen_run();
+    match_scene_stop();
+    fade_out_black_wait(8);
+    teams_refresh_for_restart(0);
 }

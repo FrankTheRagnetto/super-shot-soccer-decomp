@@ -7,12 +7,12 @@ typedef unsigned int u32;
 extern u8 D_800D3508[][21];
 extern u16 D_800F0E94;
 
-u32 func_8004478C(u8, s32, s32);
-s32 func_80044604(void *, u8, s32);
-u32 func_8004407C(u32, s32);
-u32 func_80074FF8(void);
+u32 special_shot_available(u8, s32, s32);
+s32 opponent_near_ball(void *, u8, s32);
+u32 percent_scale_u8(u32, s32);
+u32 rand_byte(void);
 
-u32 func_80041450(void *obj, u8 p)
+u32 ai_special_shot_try(void *obj, u8 p)
 {
     s32 i;
     u32 r;
@@ -20,7 +20,7 @@ u32 func_80041450(void *obj, u8 p)
     u32 v;
 
     for (i = 0; i < 3; i++) {
-        r = func_8004478C(p, i, 1);
+        r = special_shot_available(p, i, 1);
         k = r / 3;
         if (k == 0x20) {
             k = 0x14;
@@ -38,24 +38,24 @@ u32 func_80041450(void *obj, u8 p)
         case 6:
         case 8:
         case 9:
-            if (func_80044604(obj, p, 0x28D71) == 0) {
-                v = func_8004407C(v, 10);
+            if (opponent_near_ball(obj, p, 0x28D71) == 0) {
+                v = percent_scale_u8(v, 10);
             }
-            if (func_80044604(obj, p, 0x123210) == -1) {
-                v = func_8004407C(v, 0x96);
+            if (opponent_near_ball(obj, p, 0x123210) == -1) {
+                v = percent_scale_u8(v, 0x96);
             }
             break;
         case 10:
-            if (func_80044604(obj, p, 0x28D71) == 0) {
-                v = func_8004407C(v, 0x96);
+            if (opponent_near_ball(obj, p, 0x28D71) == 0) {
+                v = percent_scale_u8(v, 0x96);
             } else {
-                v = func_8004407C(v, 10);
+                v = percent_scale_u8(v, 10);
             }
             break;
         case 20:
             break;
         }
-        if (v != 0 && func_80074FF8() < v) {
+        if (v != 0 && rand_byte() < v) {
             return r;
         }
     }

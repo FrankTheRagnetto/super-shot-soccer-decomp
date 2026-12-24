@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 extern u8 D_800F0F42;
 
-void func_8002ED04(void *arg0, s32 arg1) {
+void controlled_player_move_loop(void *arg0, s32 arg1) {
     s32 temp_s1;
 
     temp_s1 = arg1 & 0xFF;
@@ -13,10 +13,10 @@ void func_8002ED04(void *arg0, s32 arg1) {
         do {
             if (D_800F0F42 == temp_s1) {
                 M2C_FIELD(arg0, s32 *, 0xCC) = 1;
-                func_80030138(arg0, temp_s1);
+                controlled_move_with_ball(arg0, temp_s1);
             } else {
                 M2C_FIELD(arg0, s32 *, 0xCC) = 2;
-                func_8002FE50(arg0, temp_s1);
+                controlled_move_without_ball(arg0, temp_s1);
             }
         } while (M2C_FIELD(arg0, u8 *, 3) == 8);
     }

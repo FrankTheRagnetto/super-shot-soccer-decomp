@@ -77,14 +77,14 @@ extern s8 D_800FB585;
 extern u8 D_8010284C;
 
 
-void func_800237AC(u8 arg0) {
+void restart_prepare(u8 arg0) {
     D_800ECDF8 = arg0;
     D_800F7CD6 = 0;
     D_800FB585 = 0;
     D_800ECDC8 = 0;
     D_8010284C = 0;
-    func_800147A8(0xC);
-    func_800147A8(0xD);
-    func_800746D0();
-    func_80073FB4();
+    task_kill(0xC);
+    task_kill(0xD);
+    marked_players_release();
+    outfield_to_computer();
 }

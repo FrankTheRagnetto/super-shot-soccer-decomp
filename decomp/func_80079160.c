@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-u8 func_80079160(u8 arg0) {
-    return M2C_FIELD(func_80079490(arg0 & 0xFF), u8 *, 0xB);
+u8 player_shot_power_get(u8 arg0) {
+    return M2C_FIELD(player_stats_get(arg0 & 0xFF), u8 *, 0xB);
 }

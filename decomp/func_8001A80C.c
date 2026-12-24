@@ -12,68 +12,68 @@ extern u8 D_800F0E96;
 extern u8 D_800FBE75;
 extern s8 D_800FA488;
 
-void func_80025150();
-void func_8001AC88();
-void func_8002AA4C();
-void func_8002B570();
-void func_800AB088();
-void func_8001BC40();
-void func_8001C8EC();
-void func_8001CC6C();
-void func_8001ED24();
-void func_8001AA68();
-void func_8001ADE4();
-void func_8002DA30();
-void func_80024BDC();
-void func_8002BB74();
-void func_80086C1C();
-void func_8004F808();
-void func_8001D2E8();
-void func_8002B0E4();
-void func_8008DB98();
+void players_on_screen_update();
+void player_detail_levels_set();
+void pitch_stadium_draw();
+void sky_horizon_update();
+void GsSortBoxFill();
+void stadium_flags_draw();
+void players_anim_update();
+void players_pose_build();
+void players_draw();
+void ball_draw();
+void player_markers_draw();
+void objects_move_all();
+void players_ball_distances_update();
+void players_separate_overlapping();
+void match_hud_draw();
+void ball_auto_trap_chooser();
+void players_pose_build_replay();
+void rain_update_draw();
+void sound_fades_update();
 
-void func_8001A80C(void) {
-    func_80025150();
-    func_8001AC88();
-    func_8002AA4C(D_800E9628);
-    func_8002B570();
+void frame_draw_match(void) {
+    players_on_screen_update();
+    player_detail_levels_set();
+    pitch_stadium_draw(D_800E9628);
+    sky_horizon_update();
     if (D_800F77AA == 1) {
-        func_800AB088(D_800DB410, &D_800F78E0[D_800E9628], 1);
+        GsSortBoxFill(D_800DB410, &D_800F78E0[D_800E9628], 1);
     }
-    func_8001BC40(D_800E9628);
+    stadium_flags_draw(D_800E9628);
     switch (D_800F7852) {
     case 0:
-        func_8001C8EC();
-        func_8001CC6C();
-        func_8001ED24(D_800E9628);
-        func_8001AA68(D_800E9628);
-        func_8001ADE4();
-        func_8002DA30();
-        func_80024BDC();
-        func_8002BB74();
-        func_80086C1C();
+        players_anim_update();
+        players_pose_build();
+        players_draw(D_800E9628);
+        ball_draw(D_800E9628);
+        player_markers_draw();
+        objects_move_all();
+        players_ball_distances_update();
+        players_separate_overlapping();
+        match_hud_draw();
         if (D_800F0E96 < 4) {
-            func_8004F808();
+            ball_auto_trap_chooser();
         }
         break;
     case 1:
-        func_8001D2E8();
-        func_8001ED24(D_800E9628);
-        func_8001AA68(D_800E9628);
+        players_pose_build_replay();
+        players_draw(D_800E9628);
+        ball_draw(D_800E9628);
         if (D_800FBE75 == 0) {
-            func_8001ADE4();
+            player_markers_draw();
         }
         break;
     case 2:
-        func_8001C8EC();
-        func_8001CC6C();
-        func_8001ED24(D_800E9628);
+        players_anim_update();
+        players_pose_build();
+        players_draw(D_800E9628);
         if (D_800FA488 == 1) {
-            func_8001AA68(D_800E9628);
+            ball_draw(D_800E9628);
         }
-        func_8002DA30();
+        objects_move_all();
         break;
     }
-    func_8002B0E4();
-    func_8008DB98();
+    rain_update_draw();
+    sound_fades_update();
 }

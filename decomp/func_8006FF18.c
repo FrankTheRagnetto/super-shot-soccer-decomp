@@ -96,14 +96,14 @@ typedef struct {
 extern SprDef D_800D53D0[];
 extern SpriteFrame D_800D5CC8[];
 
-void func_80059E9C();
-void func_800AACB8();
-void func_800AAC88();
-void func_800A0F88();
-u16 func_800AABC8();
-u16 func_800AAC08();
+void fx_sprite_from_def();
+void SetPolyFT3();
+void SetSemiTrans();
+void memset();
+u16 GetTPage();
+u16 GetClut();
 
-void func_8006FF18(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
+void fx33_debris_init(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
     GsSPRITE spr;
     s32 i;
     s32 j;
@@ -112,31 +112,31 @@ void func_8006FF18(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
     POLY_FT3 *p;
 
     d = (SprDef *)(arg2 * 22 + (u8 *)D_800D53D0);
-    func_80059E9C(&spr, &D_800D5CC8[d->frame], arg3);
+    fx_sprite_from_def(&spr, &D_800D5CC8[d->frame], arg3);
     arg0->unk860 = arg1;
     arg0->unk863 = 0;
     e = arg0->e;
     for (i = 0; i < 20; i++, e++) {
         for (j = 0; j < 2; j++) {
             p = &e->poly[j];
-            func_800AACB8(p);
-            func_800AAC88(p, 1);
+            SetPolyFT3(p);
+            SetSemiTrans(p, 1);
             p->r0 = p->g0 = p->b0 = 0xFF;
             p->u0 = p->u1 = spr.u;
             p->u2 = spr.u + spr.w - 1;
             p->v0 = p->v2 = spr.v;
             p->v1 = spr.v + spr.h - 1;
             if (arg3 == 1) {
-                p->tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
-                p->clut = func_800AAC08(spr.cx, spr.cy);
+                p->tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
+                p->clut = GetClut(spr.cx, spr.cy);
             } else {
-                p->tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
-                p->clut = func_800AAC08(spr.cx, spr.cy);
+                p->tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
+                p->clut = GetClut(spr.cx, spr.cy);
             }
         }
     }
     e = (Elem *)arg0->ent;
-    func_800A0F88(e, 0, 0x20);
+    memset(e, 0, 0x20);
     for (i = 0; i < 3; i++) {
         arg0->ent[i].a = 0x1000;
     }

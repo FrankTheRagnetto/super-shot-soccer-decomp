@@ -17,11 +17,11 @@ typedef struct {
 
 typedef struct { u8 pad[2]; u8 a; u8 b; u8 c; } Cfg;
 
-extern void func_80066A28(Work *, u16, u8, u8);
-extern void func_8006B614(void *, u16, u8, u8);
-extern void func_8005BBFC(void *, u16, u8, u8);
+extern void shotfx_spark_stream_init(Work *, u16, u8, u8);
+extern void fx14_flipbook_init(void *, u16, u8, u8);
+extern void shotfx_ground_ring_init(void *, u16, u8, u8);
 
-void func_80054D2C(Work *w, Cfg *c, s32 id, u8 mode)
+void special_fx_14_setup(Work *w, Cfg *c, s32 id, u8 mode)
 {
     w->id = id;
     w->p0[0] = (void *)0x1F800000;
@@ -39,7 +39,7 @@ void func_80054D2C(Work *w, Cfg *c, s32 id, u8 mode)
     w->p2B8 = (void *)0x1F800150;
     w->p2EC[0] = (void *)0x1F80015C;
     w->p2EC[1] = (void *)0x1F80017C;
-    func_80066A28(w, w->id, c->a, mode);
-    func_8006B614(w->p2A8, w->id, c->b, mode);
-    func_8005BBFC(w->p2EC, w->id, c->c, mode);
+    shotfx_spark_stream_init(w, w->id, c->a, mode);
+    fx14_flipbook_init(w->p2A8, w->id, c->b, mode);
+    shotfx_ground_ring_init(w->p2EC, w->id, c->c, mode);
 }

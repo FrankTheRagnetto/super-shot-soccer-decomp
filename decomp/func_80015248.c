@@ -13,7 +13,7 @@ typedef double f64;
 s32 GsInitCoordinate2_v3(s32 *, s32 *);
 extern s32 D_800F0EE8;
 extern s32 D_800F0F38;
-void func_80015248(void)
+void world_coord_init(void)
 {
   s32 *new_var;
   GsInitCoordinate2_v3(0, &D_800F0EE8);

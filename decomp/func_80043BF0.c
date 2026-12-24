@@ -35,19 +35,19 @@ extern u8 D_800F0EE5;
 extern u32 D_800E9780[];
 extern s16 D_800F9560[];
 
-int func_8004339C();
-int func_80026070();
-int func_8004B834();
-int func_8004CB38();
-int func_8001A4BC();
-int func_8004B634();
-int func_8004B5D0();
+int ai_close_down_heading();
+int player_attack_dir();
+int angle_from_attacked_goal();
+int angle_diff();
+int stub_return_zero();
+int obj_dist_to_point();
+int angle_from_point();
 int SquareRoot0_v3();
 int rsin();
 int rcos_v3();
-int func_80075D48();
+int fixed_mul();
 
-void func_80043BF0(Obj *o, u8 p, P3 *t) {
+void ai_press_style_goal_side(Obj *o, u8 p, P3 *t) {
     s32 h;
     s32 lim;
     s32 w;
@@ -65,7 +65,7 @@ void func_80043BF0(Obj *o, u8 p, P3 *t) {
 
     w = t->unk14;
     lim = 0x88888;
-    if (func_80026070(p) == 0) {
+    if (player_attack_dir(p) == 0) {
         gx = 0x1C00000;
     } else {
         gx = -0x1C00000;
@@ -74,20 +74,20 @@ void func_80043BF0(Obj *o, u8 p, P3 *t) {
     y = t->unk1C >> 12;
     xx = x * x;
     r = SquareRoot0_v3(xx + y * y) << 12;
-    m = func_8004B634(&D_800F7D28[D_800F0F42], gx, 0);
-    a = func_8004B834(&D_800F7D28[D_800F0EE5], D_800F0EE5);
+    m = obj_dist_to_point(&D_800F7D28[D_800F0F42], gx, 0);
+    a = angle_from_attacked_goal(&D_800F7D28[D_800F0EE5], D_800F0EE5);
     if (m <= r) {
         w = r - w;
         if (m < w) {
             w = m;
         }
-        x = gx + func_80075D48(rsin(a), w);
-        y = func_80075D48(rcos_v3(a), w);
+        x = gx + fixed_mul(rsin(a), w);
+        y = fixed_mul(rcos_v3(a), w);
     } else {
         x = t->unk18 = D_800F7D28[23].x;
         y = t->unk1C = D_800F7D28[23].y;
-        x -= func_80075D48(rsin(a), w);
-        y -= func_80075D48(rcos_v3(a), w);
+        x -= fixed_mul(rsin(a), w);
+        y -= fixed_mul(rcos_v3(a), w);
     }
     xx = ((x - D_800F7D28[23].x) >> 12) * ((x - D_800F7D28[23].x) >> 12);
     d = SquareRoot0_v3(xx + ((y - D_800F7D28[23].y) >> 12) * ((y - D_800F7D28[23].y) >> 12)) << 12;
@@ -96,15 +96,15 @@ void func_80043BF0(Obj *o, u8 p, P3 *t) {
         o->unkC9 = 1;
         o->unk80 = k + 0x800;
     } else if (d < lim || t->unk13 == 0) {
-        o->unk80 = func_8004339C(o, p);
-        a = func_8004CB38(func_8004B834(&D_800F7D28[D_800F0F42], D_800F0F42), D_800F9560[p]);
+        o->unk80 = ai_close_down_heading(o, p);
+        a = angle_diff(angle_from_attacked_goal(&D_800F7D28[D_800F0F42], D_800F0F42), D_800F9560[p]);
         o->unkC9 = 1;
-        if ((s16)a < 0x600 && func_8001A4BC(p) == 0) {
+        if ((s16)a < 0x600 && stub_return_zero(p) == 0) {
             o->unkC9 = 2;
         }
     } else {
-        d = func_8004B634(o, x, y);
-        h = func_8004B5D0(o, x, y);
+        d = obj_dist_to_point(o, x, y);
+        h = angle_from_point(o, x, y);
         if (o->speed == 0) {
             if (d < 0x88888) {
                 c = 0;
@@ -125,7 +125,7 @@ void func_80043BF0(Obj *o, u8 p, P3 *t) {
             }
         }
         o->unk80 = h;
-        if (func_8001A4BC(p) == -1 && c == 2) {
+        if (stub_return_zero(p) == -1 && c == 2) {
             c = 1;
         }
         o->unkC9 = c;

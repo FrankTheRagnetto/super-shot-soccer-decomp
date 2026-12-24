@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern M2C_UNK D_800D4D4C;
 
 
-void func_80065D38(void *arg0, s32 arg1) {
+void shotfx_ring_duration_fit(void *arg0, s32 arg1) {
     s32 temp_a0;
     void *temp_v1;
 

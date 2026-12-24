@@ -36,10 +36,10 @@ typedef struct {
 } Obj2;
 extern TblA D_800F7D28[];
 extern TblB D_800D4FCC[];
-void func_800A0F88(void *, s32, s32);
-s32 func_80075088(void);
+void memset(void *, s32, s32);
+s32 rand16(void);
 
-void func_8006791C(Obj2 *arg0, s16 arg1, u8 arg2) {
+void shotfx_piece_init_at_player(Obj2 *arg0, s16 arg1, u8 arg2) {
     TblA *a;
     TblB *b;
     s32 i;
@@ -50,11 +50,11 @@ void func_8006791C(Obj2 *arg0, s16 arg1, u8 arg2) {
     ((Obj *)arg0)->x = a->x >> 12;
     ((Obj *)arg0)->y = -b->y >> 12;
     ((Obj *)arg0)->z = a->z >> 12;
-    func_800A0F88(&arg0->mat, 0, 0x20);
+    memset(&arg0->mat, 0, 0x20);
     for (i = 2; i >= 0; i--) {
         arg0->mat.m[i][i] = 0x1000;
     }
     for (i = 0; i < 3; i++) {
-        arg0->rot[i] = func_80075088() & 0xFFF;
+        arg0->rot[i] = rand16() & 0xFFF;
     }
 }

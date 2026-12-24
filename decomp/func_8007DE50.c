@@ -8,22 +8,22 @@ typedef struct {
 } Big;
 extern Big D_800F7D28;
 int SquareRoot0_v3(int);
-int func_80075D9C(int, int);
+int div_or_zero(int, int);
 
-void func_8007DE50(void) {
+void ball_set_lift_for_target(void) {
     Big *p = &D_800F7D28;
     unsigned int h;
     int d;
-    p->f176C = func_80075D9C(SquareRoot0_v3(p->f17B8) << 12, p->f1730);
+    p->f176C = div_or_zero(SquareRoot0_v3(p->f17B8) << 12, p->f1730);
     h = p->f176C >> 1;
     if (h == 0) h = 1;
     p->f1724 = p->f1728 * h;
     d = p->f1720 - p->f1794;
     if (d != 0) {
         if (d > 0) {
-            p->f1724 -= func_80075D9C(d, p->f176C);
+            p->f1724 -= div_or_zero(d, p->f176C);
         } else {
-            p->f1724 += func_80075D9C(-d, p->f176C);
+            p->f1724 += div_or_zero(-d, p->f176C);
         }
     }
 }

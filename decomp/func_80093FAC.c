@@ -1,6 +1,6 @@
 /* script_is_running - Tells whether the 2D screen animation (titles, menus, intro screens) is still playing, so a screen can wait for it to finish. */
 #include "m2c_macros.h"
-void func_800147C0(int);
-void func_80093FAC(void) {
-    func_800147C0(6);
+void task_is_active(int);
+void script_is_running(void) {
+    task_is_active(6);
 }

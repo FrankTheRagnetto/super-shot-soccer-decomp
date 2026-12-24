@@ -24,31 +24,31 @@ extern S97E0 D_800E97E0[];
 extern s8 D_800F7851;
 extern s8 D_801034E9;
 extern s32 D_800E9654;
-void func_80014F88(s32);
-void func_80014FBC(s32);
-void func_8001501C(s32, s32);
-void func_800150B4(s32, s32);
-void func_80015118(void);
-void func_80015144(u16, u16, u16);
-void func_80015354(u16, s32);
-void func_80015388(u16, s32, s32, s32);
-void func_80015460(void);
-void func_8001557C(void);
-void func_800155DC(void);
-void func_8001A714(void);
-void func_800200FC(void);
-void func_80026CAC(void);
-void func_8002BD8C(void);
-void func_800596C8();
-void func_80074B04(s32);
-void func_8008D8C0(void);
-void func_80096710(s32);
-void func_80096760(s32);
-void func_800206F4();
-void func_800149AC();
-int func_80014AE0();
+void load_pitch(s32);
+void load_stadium_variant(s32);
+void head_model_load(s32, s32);
+void load_keeper_kit(s32, s32);
+void load_referee(void);
+void load_team_kit_players(u16, u16, u16);
+void model_load_slot(u16, s32);
+void model_load_copies(u16, s32, s32, s32);
+void load_anim_bank(void);
+void load_team_textures(void);
+void effect_model_193_load(void);
+void match_scene_setup(void);
+void shadow_setup_default(void);
+void formation_buffers_alloc(void);
+void replay_buffer_alloc(void);
+void team_special_fx_load();
+void tim_load(s32);
+void team_sound_banks_load(void);
+void fade_in_black(s32);
+void fade_out_black(s32);
+void model_kit_texture_set();
+void task_sleep();
+int task_exit();
 
-void func_80014CB4(void) {
+void match_load_task(void) {
     s32 i;
     Obj *p;
     s32 t;
@@ -58,46 +58,46 @@ void func_80014CB4(void) {
 
     D_800EC570 = 0;
     if (D_800F7C18 == 0) {
-        func_80096710(8);
+        fade_in_black(8);
     }
-    func_80074B04(0x119);
-    func_80074B04(0x1B5);
-    func_80074B04(0x1B6);
-    func_80074B04(0x1B7);
+    tim_load(0x119);
+    tim_load(0x1B5);
+    tim_load(0x1B6);
+    tim_load(0x1B7);
     D_800EC570++;
-    func_8001557C();
+    load_team_textures();
     D_800EC570++;
-    func_80014F88(D_800E965C);
+    load_pitch(D_800E965C);
     D_800EC570++;
-    func_80014FBC(D_800F9552);
+    load_stadium_variant(D_800F9552);
     D_800EC570++;
-    func_80015354(0xA, 2);
-    func_8001A714();
+    model_load_slot(0xA, 2);
+    match_scene_setup();
     D_800EC570 = 7;
-    func_8008D8C0();
-    func_80015354(9, 4);
-    func_800150B4(D_800F7C54, 1);
-    func_800150B4(D_800F7C55, 2);
-    func_80015144(D_800E971C, D_800F7C5B, 1);
-    func_80015144(D_800E971E, D_800F7C5D, 2);
-    func_80015118();
+    team_sound_banks_load();
+    model_load_slot(9, 4);
+    load_keeper_kit(D_800F7C54, 1);
+    load_keeper_kit(D_800F7C55, 2);
+    load_team_kit_players(D_800E971C, D_800F7C5B, 1);
+    load_team_kit_players(D_800E971E, D_800F7C5D, 2);
+    load_referee();
     q = D_800E97E0;
     for (i = 18; i < 29; i++) {
-        func_800206F4(q[i].unkD8, 0x19, 7);
+        model_kit_texture_set(q[i].unkD8, 0x19, 7);
     }
     if (D_800F7851 == 0) {
-        func_80015388(0xF1, 0x83, 0x17, 0xF);
+        model_load_copies(0xF1, 0x83, 0x17, 0xF);
     } else {
-        func_80015388(0xF2, 0x83, 0x17, 0xF);
+        model_load_copies(0xF2, 0x83, 0x17, 0xF);
     }
-    func_800155DC();
-    func_80074B04(8);
-    func_800596C8(D_800E971C, 0);
-    func_800596C8(D_800E971E, 1);
-    func_80015460();
-    func_8001501C(8, 0x28);
+    effect_model_193_load();
+    tim_load(8);
+    team_special_fx_load(D_800E971C, 0);
+    team_special_fx_load(D_800E971E, 1);
+    load_anim_bank();
+    head_model_load(8, 0x28);
     while (D_801034E9 == 1) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     t = D_800E9654;
     D_800F9AA0 = t;
@@ -113,16 +113,16 @@ if (i) q = 0;
 D_800E9654 = t;
 t += 0x1194;
 *(u8 *)(i + (u32)d) = p->unk6A;
-func_8001501C(p->unk6A, k);
+head_model_load(p->unk6A, k);
 }
         if (i == 15) {
-            func_80096760(15);
+            fade_out_black(15);
         }
     }
     D_800E9654 = t;
-    func_8002BD8C();
-    func_80026CAC();
-    func_800200FC();
+    replay_buffer_alloc();
+    formation_buffers_alloc();
+    shadow_setup_default();
     D_800EC570 = 9;
-    func_80014AE0();
+    task_exit();
 }

@@ -12,7 +12,7 @@ extern u8 D_8010C738[][20];
 extern Ev D_8010C768;
 extern u8 D_8010C774;
 
-void func_800923EC(void) {
+void goal_list_add(void) {
     u16 score[2];
 
     score[0] = D_800F0E90;

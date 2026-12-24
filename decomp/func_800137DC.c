@@ -13,7 +13,7 @@ typedef double f64;
 extern s32 D_800E9630;
 extern s32 D_800E9650;
 extern u32 D_800E9654;
-u32 func_800137DC(u32 arg0)
+u32 heap_alloc(u32 arg0)
 {
   unsigned int new_var;
   s32 temp_v0;
@@ -26,7 +26,7 @@ u32 func_800137DC(u32 arg0)
   D_800E9650 = (temp_v0 = D_800E9630 - new_var);
   if (temp_v0 < 0)
   {
-    func_800143C0(0x53, 4);
+    fatal_error(0x53, 4);
   }
   return temp_s0;
 }

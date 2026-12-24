@@ -28,21 +28,21 @@ typedef struct {
 extern Player D_800F7D28[];
 extern s16 D_800F9560[];
 
-s32 func_8004CB70();
-s32 func_8004CA70();
-s32 func_80030B24();
-s32 func_8004CB38();
-s32 func_8004B708();
-s32 func_8004CAC8();
-void func_8004B680();
-void func_8004CC2C();
-void func_8001C3F0();
-void func_8004DDB0();
-void func_8004DD58();
-void func_80030324();
-void func_800306B0();
+s32 angle_sub_signed();
+s32 angle_midpoint();
+s32 opponent_nearest_ball();
+s32 angle_diff();
+s32 angle_between_objects();
+s32 angle_blend_shortest();
+void point_at_angle_from_obj();
+void ball_stop_if_owner();
+void player_anim_start_turned();
+void anim_wait_frame();
+void anim_wait_end();
+void dribble_push_ball_ahead();
+void dribble_follow_through();
 
-void func_8003148C(Obj *arg0, u8 arg1) {
+void dribble_start_sharp_turn(Obj *arg0, u8 arg1) {
     s16 temp_s3;
     s16 temp_s7;
     s32 temp_s6;
@@ -51,25 +51,25 @@ void func_8003148C(Obj *arg0, u8 arg1) {
 
     temp_s3 = arg0->unk80;
     temp_s7 = arg0->unkA;
-    temp_s6 = func_8004CB70(arg0->unk6, temp_s3) > 0;
-    idx = func_80030B24(arg0, arg1);
-    d = func_8004CB38(arg0->unkA, D_800F9560[idx]);
+    temp_s6 = angle_sub_signed(arg0->unk6, temp_s3) > 0;
+    idx = opponent_nearest_ball(arg0, arg1);
+    d = angle_diff(arg0->unkA, D_800F9560[idx]);
     if (idx != 0x1F && d < 0x300) {
-        if ((u32)func_8004CB38(arg0->unkA, D_800F7D28[idx].unk4) < 0x400) {
+        if ((u32)angle_diff(arg0->unkA, D_800F7D28[idx].unk4) < 0x400) {
             D_800F7D28[idx].unk30 = 0;
-            func_8004B680(arg0, func_8004CAC8(func_8004B708(arg0, idx), (s16)(arg0->unkA + 0x800), 8), 0x51EB8, D_800F7D28[idx].pos);
+            point_at_angle_from_obj(arg0, angle_blend_shortest(angle_between_objects(arg0, idx), (s16)(arg0->unkA + 0x800), 8), 0x51EB8, D_800F7D28[idx].pos);
         }
     }
     arg0->unk30 = 0x8000;
     arg0->unk4 = arg0->unk6 = temp_s3;
     arg0->unk34 = 0x1000;
     arg0->unk2C = arg0->unk4C;
-    func_8004CC2C(arg1);
-    func_8001C3F0(arg0, arg1, 0x60, 0x180, 0x4F, temp_s6);
-    func_8004DDB0(arg0, 6);
-    func_80030324(arg0, arg1, temp_s3, 0xC, 0x1CCC, 0x369D0);
-    func_8004DD58(arg0);
-    func_8001C3F0(arg0, arg1, 0x24, 0x180, 0xE3, temp_s6 + 0xC);
+    ball_stop_if_owner(arg1);
+    player_anim_start_turned(arg0, arg1, 0x60, 0x180, 0x4F, temp_s6);
+    anim_wait_frame(arg0, 6);
+    dribble_push_ball_ahead(arg0, arg1, temp_s3, 0xC, 0x1CCC, 0x369D0);
+    anim_wait_end(arg0);
+    player_anim_start_turned(arg0, arg1, 0x24, 0x180, 0xE3, temp_s6 + 0xC);
     arg0->unk4 = arg0->unk6 = temp_s3;
-    func_800306B0(arg0, arg1, 1, temp_s3, (s16)func_8004CA70(temp_s3, temp_s7), 8, 8);
+    dribble_follow_through(arg0, arg1, 1, temp_s3, (s16)angle_midpoint(temp_s3, temp_s7), 8, 8);
 }

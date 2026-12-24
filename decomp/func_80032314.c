@@ -29,21 +29,21 @@ typedef struct Obj {
 
 extern u8 D_800D2B48[];
 extern u8 D_800D2B78[];
-int func_8004CB70();
-void func_8004E2F4();
-void func_80030434();
-void func_8004D734();
-void func_800149AC();
-void func_8004D524();
-void func_8004DDB0();
-int func_80075D48();
-void func_80030324();
-void func_8004DD58();
-void func_8001C3F0();
-int func_8004CA70();
-int func_800306B0();
+int angle_sub_signed();
+void anim_start_by_run_phase();
+void dribble_push_ball_ahead_dir();
+void move_to_point_in_frames();
+void task_sleep();
+void player_run_to_ball_point();
+void anim_wait_frame();
+int fixed_mul();
+void dribble_push_ball_ahead();
+void anim_wait_end();
+void player_anim_start_turned();
+int angle_midpoint();
+int dribble_follow_through();
 
-void func_80032314(Obj *arg0, u8 arg1) {
+void dribble_cut_turn_sprint(Obj *arg0, u8 arg1) {
     V2 a;
     V2 b;
     s16 h;
@@ -57,42 +57,42 @@ void func_80032314(Obj *arg0, u8 arg1) {
     h = arg0->unk80;
     c = arg0->unkC9;
     y = arg0->unk0A;
-    if (func_8004CB70(arg0->spin, h) <= 0) {
-        func_8004E2F4(arg0, arg1, D_800D2B48, 0x2D);
+    if (angle_sub_signed(arg0->spin, h) <= 0) {
+        anim_start_by_run_phase(arg0, arg1, D_800D2B48, 0x2D);
         s5 = -0x200;
         s4 = -0xE3;
     } else {
-        func_8004E2F4(arg0, arg1, D_800D2B78, 0x2D);
+        anim_start_by_run_phase(arg0, arg1, D_800D2B78, 0x2D);
         s5 = 0x200;
         s4 = 0xE3;
     }
     if ((arg0->unk6E & 0xFFFE) == 0x62) {
-        func_80030434(&b, arg0, arg1, y, 6, 0x1CCC, 0x1B4E8);
+        dribble_push_ball_ahead_dir(&b, arg0, arg1, y, 6, 0x1CCC, 0x1B4E8);
         a = b;
-        func_8004D734(arg0, &a, 6);
+        move_to_point_in_frames(arg0, &a, 6);
         s4 = 0;
-        func_800149AC(2);
+        task_sleep(2);
         arg0->spin = h;
-        func_8004D524(arg0, 4, 0, 0x1B4E8);
-        func_8004DDB0(arg0, 6);
+        player_run_to_ball_point(arg0, 4, 0, 0x1B4E8);
+        anim_wait_frame(arg0, 6);
         arg0->unk7E = 0xE3;
     } else {
         arg0->unk7E = 0x22;
-        func_80030434(&b, arg0, arg1, y, 9, 0x1CCC, 0x369D0);
+        dribble_push_ball_ahead_dir(&b, arg0, arg1, y, 9, 0x1CCC, 0x369D0);
         a = b;
-        func_8004D734(arg0, &a, 9);
-        func_800149AC(2);
+        move_to_point_in_frames(arg0, &a, 9);
+        task_sleep(2);
         arg0->spin = h;
-        func_8004D524(arg0, 7, s5, 0x7AE14);
-        func_8004DDB0(arg0, 7);
+        player_run_to_ball_point(arg0, 7, s5, 0x7AE14);
+        anim_wait_frame(arg0, 7);
         arg0->unk7E = 0xB;
     }
     arg0->heading = h;
-    arg0->speed = func_80075D48(arg0->speed, 0xB33);
+    arg0->speed = fixed_mul(arg0->speed, 0xB33);
     arg0->accel = 0x1000;
     arg0->unk2C = arg0->unk40[3];
-    func_80030324(arg0, arg1, (s16)(h + s4), 0xC, 0x1CCC, 0x369D0);
-    func_8004DD58(arg0);
+    dribble_push_ball_ahead(arg0, arg1, (s16)(h + s4), 0xC, 0x1CCC, 0x369D0);
+    anim_wait_end(arg0);
     f = arg0->unk6E;
     if ((f & 0xFFFE) == 0x62) {
         n = 0x28;
@@ -106,12 +106,12 @@ void func_80032314(Obj *arg0, u8 arg1) {
         }
     }
     if (c != 2) {
-        func_8001C3F0(arg0, arg1, 0x34, 0x180, 0xE3, n);
+        player_anim_start_turned(arg0, arg1, 0x34, 0x180, 0xE3, n);
     } else {
         arg0->unk2C = arg0->unk40[7];
-        func_8001C3F0(arg0, arg1, 0x38, 0x1C0, 0xE3, n);
+        player_anim_start_turned(arg0, arg1, 0x38, 0x1C0, 0xE3, n);
     }
     arg0->spin = h;
     arg0->heading = h;
-    func_800306B0(arg0, arg1, 1, h, (s16)func_8004CA70(h, y), 8, 8);
+    dribble_follow_through(arg0, arg1, 1, h, (s16)angle_midpoint(h, y), 8, 8);
 }

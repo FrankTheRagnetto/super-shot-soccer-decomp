@@ -74,21 +74,21 @@ extern u8 D_800F0E96;
 extern s8 D_800FC1DE;
 
 
-void func_80086C1C(void) {
+void match_hud_draw(void) {
     if (D_800FC1DE == 0) {
-        func_80086CB8();
-        func_80086E70();
+        hud_score_draw();
+        hud_team_names_draw();
         if ((u8) D_800F0E96 < 4U) {
-            func_80087050();
-            func_80087358();
-            func_80087B2C();
-            func_80088480();
+            hud_clock_draw();
+            hud_controlled_players_draw();
+            hud_special_panels_draw();
+            hud_radar_draw();
         } else {
-            func_80087480();
+            hud_shootout_board_draw();
         }
-        func_80087984(0);
-        func_80087984(1);
-        func_80088A30();
+        hud_shot_power_bar_draw(0);
+        hud_shot_power_bar_draw(1);
+        sub_notice_draw();
     }
-    func_80088990();
+    caption_tick();
 }

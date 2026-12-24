@@ -4,9 +4,9 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 extern u8 D_80102BA8;
-void func_800149AC(s32);
+void task_sleep(s32);
 
-u8 func_8008059C(u8 *arg0, s32 arg1, u16 arg2) {
+u8 keeper_wait_anim_or_kick_choice(u8 *arg0, s32 arg1, u16 arg2) {
     u8 r;
     u16 i;
 
@@ -15,14 +15,14 @@ u8 func_8008059C(u8 *arg0, s32 arg1, u16 arg2) {
             if ((r = D_80102BA8) != 0) {
                 break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     } else {
         while (!(arg0[0x70] & 0x80)) {
             if ((r = D_80102BA8) != 0) {
                 break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     }
     return r;

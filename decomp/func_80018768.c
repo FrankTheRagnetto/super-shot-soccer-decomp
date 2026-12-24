@@ -9,15 +9,15 @@ typedef struct {
     u8 tbl[8][8];
 } Tbl;
 extern s32 D_800D0838;
-Tbl *func_80017FE8(s32);
+Tbl *group_find_team(s32);
 
-s32 func_80018768(s32 arg0, s32 arg1) {
+s32 group_get_result(s32 arg0, s32 arg1) {
     Tbl *t;
     s32 i;
     s32 a;
     s32 b;
 
-    t = func_80017FE8(arg0);
+    t = group_find_team(arg0);
     b = -1;
     if (t == NULL) {
         return -2;

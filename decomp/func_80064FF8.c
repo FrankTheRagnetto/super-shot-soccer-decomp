@@ -56,20 +56,20 @@ extern s32 D_800F0FA8;
 extern u8 D_800D5CC8[][0x14];
 extern u16 D_800D4CA8[];
 extern u8 D_800D4CC0[];
-s32 func_800598AC(u8);
+s32 special_fx_is_frozen(u8);
 s32 rcos_v3(s32);
 s32 rsin(s32);
-void func_80075EBC(MATRIX *, VECTOR *);
-void func_80075F1C(MATRIX *, MATRIX *, MATRIX *);
-void func_80075DB8(MATRIX *, void *);
-void func_80075E38(void *, SV3 *, s32);
-void func_80059E9C(SPR *, void *, u8);
-s32 func_8005A374(SV3 *);
-void func_8005982C(Ent *, u8);
-u16 func_800AABC8(s32, s32, s32, s32);
-u16 func_800AAC08(s32, s32);
+void matrix_set_translation(MATRIX *, VECTOR *);
+void matrix_compose_gte(MATRIX *, MATRIX *, MATRIX *);
+void matrix_position_get(MATRIX *, void *);
+void point_project_to_screen(void *, SV3 *, s32);
+void fx_sprite_from_def(SPR *, void *, u8);
+s32 screen_quad_visible(SV3 *);
+void fx_timer_tick(Ent *, u8);
+u16 GetTPage(s32, s32, s32, s32);
+u16 GetClut(s32, s32);
 
-s32 func_80064FF8(Obj *p, u8 idx, u8 mode)
+s32 shotfx_circling_wall_draw(Obj *p, u8 idx, u8 mode)
 {
     SPR spr[3];
     VECTOR v[4];
@@ -105,7 +105,7 @@ s32 func_80064FF8(Obj *p, u8 idx, u8 mode)
         p->st.c = 1;
     } else if (p->st.a >= t->start) {
         d = p->st.a - t->start;
-        if (func_800598AC(mode) == 0 && p->st.c == 0) {
+        if (special_fx_is_frozen(mode) == 0 && p->st.c == 0) {
             if (p->st.b + 1 < 10) {
                 p->st.b = p->st.b + 1;
             }
@@ -127,7 +127,7 @@ s32 func_80064FF8(Obj *p, u8 idx, u8 mode)
         p->pts[0].vx = (pl->x + t->r * rcos_v3(ang)) >> 12;
         p->pts[0].vy = -pl->z >> 12;
         p->pts[0].vz = (pl->y - t->r * rsin(ang)) >> 12;
-        func_8005982C(&p->st, mode);
+        fx_timer_tick(&p->st, mode);
         return 0;
     }
     *p->m1 = D_800FBE18;
@@ -135,15 +135,15 @@ s32 func_80064FF8(Obj *p, u8 idx, u8 mode)
     for (i = 0; i < 11; i++) {
         *p->v = p->pts[i];
         *p->m0 = p->lm;
-        func_80075EBC(p->m0, p->v);
-        func_80075F1C(p->m1, p->m0, p->m0);
-        func_80075DB8(p->m0, p->out);
-        func_80075E38(p->out, (SV3 *)p->scr[i], D_800F0FA8);
+        matrix_set_translation(p->m0, p->v);
+        matrix_compose_gte(p->m1, p->m0, p->m0);
+        matrix_position_get(p->m0, p->out);
+        point_project_to_screen(p->out, (SV3 *)p->scr[i], D_800F0FA8);
     }
     ids = t->ids;
     for (i = 0; i < 3; i++) {
         u8 *tex = D_800D5CC8[ids[i]];
-        func_80059E9C(&spr[i], tex, mode);
+        fx_sprite_from_def(&spr[i], tex, mode);
     }
     for (i = 0, e = p->ent; i < p->st.b; i++, e++) {
         if (e->b != 0) {
@@ -162,10 +162,10 @@ s32 func_80064FF8(Obj *p, u8 idx, u8 mode)
             for (j = 0; j < 2; j++) {
                 *p->v = v[j];
                 *p->m0 = p->lm;
-                func_80075EBC(p->m0, p->v);
-                func_80075F1C(p->m1, p->m0, p->m0);
-                func_80075DB8(p->m0, p->out);
-                func_80075E38(p->out, &q[j], D_800F0FA8);
+                matrix_set_translation(p->m0, p->v);
+                matrix_compose_gte(p->m1, p->m0, p->m0);
+                matrix_position_get(p->m0, p->out);
+                point_project_to_screen(p->out, &q[j], D_800F0FA8);
             }
             q[2].vx = p->scr[i][0];
             q[2].vy = p->scr[i][1];
@@ -173,7 +173,7 @@ s32 func_80064FF8(Obj *p, u8 idx, u8 mode)
             q[3].vx = p->scr[i + 1][0];
             q[3].vy = p->scr[i + 1][1];
             q[3].vz = p->scr[i + 1][2];
-            if (func_8005A374(q) != 0) {
+            if (screen_quad_visible(q) != 0) {
                 p->poly[D_800E9628][i].r0 = p->poly[D_800E9628][i].g0 = p->poly[D_800E9628][i].b0 = D_800D4CC0[e->a % 10];
                 c = s->u;
                 p->poly[D_800E9628][i].u0 = p->poly[D_800E9628][i].u2 = c;
@@ -182,11 +182,11 @@ s32 func_80064FF8(Obj *p, u8 idx, u8 mode)
                 p->poly[D_800E9628][i].v0 = p->poly[D_800E9628][i].v1 = c;
                 p->poly[D_800E9628][i].v2 = p->poly[D_800E9628][i].v3 = c + s->h - 1;
                 if (mode == 1) {
-                    p->poly[D_800E9628][i].tpage = func_800AABC8(s->attr3 & 3, 1, 0x300, 0x100);
-                    p->poly[D_800E9628][i].clut = func_800AAC08(s->cx, s->cy);
+                    p->poly[D_800E9628][i].tpage = GetTPage(s->attr3 & 3, 1, 0x300, 0x100);
+                    p->poly[D_800E9628][i].clut = GetClut(s->cx, s->cy);
                 } else {
-                    p->poly[D_800E9628][i].tpage = func_800AABC8(s->attr3 & 3, 1, 0x340, 0x100);
-                    p->poly[D_800E9628][i].clut = func_800AAC08(s->cx, s->cy);
+                    p->poly[D_800E9628][i].tpage = GetTPage(s->attr3 & 3, 1, 0x340, 0x100);
+                    p->poly[D_800E9628][i].clut = GetClut(s->cx, s->cy);
                 }
                 p->poly[D_800E9628][i].x0 = q[0].vx;
                 p->poly[D_800E9628][i].y0 = q[0].vy;
@@ -201,12 +201,12 @@ s32 func_80064FF8(Obj *p, u8 idx, u8 mode)
                     addPrim(&ot[otz], &p->poly[D_800E9628][i]);
                 }
             }
-            func_8005982C(e, mode);
+            fx_timer_tick(e, mode);
         }
     }
     if (ret != 0) {
         return 1;
     }
-    func_8005982C(&p->st, mode);
+    fx_timer_tick(&p->st, mode);
     return 0;
 }

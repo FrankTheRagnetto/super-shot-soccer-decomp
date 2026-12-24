@@ -20,10 +20,10 @@ extern u16 D_800F0E7A;
 extern u16 D_800F0E7C;
 extern u16 D_800F0FA0[];
 
-void func_80013B70(u8);
+void pad_clear_history(u8);
 int ratan2_v4();
 
-void func_80013D98(void) {
+void pad_read_all(void) {
     s32 i;
     s32 j;
     u16 b;
@@ -101,7 +101,7 @@ void func_80013D98(void) {
             D_800F0FA0[i] = b;
             D_800F7858[i][n] = b;
         } else {
-            func_80013B70(i);
+            pad_clear_history(i);
             D_800F0FB0[i] = D_800F0FA0[i] = 0;
             D_800F77BC[i] = 0;
             D_800F0FA4[i] = 0;

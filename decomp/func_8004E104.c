@@ -12,7 +12,7 @@ typedef struct {
 extern s8 D_800D2BA8[];
 extern s8 D_800D2BC0[];
 
-u8 func_8004E104(Obj *arg0, s8 arg1) {
+u8 run_anim_start_frame(Obj *arg0, s8 arg1) {
     s8 ret;
     u8 i;
 

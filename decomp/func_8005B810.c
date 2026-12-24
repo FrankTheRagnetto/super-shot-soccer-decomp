@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8005B810(void *arg0, u16 arg1) {
+void shotfx_ball_trail_init(void *arg0, u16 arg1) {
     M2C_FIELD(arg0, s8 *, 0xCA) = 0;
     M2C_FIELD(arg0, s8 *, 0xCB) = 0;
     M2C_FIELD(arg0, u16 *, 0xC8) = arg1;

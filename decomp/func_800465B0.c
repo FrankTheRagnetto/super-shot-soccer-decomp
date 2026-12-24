@@ -5,17 +5,17 @@ extern u16 D_800E9750[];
 extern u8 D_800F0EE5;
 extern u8 D_800F7C71;
 extern void D_80034824();
-int func_800147C0();
-void func_800149AC();
-int func_8003E9E4();
-int func_8004B7AC();
-int func_8004CE6C();
-int func_8003E82C();
-int func_8001A4BC();
-int func_80040A2C();
-int func_8002E9C0();
+int task_is_active();
+void task_sleep();
+int human_offball_input();
+int pad_direction_world();
+int point_behind_obj();
+int human_defend_steer();
+int stub_return_zero();
+int auto_tackle_in_reach();
+int player_task_start();
 
-void func_800465B0(u16 *arg0, u8 arg1, s32 arg2, s32 arg3) {
+void special_offball_steer_loop(u16 *arg0, u8 arg1, s32 arg2, s32 arg3) {
     s32 r;
     s32 r2;
     s32 a;
@@ -27,39 +27,39 @@ void func_800465B0(u16 *arg0, u8 arg1, s32 arg2, s32 arg3) {
 
     if (arg0[0] & 4) {
         k = arg0[0] & 3;
-        while ((r = func_800147C0(arg2)) == 1) {
+        while ((r = task_is_active(arg2)) == 1) {
             res = 0;
             if (arg3 == 0x1C) {
-                func_8003E9E4(arg0, arg1, (u8)k, 0);
+                human_offball_input(arg0, arg1, (u8)k, 0);
             } else {
-                a = func_8004B7AC(k);
-                func_8004CE6C(arg0, arg1, 0x88888, a, buf);
+                a = pad_direction_world(k);
+                point_behind_obj(arg0, arg1, 0x88888, a, buf);
                 if ((u32)(buf[1] + 0x15DDBB9) < 0x2BBB773 && a >= 0) {
-                    res = func_8003E82C(arg0, arg1, a, k, r);
+                    res = human_defend_steer(arg0, arg1, a, k, r);
                 }
                 ((u8 *)arg0)[0xC9] = res;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     } else {
-        while ((r2 = func_800147C0(arg2)) == 1) {
+        while ((r2 = task_is_active(arg2)) == 1) {
             arg0[0x40] = D_800E9750[arg1];
-            if (func_8001A4BC(arg1) == 0) {
+            if (stub_return_zero(arg1) == 0) {
                 ((u8 *)arg0)[0xC9] = 2;
             } else {
                 ((u8 *)arg0)[0xC9] = r2;
             }
-            if (arg3 == 0x1C && func_80040A2C(arg0, arg1) == 0) {
+            if (arg3 == 0x1C && auto_tackle_in_reach(arg0, arg1) == 0) {
                 ((u8 *)arg0)[2] = 0x1B;
-                func_8002E9C0(D_80034824, arg0, arg1);
+                player_task_start(D_80034824, arg0, arg1);
                 e = D_800F0EE5;
                 c = D_800F7C71;
-                func_800149AC(1);
+                task_sleep(1);
                 while (((u8 *)arg0)[2] == 0x1B && e == D_800F0EE5 && c == D_800F7C71) {
-                    func_800149AC(1);
+                    task_sleep(1);
                 }
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     }
 }

@@ -30,10 +30,10 @@ extern VECTOR D_800FC220;
 
 int rsin();
 int rcos_v3();
-int func_80075D48();
-void func_8002E070();
+int fixed_mul();
+void ball_bounce_damp();
 
-u16 func_8002DCEC(void) {
+u16 ball_predict_path(void) {
     VECTOR pos;
     s32 vz;
     s32 speed;
@@ -61,13 +61,13 @@ u16 func_8002DCEC(void) {
     pos.vz = D_800F7D28[23].z;
     do {
         angle += spin;
-        pos.vx -= func_80075D48(rsin(angle), speed);
-        pos.vy -= func_80075D48(rcos_v3(angle), speed);
+        pos.vx -= fixed_mul(rsin(angle), speed);
+        pos.vy -= fixed_mul(rcos_v3(angle), speed);
         pos.vz += vz;
         if (pos.vz > 0) {
             vz -= gravity;
         } else {
-            func_8002E070(&vz, &speed, &accel);
+            ball_bounce_damp(&vz, &speed, &accel);
             pos.vz = 0;
             if (!found) {
                 ret = i;

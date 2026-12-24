@@ -72,10 +72,10 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_80095CC4(s32 arg0, s32 arg1) {
+s32 score_digit_get(s32 arg0, s32 arg1) {
     u32 var_v1;
 
-    var_v1 = func_80075964(arg0 & 0xFFFF) & 0xFFFF;
+    var_v1 = int_to_bcd(arg0 & 0xFFFF) & 0xFFFF;
     if (var_v1 >= 0x9AU) {
         var_v1 = 0x99;
     }

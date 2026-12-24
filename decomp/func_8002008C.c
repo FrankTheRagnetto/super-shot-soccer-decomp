@@ -4,6 +4,6 @@ typedef struct { s16 a, b, c; } T6;
 extern T6 D_800ECD38[];
 typedef struct { s32 x, y, z; } V;
 typedef struct { char pad[0x18]; V pos; char pad2[0xDC]; } P;
-T6 *func_8002008C(u8 arg0) {
+T6 *object_screen_pos_get(u8 arg0) {
     return &D_800ECD38[arg0];
 }

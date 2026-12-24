@@ -11,7 +11,7 @@ extern u8 D_800F7C70;
 extern u8 D_800F0FA7;
 extern s32 D_800F7C1C;
 
-s32 func_8004D8C8(Obj *arg0, u8 arg1, s32 *arg2) {
+s32 onside_target_x(Obj *arg0, u8 arg1, s32 *arg2) {
     s32 t;
 
     if (arg1 < 11) {

@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_8007F2C8(s16 arg0) {
+s32 net_one_third_from_back(s16 arg0) {
     return (s32) ((((arg0 - 0x1CF5) / 3) << 0x10) + 0x1CF50000) >> 0x10;
 }

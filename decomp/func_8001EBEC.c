@@ -11,7 +11,7 @@ typedef struct
   u8 rest[0x29];
 } E;
 extern u8 *D_800F9528;
-s32 func_8001EBEC(u16 a, u8 b)
+s32 anim_first_joint_angle_get_unused(u16 a, u8 b)
 {
   E *e;
   s32 new_var;

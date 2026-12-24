@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xC]; u8 u0, v0; u16 clut; u8 pad1[4]; u8 u1, v1; u16 tp
 typedef struct { char pad[8]; char *ot; } S;
 typedef struct { u8 a, b, c; } T;
 extern T D_800D0FD8[];
-void func_80020548(S *arg0, u8 arg1, u16 arg2, s32 arg3) {
+void shirt_number_set(S *arg0, u8 arg1, u16 arg2, s32 arg3) {
     s32 i;
     POLY *p;
     p = (POLY *)(arg0->ot + arg3);

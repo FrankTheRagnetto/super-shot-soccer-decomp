@@ -12,12 +12,12 @@ extern u8 D_800F0FA7;
 extern u8 D_800F7C70;
 extern u16 D_800FB536;
 extern u8 D_80102C78[][3];
-void func_800AB668(S *, T *, s32);
+void GsSortFastSprite(S *, T *, s32);
 void GsSortSprite_v3(S *, T *, u16);
-void func_8008820C(T *, s32);
-u32 func_8004478C(u8, s32, s32);
+void hud_special_gauge_bar_draw(T *, s32);
+u32 special_shot_available(u8, s32, s32);
 
-void func_80087B2C(void) {
+void hud_special_panels_draw(void) {
     u8 flag[2][3];
     u8 pl[2];
     u8 off[2];
@@ -27,12 +27,12 @@ void func_80087B2C(void) {
     S *c = (S *)0x1F800000;
 
     ot = &D_800ECDD0[D_800E9628];
-    func_8008820C(ot, 0);
-    func_8008820C(ot, 1);
+    hud_special_gauge_bar_draw(ot, 0);
+    hud_special_gauge_bar_draw(ot, 1);
     *c = D_800DCEB8[1];
     c->x4 = -0xB0;
     c->x6 = 0x48;
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 3);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 3);
     *c = D_800DCEB8[5];
     c->x4 = 0x34;
     c->x6 = 0x48;
@@ -61,7 +61,7 @@ void func_80087B2C(void) {
     if (D_800FB536 == 9) {
         for (i = 0; i < 2; i++) {
             for (j = 0; j < 3; j++) {
-                D_80102C78[i][j] = func_8004478C(pl[i], j + off[i], 0);
+                D_80102C78[i][j] = special_shot_available(pl[i], j + off[i], 0);
                 if (D_80102C78[i][j] != 0x6A) {
                     flag[i][j] = 1;
                 } else {
@@ -72,7 +72,7 @@ void func_80087B2C(void) {
     } else {
         for (i = 0; i < 2; i++) {
             flag[i][0] = flag[i][1] = flag[i][2] = 0;
-            n = func_8004478C(pl[i], 6, 0);
+            n = special_shot_available(pl[i], 6, 0);
             if (n != 0x6A) {
                 switch ((u8)(n / 3)) {
                 case 7:
@@ -98,27 +98,27 @@ void func_80087B2C(void) {
     c->x4 = -0xA0;
     c->x6 = 0x47;
     c->x12 = c->x12 + flag[0][0];
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 2);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 2);
     c->x4 = 0x90;
     c->x12 = c->x12 - flag[0][0];
     c->x12 = c->x12 + flag[1][0];
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 2);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 2);
     *c = D_800DCEB8[7];
     c->x4 = -0xA8;
     c->x6 = 0x50;
     c->x12 = c->x12 + flag[0][1];
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 2);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 2);
     c->x4 = 0x98;
     c->x12 = c->x12 - flag[0][1];
     c->x12 = c->x12 + flag[1][1];
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 2);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 2);
     *c = D_800DCEB8[2];
     c->x4 = -0xB0;
     c->x6 = 0x58;
     c->x12 = c->x12 + flag[0][2];
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 2);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 2);
     c->x4 = 0xA0;
     c->x12 = c->x12 - flag[0][2];
     c->x12 = c->x12 + flag[1][2];
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 2);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 2);
 }

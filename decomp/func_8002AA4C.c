@@ -11,27 +11,27 @@ extern S8 D_800F7C20[];
 extern s32 D_800F7C98;
 extern s8 D_800FA628;
 extern u16 D_800FBE18;
-void func_800ACA88(s32 *);
-void func_800AD578(s32, u16 *);
-void func_800ABFF8(u16 *);
-void func_8002AB24(s32);
-void func_8001C0D0(void *, s32, void *, s32);
+void GsSetRefView2(s32 *);
+void GsGetLs(s32, u16 *);
+void GsSetLsMatrix_v3(u16 *);
+void pitch_border_lines_draw(s32);
+void model_draw_all(void *, s32, void *, s32);
 
-void func_8002AA4C(s32 arg0) {
+void pitch_stadium_draw(s32 arg0) {
     s32 buf[8];
     S18 *p;
     S2000 *q;
 
     p = D_800E97E0;
-    func_800ACA88(&D_800F7C98);
-    func_800AD578(p->b, &D_800FBE18);
-    func_800ABFF8(&D_800FBE18);
+    GsSetRefView2(&D_800F7C98);
+    GsGetLs(p->b, &D_800FBE18);
+    GsSetLsMatrix_v3(&D_800FBE18);
     if (D_800FA628 != 0) {
-        func_8002AB24(arg0);
-        func_8001C0D0(&D_800F7C20[arg0], arg0, p->c, 1);
+        pitch_border_lines_draw(arg0);
+        model_draw_all(&D_800F7C20[arg0], arg0, p->c, 1);
         p++;
         q = &D_800ECE78[arg0];
-        func_8001C0D0(q, arg0, p->c, 0xB);
-        func_8001C0D0(q, arg0, p[1].c, 0xB);
+        model_draw_all(q, arg0, p->c, 0xB);
+        model_draw_all(q, arg0, p[1].c, 0xB);
     }
 }

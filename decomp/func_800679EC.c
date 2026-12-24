@@ -31,21 +31,21 @@ extern MATRIX D_800FBE18;
 extern s32 D_800F0FA8;
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
-void func_80075EBC();
+void matrix_set_translation();
 void RotMatrixYXZ_gte();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
-void func_8005982C();
-void func_800AADF8(GsLINE *, GsOT *, u16);
-s32 func_800598AC(u8);
-s32 func_8005A23C();
-u32 func_80075088();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
+void fx_timer_tick();
+void GsSortLine(GsLINE *, GsOT *, u16);
+s32 special_fx_is_frozen(u8);
+s32 screen_line_visible();
+u32 rand16();
 int rcos_v3();
 int rsin();
-int func_80075D48();
+int fixed_mul();
 
-s32 func_800679EC(Work *arg0, u8 arg1, u8 arg2) {
+s32 fx27_lightning_draw(Work *arg0, u8 arg1, u8 arg2) {
     VECTOR v;
     s16 out[7][3];
     Ent *e;
@@ -61,7 +61,7 @@ s32 func_800679EC(Work *arg0, u8 arg1, u8 arg2) {
     }
     if (arg0->cnt <= e->start) {
         if (arg0->cnt != e->start) {
-            func_8005982C(&arg0->cnt, arg2);
+            fx_timer_tick(&arg0->cnt, arg2);
             return 0;
         }
         arg0->ang = o->unk0A;
@@ -71,19 +71,19 @@ s32 func_800679EC(Work *arg0, u8 arg1, u8 arg2) {
     v.vx = 0;
     v.vy = 0;
     v.vz = e->h >> 12;
-    func_80075EBC(arg0->mC, &v);
+    matrix_set_translation(arg0->mC, &v);
     for (i = 0; i < 3; i++) {
-        if (func_800598AC(arg2) == 0) {
-            arg0->rot[i] = arg0->rot[i] + func_80075088() % 1000 - 500;
+        if (special_fx_is_frozen(arg2) == 0) {
+            arg0->rot[i] = arg0->rot[i] + rand16() % 1000 - 500;
             arg0->pt[i][0][0] = arg0->x;
             arg0->pt[i][0][1] = arg0->y;
             arg0->pt[i][0][2] = arg0->z;
-            arg0->pt[i][6][0] = arg0->x + (func_80075D48(e->rad, rcos_v3(arg0->rot[i])) >> 12);
+            arg0->pt[i][6][0] = arg0->x + (fixed_mul(e->rad, rcos_v3(arg0->rot[i])) >> 12);
             arg0->pt[i][6][1] = 0;
-            arg0->pt[i][6][2] = arg0->z - (func_80075D48(e->rad, rsin(arg0->rot[i])) >> 12);
+            arg0->pt[i][6][2] = arg0->z - (fixed_mul(e->rad, rsin(arg0->rot[i])) >> 12);
             for (j = 1; j < 6; j++) {
                 for (k = 0; k < 3; k++) {
-                    n = func_80075088() % 600;
+                    n = rand16() % 600;
                     n -= 300;
                     arg0->pt[i][j][k] = arg0->pt[i][0][k] + (arg0->pt[i][6][k] - arg0->pt[i][0][k]) * j / 6;
                     arg0->pt[i][j][k] += n;
@@ -95,18 +95,18 @@ s32 func_800679EC(Work *arg0, u8 arg1, u8 arg2) {
             arg0->v->vx = arg0->pt[i][j][0];
             arg0->v->vy = arg0->pt[i][j][1];
             arg0->v->vz = arg0->pt[i][j][2];
-            func_80075EBC(arg0->m4, arg0->v);
+            matrix_set_translation(arg0->m4, arg0->v);
             arg0->r->vx = 0;
             arg0->r->vy = arg0->ang;
             arg0->r->vz = 0;
             RotMatrixYXZ_gte(arg0->r, arg0->m4);
-            func_80075F1C(arg0->m4, arg0->mC, arg0->m4);
-            func_80075F1C(arg0->m8, arg0->m4, arg0->m4);
-            func_80075DB8(arg0->m4, arg0->m18);
-            func_80075E38(arg0->m18, out[j], D_800F0FA8);
+            matrix_compose_gte(arg0->m4, arg0->mC, arg0->m4);
+            matrix_compose_gte(arg0->m8, arg0->m4, arg0->m4);
+            matrix_position_get(arg0->m4, arg0->m18);
+            point_project_to_screen(arg0->m18, out[j], D_800F0FA8);
         }
         for (j = 0; j < 6; j++) {
-            if (func_8005A23C(out[j]) != 0) {
+            if (screen_line_visible(out[j]) != 0) {
                 arg0->line->attribute = 0;
                 arg0->line->x0 = out[j][0];
                 arg0->line->y0 = out[j][1];
@@ -117,11 +117,11 @@ s32 func_800679EC(Work *arg0, u8 arg1, u8 arg2) {
                 arg0->line->b = e->b;
                 z = (out[j][2] + out[j + 1][2]) >> 6;
                 if (z >= 0) {
-                    func_800AADF8(arg0->line, &D_800ECE48[D_800E9628], z);
+                    GsSortLine(arg0->line, &D_800ECE48[D_800E9628], z);
                 }
             }
         }
     }
-    func_8005982C(&arg0->cnt, arg2);
+    fx_timer_tick(&arg0->cnt, arg2);
     return 0;
 }

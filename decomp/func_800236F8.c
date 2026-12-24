@@ -4,19 +4,19 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 extern u16 D_800FB58C;
-u16 func_80023C44(void);
-void func_800149AC(s32);
+u16 match_event_next(void);
+void task_sleep(s32);
 
-s32 func_800236F8(u8 arg0) {
+s32 match_event_wait(u8 arg0) {
     u16 i;
     u16 v;
     for (i = 0; i < arg0; i++) {
-        v = func_80023C44();
+        v = match_event_next();
         if (v != 0) {
             D_800FB58C = v;
             return 1;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     return 0;
 }

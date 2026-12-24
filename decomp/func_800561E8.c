@@ -2,10 +2,10 @@
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { s32 a[0x48]; u16 h; } S;
-void func_8005FBCC(void *, u16, u8, u8);
-void func_8005B810(void *, u16, u8, u8);
-void func_8006A004(void *, u16, u8, u8);
-void func_800561E8(S *arg0, u8 *arg1, u16 arg2, u8 arg3) {
+void shotfx_rising_model_init(void *, u16, u8, u8);
+void shotfx_ball_trail_init(void *, u16, u8, u8);
+void fx_piece_reset_0x3C(void *, u16, u8, u8);
+void special_fx_20_setup(S *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     arg0->h = arg2;
     arg0->a[0] = 0x1F800000;
     arg0->a[1] = 0x1F800020;
@@ -17,7 +17,7 @@ void func_800561E8(S *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     arg0->a[0x3A] = 0x1F8000E4;
     arg0->a[0x3B] = 0x1F800104;
     arg0->a[0x3C] = 0x1F800114;
-    func_8005FBCC(arg0, arg0->h, arg1[2], arg3);
-    func_8005B810(&arg0->a[4], arg0->h, arg1[3], arg3);
-    func_8006A004(&arg0->a[0x38], arg0->h, arg1[4], arg3);
+    shotfx_rising_model_init(arg0, arg0->h, arg1[2], arg3);
+    shotfx_ball_trail_init(&arg0->a[4], arg0->h, arg1[3], arg3);
+    fx_piece_reset_0x3C(&arg0->a[0x38], arg0->h, arg1[4], arg3);
 }

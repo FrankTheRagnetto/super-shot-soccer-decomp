@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80015558(u16 arg0) {
-    func_80014B9C((arg0 + 0x11A) & 0xFFFF);
+void load_team_data(u16 arg0) {
+    archive_load_keep((arg0 + 0x11A) & 0xFFFF);
 }

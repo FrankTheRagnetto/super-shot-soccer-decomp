@@ -12,20 +12,20 @@ typedef struct {
 extern G D_800F7D28;
 s32 rcos_v3(s32);
 s32 rsin(s32);
-void func_8007B4F0(void);
-void func_8008DFF0(s32);
-void func_8007CA80(void);
-void func_8007A478(u8, s32, s32);
-s32 func_80075D48(s32, s32);
-void func_8002DB80(void);
-void func_80014550(void (*)(void), s32);
+void ball_straight_then_drop_task(void);
+void sfx_play(s32);
+void ball_kick_reset(void);
+void ball_set_kicker(u8, s32, s32);
+s32 fixed_mul(s32, s32);
+void ball_path_refresh(void);
+void task_start(void (*)(void), s32);
 
-void func_8007B3FC(u8 arg0, s16 arg1) {
+void special_shot_f11_launch(u8 arg0, s16 arg1) {
     G *g;
 
-    func_8008DFF0(0xB);
-    func_8007CA80();
-    func_8007A478(arg0, 0, 0x11);
+    sfx_play(0xB);
+    ball_kick_reset();
+    ball_set_kicker(arg0, 0, 0x11);
     g = &D_800F7D28;
     if (g->a1720 <= 0) {
         g->a1720 = 0x1000;
@@ -33,10 +33,10 @@ void func_8007B3FC(u8 arg0, s16 arg1) {
     g->a1730 = 0x4B000;
     g->a1724 = 0;
     g->a1728 = 0;
-    g->a178C = g->a1718 - func_80075D48(rsin(arg1), 0x666664);
-    g->a1790 = g->a171C - func_80075D48(rcos_v3(arg1), 0x666664);
+    g->a178C = g->a1718 - fixed_mul(rsin(arg1), 0x666664);
+    g->a1790 = g->a171C - fixed_mul(rcos_v3(arg1), 0x666664);
     g->a1704 = (arg1 + 0x400) & 0xFFF;
     g->a1706 = -0x38;
-    func_8002DB80();
-    func_80014550(func_8007B4F0, 0x27);
+    ball_path_refresh();
+    task_start(ball_straight_then_drop_task, 0x27);
 }

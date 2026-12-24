@@ -76,14 +76,14 @@ extern s16 D_8010C2F2;
 extern s16 D_8010C2F4;
 
 
-void func_8008D95C(void) {
-    func_8008E8B8();
+void team_sound_banks_free(void) {
+    sound_all_keys_off();
     if (D_80109250 == 1) {
-        func_800C8CE4(D_8010C2F2);
+        SsVabClose(D_8010C2F2);
     }
     D_80109250 = 0;
     if (D_80109251 == 1) {
-        func_800C8CE4(D_8010C2F4);
+        SsVabClose(D_8010C2F4);
     }
     D_80109251 = 0;
 }

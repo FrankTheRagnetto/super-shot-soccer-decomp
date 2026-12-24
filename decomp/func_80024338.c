@@ -16,7 +16,7 @@ extern u8 D_800FB53F;
 extern u8 D_800FB558[];
 extern u8 D_800FB568[];
 
-void func_80024338(void) {
+void team_active_lists_build(void) {
     u16 i;
 
     D_800FB53E = 0;

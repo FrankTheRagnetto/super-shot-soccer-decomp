@@ -9,7 +9,7 @@ extern Row D_800FA258[];
 extern Entry D_800FA338[][20];
 extern Rec *D_801029C0[];
 
-Rec *func_800795C0(u8 t, u8 j) {
+Rec *lineup_player_stats_get(u8 t, u8 j) {
     u8 k = D_800FA258[t].slot[j];
     return (Rec *)(D_800FA338[t][k].b * sizeof(Rec) + (s32)D_801029C0[t]);
 }

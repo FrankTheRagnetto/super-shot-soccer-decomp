@@ -7,9 +7,9 @@ extern Obj D_800F7D28[];
 extern u8 D_800E974C;
 extern u8 D_800E974D;
 extern u8 D_800F0F42;
-s16 func_8004F280(void *, u8, s32, s32, s32, s32, s32);
+s16 intercept_heading_get(void *, u8, s32, s32, s32, s32, s32);
 
-s16 func_8004F194(u8 *arg0, u8 arg1) {
+s16 heading_to_intercept_owner(u8 *arg0, u8 arg1) {
     s32 ok;
     s16 r;
 
@@ -25,7 +25,7 @@ s16 func_8004F194(u8 *arg0, u8 arg1) {
     if (ok == 0) {
         r = M2C_FIELD(arg0, s16 *, 6);
     } else {
-        r = func_8004F280(arg0, D_800F0F42, M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x2C), 0x369D0, 0x1E);
+        r = intercept_heading_get(arg0, D_800F0F42, M2C_FIELD(arg0, s32 *, 0x30), M2C_FIELD(arg0, s32 *, 0x34), M2C_FIELD(arg0, s32 *, 0x2C), 0x369D0, 0x1E);
     }
     return r;
 }

@@ -16,24 +16,24 @@ extern u8 D_800F0F42;
 extern u8 D_800F0EE5;
 extern u8 D_800E9624;
 
-int func_80046084(u8);
-u8 func_80074FF8(void);
-void func_8002E9EC(u8, u8, u8);
-int func_80075D48(int, int);
-void func_8007C91C(s32, s16, s16);
-void func_80086544(Obj *, u8);
+int special_shot_on_touch(u8);
+u8 rand_byte(void);
+void match_event_push(u8, u8, u8);
+int fixed_mul(int, int);
+void ball_parry_launch(s32, s16, s16);
+void keeper_knocked_back(Obj *, u8);
 
-int func_80086740(Obj *o, u8 side) {
+int keeper_try_parry(Obj *o, u8 side) {
     s16 ang;
     s16 h;
     s16 t;
     s32 v;
 
     if (D_800F0F42 == 0x17) {
-        if (func_80046084(side) == 0 || D_800F0F42 < 0x17) {
-            t = (func_80074FF8() * 0x20000 - 0x1000000) >> 16;
+        if (special_shot_on_touch(side) == 0 || D_800F0F42 < 0x17) {
+            t = (rand_byte() * 0x20000 - 0x1000000) >> 16;
             ang = t + o->unk0A;
-            t = func_80074FF8();
+            t = rand_byte();
             if ((o->unk6E & 0xFFFE) == 0x15A) {
                 ang += 0x800;
                 h = t + 0x4F;
@@ -46,17 +46,17 @@ int func_80086740(Obj *o, u8 side) {
                 D_800F0F42 = k;
                 D_800E9624 = 4;
             }
-            func_8002E9EC(10, side, 0);
-            t = func_80074FF8() + 0x100;
-            v = func_80075D48(D_800F7D28[23].speed, t * 10);
+            match_event_push(10, side, 0);
+            t = rand_byte() + 0x100;
+            v = fixed_mul(D_800F7D28[23].speed, t * 10);
             D_800F7D28[23].vz = 0;
             if (v < 0x50000) {
                 v = 0x50000;
             }
-            func_8007C91C(v, h, ang);
+            ball_parry_launch(v, h, ang);
             return 0;
         }
-        func_80086544(o, side);
+        keeper_knocked_back(o, side);
         return -1;
     }
     return 0;

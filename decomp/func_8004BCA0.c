@@ -8,29 +8,29 @@ extern char D_800F0F42;
 extern char D_800F0EE5;
 extern char D_800E9624;
 extern Ent100 D_800F7D28[];
-void func_8004EF9C(s32, s32, s32, s32);
-void func_8002E9EC(int, unsigned char, int);
-s32 func_80075D48(s32, s32);
-void func_8007C2E8(s32, s32);
-void func_8007C5C8(s32, s32, s32, s32);
+void ball_touch_record(s32, s32, s32, s32);
+void match_event_push(int, unsigned char, int);
+s32 fixed_mul(s32, s32);
+void ball_pass_to_player(s32, s32);
+void ball_pass_to_player_b(s32, s32, s32, s32);
 
-void func_8004BCA0(s32 arg0, u8 arg1, u8 arg2, u16 arg3, s32 arg4) {
+void player_pass_at_restart(s32 arg0, u8 arg1, u8 arg2, u16 arg3, s32 arg4) {
     s32 v;
 
     D_800F7C71 = arg1;
-    func_8004EF9C(arg0, arg1, 0, 0);
+    ball_touch_record(arg0, arg1, 0, 0);
     D_800F0F42 = 0x17;
     D_800F0EE5 = 0x17;
     D_800E9624 = 4;
-    func_8002E9EC(1, arg1, arg2);
-    v = func_80075D48(D_800F7D28[arg2].unk30, 0xE66);
+    match_event_push(1, arg1, arg2);
+    v = fixed_mul(D_800F7D28[arg2].unk30, 0xE66);
     switch (arg3) {
     case 0:
-        func_8007C2E8(arg2, v);
+        ball_pass_to_player(arg2, v);
         break;
     case 3:
     case 4:
-        func_8007C5C8(arg2, v, 0, arg4);
+        ball_pass_to_player_b(arg2, v, 0, arg4);
         break;
     }
 }

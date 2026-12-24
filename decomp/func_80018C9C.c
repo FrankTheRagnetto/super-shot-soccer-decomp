@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern s32 D_800D0834;
 
 
-void func_80018C9C(s32 arg0) {
-    func_80018900(0x10, 4);
+void cup_groups_init(s32 arg0) {
+    groups_init(0x10, 4);
     D_800D0834 = arg0;
 }

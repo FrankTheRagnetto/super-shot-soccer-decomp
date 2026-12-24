@@ -71,6 +71,8 @@ functions; `--no-sony` skips it.
 
 [decomp/INDEX.md](decomp/INDEX.md) lists the pieces by area of the game (players, ball, match, graphics...) with a working name
 and one line on what each does; the same line opens each file.
+Inside the C the functions are called by those names; [decomp/symbol_addrs.txt](decomp/symbol_addrs.txt) gives the address of each name,
+and the two checks below read it, so every piece is still compared with the original by address.
 
 ## How the C was written
 

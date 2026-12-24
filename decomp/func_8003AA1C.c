@@ -30,22 +30,22 @@ extern u16 D_800F7D0C[];
 extern u16 D_800F77BC[];
 extern u8 D_800FBE5C[];
 extern u16 D_800F9560[];
-s32 func_8002EA64(Obj *);
-void func_8003C7BC(Obj *, u8, s16, s32);
-s16 func_8004B7AC(s32);
-int func_8004B8DC(u8);
-void func_8004B974(Obj *, u8);
-s32 func_8004DC8C(Obj *, u8, u16 *);
-u8 func_80074FF8(void);
-u8 func_80075118(u8);
-void func_80077188();
-void func_800878B4(u8);
-s32 func_800878F0(u8);
-void func_800149AC();
-int func_8007A0D8();
-void func_8003AD4C();
+s32 player_action_changed(Obj *);
+void player_place_around_ball(Obj *, u8, s16, s32);
+s16 pad_direction_world(s32);
+int attack_heading(u8);
+void player_stop_stand(Obj *, u8);
+s32 players_settled_check(Obj *, u8, u16 *);
+u8 rand_byte(void);
+u8 rand_below(u8);
+void controls_turn_set();
+void kick_charge_start(u8);
+s32 shot_power_charge_78f0(u8);
+void task_sleep();
+int penalty_aim_get();
+void set_piece_run_up_and_kick();
 
-void func_8003AA1C(Obj *o, u8 id) {
+void penalty_take(Obj *o, u8 id) {
     s32 ang;
     s32 off;
     s32 pad;
@@ -60,43 +60,43 @@ void func_8003AA1C(Obj *o, u8 id) {
     if (D_800FB536[0] == 8) {
         ang = -0x400;
     } else {
-        ang = func_8004B8DC(id);
+        ang = attack_heading(id);
     }
     o->u6 = o->uA = ang;
     o->u80 = -0x400;
     o->u82 = -0x400;
-    func_800149AC(2);
-    func_80077188(ang);
+    task_sleep(2);
+    controls_turn_set(ang);
     off = -0x155;
     if (o->side == 0) {
         off = 0x155;
     }
-    func_8003C7BC(o, id, ang + off, 0x204188);
-    func_8004B974(o, id);
+    player_place_around_ball(o, id, ang + off, 0x204188);
+    player_stop_stand(o, id);
     o->uC2 = 0;
     while (D_800ECDC8[0] != 1) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     flags = o->flags;
     if (flags & 4) {
         pad = flags & 3;
         i = 0;
         while (i < 300 && !(D_800F0FB0[pad] & D_800F7D0C[pad])) {
-            func_800149AC(1);
+            task_sleep(1);
             i++;
         }
         if (D_800F77BC[(u8)pad] & 0xF000) {
-            o->u80 = func_8004B7AC(pad);
+            o->u80 = pad_direction_world(pad);
         } else {
             o->u80 = -0x400;
         }
     } else {
-        sp18 = func_80075118(0xC) + 0x18;
-        while (func_8004DC8C(o, id, &sp18) != 0) {
-            func_800149AC(1);
+        sp18 = rand_below(0xC) + 0x18;
+        while (players_settled_check(o, id, &sp18) != 0) {
+            task_sleep(1);
         }
         o->u6 = o->u4;
-        r = func_80074FF8();
+        r = rand_byte();
         k = r >= 0x55;
         if (r >= 0xA9) {
             k++;
@@ -112,18 +112,18 @@ void func_8003AA1C(Obj *o, u8 id) {
             o->u80 = 0x600;
             break;
         }
-        o->uC0 = func_80075118(0xA) + 2;
+        o->uC0 = rand_below(0xA) + 2;
     }
-    func_800878B4(id);
-    func_800878F0(id);
+    kick_charge_start(id);
+    shot_power_charge_78f0(id);
     o->uC2 = 1;
     if (D_800F0E96[0] < 4) {
         D_800FBE5C[0] = 0xA;
     }
-    o->u82 = func_8007A0D8(o, id);
-    func_8003AD4C(o, id, ang, 0x50, 0x1F);
+    o->u82 = penalty_aim_get(o, id);
+    set_piece_run_up_and_kick(o, id, ang, 0x50, 0x1F);
     o->u4 = o->u6 = D_800F9560[id];
-    while (func_8002EA64(o) != 1) {
-        func_800149AC(3);
+    while (player_action_changed(o) != 1) {
+        task_sleep(3);
     }
 }

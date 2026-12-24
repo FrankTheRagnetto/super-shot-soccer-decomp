@@ -6,16 +6,16 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-void func_8001C704(void *, u8, u16, u16, s16, u8);
-u8 func_8001C828(void *);
-void func_8002E960(u8);
-s16 func_8004B708(void *, u8);
-void func_8004B974(void *, u8);
-s16 func_8004CB70(s16, s16);
-void func_8004DD58(void *);
-void func_8001C3F0();
-void func_8001C598();
-void func_800149AC();
+void player_anim_start(void *, u8, u16, u16, s16, u8);
+u8 anim_frames_left(void *);
+void player_task_restart(u8);
+s16 angle_between_objects(void *, u8);
+void player_stop_stand(void *, u8);
+s16 angle_sub_signed(s16, s16);
+void anim_wait_end(void *);
+void player_anim_start_turned();
+void player_anim_start_add_turn();
+void task_sleep();
 extern s8 D_800E9612;
 extern s8 D_800E9613;
 typedef struct Obj
@@ -39,7 +39,7 @@ typedef struct Obj
   u8 padC0[2];
   u8 unkC2;
 } Obj;
-void func_80036074(Obj *o, u8 id)
+void player_fall_tackled_task(Obj *o, u8 id)
 {
   s32 a2;
   s32 a3;
@@ -51,7 +51,7 @@ void func_80036074(Obj *o, u8 id)
   u8 n;
   u16 i;
   kind = o->unkC2;
-  sgn = func_8004CB70(o->unk82, func_8004B708(o, o->unkBF)) < 0;
+  sgn = angle_sub_signed(o->unk82, angle_between_objects(o, o->unkBF)) < 0;
   switch (kind)
   {
     case 0:
@@ -87,7 +87,7 @@ void func_80036074(Obj *o, u8 id)
 
   }
 
-  func_8001C3F0(o, id, a2, a3, a4, (u8) sgn);
+  player_anim_start_turned(o, id, a2, a3, a4, (u8) sgn);
   if (id < 11)
   {
     D_800E9612 = 4;
@@ -96,8 +96,8 @@ void func_80036074(Obj *o, u8 id)
   {
     D_800E9613 = 4;
   }
-  func_800149AC(1);
-  n = func_8001C828(o) >> 1;
+  task_sleep(1);
+  n = anim_frames_left(o) >> 1;
   if (n < 4)
   {
     n = 4;
@@ -108,7 +108,7 @@ void func_80036074(Obj *o, u8 id)
     {
       o->rotY = o->unkA;
     }
-    func_800149AC(1);
+    task_sleep(1);
   }
 
   o->unk34 = -(o->unk30 / n);
@@ -118,30 +118,30 @@ void func_80036074(Obj *o, u8 id)
     {
       o->rotY = o->unkA;
     }
-    func_800149AC(1);
+    task_sleep(1);
   }
 
   switch (kind)
   {
     case 0:
-      func_8004B974(o, id);
+      player_stop_stand(o, id);
       break;
 
     case 1:
       o->unk34 = 0;
       o->unk30 = 0;
-      func_8001C704(o, id, 0x116, 0x100, 0x38, (u8) sgn);
-      func_8004DD58(o);
-      func_8001C598(o, id, 0, 0x100, 0xE3, 0);
+      player_anim_start(o, id, 0x116, 0x100, 0x38, (u8) sgn);
+      anim_wait_end(o);
+      player_anim_start_add_turn(o, id, 0, 0x100, 0xE3, 0);
       break;
 
     case 2:
-      func_8004B974(o, id);
-      func_800149AC(0x14);
+      player_stop_stand(o, id);
+      task_sleep(0x14);
       break;
 
   }
 
   o->flags &= 0xDFFF;
-  func_8002E960(id);
+  player_task_restart(id);
 }

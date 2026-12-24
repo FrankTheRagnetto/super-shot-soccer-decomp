@@ -26,36 +26,36 @@ typedef struct Obj {
 extern Obj D_800F7D28[];
 extern s32 D_80079C8C;
 
-void func_800921EC(s32, s32);
-void func_8007CA80(void);
-void func_8007A478(s32, s32, s32);
-s32 func_8004B908(Obj *, s32);
+void match_stats_count_shot(s32, s32);
+void ball_kick_reset(void);
+void ball_set_kicker(s32, s32, s32);
+s32 dist2_to_attacked_goal(Obj *, s32);
 s32 rsin(s32);
 s32 rcos_v3(s32);
-s32 func_80075D48(s32, s32);
-s32 func_80075D64(s32, s32);
+s32 fixed_mul(s32, s32);
+s32 fixed_div(s32, s32);
 s32 SquareRoot0_v3(s32);
-void func_8002DB80(void);
-void func_80014550(s32 *, s32);
+void ball_path_refresh(void);
+void task_start(s32 *, s32);
 
-void func_8007AA78(u8 arg0, s16 arg1) {
+void special_shot_f07_drive(u8 arg0, s16 arg1) {
     s32 d;
     s32 t;
 
-    func_800921EC(8, arg0);
-    func_8007CA80();
-    func_8007A478(arg0, 1, 7);
+    match_stats_count_shot(8, arg0);
+    ball_kick_reset();
+    ball_set_kicker(arg0, 1, 7);
     D_800F7D28[23].angle = arg1;
     D_800F7D28[23].unk20 = 0x1000;
     D_800F7D28[23].unk30 = 0x78000;
-    d = func_8004B908(&D_800F7D28[23], arg0);
-    D_800F7D28[23].unk8C = D_800F7D28[23].x - func_80075D48(rsin(arg1), d);
-    t = func_80075D48(rcos_v3(arg1), d);
+    d = dist2_to_attacked_goal(&D_800F7D28[23], arg0);
+    D_800F7D28[23].unk8C = D_800F7D28[23].x - fixed_mul(rsin(arg1), d);
+    t = fixed_mul(rcos_v3(arg1), d);
     D_800F7D28[23].unk94 = 0;
     D_800F7D28[23].unk24 = 0;
     D_800F7D28[23].unk28 = 0;
     D_800F7D28[23].unk90 = D_800F7D28[23].z - t;
-    D_800F7D28[23].unk6C = func_80075D64(SquareRoot0_v3(d) << 12, 0x78000) >> 12;
-    func_8002DB80();
-    func_80014550(&D_80079C8C, 0x27);
+    D_800F7D28[23].unk6C = fixed_div(SquareRoot0_v3(d) << 12, 0x78000) >> 12;
+    ball_path_refresh();
+    task_start(&D_80079C8C, 0x27);
 }

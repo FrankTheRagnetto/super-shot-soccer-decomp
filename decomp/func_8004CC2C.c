@@ -12,7 +12,7 @@ typedef float f32;
 typedef double f64;
 extern u8 D_800F0F42;
 extern u16 D_800F7D28;
-void func_8004CC2C(u8 arg0)
+void ball_stop_if_owner(u8 arg0)
 {
   u16 *new_var2;
   int new_var;
@@ -20,6 +20,6 @@ void func_8004CC2C(u8 arg0)
   {
     ;
     new_var2 = &D_800F7D28;
-    func_80079F84(*((s16 *) (((char *) new_var2) + 0x1704)), 0, 0, 0, *((s32 *) (((char *) new_var2) + 0x1728)), 0);
+    ball_launch_start(*((s16 *) (((char *) new_var2) + 0x1704)), 0, 0, 0, *((s32 *) (((char *) new_var2) + 0x1728)), 0);
   }
 }

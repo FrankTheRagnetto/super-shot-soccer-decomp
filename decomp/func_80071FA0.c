@@ -3,9 +3,9 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0
 #include "m2c_macros.h"
-void func_8008E784(s32, s32);
+void team_sfx_stop(s32, s32);
 
-void func_80071FA0(u8 arg0) {
+void special_shot_sfx_stop_team(u8 arg0) {
     s32 i;
     s32 v;
     if (arg0 == 1) {
@@ -16,6 +16,6 @@ void func_80071FA0(u8 arg0) {
         return;
     }
     for (i = 0; i < 12; i++) {
-        func_8008E784(i, v);
+        team_sfx_stop(i, v);
     }
 }

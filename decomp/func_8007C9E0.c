@@ -26,7 +26,7 @@ typedef struct
 extern G D_801029C8;
 extern u16 D_800F0E98[];
 extern u16 D_800F958C;
-s16 func_8007C9E0(S *arg0, u8 arg1, s32 arg2)
+s16 kick_direction_from_input(S *arg0, u8 arg1, s32 arg2)
 {
   u16 t;
   s32 new_var;

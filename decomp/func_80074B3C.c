@@ -6,7 +6,7 @@ typedef struct { u8 p0[0xC]; u8 u0, v0; u16 clut; u8 p1[4]; u8 u1, v1; u16 tpage
 typedef struct { u16 n; s16 type; } Hdr;
 typedef struct { s32 a, b; s32 *tmd; } Mdl;
 
-void func_80074B3C(Mdl *m, s16 du, s16 a, s16 b) {
+void model_texture_retarget_unused(Mdl *m, s16 du, s16 a, s16 b) {
     s32 *base;
     s32 *p;
     s32 i, j, n, k;

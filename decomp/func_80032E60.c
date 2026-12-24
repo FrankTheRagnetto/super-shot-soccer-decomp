@@ -13,13 +13,13 @@ typedef struct Obj {
     u8 pad82[0x100 - 0x82];
 } Obj;
 extern s16 D_800F9560[24];
-int func_8004CB70(int, int);
-void func_8001C3F0(Obj *, int, int, int, int, int);
-void func_8004DDB0(Obj *, int);
-void func_8004DD58(Obj *);
-void func_80033D94(Obj *, int, int, int, int, int, int);
+int angle_sub_signed(int, int);
+void player_anim_start_turned(Obj *, int, int, int, int, int);
+void anim_wait_frame(Obj *, int);
+void anim_wait_end(Obj *);
+void run_straight_move(Obj *, int, int, int, int, int, int);
 
-void func_80032E60(Obj *o, u8 idx)
+void dash_cut_back(Obj *o, u8 idx)
 {
     s16 ang;
 
@@ -27,21 +27,21 @@ void func_80032E60(Obj *o, u8 idx)
     o->unk2C = o->unk54;
     o->accel = -(o->speed / 8);
     o->heading = o->unk0A;
-    if (func_8004CB70(D_800F9560[idx], ang) > 0) {
+    if (angle_sub_signed(D_800F9560[idx], ang) > 0) {
         o->spin = o->unk0A - 0x400;
-        func_8001C3F0(o, idx, 0x78, 0x133, 0xAA, 0);
+        player_anim_start_turned(o, idx, 0x78, 0x133, 0xAA, 0);
     } else {
         o->spin = o->unk0A + 0x400;
-        func_8001C3F0(o, idx, 0x78, 0x133, 0xAA, 1);
+        player_anim_start_turned(o, idx, 0x78, 0x133, 0xAA, 1);
     }
-    func_8004DDB0(o, 0xA);
+    anim_wait_frame(o, 0xA);
     o->unk7E = 0x38;
     o->heading = ang;
     o->spin = ang;
     o->accel = 0x3000;
     o->unk2C = o->unk54;
-    func_8004DDB0(o, 0xE);
+    anim_wait_frame(o, 0xE);
     o->unk7E = 0xAA;
-    func_8004DD58(o);
-    func_80033D94(o, idx, o->unk80, 0x38, 0x1D9, 4, 0xFF);
+    anim_wait_end(o);
+    run_straight_move(o, idx, o->unk80, 0x38, 0x1D9, 4, 0xFF);
 }

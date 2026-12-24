@@ -18,27 +18,27 @@ typedef struct
   s16 y;
   u8 rest[0xF8];
 } Obj;
-s32 func_80046084(u8);
-s32 func_8004CB38(s16, s16);
-u8 func_80046804(u8);
-void func_80035F08(u8, u8, s16, s32, s32, s32);
-void func_8002E9EC(s32, u8, s32);
-void func_8002EB78(u8, u8);
-void func_80086544(Arg *, u8);
+s32 special_shot_on_touch(u8);
+s32 angle_diff(s16, s16);
+u8 special_shot_family_get(u8);
+void player_knocked_over_hit(u8, u8, s16, s32, s32, s32);
+void match_event_push(s32, u8, s32);
+void ball_hand_holder_set(u8, u8);
+void keeper_knocked_back(Arg *, u8);
 extern u8 D_800F0F42;
 extern u8 D_800F0EE5;
 extern Obj D_800F7D28[];
-s32 func_80086620(Arg *arg0, u8 arg1)
+s32 keeper_try_catch(Arg *arg0, u8 arg1)
 {
   s32 near;
   s32 n;
-  if ((func_80046084(arg1) == 0) || (D_800F0F42 < 0x17))
+  if ((special_shot_on_touch(arg1) == 0) || (D_800F0F42 < 0x17))
   {
     if (D_800F0F42 < 0x17)
     {
-      near = (near = (s16) func_8004CB38(arg0->x, (D_800F7D28 + D_800F0F42)->y)) < 0x401;
+      near = (near = (s16) angle_diff(arg0->x, (D_800F7D28 + D_800F0F42)->y)) < 0x401;
       n = near;
-      if (func_80046804(arg1) == 0x1E)
+      if (special_shot_family_get(arg1) == 0x1E)
       {
         n = near + 6;
       }
@@ -46,14 +46,14 @@ s32 func_80086620(Arg *arg0, u8 arg1)
       {
         n++;
       }
-      func_80035F08(arg1, D_800F0F42, arg0->x, n, 1, 1);
+      player_knocked_over_hit(arg1, D_800F0F42, arg0->x, n, 1, 1);
     }
     D_800F0EE5 = arg1;
     D_800F0F42 = arg1;
-    func_8002E9EC(8, arg1, 0);
-    func_8002EB78(arg1, 0);
+    match_event_push(8, arg1, 0);
+    ball_hand_holder_set(arg1, 0);
     return 0;
   }
-  func_80086544(arg0, arg1);
+  keeper_knocked_back(arg0, arg1);
   return -1;
 }

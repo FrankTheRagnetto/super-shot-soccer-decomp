@@ -46,38 +46,38 @@ extern s32 D_800DC8B8[];
 extern s16 D_800DC8F8[];
 extern s32 D_800DCD84;
 
-void func_80014550(int, int);
-void func_8002DB80(void);
-s32 func_8004B908(void *, u8);
-int func_8004F4F8(void *, u8);
-u8 func_80079184(u8);
-s32 func_8007A1BC(u8);
-void func_8007CA80(void);
-void func_8007CACC(void);
-void func_8008DFF0(s32);
-void func_8008EE60(void);
-void func_800921EC(s32, u8);
-void func_8007DFBC(s16);
+void task_start(int, int);
+void ball_path_refresh(void);
+s32 dist2_to_attacked_goal(void *, u8);
+int obj_in_attacking_half(void *, u8);
+u8 player_volley_power_get(u8);
+s32 shot_direction_recheck(u8);
+void ball_kick_reset(void);
+void ball_drop_reset(void);
+void sfx_play(s32);
+void crowd_react_shot(void);
+void match_stats_count_shot(s32, u8);
+void ball_set_launch_angle(s16);
 int SquareRoot0_v3();
 
-void func_8007AEAC(u8 id, u32 kind) {
+void ball_strike_loose_at_goal(u8 id, u32 kind) {
     s32 s;
     s32 q;
     s32 sp;
     s32 x;
 
-    func_8008DFF0(0xB);
-    if (func_8004F4F8(&D_800F7D28[id], id) == 0) {
-        func_8008EE60();
-        func_800921EC(8, id);
+    sfx_play(0xB);
+    if (obj_in_attacking_half(&D_800F7D28[id], id) == 0) {
+        crowd_react_shot();
+        match_stats_count_shot(8, id);
     }
-    func_8007CA80();
-    D_800F7D28[23].heading = func_8007A1BC(id);
-    s = SquareRoot0_v3(func_8004B908(&D_800F7D28[23], id)) >> 9;
+    ball_kick_reset();
+    D_800F7D28[23].heading = shot_direction_recheck(id);
+    s = SquareRoot0_v3(dist2_to_attacked_goal(&D_800F7D28[23], id)) >> 9;
     if (s >= 8) {
         s = 7;
     }
-    q = func_80079184(id);
+    q = player_volley_power_get(id);
     if (q >= 16) {
         q = 15;
     }
@@ -154,11 +154,11 @@ void func_8007AEAC(u8 id, u32 kind) {
         x += D_800DC8F8[s];
         break;
     default:
-        func_8007CACC();
+        ball_drop_reset();
         break;
     }
     D_800F7D28[23].speed = sp;
-    func_8007DFBC(x);
-    func_8002DB80();
-    func_80014550((int)&D_80079C8C, 0x27);
+    ball_set_launch_angle(x);
+    ball_path_refresh();
+    task_start((int)&D_80079C8C, 0x27);
 }

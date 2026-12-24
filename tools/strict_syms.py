@@ -5,7 +5,8 @@ or reads the wrong global still says MATCH. Here each piece is built as batch do
 not listed there tries batch's four sets), every relocation is resolved to an absolute address the way a MIPS linker
 does, and the full 32-bit words are compared with the original's.
 Addresses: func_/D_/jtbl_ names carry them; the others come from the split (symbol_addrs.txt, undefined_*_auto.txt, the
-labels of asm/). What the piece defines itself sits relative to the piece. Its own data sections (switch tables, strings)
+labels of asm/); a <c dir>/symbol_addrs.txt (batch.aliases) gives the address of the functions the C calls by name.
+What the piece defines itself sits relative to the piece. Its own data sections (switch tables, strings)
 have no address in the C: the original's code says where, one base per section, and the bytes there must be the same.
 Out: piece, STRICT-OK | DIFF | UNCHECKED, first differing word, all its wrong symbols. Exit 0 only if no DIFF."""
 import argparse
@@ -59,6 +60,7 @@ def text_his(asm, rels, syms):
     the file belongs to X+0xB00), and `as` keeps no low half in the lui. Only when the %hi of the text and the relocations
     are the same list, name by name; otherwise {} and the HI16 pairs with a LO16. A local symbol is left out."""
     said = re.findall(r"%hi\(\s*([\w.$]+)\s*([+-]\s*(?:0x[0-9A-Fa-f]+|\d+))?\s*\)", re.sub(r"#.*", "", asm))
+    said = [(batch.ALIAS.get(n, n), a) for n, a in said]
     his = sorted((r for r in rels if r.type == HI), key=lambda r: r.off)
     if len(said) != len(his):
         return {}
@@ -183,6 +185,7 @@ def image(work):
 def check(obj, asm, name, vram, target, built, table, read):
     """(verdict, first detail, [every wrong reference]) of one built piece whose masked words already match."""
     secs, syms = parse(obj)
+    syms = [s._replace(name=batch.ALIAS.get(s.name, s.name)) for s in syms]
     ti = next(i for i, s in secs.items() if s.name == ".text")
     text = secs[ti]
     start = next(s.value for s in syms if s.name == name and s.shndx == ti)
@@ -304,7 +307,8 @@ def build_obj(c_file, flags, asm, cc="2.95.2", margs=("--dont-expand-li",), incl
 CTX = {}
 
 
-def setup(work):
+def setup(work, alias=None):
+    batch.ALIAS.update(alias or {})
     CTX["funcs"], labels = split_index(work)
     CTX["table"] = {**labels, **split_syms(work)}
     CTX["read"] = image(work)
@@ -320,6 +324,7 @@ def one(job):
         except Exception as e:
             why = "build: " + " ".join(str(e).split())[-160:]
             continue
+        funcs = batch.by_address(funcs)
         if name not in funcs:
             continue
         w, r = match.glued(funcs, name, len(target))
@@ -340,7 +345,11 @@ def main(argv=None):
     ap.add_argument("--jobs", type=int, default=3); ap.add_argument("--only", default="")
     a = ap.parse_args(argv)
     a.work = os.path.expanduser(a.work)
-    setup(a.work)
+    alias = batch.aliases(a.cdir)
+    setup(a.work, alias)
+    clash = sorted(n for n in alias if n in CTX["table"] and f"func_{CTX['table'][n]:08X}" != alias[n])
+    if clash:
+        sys.exit(f"symbol_addrs.txt gives another address to names the split already has: {', '.join(clash)}")
     listed, mt = {}, os.path.join(a.cdir, "matched.tsv")
     if os.path.exists(mt):
         for l in open(mt):
@@ -359,7 +368,7 @@ def main(argv=None):
             jobs.append((name, os.path.join(a.cdir, fn), listed.get(name, every)))
         else:
             rows.append((name, "UNCHECKED", "not in the split", []))
-    with ProcessPoolExecutor(a.jobs, initializer=setup, initargs=(a.work,)) as ex:
+    with ProcessPoolExecutor(a.jobs, initializer=setup, initargs=(a.work, alias)) as ex:
         rows += ex.map(one, jobs, chunksize=4)
     rows.sort()
     with open(a.out, "w") as f:

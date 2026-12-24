@@ -4,9 +4,9 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 extern u8 D_800DC0D8[];
-extern u8 *func_80079490(s32);
+extern u8 *player_stats_get(s32);
 
-u8 func_80078EE0(u8 arg0) {
-    u8 *p = func_80079490(arg0);
+u8 player_stat_05_scaled(u8 arg0) {
+    u8 *p = player_stats_get(arg0);
     return D_800DC0D8[p[5]];
 }

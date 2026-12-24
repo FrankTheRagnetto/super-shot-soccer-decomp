@@ -8,14 +8,14 @@ extern s32 D_800D08EC;
 extern s32 D_800D08F0;
 extern Rec11 D_800FA130[];
 
-s32 func_800189D0(void) {
+s32 knockout_team_count(void) {
     return D_800D08EC;
 }
 
-Rec11 *func_800189E0(void) {
+Rec11 *knockout_current_list(void) {
     return &D_800FA130[D_800D08F0];
 }
 
-s32 func_80018A00(void) {
+s32 knockout_round_get(void) {
     return D_800D08F0;
 }

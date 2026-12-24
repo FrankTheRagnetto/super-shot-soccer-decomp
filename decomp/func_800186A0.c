@@ -6,14 +6,14 @@ typedef int s32; typedef unsigned int u32;
 typedef struct { s32 pad; s32 arr[1]; } Obj;
 extern s32 D_800D0838;
 extern s32 D_800D083C[][3];
-Obj *func_80017FE8();
-void func_800183B8();
+Obj *group_find_team();
+void group_set_result();
 
-s32 func_800186A0(s32 arg0, s32 arg1, s32 arg2) {
+s32 group_set_result_matchday(s32 arg0, s32 arg1, s32 arg2) {
     Obj *p;
     s32 i;
 
-    p = func_80017FE8(arg0);
+    p = group_find_team(arg0);
     if (p == NULL) {
         return -1;
     }
@@ -22,6 +22,6 @@ s32 func_800186A0(s32 arg0, s32 arg1, s32 arg2) {
             break;
         }
     }
-    func_800183B8(p, i, D_800D083C[i][arg1], arg2);
+    group_set_result(p, i, D_800D083C[i][arg1], arg2);
     return 0;
 }

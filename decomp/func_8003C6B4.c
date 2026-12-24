@@ -23,9 +23,9 @@ extern Vec2 D_800F78D8;
 s32 ratan2_v4(s32, s32);
 s32 rsin(s32);
 s32 rcos_v3(s32);
-void func_8004D994(Obj *, s32, s32);
+void obj_set_target_on_pitch(Obj *, s32, s32);
 
-void func_8003C6B4(Obj *arg0) {
+void keep_out_of_restart_circle(Obj *arg0) {
     s32 dx;
     s32 dy;
     s16 ang;
@@ -40,7 +40,7 @@ void func_8003C6B4(Obj *arg0) {
         t = -dx;
         ang = ratan2_v4(t, -dy);
         nx = D_800F78D8.x - rsin(ang) * 0x555;
-        func_8004D994(arg0, nx, D_800F78D8.y - rcos_v3(ang) * 0x555);
+        obj_set_target_on_pitch(arg0, nx, D_800F78D8.y - rcos_v3(ang) * 0x555);
         arg0->px = arg0->x;
         arg0->py = arg0->y;
     }

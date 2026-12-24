@@ -78,12 +78,12 @@ extern Entry D_800D50B0[];
 extern SpriteFrame D_800D5CC8[];
 extern Obj D_800F7D28[];
 extern Obj D_800F9428;
-int func_80059E9C();
-void func_800AAC88();
-int func_800AABC8();
-int func_800AAC08();
+int fx_sprite_from_def();
+void SetSemiTrans();
+int GetTPage();
+int GetClut();
 
-void func_80069748(Thing *obj, u16 arg1, u8 arg2, u8 arg3) {
+void fx_ground_disc_init(Thing *obj, u16 arg1, u8 arg2, u8 arg3) {
     GsSPRITE spr;
     Obj *src;
     Entry *e;
@@ -96,7 +96,7 @@ void func_80069748(Thing *obj, u16 arg1, u8 arg2, u8 arg3) {
     } else {
         src = &D_800F9428;
     }
-    func_80059E9C(&spr, &D_800D5CC8[e->frame], arg3);
+    fx_sprite_from_def(&spr, &D_800D5CC8[e->frame], arg3);
     obj->f17A = arg1;
     obj->f174 = src->x >> 12;
     obj->f176 = 0;
@@ -107,17 +107,17 @@ void func_80069748(Thing *obj, u16 arg1, u8 arg2, u8 arg3) {
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
             setPolyFT4(&obj->poly[i][j]);
-            func_800AAC88(&obj->poly[i][j], 1);
+            SetSemiTrans(&obj->poly[i][j], 1);
             obj->poly[i][j].u0 = obj->poly[i][j].u1 = spr.u;
             obj->poly[i][j].u2 = obj->poly[i][j].u3 = spr.u + spr.w - 1;
             obj->poly[i][j].v0 = obj->poly[i][j].v2 = spr.v;
             obj->poly[i][j].v1 = obj->poly[i][j].v3 = spr.v + spr.h - 1;
             if (arg3 == 1) {
-                obj->poly[i][j].tpage = func_800AABC8(spr.attr[3] & 3, 1, 0x300, 0x100);
-                obj->poly[i][j].clut = func_800AAC08(spr.cx, spr.cy);
+                obj->poly[i][j].tpage = GetTPage(spr.attr[3] & 3, 1, 0x300, 0x100);
+                obj->poly[i][j].clut = GetClut(spr.cx, spr.cy);
             } else {
-                obj->poly[i][j].tpage = func_800AABC8(spr.attr[3] & 3, 1, 0x340, 0x100);
-                obj->poly[i][j].clut = func_800AAC08(spr.cx, spr.cy);
+                obj->poly[i][j].tpage = GetTPage(spr.attr[3] & 3, 1, 0x340, 0x100);
+                obj->poly[i][j].clut = GetClut(spr.cx, spr.cy);
             }
         }
         obj->poly[i][0].u1 = obj->poly[i][0].u3 = spr.u;

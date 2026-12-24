@@ -16,9 +16,9 @@ extern u32 D_800EC598[22][22];
 int ratan2_v4();
 int rsin();
 int rcos_v3();
-int func_80075D48();
+int fixed_mul();
 
-void func_8002BB74(void) {
+void players_separate_overlapping(void) {
     u16 i;
     u16 j;
     Obj *a;
@@ -48,8 +48,8 @@ void func_8002BB74(void) {
                 mx = (a->x + bx) / 2;
                 my = (a->y + by) / 2;
                 ang = ratan2_v4(a->x - bx, a->y - by);
-                dx = func_80075D48(rsin(ang), 0x22222);
-                dy = func_80075D48(rcos_v3(ang), 0x22222);
+                dx = fixed_mul(rsin(ang), 0x22222);
+                dy = fixed_mul(rcos_v3(ang), 0x22222);
                 a->x = mx + dx;
                 a->y = my + dy;
                 b->x = mx - dx;

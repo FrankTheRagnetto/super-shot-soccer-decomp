@@ -69,11 +69,11 @@ typedef struct {
 extern SprDef12 D_800D5394[];
 extern SpriteFrame D_800D5CC8[];
 
-void func_80059E9C();
-u16 func_800AABC8();
-u16 func_800AAC08();
+void fx_sprite_from_def();
+u16 GetTPage();
+u16 GetClut();
 
-void func_8006F66C(Work *arg0, s16 arg1, u8 arg2, u8 arg3) {
+void fx08_quad_burst_init(Work *arg0, s16 arg1, u8 arg2, u8 arg3) {
     GsSPRITE spr;
     s32 i;
     s32 j;
@@ -81,7 +81,7 @@ void func_8006F66C(Work *arg0, s16 arg1, u8 arg2, u8 arg3) {
 
     arg0->unk168 = arg1;
     d = (SprDef12 *)(arg2 * 12 + (u8 *)D_800D5394);
-    func_80059E9C(&spr, &D_800D5CC8[d->frame], arg3);
+    fx_sprite_from_def(&spr, &D_800D5CC8[d->frame], arg3);
     for (i = 0; i < 2; i++) {
         for (j = 0; j < 4; j++) {
             ((P_TAG *)&arg0->poly[i][j])->len = (u8)9, ((P_TAG *)&arg0->poly[i][j])->code = (u8)0x2C;
@@ -91,11 +91,11 @@ void func_8006F66C(Work *arg0, s16 arg1, u8 arg2, u8 arg3) {
             arg0->poly[i][j].v0 = arg0->poly[i][j].v2 = spr.v + spr.h - 1;
             arg0->poly[i][j].v1 = arg0->poly[i][j].v3 = spr.v;
             if (arg3 == 1) {
-                arg0->poly[i][j].tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
-                arg0->poly[i][j].clut = func_800AAC08(spr.cx, spr.cy);
+                arg0->poly[i][j].tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
+                arg0->poly[i][j].clut = GetClut(spr.cx, spr.cy);
             } else {
-                arg0->poly[i][j].tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
-                arg0->poly[i][j].clut = func_800AAC08(spr.cx, spr.cy);
+                arg0->poly[i][j].tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
+                arg0->poly[i][j].clut = GetClut(spr.cx, spr.cy);
             }
         }
     }

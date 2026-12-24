@@ -4,15 +4,15 @@ extern char D_800E9624;
 extern char D_800F0EE5;
 extern char D_800F0F42;
 extern unsigned char D_800F7C71;
-void func_8004EF9C(int, unsigned char, int, int);
-void func_8002E9EC(int, unsigned char, int);
-void func_80079EA0(int, int);
-void func_8004C580(int a0, unsigned char b, short c) {
+void ball_touch_record(int, unsigned char, int, int);
+void match_event_push(int, unsigned char, int);
+void ball_kick_preset(int, int);
+void player_kick_unowned_unused(int a0, unsigned char b, short c) {
     D_800F7C71 = b;
-    func_8004EF9C(a0, b, 0, 3);
+    ball_touch_record(a0, b, 0, 3);
     D_800F0F42 = 0x17;
     D_800F0EE5 = 0x17;
     D_800E9624 = 4;
-    func_8002E9EC(3, b, 0);
-    func_80079EA0(2, c);
+    match_event_push(3, b, 0);
+    ball_kick_preset(2, c);
 }

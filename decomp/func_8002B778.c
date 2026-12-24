@@ -12,12 +12,12 @@ extern Vec D_800FB520;
 extern Vec D_800FB510;
 int rsin();
 int rcos_v3();
-int func_80075D64();
+int fixed_div();
 #define BX D_800F7D28.x
 #define BZ D_800F7D28.z
 #define BY D_800F7D28.y
 
-u8 func_8002B778(u8 *arg0, s32 arg1) {
+u8 player_ball_contact_get(u8 *arg0, s32 arg1) {
     s32 x, z;
     u8 res;
     s16 a;
@@ -38,7 +38,7 @@ u8 func_8002B778(u8 *arg0, s32 arg1) {
         z = s * p->v[0] + c * p->v[2];
         x += *(s32 *)(arg0 + 0x18);
         z += *(s32 *)(arg0 + 0x1C);
-        if ((u32)(func_80075D64(-*(s32 *)(arg0 + 0x20) - (p->v[1] << 12) - BY, *(s32 *)(arg0 + 0x64)) + 0x44443) <= 0xCCCCA) {
+        if ((u32)(fixed_div(-*(s32 *)(arg0 + 0x20) - (p->v[1] << 12) - BY, *(s32 *)(arg0 + 0x64)) + 0x44443) <= 0xCCCCA) {
             dx = (x - BX) >> 12;
             dz = (z - BZ) >> 12;
             res = dx * dx + dz * dz < 0x2E69;

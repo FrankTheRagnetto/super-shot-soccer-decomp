@@ -9,18 +9,18 @@ extern u16 D_800FB532, D_800FB536, D_800FB58C, D_800FB586, D_800FB588, D_800FB59
 extern u16 D_800F9494, D_800F1070, D_800F77A8, D_800F0E90, D_800F0E92;
 extern s32 D_800FB548[];
 extern s32 D_800722FC, D_8007239C;
-void func_800221DC(s32); void func_8008CFA8(s32, s32); void func_800213DC(u8);
-void func_80027524(s32); s32 func_800236F8(s32); u8 func_800269A4(void);
-void func_800265BC(s32); void func_800266E0(s32, u8); void func_80014758(s32);
-void func_8007219C(void); void func_800746F8(void); void func_80074660(void);
-void func_80014550(void *, s32); void func_800745F8(u8); void func_800746D0(void);
-void func_80072174(void); void func_8008EEA0(void); void func_80022644(s32, s32);
-void func_80023104(s32, s32, s32); void func_80022BDC(s32, s32); void func_80022E90(s32, s32);
-void func_800228BC(s32, s32); u16 func_8004EDA0(s32); void func_8002230C(s32, u8);
-void func_800149AC(s32); s32 func_80026B18(void); void func_800721C4(void);
-void func_800747C4(void); void func_80074698(void); void func_8007462C(u8);
+void restart_kickoff(s32); void music_request_play(s32, s32); void pass_receiver_lock(u8);
+void team_positions_update_play(s32); s32 match_event_wait(s32); u8 offside_player_involved(void);
+void offside_line_compute(s32); void offside_players_mark(s32, u8); void task_pause(s32);
+void control_switch_task_team0(void); void marked_player_release_team0(void); void control_to_pass_receiver_team0(void);
+void task_start(void *, s32); void one_two_receiver_set_team0(u8); void marked_players_release(void);
+void control_switch_tasks_start(void); void crowd_react_miss(void); void keeper_hold_run(s32, s32);
+void restart_foul_or_offside(s32, s32, s32); void restart_throw_in(s32, s32); void restart_corner(s32, s32);
+void restart_goal_kick(s32, s32); u16 goal_scorer_resolve(s32); void goal_celebration_run(s32, u8);
+void task_sleep(s32); s32 offside_reset(void); void control_switch_task_team1(void);
+void marked_player_release_team1(void); void control_to_pass_receiver_team1(void); void one_two_receiver_set_team1(u8);
 
-void func_80021424(void) {
+void match_play_task(void) {
     u16 i;
     u32 v;
     u16 old;
@@ -28,8 +28,8 @@ void func_80021424(void) {
     D_800F7C5A = D_800F7C5C = 0x1F;
     D_8010285C = D_8010285D = 0x1F;
     D_800FB573 = 0;
-    func_800221DC(0);
-    func_8008CFA8(3, 1);
+    restart_kickoff(0);
+    music_request_play(3, 1);
     D_800FB532 = D_800FB536;
     D_800FB536 = 9;
     for (;;) {
@@ -37,66 +37,66 @@ void func_80021424(void) {
         case 0:
             D_8010285C = D_8010285D = 0x1F;
             D_800FB573 = 0;
-            func_800221DC(1);
-            func_8008CFA8(3, 1);
+            restart_kickoff(1);
+            music_request_play(3, 1);
             break;
         case 10:
         case 11:
             D_800F7C70 = 0;
             D_800FB596 = D_800FB586;
-            func_800746D0();
-            func_80026B18();
+            marked_players_release();
+            offside_reset();
             D_800FB58C = 3;
             break;
         case 42:
         case 43:
             D_800F7C70 = 1;
             D_800FB596 = D_800FB586;
-            func_800746D0();
-            func_80026B18();
+            marked_players_release();
+            offside_reset();
             D_800FB58C = 3;
             break;
         case 4:
-            func_800213DC(D_800FB588);
+            pass_receiver_lock(D_800FB588);
         case 2:
             D_800E9620 = 0;
             D_800F7C70 = 0;
             while (1) {
                 D_800FB548[0]++;
-                func_80027524(0);
-                func_800265BC(0xC);
+                team_positions_update_play(0);
+                offside_line_compute(0xC);
                 if (D_800F0F42 == 0x17 && D_800F0EE5 == D_800F0F42 && D_800F1070 == D_800F77A8) {
-                    func_800746D0();
-                    func_80026B18();
+                    marked_players_release();
+                    offside_reset();
                     D_800FB58C = 3;
                     goto next;
                 }
-                if (func_800236F8(1) == 1) {
+                if (match_event_wait(1) == 1) {
                     if ((u32)(D_800FB58C - 5) > 1) {
-                        func_800746D0();
+                        marked_players_release();
                     }
                     break;
                 }
             }
             break;
         case 36:
-            func_800213DC(D_800FB588);
+            pass_receiver_lock(D_800FB588);
         case 34:
             D_800E9620 = 1;
             D_800F7C70 = 1;
             while (1) {
                 D_800FB548[1]++;
-                func_80027524(0);
-                func_800265BC(1);
+                team_positions_update_play(0);
+                offside_line_compute(1);
                 if (D_800F0F42 == 0x17 && D_800F0EE5 == D_800F0F42 && D_800F1070 == D_800F77A8) {
-                    func_800746D0();
-                    func_80026B18();
+                    marked_players_release();
+                    offside_reset();
                     D_800FB58C = 3;
                     goto next;
                 }
-                if (func_800236F8(1) == 1) {
+                if (match_event_wait(1) == 1) {
                     if ((u32)(D_800FB58C - 0x25) > 1) {
-                        func_800746D0();
+                        marked_players_release();
                     }
                     break;
                 }
@@ -104,8 +104,8 @@ void func_80021424(void) {
             break;
         case 3:
             D_800FB573 = 1;
-            for (; func_80027524(0), func_800236F8(1) != 1;) {
-                v = func_800269A4();
+            for (; team_positions_update_play(0), match_event_wait(1) != 1;) {
+                v = offside_player_involved();
                 if (v != 0x1F) {
                     if ((D_800FB598 = D_800FB586 = v) < 0xB) {
                         D_800FB58C = 0x30;
@@ -130,25 +130,25 @@ void func_80021424(void) {
                 D_800F7D28[D_8010285C].unk0 &= 0xFFF8;
             }
             D_800F7C5A = D_8010285C;
-            func_80014758(0xC);
-            func_800265BC(0xC);
-            func_800266E0(1, D_800FB586);
-            if (func_800236F8(2) == 1) {
-                func_8007219C();
-                func_800746F8();
+            task_pause(0xC);
+            offside_line_compute(0xC);
+            offside_players_mark(1, D_800FB586);
+            if (match_event_wait(2) == 1) {
+                control_switch_task_team0();
+                marked_player_release_team0();
                 D_800F7C5A = 0x1F;
                 break;
             }
             D_800FB548[0] += 2;
-            func_80074660();
-            func_80014550(&D_800722FC, 0xC);
+            control_to_pass_receiver_team0();
+            task_start(&D_800722FC, 0xC);
             D_800FB58C = 3;
             D_800FB538 = D_800F9494 + 0xC;
             for (i = 0; i < D_800FB538; i++) {
-                func_80027524(0);
+                team_positions_update_play(0);
                 D_800FB548[0]++;
-                if (func_800236F8(1) == 1) break;
-                v = func_800269A4();
+                if (match_event_wait(1) == 1) break;
+                v = offside_player_involved();
                 if (v != 0x1F) {
                     if ((D_800FB598 = D_800FB586 = v) < 0xB) {
                         D_800FB58C = 0x30;
@@ -159,9 +159,9 @@ void func_80021424(void) {
                 }
             }
             D_800F7C5A = 0x1F;
-            func_800746F8();
+            marked_player_release_team0();
             if (D_800FB58C != 0x30) {
-                func_8007219C();
+                control_switch_task_team0();
             }
             break;
         case 37:
@@ -177,25 +177,25 @@ void func_80021424(void) {
                 D_800F7D28[D_8010285D].unk0 &= 0xFFF8;
             }
             D_800F7C5C = D_800FB588;
-            func_80014758(0xD);
-            func_800265BC(1);
-            func_800266E0(0xC, D_800FB586);
-            if (func_800236F8(2) == 1) {
-                func_800721C4();
-                func_800747C4();
+            task_pause(0xD);
+            offside_line_compute(1);
+            offside_players_mark(0xC, D_800FB586);
+            if (match_event_wait(2) == 1) {
+                control_switch_task_team1();
+                marked_player_release_team1();
                 D_800F7C5C = 0x1F;
                 break;
             }
             D_800FB548[1] += 2;
-            func_80074698();
-            func_80014550(&D_8007239C, 0xD);
+            control_to_pass_receiver_team1();
+            task_start(&D_8007239C, 0xD);
             D_800FB58C = 3;
             D_800FB538 = D_800F9494 + 0xC;
             for (i = 0; i < D_800FB538; i++) {
-                func_80027524(0);
+                team_positions_update_play(0);
                 D_800FB548[1]++;
-                if (func_800236F8(1) == 1) break;
-                v = func_800269A4();
+                if (match_event_wait(1) == 1) break;
+                v = offside_player_involved();
                 if (v != 0x1F) {
                     if ((D_800FB598 = D_800FB586 = v) < 0xB) {
                         D_800FB58C = 0x30;
@@ -206,25 +206,25 @@ void func_80021424(void) {
                 }
             }
             D_800F7C5C = 0x1F;
-            func_800747C4();
+            marked_player_release_team1();
             if (D_800FB58C != 0x10) {
-                func_800721C4();
+                control_switch_task_team1();
             }
             break;
         case 6:
             D_800E9620 = 0;
             D_800F7C70 = 0;
             D_800FB596 = D_800E9719 = D_800FB586;
-            func_800745F8(D_800FB588);
-            func_80014550(&D_800722FC, 0xC);
-            func_800265BC(0xC);
-            func_800266E0(1, D_800FB586);
+            one_two_receiver_set_team0(D_800FB588);
+            task_start(&D_800722FC, 0xC);
+            offside_line_compute(0xC);
+            offside_players_mark(1, D_800FB586);
             D_800FB538 = D_800F9494 + 6;
             for (i = 0; i < D_800FB538; i++) {
-                func_80027524(0);
+                team_positions_update_play(0);
                 D_800FB548[0]++;
-                if (func_800236F8(1) == 1) break;
-                v = func_800269A4();
+                if (match_event_wait(1) == 1) break;
+                v = offside_player_involved();
                 if (v != 0x1F) {
                     if ((D_800FB598 = D_800FB586 = v) < 0xB) {
                         D_800FB58C = 0x30;
@@ -239,25 +239,25 @@ void func_80021424(void) {
             }
 
             D_800F7C5A = 0x1F;
-            func_800746F8();
+            marked_player_release_team0();
             if (D_800FB58C != 0x30) {
-                func_8007219C();
+                control_switch_task_team0();
             }
             break;
         case 38:
             D_800E9620 = 1;
             D_800F7C70 = 1;
             D_800FB596 = D_800E971A = D_800FB586;
-            func_8007462C(D_800FB588);
-            func_80014550(&D_8007239C, 0xD);
-            func_800265BC(1);
-            func_800266E0(0xC, D_800FB586);
+            one_two_receiver_set_team1(D_800FB588);
+            task_start(&D_8007239C, 0xD);
+            offside_line_compute(1);
+            offside_players_mark(0xC, D_800FB586);
             D_800FB538 = D_800F9494 + 6;
             for (i = 0; i < D_800FB538; i++) {
-                func_80027524(0);
+                team_positions_update_play(0);
                 D_800FB548[1]++;
-                if (func_800236F8(1) == 1) break;
-                v = func_800269A4();
+                if (match_event_wait(1) == 1) break;
+                v = offside_player_involved();
                 if (v != 0x1F) {
                     if ((D_800FB598 = D_800FB586 = v) < 0xB) {
                         D_800FB58C = 0x30;
@@ -272,9 +272,9 @@ void func_80021424(void) {
             }
 
             D_800F7C5C = 0x1F;
-            func_800747C4();
+            marked_player_release_team1();
             if (D_800FB58C != 0x10) {
-                func_800721C4();
+                control_switch_task_team1();
             }
             break;
         case 7:
@@ -282,20 +282,20 @@ void func_80021424(void) {
             D_800E9620 = 0;
             D_800F7C70 = 0;
             D_800FB596 = D_800E9719 = D_800FB586;
-            func_800265BC(0xC);
-            func_800266E0(1, D_800FB586);
+            offside_line_compute(0xC);
+            offside_players_mark(1, D_800FB586);
         case 12:
             D_800E9620 = 0;
             D_800F7C70 = 0;
-            func_800746D0();
-            func_80072174();
+            marked_players_release();
+            control_switch_tasks_start();
             old = D_800FB58C;
             D_800FB58C = 3;
             D_800FB538 = D_800F9494 + 8;
             for (i = 0; i < D_800FB538; i++) {
-                func_80027524(1);
-                if (func_800236F8(1) == 1) break;
-                v = func_800269A4();
+                team_positions_update_play(1);
+                if (match_event_wait(1) == 1) break;
+                v = offside_player_involved();
                 if (v != 0x1F) {
                     if ((D_800FB598 = D_800FB586 = v) < 0xB) {
                         D_800FB58C = 0x30;
@@ -306,7 +306,7 @@ void func_80021424(void) {
                 }
             }
             if ((old & 0x1F) == 8) {
-                func_8008EEA0();
+                crowd_react_miss();
             }
             break;
         case 39:
@@ -314,20 +314,20 @@ void func_80021424(void) {
             D_800E9620 = 1;
             D_800F7C70 = 1;
             D_800FB596 = D_800E971A = D_800FB586;
-            func_800265BC(1);
-            func_800266E0(0xC, D_800FB586);
+            offside_line_compute(1);
+            offside_players_mark(0xC, D_800FB586);
         case 44:
             D_800E9620 = 1;
             D_800F7C70 = 1;
-            func_800746D0();
-            func_80072174();
+            marked_players_release();
+            control_switch_tasks_start();
             old = D_800FB58C;
             D_800FB58C = 3;
             D_800FB538 = D_800F9494 + 8;
             for (i = 0; i < D_800FB538; i++) {
-                func_80027524(1);
-                if (func_800236F8(1) == 1) break;
-                v = func_800269A4();
+                team_positions_update_play(1);
+                if (match_event_wait(1) == 1) break;
+                v = offside_player_involved();
                 if (v != 0x1F) {
                     if ((D_800FB598 = D_800FB586 = v) < 0xB) {
                         D_800FB58C = 0x30;
@@ -338,78 +338,78 @@ void func_80021424(void) {
                 }
             }
             if ((old & 0x1F) == 8) {
-                func_8008EEA0();
+                crowd_react_miss();
             }
             break;
         case 9:
             D_800E9620 = 0;
             D_800F7C70 = 0;
-            func_800746D0();
+            marked_players_release();
             D_800FB58C = 2;
             break;
         case 41:
             D_800E9620 = 1;
             D_800F7C70 = 1;
-            func_800746D0();
+            marked_players_release();
             D_800FB58C = 0x22;
             break;
         case 14:
-            func_80022644(0, 0);
+            keeper_hold_run(0, 0);
             break;
         case 46:
-            func_80022644(1, 0xB);
+            keeper_hold_run(1, 0xB);
             break;
         case 19:
-            func_800228BC(0, 0);
+            restart_goal_kick(0, 0);
             break;
         case 51:
-            func_800228BC(1, 0xB);
+            restart_goal_kick(1, 0xB);
             break;
         case 17:
-            func_80022BDC(0, 1);
+            restart_throw_in(0, 1);
             break;
         case 49:
-            func_80022BDC(1, 0xC);
+            restart_throw_in(1, 0xC);
             break;
         case 18:
-            func_80022E90(0, 0);
+            restart_corner(0, 0);
             break;
         case 50:
-            func_80022E90(1, 0xB);
+            restart_corner(1, 0xB);
             break;
         case 20:
             D_800FB530 = 1;
-            D_800FB586 = func_8004EDA0(0);
+            D_800FB586 = goal_scorer_resolve(0);
             D_800F0E90++;
-            func_8002230C(0, D_800FB540);
+            goal_celebration_run(0, D_800FB540);
             D_800FB530 = 0;
             D_800E9620 = 1;
             D_800F7C70 = 1;
             D_800FB58C = 0;
-            func_800149AC(2);
+            task_sleep(2);
             break;
         case 52:
             D_800FB530 = 1;
-            D_800FB586 = func_8004EDA0(1);
+            D_800FB586 = goal_scorer_resolve(1);
             D_800F0E92++;
-            func_8002230C(1, D_800FB540);
+            goal_celebration_run(1, D_800FB540);
             D_800FB530 = 0;
             D_800E9620 = 0;
             D_800F7C70 = 0;
             D_800FB58C = 0;
-            func_800149AC(2);
+            task_sleep(2);
             break;
         case 15:
-            func_80023104(0xF, 0, 0);
+            restart_foul_or_offside(0xF, 0, 0);
             break;
         case 47:
-            func_80023104(0xF, 1, 0xB);
+            restart_foul_or_offside(0xF, 1, 0xB);
             break;
         case 16:
-            func_80023104(0x10, 0, 0);
+            restart_foul_or_offside(0x10, 0, 0);
             break;
         case 48:
-            func_80023104(0x10, 1, 0xB);
+            restart_foul_or_offside(0x10, 1, 0xB);
             break;
         }
     next:

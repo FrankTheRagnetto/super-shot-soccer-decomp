@@ -19,23 +19,23 @@ extern u8 D_8010284C;
 extern s16 D_8010284A;
 extern s16 D_80102848;
 
-extern void func_80073A7C(void);
-extern void func_80073AA8(void);
-extern void func_8007219C(void);
-extern void func_800721C4(void);
-extern void func_800147A8(int);
+extern void controlled_auto_team0(void);
+extern void controlled_auto_team1(void);
+extern void control_switch_task_team0(void);
+extern void control_switch_task_team1(void);
+extern void task_kill(int);
 
-void func_80072004(s8 arg0)
+void control_setup_kickoff(s8 arg0)
 {
     if (D_800E974C != D_800F0EE5) {
-        func_80073A7C();
+        controlled_auto_team0();
     }
     if (D_800F955C != -1) {
         D_800F7D28[D_800E974C].flags &= 0xFFF8;
         D_800F7D28[D_800E974C].flags |= (s8)(D_800F955C | 4);
     }
     if (D_800E974D != D_800F0EE5) {
-        func_80073AA8();
+        controlled_auto_team1();
     }
     if (D_800F955D != -1) {
         D_800F7D28[D_800E974D].flags &= 0xFFF8;
@@ -43,11 +43,11 @@ void func_80072004(s8 arg0)
     }
     D_8010284C = 0;
     if (arg0 == 1) {
-        func_8007219C();
-        func_800721C4();
+        control_switch_task_team0();
+        control_switch_task_team1();
     } else {
-        func_800147A8(0xC);
-        func_800147A8(0xD);
+        task_kill(0xC);
+        task_kill(0xD);
     }
     D_80102848 = D_8010284A = 0x1F;
 }

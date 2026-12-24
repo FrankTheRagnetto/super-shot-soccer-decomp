@@ -10,22 +10,22 @@ extern u8 D_800F0FA6;
 extern char D_8009F6B4[];
 extern char D_8009F6BC[];
 extern char D_8009F6C4[];
-void func_80015B0C(u16);
-void func_80015B98(u16);
-void func_80015ED8(s32, s32);
-int func_8008A2F4(u8, u16 *, u16, int);
-s32 func_8008A430(u8, u16 *, u16, s32);
-void func_8008CFA8(u8, s8);
-void func_8008DFF0(s32);
-void func_80093F7C(s32, unsigned int);
-void func_800941E0(s32);
-void func_800942A8(s32);
-void func_80096438(s32, s32, void *);
-void func_800964B0(s32);
-void func_800964EC(s32);
-void func_800149AC();
-void func_80015D08();
-void func_80017B5C();
+void cursor_set_row(u16);
+void cup_group_script_start(u16);
+void standings_player_row_blink(s32, s32);
+int menu_cursor_updown(u8, u16 *, u16, int);
+s32 menu_cursor_leftright(u8, u16 *, u16, s32);
+void music_request_play(u8, s8);
+void sfx_play(s32);
+void script_start(s32, unsigned int);
+void sprite_all_fade_out(s32);
+void script_channel_stop(s32);
+void sprite_vec_set(s32, s32, void *);
+void sprite_hide(s32);
+void sprite_show(s32);
+void task_sleep();
+void cup_group_table_draw();
+void memcard_save_competition();
 
 typedef struct {
     s32 a;
@@ -34,7 +34,7 @@ typedef struct {
     u16 page;
 } Params;
 
-void func_80015F2C(s32 arg0) {
+void cup_group_screen(s32 arg0) {
     Params st;
     u16 cnt;
     u16 k;
@@ -51,45 +51,45 @@ void func_80015F2C(s32 arg0) {
         st.b = k * 0x18000 - 0x20000;
         if (arg0 == 1) {
             if (D_800F9550 == 0) {
-                func_80093F7C((s32)D_8009F6B4, 1);
+                script_start((s32)D_8009F6B4, 1);
                 goto start;
             retry:
-                func_800942A8(1);
-                func_800941E0(8);
-                func_800149AC(10);
-                func_80017B5C(3);
-                func_800149AC(1);
-                func_8008CFA8(1, 1);
-                func_800149AC(3);
+                script_channel_stop(1);
+                sprite_all_fade_out(8);
+                task_sleep(10);
+                memcard_save_competition(3);
+                task_sleep(1);
+                music_request_play(1, 1);
+                task_sleep(3);
                 continue;
             }
-            func_80093F7C((s32)D_8009F6BC, 1);
+            script_start((s32)D_8009F6BC, 1);
         start:
             st.sel = 0;
-            func_800149AC(1);
+            task_sleep(1);
             cnt = 0;
-            func_80015B98(st.page);
-            func_80096438(0x42, 0, &st);
+            cup_group_script_start(st.page);
+            sprite_vec_set(0x42, 0, &st);
             while (1) {
-                if (func_8008A2F4(0, &st.sel, 3, 1) == 1) {
-                    func_80015B0C(st.sel);
+                if (menu_cursor_updown(0, &st.sel, 3, 1) == 1) {
+                    cursor_set_row(st.sel);
                 }
                 if (cnt >= 0x58) {
-                    if (func_8008A430(0, &st.page, 8, 1) == 1) {
-                        func_80015B98(st.page);
+                    if (menu_cursor_leftright(0, &st.page, 8, 1) == 1) {
+                        cup_group_script_start(st.page);
                         if (st.page == D_800F0E8E >> 2) {
-                            func_800964EC(0x42);
+                            sprite_show(0x42);
                         } else {
-                            func_800964B0(0x42);
+                            sprite_hide(0x42);
                         }
                     }
                 } else {
-                    func_80015ED8(k + 0x25, cnt);
+                    standings_player_row_blink(k + 0x25, cnt);
                 }
-                func_80015D08(st.page);
+                cup_group_table_draw(st.page);
                 if (cnt < 9) goto loop;
                 if (!(D_800F0FB0 & 0x40)) goto loop;
-                func_8008DFF0(3);
+                sfx_play(3);
                 if (st.sel == 0) {
                     return;
                 }
@@ -102,21 +102,21 @@ void func_80015F2C(s32 arg0) {
                 if (cnt < 300) {
                     cnt++;
                 }
-                func_800149AC(1);
+                task_sleep(1);
             }
         } else {
-            func_80093F7C((s32)D_8009F6C4, 1);
-            func_800149AC(1);
+            script_start((s32)D_8009F6C4, 1);
+            task_sleep(1);
             cnt = 0;
-            func_80015B98(st.page);
-            func_80096438(0x42, 0, &st);
-            while (func_80015ED8(k + 0x25, cnt), func_80015D08(st.page), cnt < 9 || !(D_800F0FB0 & 0x40)) {
+            cup_group_script_start(st.page);
+            sprite_vec_set(0x42, 0, &st);
+            while (standings_player_row_blink(k + 0x25, cnt), cup_group_table_draw(st.page), cnt < 9 || !(D_800F0FB0 & 0x40)) {
                 if (cnt < 300) {
                     cnt++;
                 }
-                func_800149AC(1);
+                task_sleep(1);
             }
-            func_8008DFF0(3);
+            sfx_play(3);
             return;
         }
     }

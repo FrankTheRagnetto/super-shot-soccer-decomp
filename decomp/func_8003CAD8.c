@@ -20,11 +20,11 @@ extern Zone D_800D2220[];
 extern Zone D_800D22E8[];
 extern u8 D_800FC1E8[];
 
-int func_80079340();
-int func_8003E308();
-int func_8004CB38();
+int player_jump_reach_get();
+int ball_forecast_rate_touches();
+int angle_diff();
 
-int func_8003CAD8(Obj *obj, u8 idx, u8 *out, s16 ang) {
+int first_time_kick_move_find(Obj *obj, u8 idx, u8 *out, s16 ang) {
     Zone *tbl;
     Zone *e;
     u32 off;
@@ -37,10 +37,10 @@ int func_8003CAD8(Obj *obj, u8 idx, u8 *out, s16 ang) {
     s16 diff;
     s32 t;
 
-    if (func_8003E308(obj, idx, ang, func_80079340(idx)) == 0) {
+    if (ball_forecast_rate_touches(obj, idx, ang, player_jump_reach_get(idx)) == 0) {
         return -1;
     }
-    diff = func_8004CB38(obj->unk0A, ang);
+    diff = angle_diff(obj->unk0A, ang);
     if (diff < 0x200) {
         tbl = D_800D2158;
         off = 0;

@@ -68,17 +68,17 @@ typedef struct Obj {
 
 extern Obj D_800F7D28[24];
 
-void func_8007B694();
-int func_8007CE50();
-int func_8007E340();
+void ball_move_frame();
+int ball_pass_constants_init();
+int shot_aftertouch_bend();
 
-void func_80079C34(void) {
+void ball_still_task(void) {
     s32 x;
     s32 y;
     s32 z;
 
     for (;;) {
-        func_8007B694();
+        ball_move_frame();
         x = D_800F7D28[23].x;
         y = D_800F7D28[23].y;
         z = D_800F7D28[23].z;
@@ -89,9 +89,9 @@ void func_80079C34(void) {
 }
 
 void D_80079C6C(void) {
-    func_8007CE50();
+    ball_pass_constants_init();
     for (;;) {
-        func_8007B694();
+        ball_move_frame();
     }
 }
 
@@ -101,8 +101,8 @@ void D_80079C8C(void) {
 
     s2 = D_800F7D28[23].unk6C;
     for (;;) {
-        func_8007B694();
-        func_8007E340();
+        ball_move_frame();
+        shot_aftertouch_bend();
         D_800F7D28[23].unkCC++;
         if (D_800F7D28[23].gravity == 0) {
             if (D_800F7D28[23].speed <= 0x9FFF || D_800F7D28[23].z > 0x7FFFFD)
@@ -116,8 +116,8 @@ void D_80079C8C(void) {
     }
     sum = D_800F7D28[23].unk8C + D_800F7D28[23].unk90;
     for (;;) {
-        func_8007B694();
-        func_8007E340();
+        ball_move_frame();
+        shot_aftertouch_bend();
         D_800F7D28[23].unkCC++;
         if (D_800F7D28[23].gravity == 0) {
             if (D_800F7D28[23].speed <= 0x9FFF || D_800F7D28[23].z > 0x7FFFFD)
@@ -132,8 +132,8 @@ void D_80079C8C(void) {
 
 void D_80079DC8(void) {
     for (;;) {
-        func_8007B694();
-        func_8007E340();
+        ball_move_frame();
+        shot_aftertouch_bend();
         D_800F7D28[23].unkCC++;
     }
 }

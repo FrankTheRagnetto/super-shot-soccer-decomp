@@ -74,10 +74,10 @@ extern u8 D_800E977E;
 extern u8 D_800F77AD;
 
 
-void func_800172CC(void) {
+void main_menu_session(void) {
     D_800F77AD = 2;
     D_800E977E = 1;
-    func_80013700();
-    func_8008F3B4();
+    frame_buffers_reset();
+    main_menu_run();
     D_800F77AD = 0;
 }

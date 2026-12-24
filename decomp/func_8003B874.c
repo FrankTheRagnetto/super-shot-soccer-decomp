@@ -28,19 +28,19 @@ extern u8 D_800E9624;
 extern Obj D_800F7D28[];
 extern s16 D_800F9560[];
 
-void func_8001C3F0();
-int func_80046050();
-int func_8003BCB4();
-int func_80075D48();
-int func_8004CB38();
-int func_80074FF8();
-void func_8004FDCC();
-void func_80036888();
-void func_800149AC();
-void func_8004B974();
-void func_8002E960();
+void player_anim_start_turned();
+int special_kind7_active();
+int ball_within_reach();
+int fixed_mul();
+int angle_diff();
+int rand_byte();
+void ball_rebound_off_player();
+void player_stumble();
+void task_sleep();
+void player_stop_stand();
+void player_task_restart();
 
-void func_8003B874(Obj *arg0, u8 arg1) {
+void player_freeze_during_special7(Obj *arg0, u8 arg1) {
     u16 t;
     s16 h;
     s32 r;
@@ -49,21 +49,21 @@ void func_8003B874(Obj *arg0, u8 arg1) {
     arg0->speed = 0;
     arg0->heading = arg0->unk0A = arg0->spin = t = D_800F9560[arg1];
     h = t;
-    func_8001C3F0(arg0, arg1, 0x1C, 0x100, 0xE3, 0);
-    while (func_80046050() == 0) {
+    player_anim_start_turned(arg0, arg1, 0x1C, 0x100, 0xE3, 0);
+    while (special_kind7_active() == 0) {
         arg0->unkBD = 4;
-        if (func_8003BCB4(arg0, arg1, h) == 1) {
-            r = func_80075D48(0xEEEEE, arg0->unk64);
+        if (ball_within_reach(arg0, arg1, h) == 1) {
+            r = fixed_mul(0xEEEEE, arg0->unk64);
             if (arg0->z <= D_800F7D28[23].z
                 && D_800F7D28[23].z < r
-                && (s16)func_8004CB38(D_800F7D28[23].heading, D_800F9560[arg1]) >= 0x5C8) {
-                func_8004FDCC(arg0, arg1, (func_80074FF8() + 0x100) * 4 & 0xFFFC, 0, 0);
+                && (s16)angle_diff(D_800F7D28[23].heading, D_800F9560[arg1]) >= 0x5C8) {
+                ball_rebound_off_player(arg0, arg1, (rand_byte() + 0x100) * 4 & 0xFFFC, 0, 0);
                 D_800E9624 = 4;
-                func_80036888(arg0, arg1, 4);
+                player_stumble(arg0, arg1, 4);
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_8004B974(arg0, arg1);
-    func_8002E960(arg1);
+    player_stop_stand(arg0, arg1);
+    player_task_restart(arg1);
 }

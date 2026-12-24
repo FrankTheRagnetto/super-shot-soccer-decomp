@@ -22,9 +22,9 @@ extern s32 D_800F9548[2];
 extern s32 D_800E9658;
 extern s32 D_800F0E88;
 
-int func_80075D48();
+int fixed_mul();
 
-u8 func_800269A4(void) {
+u8 offside_player_involved(void) {
     s32 z;
     u8 i;
     u8 *p;
@@ -36,7 +36,7 @@ u8 func_800269A4(void) {
             p = &D_800ECD28[i];
             k = *p;
             if (!(D_800F7D28[k].flags & 0x2000) && D_800E9780[k] < 0x7A61
-                && z < func_80075D48(z, D_800F7D28[k].unk64) + D_800F7D28[*p].z) {
+                && z < fixed_mul(z, D_800F7D28[k].unk64) + D_800F7D28[*p].z) {
                 D_800F9548[0] = D_800F1018[i][0];
                 D_800F9548[1] = D_800F1018[i][1];
                 D_800F0E88 = D_800E9658;

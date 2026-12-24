@@ -4,13 +4,13 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-s32 func_8002FC84(void *, u8, s32);
-void func_8002EED0(void *, u8, s32, s32);
-void func_8002E960(u8);
+s32 player_reach_ball_for_kick(void *, u8, s32);
+void player_pass_kick_move(void *, u8, s32, s32);
+void player_task_restart(u8);
 
-void func_8002EE78(void *arg0, u8 arg1) {
-    if (func_8002FC84(arg0, arg1, 0x1210) == 0) {
-        func_8002EED0(arg0, arg1, 0x1F, M2C_FIELD(arg0, s16 *, 0x80));
+void pass_into_space_task(void *arg0, u8 arg1) {
+    if (player_reach_ball_for_kick(arg0, arg1, 0x1210) == 0) {
+        player_pass_kick_move(arg0, arg1, 0x1F, M2C_FIELD(arg0, s16 *, 0x80));
     }
-    func_8002E960(arg1);
+    player_task_restart(arg1);
 }

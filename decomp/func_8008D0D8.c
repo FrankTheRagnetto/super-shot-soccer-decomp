@@ -14,16 +14,16 @@ extern u8 D_800F77AD;
 extern u8 D_8010477E;
 extern u8 D_80104FB8;
 extern s32 D_80107160;
-void func_800149AC();
-int func_8008CFA8();
-void func_8008D0D8(void)
+void task_sleep();
+int music_request_play();
+void music_request_resume(void)
 {
   s32 *new_var;
   if (D_800F77AD == 4)
   {
     if (D_80104FB8 == 2)
     {
-      func_8008CFA8(3, 1);
+      music_request_play(3, 1);
       return;
     }
     goto block_4;
@@ -33,7 +33,7 @@ void func_8008D0D8(void)
   {
     do
     {
-      func_800149AC(1);
+      task_sleep(1);
     }
     while (((u8) D_8010477E) >= 0xFU);
   }

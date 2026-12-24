@@ -27,12 +27,12 @@ typedef struct Obj {
     u8 padCA[0x100 - 0xCA];
 } Obj;
 
-extern int func_8004E038(Obj *, int);
-extern void func_8001C3F0(Obj *, int, int, int, int, int);
-extern int func_8004CB38(int, int);
-extern void func_800149AC(int);
+extern int run_anim_matching_start_frame(Obj *, int);
+extern void player_anim_start_turned(Obj *, int, int, int, int, int);
+extern int angle_diff(int, int);
+extern void task_sleep(int);
 
-void func_800338B8(Obj *obj, u8 arg1, u16 anim, u16 count)
+void run_pose_hold_while_dashing(Obj *obj, u8 arg1, u16 anim, u16 count)
 {
     s16 h;
     u16 i;
@@ -47,15 +47,15 @@ void func_800338B8(Obj *obj, u8 arg1, u16 anim, u16 count)
     obj->unk2C = obj->unk54;
     if (anim == 0x38) {
         if ((obj->unk6E & 0xFFFE) != 0x38) {
-            func_8001C3F0(obj, arg1, 0x38, 0x1D9, 0xE3, func_8004E038(obj, 0x38));
+            player_anim_start_turned(obj, arg1, 0x38, 0x1D9, 0xE3, run_anim_matching_start_frame(obj, 0x38));
         }
     } else if (anim != obj->unk6E) {
-        func_8001C3F0(obj, arg1, anim, 0x1D9, 0xE3, func_8004E038(obj, (signed char)anim));
+        player_anim_start_turned(obj, arg1, anim, 0x1D9, 0xE3, run_anim_matching_start_frame(obj, (signed char)anim));
     }
     for (i = 0; i < count; i++) {
-        if ((s16)func_8004CB38(obj->unk80, h) > 0x100) return;
+        if ((s16)angle_diff(obj->unk80, h) > 0x100) return;
         if (obj->unkC9 != 2) return;
         if (obj->unk02 != obj->action) return;
-        func_800149AC(1);
+        task_sleep(1);
     }
 }

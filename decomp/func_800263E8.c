@@ -2,7 +2,7 @@
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; char pad[0x16]; s32 x18; s32 x1C; char pad2[0xE0]; } P;
 extern P D_800F7D28[];
-s32 func_800263E8(u16 arg0, s32 arg1, s32 arg2) {
+s32 nearest_of_ten_players_to_point_unused(u16 arg0, s32 arg1, s32 arg2) {
     u32 min = -1;
     u16 i;
     s32 best;

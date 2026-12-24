@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { s16 a; s16 b; s32 c; s32 d; } S;
 extern S D_8010C428[];
 
-s32 func_8008E370(s32 arg0) {
+s32 ambient_get_volume(s32 arg0) {
     s32 r = 0;
     if (D_8010C428[arg0].a < 0x18) {
         r = (D_8010C428[arg0].c << 4) >> 16;

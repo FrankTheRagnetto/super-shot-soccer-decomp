@@ -9,9 +9,9 @@ typedef struct {
 
 extern s32 D_80104FB0;
 void SystemError(s32, s32);
-u8 func_80075964(s32);
+u8 int_to_bcd(s32);
 
-void func_8008CD70(Pair arg0, u8 *arg2) {
+void archive_offset_to_cdpos(Pair arg0, u8 *arg2) {
     s32 sec;
     s32 min;
     s32 frm;
@@ -24,7 +24,7 @@ void func_8008CD70(Pair arg0, u8 *arg2) {
     if (min >= 100) {
         SystemError(0x43, 0);
     }
-    arg2[0] = func_80075964(min);
-    arg2[1] = func_80075964(sec);
-    arg2[2] = func_80075964(frm);
+    arg2[0] = int_to_bcd(min);
+    arg2[1] = int_to_bcd(sec);
+    arg2[2] = int_to_bcd(frm);
 }

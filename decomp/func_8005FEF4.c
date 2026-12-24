@@ -25,18 +25,18 @@ typedef struct {
 extern Ent D_800D48D0[];
 extern Obj D_800F8828;
 extern Obj D_800F9428;
-u8 *func_80071C7C();
-int func_80075088();
-int func_80074FF8();
+u8 *sprite_anim_get();
+int rand16();
+int rand_byte();
 
-void func_8005FEF4(W *arg0, u16 arg1, u8 arg2) {
+void shotfx_debris_burst_init(W *arg0, u16 arg1, u8 arg2) {
     Ent *e;
     u8 *sp10;
     Obj *o;
     s32 i;
 
     e = &D_800D48D0[arg2];
-    sp10 = func_80071C7C(e->idx);
+    sp10 = sprite_anim_get(e->idx);
     if (e->mode != 0) {
         if (e->mode == 1) {
             o = &D_800F7D28[arg0->xEB];
@@ -54,15 +54,15 @@ void func_8005FEF4(W *arg0, u16 arg1, u8 arg2) {
     arg0->xE0 = o->y;
     arg0->xE4 = o->z;
     for (i = 0; i < 15; i++) {
-        arg0->x08[i].b = func_80075088() & 0xFFF;
+        arg0->x08[i].b = rand16() & 0xFFF;
         arg0->x08[i].a = 0;
         if (e->hi != 0) {
-            arg0->x44[i] = e->lo + func_80075088() % (e->hi - e->lo);
+            arg0->x44[i] = e->lo + rand16() % (e->hi - e->lo);
         } else {
             arg0->x44[i] = e->lo;
         }
         if (e->a != 0) {
-            arg0->x62[i] = func_80074FF8() % e->a;
+            arg0->x62[i] = rand_byte() % e->a;
         } else {
             arg0->x62[i] = 0;
         }

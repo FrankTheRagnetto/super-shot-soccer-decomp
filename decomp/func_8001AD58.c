@@ -10,7 +10,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
-void func_8001AD58(u16 *arg0, s16 *arg1)
+void clamp_screen_point(u16 *arg0, s16 *arg1)
 {
   u16 temp_v0;
   unsigned int new_var2;

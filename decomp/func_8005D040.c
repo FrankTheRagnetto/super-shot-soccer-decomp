@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 extern u8 D_800FC41C[];
 
-void func_8005D040(u8 arg0) {
+void bounce_shot_hit_mark(u8 arg0) {
     u8 i = arg0 % 3;
     D_800FC41C[i] = 1;
 }

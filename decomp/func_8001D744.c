@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern u16 D_800F7D28;
-void func_8001D744(void)
+void players_anim_blend_clear(void)
 {
   char *new_var;
   s32 var_v1;

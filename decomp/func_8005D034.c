@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800FC3FC;
 
 
-void func_8005D034(void) {
+void bounce_shot_fx_stop(void) {
     D_800FC3FC = 0;
 }

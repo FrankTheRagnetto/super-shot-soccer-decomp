@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800FC374;
 
 
-void func_80045058(void) {
+void special_marks_clear(void) {
     M2C_FIELD(&D_800FC374, u8 *, 0) = 0x6A;
     M2C_FIELD(&D_800FC374, s8 *, 2) = 0x6A;
     M2C_FIELD(&D_800FC374, s8 *, 3) = 0x6A;

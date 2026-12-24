@@ -72,12 +72,12 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_80075C38(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
+s32 segment_crosses_line(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7) {
     s32 temp_s0;
     s32 temp_v0;
 
-    temp_s0 = func_80075CEC(arg4, arg5, arg0, arg1, arg2, arg3);
-    temp_v0 = func_80075CEC(arg6, arg7, arg0, arg1, arg2, arg3);
+    temp_s0 = point_side_of_line(arg4, arg5, arg0, arg1, arg2, arg3);
+    temp_v0 = point_side_of_line(arg6, arg7, arg0, arg1, arg2, arg3);
     if ((temp_s0 != 0) && (temp_v0 != 0)) {
         return temp_s0 != temp_v0;
     }

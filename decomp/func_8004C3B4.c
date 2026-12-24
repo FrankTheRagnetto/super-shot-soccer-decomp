@@ -12,16 +12,16 @@ extern u8 D_800F7C71;
 extern Obj D_800F7D28[24];
 
 int SquareRoot0_v3(int);
-void func_8004EF9C(void *, u8, u8, u8);
-void func_8002E9EC(u8, u8, u8);
-s16 func_8004B834(Obj *, u8);
-int func_80075D48(int, int);
-void func_8004B680(Obj *, s32, s32, s32 *);
-s32 func_8007BAB8(void *, u8, s32, s32, s32, s32);
-s16 func_8007C51C(u8, u8, s32);
-void func_8008EE90(void);
+void ball_touch_record(void *, u8, u8, u8);
+void match_event_push(u8, u8, u8);
+s16 angle_from_attacked_goal(Obj *, u8);
+int fixed_mul(int, int);
+void point_at_angle_from_obj(Obj *, s32, s32, s32 *);
+s32 ball_kick_to_point_marked(void *, u8, s32, s32, s32, s32);
+s16 special_pass_12_launch(u8, u8, s32);
+void crowd_react_strike(void);
 
-s32 func_8004C3B4(void *arg0, u8 arg1, u16 arg2, u16 arg3) {
+s32 special_pass_release(void *arg0, u8 arg1, u16 arg2, u16 arg3) {
     s32 pos[2];
     s32 r;
     s32 d;
@@ -31,29 +31,29 @@ s32 func_8004C3B4(void *arg0, u8 arg1, u16 arg2, u16 arg3) {
     cur = D_800F0F42;
     if (cur == arg1) {
         D_800F7C71 = cur;
-        func_8004EF9C(arg0, cur, 0, 0);
+        ball_touch_record(arg0, cur, 0, 0);
         {
             u8 k = 0x17;
             D_800F0EE5 = k;
             D_800F0F42 = k;
             D_800E9624 = 4;
         }
-        func_8002E9EC(1, cur, arg2);
+        match_event_push(1, cur, arg2);
         switch (arg3) {
         case 3:
         case 8:
             o = &D_800F7D28[arg2];
-            r = func_8004B834(o, arg2);
-            d = func_80075D48(SquareRoot0_v3(D_800EC598[arg1][arg2]) << 12, 0x400);
-            func_8004B680(o, r, d + 0xCCCCC, pos);
-            r = func_8007BAB8(arg0, arg1, pos[0], pos[1], 0xE81B4, arg3);
+            r = angle_from_attacked_goal(o, arg2);
+            d = fixed_mul(SquareRoot0_v3(D_800EC598[arg1][arg2]) << 12, 0x400);
+            point_at_angle_from_obj(o, r, d + 0xCCCCC, pos);
+            r = ball_kick_to_point_marked(arg0, arg1, pos[0], pos[1], 0xE81B4, arg3);
             break;
         case 18:
-            d = func_80075D48(D_800F7D28[arg2].speed, 0x400);
-            r = func_8007C51C(cur, arg2, d);
+            d = fixed_mul(D_800F7D28[arg2].speed, 0x400);
+            r = special_pass_12_launch(cur, arg2, d);
             break;
         }
-        func_8008EE90();
+        crowd_react_strike();
         return r;
     }
 }

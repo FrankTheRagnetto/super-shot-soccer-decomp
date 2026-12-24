@@ -76,7 +76,7 @@ extern u8 D_80102842;
 extern u8 D_80102843;
 
 
-void func_800561AC(s32 arg0) {
+void special19_kick_mark(s32 arg0) {
     u8 temp_a1;
 
     temp_a1 = arg0 & 0xFF;

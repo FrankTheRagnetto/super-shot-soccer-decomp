@@ -35,30 +35,30 @@ extern Seq D_800D5210[];
 extern SpriteFrame D_800D5CC8[];
 extern GsOT D_800ECE48[];
 extern s32 D_800E9628;
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_80059E9C(GsSPRITE *, SpriteFrame *, s32);
-Anim *func_80071C7C(unsigned int);
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void fx_sprite_from_def(GsSPRITE *, SpriteFrame *, s32);
+Anim *sprite_anim_get(unsigned int);
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
 
-s32 func_8006B6D0(W *w, u8 arg1, u8 arg2) {
+s32 fx14_flipbook_draw(W *w, u8 arg1, u8 arg2) {
     Seq *e;
     Anim *an;
     s32 pad[2];
     SV sv;
 
     e = &D_800D5210[arg1];
-    an = func_80071C7C(e->anim);
+    an = sprite_anim_get(e->anim);
     if (w->t >= e->start + e->len) {
         return 1;
     }
     {
         if (w->t < e->start) {
-            func_8005982C(&w->t, arg2);
+            fx_timer_tick(&w->t, arg2);
             return 0;
         }
         {
@@ -67,11 +67,11 @@ s32 func_8006B6D0(W *w, u8 arg1, u8 arg2) {
             w->v->vx = w->px;
             w->v->vy = w->py;
             w->v->vz = w->pz;
-            func_80075EBC(w->m0, w->v);
-            func_80075F1C(w->m1, w->m0, w->m0);
-            func_80075DB8(w->m0, w->m10);
-            func_80075E38(w->m10, &sv, D_800F0FA8);
-            func_80059E9C(w->spr, &D_800D5CC8[an->frame[w->idx]], arg2);
+            matrix_set_translation(w->m0, w->v);
+            matrix_compose_gte(w->m1, w->m0, w->m0);
+            matrix_position_get(w->m0, w->m10);
+            point_project_to_screen(w->m10, &sv, D_800F0FA8);
+            fx_sprite_from_def(w->spr, &D_800D5CC8[an->frame[w->idx]], arg2);
             if ((s16)sv.vz >> 5 > 0) {
                 w->spr->x = sv.vx;
                 w->spr->y = sv.vy;
@@ -80,7 +80,7 @@ s32 func_8006B6D0(W *w, u8 arg1, u8 arg2) {
                 w->spr->rotate = 0;
                 GsSortSprite_v3(w->spr, &D_800ECE48[D_800E9628], (s16)sv.vz >> 5);
             }
-            if (func_800598AC(arg2) == 0) {
+            if (special_fx_is_frozen(arg2) == 0) {
                 w->cnt++;
                 if (w->cnt >= an->dur[w->idx]) {
                     w->cnt = 0;
@@ -91,7 +91,7 @@ s32 func_8006B6D0(W *w, u8 arg1, u8 arg2) {
                 }
             }
         }
-        func_8005982C(&w->t, arg2);
+        fx_timer_tick(&w->t, arg2);
         return 0;
     }
 }

@@ -4,18 +4,18 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-void func_80014804(void) {
+void task_kill_all(void) {
     s32 var_s0;
 
     var_s0 = 0;
     do {
-        func_800147A8(var_s0);
+        task_kill(var_s0);
         var_s0 += 1;
     } while (var_s0 < 0x28);
 }
 
 extern s32 D_800D079C;
 
-s32 func_8001483C(void) {
+s32 task_stack_table_end_get(void) {
     return D_800D079C - 0x400;
 }

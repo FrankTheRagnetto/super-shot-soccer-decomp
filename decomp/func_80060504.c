@@ -8,7 +8,7 @@ typedef struct { P *p[2]; u8 pad[0x2C - 8]; u16 f2C; } A;
 typedef struct { u8 pad[7]; u8 r, g, b; u8 pad2[4]; } C;
 extern C D_800D48E8[];
 
-void func_80060504(A *arg0, u16 arg1, u8 arg2) {
+void fx_colour_set(A *arg0, u16 arg1, u8 arg2) {
     s32 i;
     C *c;
     arg0->f2C = arg1;

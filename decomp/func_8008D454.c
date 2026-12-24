@@ -72,10 +72,10 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8008D454(s32 arg0) {
+void cd_music_set_volume(s32 arg0) {
     s32 temp_a1;
 
     temp_a1 = arg0 & 0xFF;
-    func_800C4DC4(0, temp_a1, temp_a1);
-    func_800C8CD4();
+    SsSetSerialVol(0, temp_a1, temp_a1);
+    SsSetStereo();
 }

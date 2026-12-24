@@ -21,11 +21,11 @@ extern Obj D_800F7D28[24];
 extern u16 D_800E9750[];
 extern u32 D_800F0FB8[];
 extern TrailPoint D_800F7918[48];
-u16 func_8004CB38(s16, s16);
+u16 angle_diff(s16, s16);
 s32 SquareRoot0_v3(s32);
-s32 func_80075D48(s32, s32);
+s32 fixed_mul(s32, s32);
 
-Vec2 func_800440B8(Obj *arg1, u8 arg2) {
+Vec2 loose_ball_meeting_point(Obj *arg1, u8 arg2) {
     Vec2 pt;
     s32 n;
     s16 diff;
@@ -44,7 +44,7 @@ Vec2 func_800440B8(Obj *arg1, u8 arg2) {
     pt.x = D_800F7D28[23].unk8C;
     pt.y = D_800F7D28[23].unk90;
     n = D_800F7D28[23].unk6C;
-    diff = func_8004CB38(D_800F7D28[23].heading, D_800E9750[arg2]);
+    diff = angle_diff(D_800F7D28[23].heading, D_800E9750[arg2]);
     if (n == 0 && D_800F7D28[23].speed == 0) {
         pt.x = D_800F7D28[23].x;
         pt.y = D_800F7D28[23].y;
@@ -53,7 +53,7 @@ Vec2 func_800440B8(Obj *arg1, u8 arg2) {
             px = arg1->x;
             py = arg1->y;
             r = arg1->unk54 * (n - 4);
-            lim = func_80075D48(0xBF258, arg1->unk64);
+            lim = fixed_mul(0xBF258, arg1->unk64);
             for (i = n; i >= 0; i--) {
                 tp = &D_800F7918[i];
                 if (tp->z < lim) {
@@ -74,7 +74,7 @@ Vec2 func_800440B8(Obj *arg1, u8 arg2) {
         py = arg1->y;
         pt.x = D_800F7918[47].x;
         pt.y = D_800F7918[47].y;
-        lim = func_80075D48(0xBF258, arg1->unk64);
+        lim = fixed_mul(0xBF258, arg1->unk64);
         i = 0;
         do {
             if (D_800F7918[i].z < lim) {

@@ -8,7 +8,7 @@ int ratan2_v4();
 int rcos_v3();
 int rsin();
 
-void func_80059B54(s16 *out, s16 *p, u16 w)
+void quad_around_segment(s16 *out, s16 *p, u16 w)
 {
     VECTOR v;
     VECTOR unused[2];

@@ -14,10 +14,10 @@ s32 CdControl_v4(s32, u8 *, s32 *);
 s32 CdPosToInt(u8 *);
 s32 CdSearchFile_v4(u8 *, s32 (*)());
 extern void *D_80104778;
-int func_8008D67C();
-int func_800A4C48();
-int func_800A50F8();
-s32 func_8008D5A0(s32 (*arg0)())
+int cd_read_blocking();
+int CdIntToPos();
+int CdControlB();
+s32 exe_load_from_disc(s32 (*arg0)())
 {
     u8 file[24];
     s32 i;
@@ -26,10 +26,10 @@ s32 func_8008D5A0(s32 (*arg0)())
     for (i = 0; i < 10; i++) {
         if (CdSearchFile_v4(file, arg0) == 0) continue;
         CdControl_v4(2, file, 0);
-        if (func_8008D67C(0x800, 0x801F4C00, 0x80) != 0) continue;
-        func_800A4C48(CdPosToInt(file) + 1, file);
-        func_800A50F8(2, file, 0);
-        if (func_8008D67C(((s32 *) D_80104778)[7], ((s32 *) D_80104778)[6], 0x80) == 0) {
+        if (cd_read_blocking(0x800, 0x801F4C00, 0x80) != 0) continue;
+        CdIntToPos(CdPosToInt(file) + 1, file);
+        CdControlB(2, file, 0);
+        if (cd_read_blocking(((s32 *) D_80104778)[7], ((s32 *) D_80104778)[6], 0x80) == 0) {
             return 0;
         }
     }

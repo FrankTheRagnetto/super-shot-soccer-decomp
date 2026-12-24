@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { u8 pad[0x17D1]; u8 mode; u8 sub; } G;
 extern G D_800F7D28;
 
-s32 func_80045F4C(void) {
+s32 special_shot_catchable_phase(void) {
     switch (D_800F7D28.mode) {
     case 0:
     case 7:

@@ -50,9 +50,9 @@ typedef struct {
 
 extern u16 D_801165B2;
 void GsSortSprite_v3();
-void func_800AB668();
+void GsSortFastSprite();
 
-void func_80095E48(Spr *s, u8 mode, void *ot)
+void sprite_draw_image(Spr *s, u8 mode, void *ot)
 {
     u16 pri;
     s32 rot;
@@ -83,6 +83,6 @@ void func_80095E48(Spr *s, u8 mode, void *ot)
         SPR->rotate = rot;
         GsSortSprite_v3(SPR, ot, (u16)(pri << D_801165B2));
     } else {
-        func_800AB668(SPR, ot, (u16)(pri << D_801165B2));
+        GsSortFastSprite(SPR, ot, (u16)(pri << D_801165B2));
     }
 }

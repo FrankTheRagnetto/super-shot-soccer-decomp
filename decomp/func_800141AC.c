@@ -6,8 +6,8 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 extern s32 D_800ECE40;
 extern s32 D_800F7C34;
 
-void func_800141AC(void) {
-    func_80074F7C();
+void vblank_tick(void) {
+    rand_stir();
     D_800ECE40 += 1;
     D_800F7C34 += 1;
 }

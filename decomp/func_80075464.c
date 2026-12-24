@@ -2,11 +2,11 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"
-void func_8007553C(s32, u16, s16, s16, u8, s32, s32, u16 *, u8, u8, u8);
+void text_draw_glyphs(s32, u16, s16, s16, u8, s32, s32, u16 *, u8, u8, u8);
 
-void func_80075464(s32 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4, u16 *arg5, u8 arg6, u8 arg7, u8 arg8) {
+void text_draw_packed(s32 arg0, u16 arg1, s16 arg2, s16 arg3, u8 arg4, u16 *arg5, u8 arg6, u8 arg7, u8 arg8) {
     s32 v = *arg5++;
     s32 hi = v >> 9;
     v &= 0x1FF;
-    func_8007553C(arg0, arg1, arg2, arg3, arg4, v, hi, arg5, arg6, arg7, arg8);
+    text_draw_glyphs(arg0, arg1, arg2, arg3, arg4, v, hi, arg5, arg6, arg7, arg8);
 }

@@ -32,20 +32,20 @@ extern Ent D_800D48D0[];
 extern u8 D_800D5CC8[][0x14];
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_80059E9C();
-Anim *func_80071C7C(unsigned int);
-void func_800A0F88();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void fx_sprite_from_def();
+Anim *sprite_anim_get(unsigned int);
+void memset();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 int rcos_v3();
 int rsin();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
 
-s32 func_80060110(W *w, s32 id, s32 arg2_)
+s32 shotfx_debris_burst_draw(W *w, s32 id, s32 arg2_)
 {
     VECTOR d;
     Scr s;
@@ -62,22 +62,22 @@ s32 func_80060110(W *w, s32 id, s32 arg2_)
     p <<= 3;
     p += (s32)D_800D48D0;
 L:  arg2 = arg2_;
-    ret = (s32)func_80071C7C(((Ent *)p)->anim); do { } while (0); desc = (Anim *)ret; i = 0;    ret = 0;
-    func_800A0F88(w->m, 0, 0x20);
+    ret = (s32)sprite_anim_get(((Ent *)p)->anim); do { } while (0); desc = (Anim *)ret; i = 0;    ret = 0;
+    memset(w->m, 0, 0x20);
     v.vx = w->px >> 12;
     v.vy = -w->pz >> 12;
     v.vz = w->py >> 12;
-    func_80075EBC(w->m, &v);
-    func_80075F1C(&D_800FBE18, w->m, w->m);
+    matrix_set_translation(w->m, &v);
+    matrix_compose_gte(&D_800FBE18, w->m, w->m);
     p = (s32)&out;
-    func_80075DB8(w->m, p);
-    func_80075E38(p, &s, D_800F0FA8);
+    matrix_position_get(w->m, p);
+    point_project_to_screen(p, &s, D_800F0FA8);
     {
     u16 *tp = &w->timer;
     for (; i < 15; i++) {
         if (w->a[i].done == 0) {
-            func_80059E9C(w->spr, D_800D5CC8[desc->frame[w->a[i].frame]], arg2);
-            if (func_800598AC(arg2) == 0) {
+            fx_sprite_from_def(w->spr, D_800D5CC8[desc->frame[w->a[i].frame]], arg2);
+            if (special_fx_is_frozen(arg2) == 0) {
                 w->a[i].t++;
                 if (w->a[i].t >= desc->dur[w->a[i].frame]) {
                     w->a[i].t = 0;
@@ -99,7 +99,7 @@ L:  arg2 = arg2_;
                     w->spr->rotate = 0x1000;
                     GsSortSprite_v3(w->spr, &D_800ECE48[D_800E9628], (s.z >> 5) - 1);
                 }
-                if (func_800598AC(arg2) == 0) {
+                if (special_fx_is_frozen(arg2) == 0) {
                     w->rp[i].r += w->speed[i];
                     z = w->speed[i] * 9; sg = z >> 31; w->speed[i] = z / 10 + sg;
                 }
@@ -109,7 +109,7 @@ L:  arg2 = arg2_;
     /* never true (arg2 is 8 bits wide), leaves no code: it only keeps label L alive inside gcc,
        which is what puts the first two instructions and the register saves in the original order */
     if (arg2 & 0x100) { tp = (u16 *)&&L; }
-    func_8005982C(tp, arg2);
+    fx_timer_tick(tp, arg2);
     }
     return ret ^ 1;
 }

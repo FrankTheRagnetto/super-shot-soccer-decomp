@@ -21,7 +21,7 @@ typedef struct {
 extern Unk800F7D28 D_800F7D28[];
 extern Unk800D0CF8 D_800D0CF8[];
 
-void func_800208CC(void) {
+void players_body_scale_set(void) {
     Unk800F7D28 *src = D_800F7D28;
     Unk800D0CF8 *dst = D_800D0CF8;
     s32 i;

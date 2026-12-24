@@ -32,130 +32,130 @@ extern s16 D_800FB592;
 extern s16 D_800FB594;
 extern u8 D_80102C98[2][5];
 
-void func_80014550();
-void func_800149AC();
-void func_80014AE0();
-void func_80021070(s8);
-s32 func_80021110();
-void func_80021388(void);
-void func_80021424();
-void func_80023774(void);
-void func_80023864(s8);
-void func_800239BC(void);
-void func_80023F3C();
-void func_80024338(void);
-s32 func_800244AC(void);
-void func_80024B1C();
-void func_8002BDD4();
-void func_8002E844(void);
-void func_80088848(s32);
-void func_800895E0(void);
-void func_8008BC9C(void);
-s32 func_8008CFA8(u8, s8);
-void func_8008D18C(void);
-void func_8008DFF0(s32);
-void func_8008EDBC(void);
-void func_8008EEC0(void);
-s32 func_80092988(u16, u16, u8, u8);
-void func_80092BE8(void);
-void func_80096930();
+void task_start();
+void task_sleep();
+void task_exit();
+void period_end_whistle(s8);
+s32 match_period_wait_end();
+void half_time_break(void);
+void match_play_task();
+void match_event_listen_stop(void);
+void match_period_reset(s8);
+void match_reset_score(void);
+void shootout_kick_run();
+void team_active_lists_build(void);
+s32 shootout_is_decided(void);
+void teams_refresh_for_restart();
+void replay_pause_task();
+void match_kill_object_tasks(void);
+void match_event_announce_current(s32);
+void result_screen_run(void);
+void overlay_objects_stop_c(void);
+s32 music_request_play(u8, s8);
+void music_request_stop(void);
+void sfx_play(s32);
+void ambient_start_crowd(void);
+void ambient_stop_crowd(void);
+s32 match_scene_play(u16, u16, u8, u8);
+void match_scene_stop(void);
+void fade_out_black_wait();
 
 static __inline__ void side(s32 v) { D_800E9620 = v; D_800F7C70 = v; }
-void func_8002090C(void)
+void match_flow_task(void)
 {
     s32 i;
     s32 j;
     s32 k;
 
     k = 0;
-    func_800239BC();
+    match_reset_score();
     D_800F0FA7 = 0;
     D_800F0E96 = 0;
     D_800FB548[0] = D_800FB548[1] = 0;
     D_800FB594 = 0;
     D_800FB592 = 0;
-    func_80023864(0);
+    match_period_reset(0);
     D_800F7852 = 2;
     D_800E974C = 1;
     D_800E974D = 12;
     D_800F7C70 = D_800E9620 = 0;
     D_800FB584 = 1;
     if (D_800F7C18 != 1) {
-        func_8008CFA8(2, 1);
-        D_800FB584 = func_80092988(0x12, 0x1E, 0, 1);
+        music_request_play(2, 1);
+        D_800FB584 = match_scene_play(0x12, 0x1E, 0, 1);
         if (D_800FB584 == 1) {
-            func_80096930(2);
+            fade_out_black_wait(2);
         } else {
-            func_800149AC(2);
+            task_sleep(2);
         }
-        func_8008D18C();
+        music_request_stop();
     }
     D_800F7852 = 0;
-    func_80024B1C(0);
-    func_80014550(func_80021424, 3);
-    func_80014550(func_8002BDD4, 4);
-    func_80021110(0);
-    func_80023774();
-    func_80088848(8);
-    func_80021070(0);
+    teams_refresh_for_restart(0);
+    task_start(match_play_task, 3);
+    task_start(replay_pause_task, 4);
+    match_period_wait_end(0);
+    match_event_listen_stop();
+    match_event_announce_current(8);
+    period_end_whistle(0);
     D_800F0FA7 = 1;
     D_800FB584 = 1;
-    func_80021388();
+    half_time_break();
     side(1);
     D_800F0E96++;
-    func_80023864(1);
+    match_period_reset(1);
     D_800F7852 = 0;
-    func_8008DFF0(1);
-    func_80014550(func_80021424, 3);
-    func_80014550(func_8002BDD4, 4);
-    func_80021110(0);
-    func_8008DFF0(1);
-    func_80023774();
+    sfx_play(1);
+    task_start(match_play_task, 3);
+    task_start(replay_pause_task, 4);
+    match_period_wait_end(0);
+    sfx_play(1);
+    match_event_listen_stop();
     if (D_800F0E90 == D_800F0E92 && D_800E962C + D_800F7C7C != 0) {
-        func_80088848(9);
-        func_80021070(0);
+        match_event_announce_current(9);
+        period_end_whistle(0);
         if (D_800E962C != 0) {
             D_800F0FA7 = 0;
-            func_80021388();
+            half_time_break();
             side(k);
             D_800F0E96++;
-            func_80023864(1);
+            match_period_reset(1);
             D_800F7852 = 0;
-            func_80014550(func_80021424, 3);
-            func_80014550(func_8002BDD4, 4);
-            if (func_80021110(1) != 1) {
-                func_80023774();
-                func_80088848(8);
-                func_80021070(0);
+            task_start(match_play_task, 3);
+            task_start(replay_pause_task, 4);
+            if (match_period_wait_end(1) != 1) {
+                match_event_listen_stop();
+                match_event_announce_current(8);
+                period_end_whistle(0);
                 D_800F0FA7 = 1;
                 side(1);
                 D_800F0E96++;
-                func_800149AC(15);
-                func_80023864(1);
+                task_sleep(15);
+                match_period_reset(1);
                 D_800F7852 = 0;
-                func_80014550(func_80021424, 3);
-                func_80014550(func_8002BDD4, 4);
-                if (func_80021110(1) != 1) {
-                    func_8008DFF0(1);
-                    func_80023774();
+                task_start(match_play_task, 3);
+                task_start(replay_pause_task, 4);
+                if (match_period_wait_end(1) != 1) {
+                    sfx_play(1);
+                    match_event_listen_stop();
                 }
             }
             if (D_800F0E90 != D_800F0E92 || D_800F7C7C == 0) {
                 goto end;
             }
-            func_80088848(9);
-            func_80021070(0);
+            match_event_announce_current(9);
+            period_end_whistle(0);
         }
         if (D_800F7C7C != 0) {
             D_800F0EE4 = 0x1F;
             D_800F0E9C = 0x1F;
-            func_8002E844();
+            match_kill_object_tasks();
             D_800F7852 = 0;
-            func_80014550(func_8002BDD4, 4);
-            func_80024338();
-            func_800149AC(30);
-            func_8008EDBC();
-            func_8008CFA8(3, 1);
+            task_start(replay_pause_task, 4);
+            team_active_lists_build();
+            task_sleep(30);
+            ambient_start_crowd();
+            music_request_play(3, 1);
             D_800FB534 = D_800FB590 = D_800FB542 = 0;
             for (i = 0; i < 2; i++) {
                 for (j = 0; j < 5; j++) {
@@ -163,26 +163,26 @@ void func_8002090C(void)
                 }
             }
             while (1) {
-                func_80023864(0);
+                match_period_reset(0);
                 D_800F0E96 = 4;
                 D_800F0FA7 = 1;
-                func_80014550(func_80023F3C, 3);
+                task_start(shootout_kick_run, 3);
                 while (D_800FB574 != 1) {
-                    func_800149AC(1);
+                    task_sleep(1);
                 }
-                func_80023774();
-                if (func_800244AC() == 1) {
+                match_event_listen_stop();
+                if (shootout_is_decided() == 1) {
                     break;
                 }
-                func_80023864(0);
+                match_period_reset(0);
                 D_800F0E96 = 5;
                 D_800F0FA7 = 0;
-                func_80014550(func_80023F3C, 3);
+                task_start(shootout_kick_run, 3);
                 while (D_800FB574 != 1) {
-                    func_800149AC(1);
+                    task_sleep(1);
                 }
-                func_80023774();
-                if (func_800244AC() == 1) {
+                match_event_listen_stop();
+                if (shootout_is_decided() == 1) {
                     break;
                 }
                 if (D_800FB542 < 4) {
@@ -206,9 +206,9 @@ void func_8002090C(void)
                 }
                 D_800FB534++;
             }
-            func_80088848(9);
-            func_80021070(1);
-            func_8008CFA8(2, 0);
+            match_event_announce_current(9);
+            period_end_whistle(1);
+            music_request_play(2, 0);
             if (D_800E9614 > D_800E9616) {
                 goto win;
             }
@@ -216,29 +216,29 @@ void func_8002090C(void)
         }
     }
 end:
-    func_80088848(9);
-    func_80021070(1);
+    match_event_announce_current(9);
+    period_end_whistle(1);
     if (D_800F0E90 + D_800E9614 == D_800F0E92 + D_800E9616) {
-        func_80092988(0x15, 0x1E, D_800F0FA7, 1);
+        match_scene_play(0x15, 0x1E, D_800F0FA7, 1);
     } else {
-        func_8008CFA8(2, 0);
+        music_request_play(2, 0);
         if (D_800F0E90 + D_800E9614 > D_800F0E92 + D_800E9616) {
         win:
             side(0);
-            func_80092988(0x14, 0x1E, D_800F0FA7, 1);
+            match_scene_play(0x14, 0x1E, D_800F0FA7, 1);
         } else {
         lose:
             side(1);
-            func_80092988(0x14, 0x1E, D_800F0FA7 ^ 1, 1);
+            match_scene_play(0x14, 0x1E, D_800F0FA7 ^ 1, 1);
         }
     }
-    func_80092988(0x16, 0x1E, 0, 1);
+    match_scene_play(0x16, 0x1E, 0, 1);
     D_800F0FA7 = 0;
-    func_8008EEC0();
-    func_80092988(0x1B, 0x1E, 0, 1);
-    func_800895E0();
-    func_8008BC9C();
-    func_80092BE8();
-    func_8008D18C();
-    func_80014AE0();
+    ambient_stop_crowd();
+    match_scene_play(0x1B, 0x1E, 0, 1);
+    result_screen_run();
+    overlay_objects_stop_c();
+    match_scene_stop();
+    music_request_stop();
+    task_exit();
 }

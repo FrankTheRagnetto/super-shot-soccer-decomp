@@ -42,28 +42,28 @@ extern TrailPoint D_800F7918[];
 extern Zone D_800D2D64[];
 extern u8 D_800F0F42;
 
-void func_800149AC();
-void func_8001C3F0();
-void func_8001C598();
-void func_8001C704();
-s32 func_8002BB48(u8, u32);
-void func_8002EB78(u8, u8);
-void func_8002EBB4(u8);
-void func_80045ADC(u8);
-u8 func_80046804(u8);
-s16 func_8004B5D0(void *, s32, s32);
-s32 func_8004B600(void *, s32, s32);
-u16 func_8004CB38(s16, s16);
-s16 func_8004CB70(s16, s16);
-void func_8004ED28();
-int func_80075D48();
-s32 func_80082428(Obj *, u8);
-s32 func_80086620(void *, u8);
+void task_sleep();
+void player_anim_start_turned();
+void player_anim_start_add_turn();
+void player_anim_start();
+s32 ball_near_hand(u8, u32);
+void ball_hand_holder_set(u8, u8);
+void ball_hand_holder_clear_if(u8);
+void special_shot_finish(u8);
+u8 special_shot_family_get(u8);
+s16 angle_from_point(void *, s32, s32);
+s32 obj_dist2_to_point(void *, s32, s32);
+u16 angle_diff(s16, s16);
+s16 angle_sub_signed(s16, s16);
+void obj_brake_to_anim_end();
+int fixed_mul();
+s32 keeper_box_margin(Obj *, u8);
+s32 keeper_try_catch(void *, u8);
 int rsin();
 int rcos_v3();
 int SquareRoot0_v3();
 
-void func_80084C68(Obj *o, u8 arg1) {
+void keeper_rush_out(Obj *o, u8 arg1) {
     TrailPoint pos;
     u8 i;
     u8 cnt;
@@ -83,17 +83,17 @@ void func_80084C68(Obj *o, u8 arg1) {
     ang = D_800D2D64[17].ang;
     dist = D_800D2D64[17].dist;
     i = 8;
-    a = func_8004B5D0(o, D_800F7918[i].x, D_800F7918[i].y);
-    if (func_8004CB70(o->spin, a) > 0) {
+    a = angle_from_point(o, D_800F7918[i].x, D_800F7918[i].y);
+    if (angle_sub_signed(o->spin, a) > 0) {
         side ^= 1;
         ang = -ang;
     }
     t = (D_800D2D64[17].b0 << 8) / (i + 1);
     o->spin = a;
-    a = func_8004CB38(a, o->unk0A);
-    func_8001C3F0(o, arg1, side, t, a / (i >> 1), 0);
-    func_8002EB78(arg1, (side & 1) == 0 ? 1 : 3);
-    if (func_80046804(arg1) == 0x1E) {
+    a = angle_diff(a, o->unk0A);
+    player_anim_start_turned(o, arg1, side, t, a / (i >> 1), 0);
+    ball_hand_holder_set(arg1, (side & 1) == 0 ? 1 : 3);
+    if (special_shot_family_get(arg1) == 0x1E) {
         lim = 0;
         max = 0x64000;
     } else {
@@ -107,10 +107,10 @@ void func_80084C68(Obj *o, u8 arg1) {
         if (cnt != 0) {
             if (done == 0 && lim < i && D_800F0F42 != 0x17) {
                 a = o->spin + ang;
-                pos.x = D_800F7918[i].x + func_80075D48(rsin(a), dist);
-                pos.y = D_800F7918[i].y + func_80075D48(rcos_v3(a), dist);
-                o->heading = func_8004B5D0(o, pos.x, pos.y);
-                v = (SquareRoot0_v3(func_8004B600(o, pos.x, pos.y)) << 12) / (i + 1);
+                pos.x = D_800F7918[i].x + fixed_mul(rsin(a), dist);
+                pos.y = D_800F7918[i].y + fixed_mul(rcos_v3(a), dist);
+                o->heading = angle_from_point(o, pos.x, pos.y);
+                v = (SquareRoot0_v3(obj_dist2_to_point(o, pos.x, pos.y)) << 12) / (i + 1);
                 if (v > max) {
                     v = max;
                 }
@@ -120,22 +120,22 @@ void func_80084C68(Obj *o, u8 arg1) {
             }
             cnt--;
             if (cnt == 0) {
-                func_8004ED28(o, arg1);
+                obj_brake_to_anim_end(o, arg1);
             }
         }
-        if (done == 0 && (o->unkBE == 1 || func_8002BB48(arg1, 0x1210) == 1)) {
+        if (done == 0 && (o->unkBE == 1 || ball_near_hand(arg1, 0x1210) == 1)) {
             done = 1;
-            if (func_80086620(o, arg1) == -1) {
+            if (keeper_try_catch(o, arg1) == -1) {
                 return;
             }
-            if (func_80082428(o, arg1) <= 0x333331) {
+            if (keeper_box_margin(o, arg1) <= 0x333331) {
                 o->speed = o->accel = 0;
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    if (func_80046804(arg1) == 0x1E) {
-        func_80045ADC(arg1);
+    if (special_shot_family_get(arg1) == 0x1E) {
+        special_shot_finish(arg1);
     }
     o->speed = o->accel = 0;
     o->flags &= 0xB7FF;
@@ -151,28 +151,28 @@ void func_80084C68(Obj *o, u8 arg1) {
     if (done == 1) {
         k = 0x1F6;
     }
-    func_8001C704(o, arg1, k, 0x100, 0xE3, side & 1);
+    player_anim_start(o, arg1, k, 0x100, 0xE3, side & 1);
     a = 0;
     while (!(o->unk70 & 0x80)) {
         if (a == 0 && o->unk73 >= 0x14) {
             o->accel = -0x800;
             a = 1;
         }
-        if (done == 0 && o->unk73 < 8 && (o->unkBE == 1 || func_8002BB48(arg1, 0x1210) == 1)) {
+        if (done == 0 && o->unk73 < 8 && (o->unkBE == 1 || ball_near_hand(arg1, 0x1210) == 1)) {
             done = 1;
-            if (func_80086620(o, arg1) == -1) {
+            if (keeper_try_catch(o, arg1) == -1) {
                 return;
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     o->speed = o->accel = o->unk2C = 0;
     if (D_800F0F42 == arg1) {
-        func_8001C598(o, arg1, 0x10, 0x100, 0xE3, side & 1);
+        player_anim_start_add_turn(o, arg1, 0x10, 0x100, 0xE3, side & 1);
         while (o->unk02 == o->action) {
-            func_800149AC(1);
+            task_sleep(1);
         }
     } else {
-        func_8002EBB4(arg1);
+        ball_hand_holder_clear_if(arg1);
     }
 }

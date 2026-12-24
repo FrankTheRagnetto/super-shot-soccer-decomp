@@ -73,12 +73,12 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800FC374;
 
 
-s32 func_80045FC8(void) {
+s32 ball_shown_no_special(void) {
     s32 var_v1;
 
-    var_v1 = func_80046018(M2C_FIELD(&D_800FC374, u8 *, 0));
+    var_v1 = special_kind_shows_ball(M2C_FIELD(&D_800FC374, u8 *, 0));
     if (var_v1 == 1) {
-        var_v1 = func_80046018(M2C_FIELD(&D_800FC374, u8 *, 3));
+        var_v1 = special_kind_shows_ball(M2C_FIELD(&D_800FC374, u8 *, 3));
     }
     return var_v1;
 }

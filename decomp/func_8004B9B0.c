@@ -28,21 +28,21 @@ extern u8 D_800E9624;
 extern u8 D_800F7C70;
 extern s32 D_800FC230;
 extern s32 D_800FC250;
-int func_80046084();
-void func_8004F69C();
-void func_80045C30();
-void func_8002E9EC();
-void func_80026BE4();
-void func_8004B9B0(Arg *arg0, u8 arg1, u8 arg2)
+int special_shot_on_touch();
+void player_knocked_by_ball();
+void special_shot_interrupt();
+void match_event_push();
+void team_ai_plan_reset();
+void player_gain_ball(Arg *arg0, u8 arg1, u8 arg2)
 {
   s32 v;
   Obj *new_var;
   s32 side;
   s32 hi;
   s32 bside;
-  if (func_80046084(arg2) == 1)
+  if (special_shot_on_touch(arg2) == 1)
   {
-    func_8004F69C(arg2);
+    player_knocked_by_ball(arg2);
     return;
   }
   new_var = D_800F7D28;
@@ -51,17 +51,17 @@ void func_8004B9B0(Arg *arg0, u8 arg1, u8 arg2)
   bside = new_var[23].unkD0 > 10;
   if ((new_var[23].kick != 0x6A) && (hi != bside))
   {
-    func_80045C30(D_800F0F42);
+    special_shot_interrupt(D_800F0F42);
   }
   else
     if (D_800F0F42 < 0x17)
   {
-    func_80045C30(D_800F0F42);
+    special_shot_interrupt(D_800F0F42);
   }
   D_800E9624 = 0xC;
   D_800F0F42 = arg2;
   D_800F0EE5 = arg2;
-  func_8002E9EC(arg1, arg2, 0);
+  match_event_push(arg1, arg2, 0);
   v = arg0->unk4C;
   arg0->unk2C = v;
   if (v < arg0->unk30)
@@ -72,14 +72,14 @@ void func_8004B9B0(Arg *arg0, u8 arg1, u8 arg2)
   {
     if (D_800F7C70 == 1)
     {
-      func_80026BE4(&D_800FC230, 1, 1);
-      func_80026BE4(&D_800FC250, 0xC, 0);
+      team_ai_plan_reset(&D_800FC230, 1, 1);
+      team_ai_plan_reset(&D_800FC250, 0xC, 0);
     }
   }
   else
     if (D_800F7C70 == 0)
   {
-    func_80026BE4(&D_800FC230, 1, 0);
-    func_80026BE4(&D_800FC250, 0xC, 1);
+    team_ai_plan_reset(&D_800FC230, 1, 0);
+    team_ai_plan_reset(&D_800FC250, 0xC, 1);
   }
 }

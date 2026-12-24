@@ -21,10 +21,10 @@ typedef struct {
     u16 unkE08;
 } S80054094;
 
-void func_80064D1C(void *a, u16 b, u8 c, u8 d);
-void func_8005BBFC(void *a, u16 b, u8 c, u8 d);
+void shotfx_circling_wall_init(void *a, u16 b, u8 c, u8 d);
+void shotfx_ground_ring_init(void *a, u16 b, u8 c, u8 d);
 
-void func_80054094(S80054094 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+void special_fx_10_setup(S80054094 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     u8 t;
     arg0->unkE08 = arg2;
     arg0->p0 = (void *)0x1F800000;
@@ -40,7 +40,7 @@ void func_80054094(S80054094 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     arg0->p484 = (void *)0x1F8000CC;
     arg0->p8E8 = (void *)0x1F8000D8;
     arg0->p8EC = (void *)0x1F8000F8;
-    func_80064D1C(arg0, arg0->unkE08, arg1[2], t);
-    func_80064D1C(&arg0->p474, arg0->unkE08, arg1[3], t);
-    func_8005BBFC(&arg0->p8E8, arg0->unkE08, arg1[4], t);
+    shotfx_circling_wall_init(arg0, arg0->unkE08, arg1[2], t);
+    shotfx_circling_wall_init(&arg0->p474, arg0->unkE08, arg1[3], t);
+    shotfx_ground_ring_init(&arg0->p8E8, arg0->unkE08, arg1[4], t);
 }

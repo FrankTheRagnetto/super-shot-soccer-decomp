@@ -7,16 +7,16 @@ typedef struct { u8 pad[0x1704]; s16 f1704; u8 pad2[0x1728 - 0x1706]; s32 f1728;
 extern G D_800F7D28;
 extern s32 D_800DCD34;
 extern void D_80079C8C();
-void func_8008DFF0(s32);
-void func_8007CA80(void);
-void func_8007D490(u8, s32, s32);
-void func_80014550(void *, s32);
+void sfx_play(s32);
+void ball_kick_reset(void);
+void ball_pass_aim_and_speed(u8, s32, s32);
+void task_start(void *, s32);
 
-s16 func_8007C2E8(u8 arg0, s32 arg1) {
-    func_8008DFF0(9);
-    func_8007CA80();
+s16 ball_pass_to_player(u8 arg0, s32 arg1) {
+    sfx_play(9);
+    ball_kick_reset();
     D_800F7D28.f1728 = D_800DCD34;
-    func_8007D490(arg0, arg1, 0);
-    func_80014550(D_80079C8C, 0x27);
+    ball_pass_aim_and_speed(arg0, arg1, 0);
+    task_start(D_80079C8C, 0x27);
     return D_800F7D28.f1704;
 }

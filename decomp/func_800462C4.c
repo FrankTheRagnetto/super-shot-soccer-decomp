@@ -3,7 +3,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32;
 
 extern u8 D_800F94F9;
-s32 func_800462C4(void) {
+s32 ball_special_cannot_be_trapped(void) {
     s32 r = 0;
     s32 v = D_800F94F9;
     if (v != 0x6A) {

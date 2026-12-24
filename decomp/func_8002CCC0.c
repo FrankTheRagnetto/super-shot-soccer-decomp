@@ -8,9 +8,9 @@ typedef struct { s16 v; } Word;
 extern Word D_800FBE50;
 extern u16 D_800FBE52;
 
-void func_8002D0D0(Word);
+void replay_frame_show(Word);
 
-void func_8002CCC0(void) {
+void replay_show_current(void) {
     D_800FBE50.v = D_800FBE52 << 8;
-    func_8002D0D0(D_800FBE50);
+    replay_frame_show(D_800FBE50);
 }

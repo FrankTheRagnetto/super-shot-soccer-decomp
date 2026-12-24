@@ -4,18 +4,18 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-u32 func_80030BCC(s32 arg0, u8 arg1);
-void func_800338B8(s32 arg0, u8 arg1, s32 arg2, s32 arg3);
+u32 carrier_chase_side(s32 arg0, u8 arg1);
+void run_pose_hold_while_dashing(s32 arg0, u8 arg1, s32 arg2, s32 arg3);
 
-void func_80032C68(s32 arg0, u8 arg1) {
+void dash_straight(s32 arg0, u8 arg1) {
     u32 temp_v0;
 
-    temp_v0 = func_80030BCC(arg0, arg1);
+    temp_v0 = carrier_chase_side(arg0, arg1);
     if ((temp_v0 < 2) || (temp_v0 == 4)) {
-        func_800338B8(arg0, arg1, 0x38, 6);
+        run_pose_hold_while_dashing(arg0, arg1, 0x38, 6);
     } else if (temp_v0 == 2) {
-        func_800338B8(arg0, arg1, 0x3A, 6);
+        run_pose_hold_while_dashing(arg0, arg1, 0x3A, 6);
     } else {
-        func_800338B8(arg0, arg1, 0x3B, 6);
+        run_pose_hold_while_dashing(arg0, arg1, 0x3B, 6);
     }
 }

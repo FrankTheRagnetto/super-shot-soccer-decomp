@@ -8,7 +8,7 @@ extern u8 D_800F0F42;
 extern u8 D_800F9530[];
 extern u8 D_800FA490[];
 
-void func_8001AC88(void) {
+void player_detail_levels_set(void) {
     u16 i;
 
     for (i = 0; i < 0x16; i++) {

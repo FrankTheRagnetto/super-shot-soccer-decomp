@@ -3,7 +3,7 @@ typedef int s32; typedef unsigned int u32; typedef unsigned short u16; typedef u
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern P D_800F7D28[];
 extern u32 D_800E9780[];
-s32 func_80030B24(s32 arg0, u8 arg1) {
+s32 opponent_nearest_ball(s32 arg0, u8 arg1) {
     s32 res = 0x1F;
     u32 best = -1;
     u8 start;

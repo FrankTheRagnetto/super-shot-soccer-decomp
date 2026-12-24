@@ -15,17 +15,17 @@ typedef struct Obj {
 
 typedef struct Zone { s8 x0, x1, y0, y1, ox0, ox1, oy0, oy1; } Zone;
 
-void func_800290B8(void *);
-s32 func_80029A40(s32, s32);
-s32 func_80029A84(s32, s32);
-int func_80075D48();
-int func_80075D64();
+void player_target_follow_ball(void *);
+s32 pitch_clamp_x(s32, s32);
+s32 pitch_clamp_y(s32, s32);
+int fixed_mul();
+int fixed_div();
 
 extern Obj D_800F7D28[24];
 typedef struct Off { s32 x, y; } Off;
 extern Off D_800E9668[];
 
-void func_8002968C(s32 arg0, s32 arg1, Zone *arg2, u8 arg3) {
+void formation_targets_set_mirrored(s32 arg0, s32 arg1, Zone *arg2, u8 arg3) {
     Obj *p;
     u16 i;
     u16 k;
@@ -54,11 +54,11 @@ void func_8002968C(s32 arg0, s32 arg1, Zone *arg2, u8 arg3) {
         else if (x < b) x = b;
         if (arg1 < c) y = c;
         else if (d < arg1) y = d;
-        x = func_80075D48(func_80075D64(x - b, a - b), e5 - e4) - e5;
+        x = fixed_mul(fixed_div(x - b, a - b), e5 - e4) - e5;
         j = arg3 + i;
-        if (i != 0) x = func_80029A40(x, -D_800E9668[j].x);
+        if (i != 0) x = pitch_clamp_x(x, -D_800E9668[j].x);
         p->target_x = x;
-        p->target_y = func_80029A84(func_80075D48(func_80075D64(y - c, d - c), e6 - e7) - e6, -D_800E9668[j].y);
+        p->target_y = pitch_clamp_y(fixed_mul(fixed_div(y - c, d - c), e6 - e7) - e6, -D_800E9668[j].y);
         if (p->formation >= 0x55) {
             Zone *e;
             u8 w;
@@ -79,20 +79,20 @@ void func_8002968C(s32 arg0, s32 arg1, Zone *arg2, u8 arg3) {
             else if (x < b) x = b;
             if (arg1 < c) y = c;
             else if (d < arg1) y = d;
-            x = func_80075D48(func_80075D64(x - b, a - b), e5 - e4) - e5;
-            y = func_80075D48(func_80075D64(y - c, d - c), e6 - e7) - e6;
+            x = fixed_mul(fixed_div(x - b, a - b), e5 - e4) - e5;
+            y = fixed_mul(fixed_div(y - c, d - c), e6 - e7) - e6;
             c = *(u8 *)&p->unkCB;
             c <<= 4;
             v = x;
             x = p->unkCB;
             w = -x;
-            d = func_80075D48(v, c);
-            p->target_x = d + func_80075D48(p->target_x, w << 4);
-            d = func_80075D48(y, c);
-            p->target_y = d + func_80075D48(p->target_y, w << 4);
+            d = fixed_mul(v, c);
+            p->target_x = d + fixed_mul(p->target_x, w << 4);
+            d = fixed_mul(y, c);
+            p->target_y = d + fixed_mul(p->target_y, w << 4);
         }
         } else if (p->formation < 2) {
-            func_800290B8(p);
+            player_target_follow_ball(p);
         }
     }
 }

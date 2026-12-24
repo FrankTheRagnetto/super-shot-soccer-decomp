@@ -6,16 +6,16 @@ extern short D_80102918;
 extern char D_80102940;
 extern signed char D_80102974;
 extern void D_80076E2C();
-void func_80076F50(void);
-void func_80014590(void *, int, int);
+void camera_script_state_reset(void);
+void task_start_arg1(void *, int, int);
 
-void func_80076D38(unsigned short arg0, unsigned char arg1) {
+void camera_special_scene_start(unsigned short arg0, unsigned char arg1) {
     if (D_800DAFC4[arg0] != 0 && D_80102974 == 0) {
         D_801028D2 = arg0 + 0x80;
         D_80102918 = arg0;
-        func_80076F50();
+        camera_script_state_reset();
         D_80102974 = 1;
         D_80102940 = arg1;
-        func_80014590(D_80076E2C, 5, arg0);
+        task_start_arg1(D_80076E2C, 5, arg0);
     }
 }

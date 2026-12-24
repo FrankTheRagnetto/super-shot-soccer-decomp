@@ -10,24 +10,24 @@ extern u8 D_80099046[];
 extern u8 D_8010C774;
 extern u16 D_800F0FA0;
 extern u16 D_800F0FB0;
-void func_80093F7C(u8 *, s32);
-void func_8008DFF0(s32);
-void func_80089BF8(u16, s32);
-void func_800149AC(s32);
-void func_80089B08(void)
+void script_start(u8 *, s32);
+void sfx_play(s32);
+void result_goal_list_rows_draw(u16, s32);
+void task_sleep(s32);
+void result_goal_list_scroll(void)
 {
   u16 sel;
   int new_var;
   s32 max;
   sel = 0;
   max = D_8010C774 - 3;
-  func_80093F7C(D_80099046, 0);
+  script_start(D_80099046, 0);
   new_var = 3;
   while (1)
   {
     if (D_800F0FA0 & 0x4000)
     {
-      func_8008DFF0(5);
+      sfx_play(5);
       if (sel < max)
       {
         sel++;
@@ -35,20 +35,20 @@ void func_80089B08(void)
     }
     if (D_800F0FA0 & 0x1000)
     {
-      func_8008DFF0(5);
+      sfx_play(5);
       if (sel != 0)
       {
         sel--;
       }
     }
-    func_80089BF8(sel, 0x189);
+    result_goal_list_rows_draw(sel, 0x189);
     if (D_800F0FB0 & 0x50)
     {
       break;
     }
-    func_800149AC(1);
+    task_sleep(1);
   }
 
-  func_8008DFF0(new_var);
-  func_800149AC(1);
+  sfx_play(new_var);
+  task_sleep(1);
 }

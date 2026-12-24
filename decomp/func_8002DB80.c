@@ -12,10 +12,10 @@ typedef struct {
 } G;
 extern G D_800F7D28;
 extern V3 D_800FC220;
-s16 func_8002DCEC(void);
+s16 ball_predict_path(void);
 
-void func_8002DB80(void) {
+void ball_path_refresh(void) {
     D_800FC220 = D_800F7D28.v178C;
     D_800F7D28.v17D8 = D_800F7D28.v1718;
-    D_800F7D28.f176C = func_8002DCEC();
+    D_800F7D28.f176C = ball_predict_path();
 }

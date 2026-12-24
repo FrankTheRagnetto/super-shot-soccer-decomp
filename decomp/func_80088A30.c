@@ -31,12 +31,12 @@ extern s32 D_800E9628;
 extern GsOT D_800ECDD0[];
 extern GsSPRITE D_800DCEB8[];
 
-int func_80086F40();
-int func_800AB668();
-int func_80079BAC();
-void func_80075374();
+int team_name_label_draw();
+int GsSortFastSprite();
+int team_player_name_get();
+void text_draw_name10();
 
-void func_80088A30(void) {
+void sub_notice_draw(void) {
     s32 i;
     u16 team;
 
@@ -46,15 +46,15 @@ void func_80088A30(void) {
         } else {
             team = D_800E971E;
         }
-        func_80086F40(team, -0x10, -0x64);
+        team_name_label_draw(team, -0x10, -0x64);
         i = 0;
         do {
             *(GsSPRITE *)0x1F800000 = D_800DCEB8[i + 0x12];
-            func_800AB668((GsSPRITE *)0x1F800000, &D_800ECDD0[D_800E9628], 3);
+            GsSortFastSprite((GsSPRITE *)0x1F800000, &D_800ECDD0[D_800E9628], 3);
             i++;
         } while (i < 3);
-        func_80075374(&D_800ECDD0[D_800E9628], 2, 0x18, -0x51, func_80079BAC(D_80102C80.a[0], D_80102C80.b[0]), 0x80, 0x80, 0x80);
-        func_80075374(&D_800ECDD0[D_800E9628], 2, -0x10, -0x41, func_80079BAC(D_80102C80.a[0], D_80102C80.c[0]), 0x80, 0x80, 0x80);
+        text_draw_name10(&D_800ECDD0[D_800E9628], 2, 0x18, -0x51, team_player_name_get(D_80102C80.a[0], D_80102C80.b[0]), 0x80, 0x80, 0x80);
+        text_draw_name10(&D_800ECDD0[D_800E9628], 2, -0x10, -0x41, team_player_name_get(D_80102C80.a[0], D_80102C80.c[0]), 0x80, 0x80, 0x80);
         D_80102C80.timer--;
         if (D_80102C80.timer == 0) {
             if (D_80102C80.count >= 2) {

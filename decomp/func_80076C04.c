@@ -8,7 +8,7 @@ typedef struct { s32 v0, v1, v2, v3; } T;
 extern S D_800DA284[];
 extern T D_80102908;
 
-void func_80076C04(s32 arg0) {
+void camera_limits_from_preset(s32 arg0) {
     D_80102908.v2 = D_800DA284[arg0].c;
     D_80102908.v3 = D_800DA284[arg0].d;
     D_80102908.v1 = D_800DA284[arg0].a;

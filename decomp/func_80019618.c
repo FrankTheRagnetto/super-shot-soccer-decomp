@@ -6,7 +6,7 @@ extern H D_800FA288;
 extern B8 D_800FA298[];
 extern B8 D_800FA338[];
 extern u8 D_80104770, D_800F77AE, D_800F7C5E, D_801028FC;
-void func_80019618(void) {
+void squad_match_to_kept_team0(void) {
     s32 i;
     for (i = 0; i < 20; i++) {
         D_800FA298[i] = D_800FA338[i];

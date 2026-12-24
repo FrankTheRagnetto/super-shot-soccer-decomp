@@ -1,15 +1,15 @@
 /* special_fx_04_setup - Prepares the pieces of the on-screen effect of special-shot kind 4 (a spinning ball flash, 8005A508 and two 8005E224 pieces each with its own reset matrix (fx_matrix_reset_28)) for one team, before special_fx_04_play runs it; kind 4 belongs to teams 16, 18 and 23 (shots 0x0C-0x0E). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
-int func_8005A508();
-int func_8005ABBC();
-int func_8005E224();
-int func_8006C534();
+int shotfx_gather_sprites_init();
+int shotfx_ball_flash_init();
+int shotfx_sprite_trail_init();
+int fx_matrix_reset_28();
 
 #define W(o) (*(void **)((u8 *)arg0 + (o)))
 #define ID (*(u16 *)((u8 *)arg0 + 0x5C8))
 
-void func_8005274C(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
+void special_fx_04_setup(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     ID = arg2;
     W(0x4C) = (void *)0x1F800000;
     W(0x50) = (void *)0x1F800020;
@@ -48,10 +48,10 @@ void func_8005274C(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     W(0x238) = (void *)0x1F8003B4;
     W(0x23C) = (void *)0x1F8003BC;
     W(0x430) = (void *)0x1F8003C8;
-    func_8006C534(arg0, ID, arg1[2], arg3);
-    func_8005E224(arg0 + 0x4C, ID, arg1[3], arg3);
-    func_8006C534(arg0 + 0x218, ID, arg1[4], arg3);
-    func_8005E224(arg0 + 0x264, ID, arg1[5], arg3);
-    func_8005ABBC(arg0 + 0x430, ID, arg1[6], arg3);
-    func_8005A508(arg0 + 0x460, ID, arg1[7], arg3);
+    fx_matrix_reset_28(arg0, ID, arg1[2], arg3);
+    shotfx_sprite_trail_init(arg0 + 0x4C, ID, arg1[3], arg3);
+    fx_matrix_reset_28(arg0 + 0x218, ID, arg1[4], arg3);
+    shotfx_sprite_trail_init(arg0 + 0x264, ID, arg1[5], arg3);
+    shotfx_ball_flash_init(arg0 + 0x430, ID, arg1[6], arg3);
+    shotfx_gather_sprites_init(arg0 + 0x460, ID, arg1[7], arg3);
 }

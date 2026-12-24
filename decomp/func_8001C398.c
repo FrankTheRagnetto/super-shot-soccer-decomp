@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void *func_8001C398(void *arg0) {
+void *model_vertex_table_get(void *arg0) {
     return arg0 + (((s32) M2C_FIELD(arg0, s32 *, 8) >> 2) * 4);
 }

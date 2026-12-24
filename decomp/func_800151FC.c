@@ -6,15 +6,15 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { u8 pad[0x18]; s32 a; s32 b; } S;
 extern s32 D_800F0FA8;
 extern S D_800F7C98;
-void func_800AC268(s32);
-void func_800ACA88(S *);
-void func_800AC0C8(s32);
+void GsSetProjection(s32);
+void GsSetRefView2(S *);
+void GsSetNearClip(s32);
 
-void func_800151FC(void) {
+void camera_init_projection(void) {
     D_800F0FA8 = 0x320;
-    func_800AC268(0x320);
+    GsSetProjection(0x320);
     D_800F7C98.a = 0;
     D_800F7C98.b = 0;
-    func_800ACA88(&D_800F7C98);
-    func_800AC0C8(100);
+    GsSetRefView2(&D_800F7C98);
+    GsSetNearClip(100);
 }

@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-u8 *func_80079470(u32 arg0) {
-    return func_80079490(arg0 & 0xFF) + 0x16;
+u8 *player_name_get(u32 arg0) {
+    return player_stats_get(arg0 & 0xFF) + 0x16;
 }

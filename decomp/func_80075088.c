@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern char D_80102860;
-volatile unsigned short func_80075088(void)
+volatile unsigned short rand16(void)
 {
   u16 *temp_v1;
   *((s32 *) (((char *) (&D_80102860)) + 0)) = (s32) ((*((s32 *) (((char *) (&D_80102860)) + 0))) + 0x2665);

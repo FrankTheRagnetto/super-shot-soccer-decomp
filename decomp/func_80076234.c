@@ -10,7 +10,7 @@ extern s32 D_80102970;
 extern s16 D_8010297C;
 extern S D_800DA284[];
 
-void func_80076234(s32 arg0, s16 arg1, s32 arg2, s32 arg3) {
+void camera_blend_start_unused(s32 arg0, s16 arg1, s32 arg2, s32 arg3) {
     D_8010293C = arg2;
     D_80102980 = arg0;
     D_80102970 = arg3;

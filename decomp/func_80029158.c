@@ -9,7 +9,7 @@ typedef unsigned short u16;
 extern u16 D_800F0E90;
 extern u16 D_800F0E92;
 
-s8 func_80029158(u16 arg0, u8 arg1) {
+s8 ai_score_situation(u16 arg0, u8 arg1) {
     s32 ret;
     s16 diff;
 

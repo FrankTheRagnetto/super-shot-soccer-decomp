@@ -12,7 +12,7 @@ typedef struct {
 extern s32 D_800D0838;
 extern S80018900 D_800F9AF0[];
 
-s32 func_80018900(s32 arg0, s32 arg1) {
+s32 groups_init(s32 arg0, s32 arg1) {
     s32 i;
     s32 j;
     s32 k;
@@ -32,8 +32,8 @@ s32 func_80018900(s32 arg0, s32 arg1) {
     return 0;
 }
 
-void func_800189C0(void) {
+void empty_stub_800189C0(void) {
 }
 
-void func_800189C8(void) {
+void empty_stub_800189C8(void) {
 }

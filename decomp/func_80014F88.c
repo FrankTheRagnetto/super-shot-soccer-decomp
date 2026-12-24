@@ -72,10 +72,10 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80014F88(s32 arg0) {
+void load_pitch(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = arg0 & 0xFF;
-    func_80074B04(temp_s0 + 6);
-    func_80015354(temp_s0 + 7, 0);
+    tim_load(temp_s0 + 6);
+    model_load_slot(temp_s0 + 7, 0);
 }

@@ -27,43 +27,43 @@ extern u32 D_800E9780[];
 extern u8 D_800F0F42;
 extern Kick D_800D28D8[];
 extern Kick D_800D29F8[];
-void func_800149AC();
-void func_8001C3F0();
-int func_8001C7B4();
-int func_8004B600();
-void func_8004BCA0();
-void func_8004BD78();
-void func_8004BF44();
-int func_8004CA70();
-int func_8004CB38();
-void func_8004D734();
-void func_8004DD58();
-int func_80075D48();
+void task_sleep();
+void player_anim_start_turned();
+int anim_length();
+int obj_dist2_to_point();
+void player_pass_at_restart();
+void player_kick_ball();
+void player_kick_charged();
+int angle_midpoint();
+int angle_diff();
+void move_to_point_in_frames();
+void anim_wait_end();
+int fixed_mul();
 s32 rcos_v3(s32);
 s32 rsin(s32);
 
 extern s8 D_800ECDC8;
 extern u8 D_800E9658;
 extern u8 D_800FBE5C;
-int func_8002EA64();
-int func_8003BF44();
-void func_8003C058();
-u8 func_8003C128(void *, u8, u8, u16 *, s16);
-void func_8003C7BC(void *, u8, s16, s32);
-void func_8004B5D0();
-void func_8004B974();
-void func_8004CC2C();
-int func_8004DC8C();
-void func_8004DF48();
-void func_80074FF8();
-int func_80075118();
-void func_80076C5C();
-void func_80077188();
-void func_80077194(s16);
-int func_8007C2C4();
-void func_800804BC();
+int player_action_changed();
+int pad_steer_aim();
+void heading_turn_limited();
+u8 pad_read_set_piece_command(void *, u8, u8, u16 *, s16);
+void player_place_around_ball(void *, u8, s16, s32);
+void angle_from_point();
+void player_stop_stand();
+void ball_stop_if_owner();
+int players_settled_check();
+void player_run_anim_keep_stride();
+void rand_byte();
+int rand_below();
+void camera_cutscene_end();
+void controls_turn_set();
+void camera_yaw_set(s16);
+int ball_dir_to_lead_point();
+void kick_power_hold_frame();
 
-void func_80080684(Obj *o, u8 id)
+void keeper_goal_kick_behaviour(Obj *o, u8 id)
 {
     VECTOR pos;
     u16 target;
@@ -89,32 +89,32 @@ void func_80080684(Obj *o, u8 id)
     if (D_800F7D28[23].x > 0) {
         ang = 0x400;
     }
-    func_80077194(ang);
+    camera_yaw_set(ang);
     o->unk80 = 0;
-    func_80077188(0);
-    o->unk8C = o->x = D_800F7D28[23].x + func_80075D48(rsin(ang), 0x204188);
-    o->unk90 = o->y = D_800F7D28[23].y + func_80075D48(rcos_v3(ang), 0x204188);
+    controls_turn_set(0);
+    o->unk8C = o->x = D_800F7D28[23].x + fixed_mul(rsin(ang), 0x204188);
+    o->unk90 = o->y = D_800F7D28[23].y + fixed_mul(rcos_v3(ang), 0x204188);
     o->unk4 = o->unk6 = o->unkA = ang;
-    func_8004B974(o, id);
-    func_8004CC2C(id);
+    player_stop_stand(o, id);
+    ball_stop_if_owner(id);
     while (D_800ECDC8 == 0) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     dir2 = D_800F9560[id];
     if (o->flags & 4) {
         o->unkC0 = 0;
         i = 0;
         while (1) {
-            if (func_8003BF44(o, 0x200) == 1 && i > 0xF0) {
+            if (pad_steer_aim(o, 0x200) == 1 && i > 0xF0) {
                 i = 0xF0;
             }
-            func_80077194(ang + o->unk80);
-            func_8003C7BC(o, id, ang + o->unk80, 0x204188);
-            r = func_8003C128(o, id, 4, &target, ang + o->unk80);
+            camera_yaw_set(ang + o->unk80);
+            player_place_around_ball(o, id, ang + o->unk80, 0x204188);
+            r = pad_read_set_piece_command(o, id, 4, &target, ang + o->unk80);
             if (r != 0) {
                 break;
             }
-            func_800149AC(1);
+            task_sleep(1);
             i++;
             if (i >= 300) {
                 r = 3;
@@ -122,17 +122,17 @@ void func_80080684(Obj *o, u8 id)
             }
         }
     } else {
-        len = func_80075118(0x28) + 0x14;
-        func_8004B5D0(o, 0, 0);
-        func_80074FF8();
-        while (func_8004DC8C(o, id, &len) != 0) {
-            func_8003C058(o, 0x200, 0x80);
-            func_80077194(ang + o->unk80);
-            func_8003C7BC(o, id, ang + o->unk80, 0x204188);
-            func_800149AC(1);
+        len = rand_below(0x28) + 0x14;
+        angle_from_point(o, 0, 0);
+        rand_byte();
+        while (players_settled_check(o, id, &len) != 0) {
+            heading_turn_limited(o, 0x200, 0x80);
+            camera_yaw_set(ang + o->unk80);
+            player_place_around_ball(o, id, ang + o->unk80, 0x204188);
+            task_sleep(1);
         }
         o->unk6 = o->unk4;
-        o->unkC0 = func_80075118(10) + 10;
+        o->unkC0 = rand_below(10) + 10;
         r = 3;
     }
     dir2 = D_800F9560[id];
@@ -140,7 +140,7 @@ void func_80080684(Obj *o, u8 id)
     if (side == 2) {
         side = D_800E9658 & 1;
     }
-    func_80076C5C();
+    camera_cutscene_end();
     D_800FBE5C = 10;
     switch (r) {
     case 1:
@@ -151,9 +151,9 @@ void func_80080684(Obj *o, u8 id)
             dir2 += 0x38;
         }
         o->unk4 = o->unk6 = dir2;
-        func_8004DF48(o, id, 0x128, 0, 0x400, 0x14000, side);
+        player_run_anim_keep_stride(o, id, 0x128, 0, 0x400, 0x14000, side);
         while (D_800E9780[id] >= 0x67CA) {
-            func_800804BC(o, r);
+            kick_power_hold_frame(o, r);
         }
         if (target > 0x16 || far > 0x718E4) {
             n = 12;
@@ -162,9 +162,9 @@ void func_80080684(Obj *o, u8 id)
         }
         o->unk34 = -o->unk30 / 15;
         if (r == 1) {
-            func_8004B600(o, D_800F7D28[target].x, D_800F7D28[target].y);
+            obj_dist2_to_point(o, D_800F7D28[target].x, D_800F7D28[target].y);
             d = &D_800D28D8[n];
-            dir = func_8007C2C4((u8)target, func_80075D48(D_800F7D28[target].unk30, 0x800));
+            dir = ball_dir_to_lead_point((u8)target, fixed_mul(D_800F7D28[target].unk30, 0x800));
         } else {
             d = &D_800D29F8[n];
             dir = (s16)(ang + o->unk80);
@@ -176,27 +176,27 @@ void func_80080684(Obj *o, u8 id)
         if (side) {
             ofs = (s16)-ofs;
         }
-        a = (s16)func_8004CA70(dir, o->unkA);
-        dir2 = (s16)func_8004CB38(a, o->unkA);
+        a = (s16)angle_midpoint(dir, o->unkA);
+        dir2 = (s16)angle_diff(a, o->unkA);
         b = dir2 / len;
         a += ofs;
-        pos.vx = D_800F7D28[23].x + func_80075D48(rsin(a), dist);
-        pos.vy = D_800F7D28[23].y + func_80075D48(rcos_v3(a), dist);
+        pos.vx = D_800F7D28[23].x + fixed_mul(rsin(a), dist);
+        pos.vy = D_800F7D28[23].y + fixed_mul(rcos_v3(a), dist);
         c = (d->n << 8) / len;
         o->unk34 = -(o->unk30 / 4);
         o->unk6 = dir;
-        func_8001C3F0(o, id, frame, c, b, side);
-        func_8004D734(o, &pos, (u8)len);
-        func_800149AC(len);
-        q = ((func_8001C7B4(frame) - len) >> 1) + 1;
+        player_anim_start_turned(o, id, frame, c, b, side);
+        move_to_point_in_frames(o, &pos, (u8)len);
+        task_sleep(len);
+        q = ((anim_length(frame) - len) >> 1) + 1;
         o->unk34 = -o->unk30 / q;
         D_800F0F42 = id;
         if (r == 1) {
-            o->unk6 = func_8007C2C4((u8)target, func_80075D48(D_800F7D28[target].unk30, 0x800));
-            func_8004BCA0(o, id, (u8)target, 0, 1);
+            o->unk6 = ball_dir_to_lead_point((u8)target, fixed_mul(D_800F7D28[target].unk30, 0x800));
+            player_pass_at_restart(o, id, (u8)target, 0, 1);
         } else {
             D_800F0F42 = id;
-            func_8004BD78(o, id, o->unk6 & 0xFFF, 0);
+            player_kick_ball(o, id, o->unk6 & 0xFFF, 0);
         }
         break;
     case 3:
@@ -207,18 +207,18 @@ void func_80080684(Obj *o, u8 id)
             dir2 += 0x4F;
         }
         o->unk4 = o->unk6 = dir2;
-        func_8004DF48(o, id, 0x100, 0, 0x2000, 0x1E000, side);
+        player_run_anim_keep_stride(o, id, 0x100, 0, 0x2000, 0x1E000, side);
         for (i = 0; i < 22; i++) {
-            func_800804BC(o, r);
+            kick_power_hold_frame(o, r);
         }
         o->unk34 = -o->unk30 / 15;
         D_800F0F42 = id;
-        func_8004BF44(o, id, o->unk6 & 0xFFF, 1);
+        player_kick_charged(o, id, o->unk6 & 0xFFF, 1);
         break;
     }
-    func_8004DD58(o);
-    func_8004B974(o, id);
-    while (func_8002EA64(o) != 1) {
-        func_800149AC(1);
+    anim_wait_end(o);
+    player_stop_stand(o, id);
+    while (player_action_changed(o) != 1) {
+        task_sleep(1);
     }
 }

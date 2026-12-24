@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 extern u8 D_801165B0;
 
-void func_80095E04(s32 arg0, u8 arg1) {
+void script_cmd_unused_flag(s32 arg0, u8 arg1) {
     switch (arg1) {
     case 2:
         D_801165B0 = 1;

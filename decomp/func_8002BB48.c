@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_8002BB48(u8 arg0, u32 arg1) {
-    return func_8002BA94(arg0 & 0xFF) < arg1;
+s32 ball_near_hand(u8 arg0, u32 arg1) {
+    return ball_dist2_to_hand(arg0 & 0xFF) < arg1;
 }

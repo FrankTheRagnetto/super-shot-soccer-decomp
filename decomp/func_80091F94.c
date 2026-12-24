@@ -20,9 +20,9 @@ extern u8 D_800FA338[][20][8];
 extern u8 D_800F0E96;
 extern u16 D_800F0FAE;
 
-void func_800923EC(void);
+void goal_list_add(void);
 
-void func_80091F94(u8 arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4) {
+void goal_scorer_record(u8 arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4) {
     s32 side;
     u32 a;
     s32 b;
@@ -43,7 +43,7 @@ void func_80091F94(u8 arg0, s32 arg1, u8 arg2, u8 arg3, u8 arg4) {
     D_8010C768.f8 = arg1;
     D_8010C768.f3 = D_800F0E96;
     D_8010C768.f4 = D_800F0FAE >> 8;
-    func_800923EC();
+    goal_list_add();
     if (arg3 == 31) {
         D_8010C768.f5 = arg3;
     } else {

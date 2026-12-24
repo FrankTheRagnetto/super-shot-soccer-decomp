@@ -7,7 +7,7 @@ typedef struct { u8 b[8]; } Rec8;
 
 extern Rec8 D_800FA298[];
 
-void func_80019698(s32 arg0, s32 arg1) {
+void roster_swap_team0(s32 arg0, s32 arg1) {
     Rec8 tmp;
     tmp = D_800FA298[arg0];
     D_800FA298[arg0] = D_800FA298[arg1];

@@ -11,13 +11,13 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern s8 D_801034E8;
-int func_8008B164();
-void func_8008B1B0();
-int func_8008B2B0();
-void func_8008A988(void)
+int goal_scene_view_init();
+void overlay_light_init();
+int goal_scene_coords_init();
+void goal_scene_init(void)
 {
-  func_8008B2B0();
-  func_8008B164();
-  func_8008B1B0();
+  goal_scene_coords_init();
+  goal_scene_view_init();
+  overlay_light_init();
   D_801034E8 = (char) 0;
 }

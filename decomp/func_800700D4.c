@@ -69,16 +69,16 @@ extern MATRIX D_800FBE18;
 extern LXYZ D_800D5A04[][3];
 extern s32 D_800F0FA8;
 
-void func_800709E4();
-int func_8005982C();
-int func_8005A2BC();
+void fx_debris_spawn_b();
+int fx_timer_tick();
+int screen_tri_visible();
 int RotMatrixYXZ_gte();
-int func_80075EBC();
-void func_80075F1C();
-int func_80075DB8();
-int func_80075E38();
+int matrix_set_translation();
+void matrix_compose_gte();
+int matrix_position_get();
+int point_project_to_screen();
 
-s32 func_800700D4(Fx *p, u8 kind, u8 speed)
+s32 fx33_debris_draw(Fx *p, u8 kind, u8 speed)
 {
     SVECTOR sv;
     VECTOR v;
@@ -119,7 +119,7 @@ s32 func_800700D4(Fx *p, u8 kind, u8 speed)
             break;
         }
         for (j = 0, part = p->parts; j < 20; j++, part++) {
-            func_800709E4(part, &pos, kind);
+            fx_debris_spawn_b(part, &pos, kind);
             p->count++;
         }
     }
@@ -152,20 +152,20 @@ s32 func_800700D4(Fx *p, u8 kind, u8 speed)
             p->sv->vx = part->rx * part->age;
             p->sv->vy = part->ry * part->age;
             p->sv->vz = part->rz * part->age;
-            func_80075EBC(p->m0, p->vec);
+            matrix_set_translation(p->m0, p->vec);
             RotMatrixYXZ_gte(p->sv, p->m0);
-            func_80075F1C(p->m1, p->m0, p->m0);
+            matrix_compose_gte(p->m1, p->m0, p->m0);
             for (j = 0; j < 3; j++) {
                 *p->m3 = p->mat;
                 p->off->vx = D_800D5A04[part->type][j].vx;
                 p->off->vy = D_800D5A04[part->type][j].vy;
                 p->off->vz = D_800D5A04[part->type][j].vz;
-                func_80075EBC(p->m3, p->off);
-                func_80075F1C(p->m0, p->m3, p->m2);
-                func_80075DB8(p->m2, p->m7);
-                func_80075E38(p->m7, &out[j], D_800F0FA8);
+                matrix_set_translation(p->m3, p->off);
+                matrix_compose_gte(p->m0, p->m3, p->m2);
+                matrix_position_get(p->m2, p->m7);
+                point_project_to_screen(p->m7, &out[j], D_800F0FA8);
             }
-            if (func_8005A2BC(out)) {
+            if (screen_tri_visible(out)) {
                 prim = &part->prim[D_800E9628];
                 prim->x0 = out[0].vx;
                 prim->y0 = out[0].vy;
@@ -179,8 +179,8 @@ s32 func_800700D4(Fx *p, u8 kind, u8 speed)
                     addPrim(&ot[z], &part->prim[D_800E9628]);
                 }
             }
-            func_8005982C(&part->t, speed);
-            func_8005982C(&part->age, speed);
+            fx_timer_tick(&part->t, speed);
+            fx_timer_tick(&part->age, speed);
             if (bounce) {
                 part->t = 0;
                 part->t = 0;
@@ -198,6 +198,6 @@ s32 func_800700D4(Fx *p, u8 kind, u8 speed)
     }
     if (flag) return 1;
 end:
-    func_8005982C(&p->cnt, speed);
+    fx_timer_tick(&p->cnt, speed);
     return 0;
 }

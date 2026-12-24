@@ -17,34 +17,34 @@ extern s16 D_800F9560[];
 extern u32 D_800E9780[];
 extern u8 D_800F0EE5;
 extern u8 D_800F0F42;
-s32 func_80043344();
-s32 func_8004CB38();
-s32 func_8004CB70();
-s32 func_8004B834();
-s32 func_8004F280();
+s32 opponent_in_special_dribble();
+s32 angle_diff();
+s32 angle_sub_signed();
+s32 angle_from_attacked_goal();
+s32 intercept_heading_get();
 s32 SquareRoot0_v3(s32);
 s32 ratan2_v4(s32, s32);
 
-s32 func_8004339C(Obj *arg0, u8 arg1) {
+s32 ai_close_down_heading(Obj *arg0, u8 arg1) {
     s32 ret;
     s16 h;
     s16 v;
     s32 d;
 
-    if (func_80043344(arg1) != 0) {
+    if (opponent_in_special_dribble(arg1) != 0) {
         h = D_800F9560[arg1];
-        ret = (s16)func_8004CB38(h, D_800F7D28[D_800F0EE5].spin);
+        ret = (s16)angle_diff(h, D_800F7D28[D_800F0EE5].spin);
         if (ret < 0x2AA) {
             d = SquareRoot0_v3(D_800E9780[arg1]) << 12;
-            func_8004CB38(D_800F7D28[D_800F0EE5].unkA, func_8004B834(&D_800F7D28[D_800F0EE5], D_800F0EE5));
+            angle_diff(D_800F7D28[D_800F0EE5].unkA, angle_from_attacked_goal(&D_800F7D28[D_800F0EE5], D_800F0EE5));
             ret = (s16)ratan2_v4(0x155554, d);
-            if (func_8004CB70(h, arg0->unkA) < 0) {
+            if (angle_sub_signed(h, arg0->unkA) < 0) {
                 ret = (s16)(h + ret);
             } else {
                 ret = (s16)(h - ret);
             }
         } else {
-            ret = func_8004F280(arg0, D_800F0F42, arg0->speed, arg0->accel, arg0->unk2C, 0x369D0, 0x1E);
+            ret = intercept_heading_get(arg0, D_800F0F42, arg0->speed, arg0->accel, arg0->unk2C, 0x369D0, 0x1E);
         }
     }
     return ret;

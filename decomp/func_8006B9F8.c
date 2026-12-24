@@ -74,13 +74,13 @@ typedef struct
 } Tbl5CC8;
 extern Tbl5224 D_800D5224[];
 extern Tbl5CC8 D_800D5CC8[];
-int func_80059E9C();
-int func_800AACD8();
-void func_800AAC88();
-int func_800AABC8();
-int func_800AAC08();
-int func_800A0F88();
-void func_8006B9F8(Obj6B9F8 *arg0, u16 arg1, u8 arg2, u8 arg3)
+int fx_sprite_from_def();
+int SetPolyFT4();
+void SetSemiTrans();
+int GetTPage();
+int GetClut();
+int memset();
+void fx18_wake_init(Obj6B9F8 *arg0, u16 arg1, u8 arg2, u8 arg3)
 {
   TexInfo tex;
   s32 i;
@@ -88,15 +88,15 @@ void func_8006B9F8(Obj6B9F8 *arg0, u16 arg1, u8 arg2, u8 arg3)
   Tbl5224 *d;
   s32 j;
   d = &D_800D5224[arg2];
-  func_80059E9C(&tex, &D_800D5CC8[d->v[5]], arg3);
+  fx_sprite_from_def(&tex, &D_800D5CC8[d->v[5]], arg3);
   for (i = 0; i < 2; i++)
   {
     for (j = 0; j < 2; j++)
     {
       for (k = 0; k < 10; k++)
       {
-        func_800AACD8(&arg0->p[i][j][k]);
-        func_800AAC88(&arg0->p[i][j][k], 1);
+        SetPolyFT4(&arg0->p[i][j][k]);
+        SetSemiTrans(&arg0->p[i][j][k], 1);
         arg0->p[i][j][k].r0 = (arg0->p[i][j][k].g0 = (arg0->p[i][j][k].b0 = 0xFF));
         arg0->p[i][j][k].u0 = (arg0->p[i][j][k].u1 = (tex.u + tex.w) - 1);
         arg0->p[i][j][k].u2 = (arg0->p[i][j][k].u3 = tex.u);
@@ -104,13 +104,13 @@ void func_8006B9F8(Obj6B9F8 *arg0, u16 arg1, u8 arg2, u8 arg3)
         arg0->p[i][j][k].v1 = (arg0->p[i][j][k].v3 = tex.v);
         if (arg3 == 1)
         {
-          arg0->p[i][j][k].tpage = func_800AABC8(tex.mode & 3, 1, 0x300, 0x100);
-          arg0->p[i][j][k].clut = func_800AAC08(tex.cx, tex.cy);
+          arg0->p[i][j][k].tpage = GetTPage(tex.mode & 3, 1, 0x300, 0x100);
+          arg0->p[i][j][k].clut = GetClut(tex.cx, tex.cy);
         }
         else
         {
-          arg0->p[i][j][k].tpage = func_800AABC8(tex.mode & 3, 1, 0x340, 0x100);
-          arg0->p[i][j][k].clut = func_800AAC08(tex.cx, tex.cy);
+          arg0->p[i][j][k].tpage = GetTPage(tex.mode & 3, 1, 0x340, 0x100);
+          arg0->p[i][j][k].clut = GetClut(tex.cx, tex.cy);
         }
       }
 
@@ -118,7 +118,7 @@ void func_8006B9F8(Obj6B9F8 *arg0, u16 arg1, u8 arg2, u8 arg3)
 
   }
 
-  func_800A0F88(&arg0->mat, 0, 0x20);
+  memset(&arg0->mat, 0, 0x20);
   for (i = 0; i < 3; i++)
   {
     arg0->mat.m[i][i] = 0x1000;

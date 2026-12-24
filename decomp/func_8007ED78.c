@@ -1014,21 +1014,21 @@ typedef struct {
 
 s32 rsin(s32);
 s32 rcos_v3(s32);
-s32 func_80075D48(s32, s32);
-void func_8007E5E4(Obj *);
+s32 fixed_mul(s32, s32);
+void object_ground_bounce(Obj *);
 
-void func_8007ED78(Obj *arg0) {
+void object_flight_step(Obj *arg0) {
     if (arg0->timer != 0) {
         arg0->timer--;
     }
     arg0->angle += arg0->dangle;
-    arg0->x -= func_80075D48(rsin(arg0->angle), arg0->r);
-    arg0->y -= func_80075D48(rcos_v3(arg0->angle), arg0->r);
+    arg0->x -= fixed_mul(rsin(arg0->angle), arg0->r);
+    arg0->y -= fixed_mul(rcos_v3(arg0->angle), arg0->r);
     arg0->z += arg0->vz;
     if (arg0->z > 0) {
         arg0->vz -= arg0->az;
     } else {
-        func_8007E5E4(arg0);
+        object_ground_bounce(arg0);
         arg0->z = 0;
     }
     arg0->r += arg0->dr;

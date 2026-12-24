@@ -34,15 +34,15 @@ extern Zone D_800D2C38[];
 extern Zone D_800D2D64[];
 extern s16 D_800F9560[];
 
-void func_8002EAC8(u16, void *);
-s16 func_8004B5D0(void *, s32, s32);
-u16 func_8004CB38(s16, s16);
-u8 func_80074FF8(void);
-u8 func_800793BC(u8);
-s32 func_80082DC8(u8, u32);
-int func_80086190();
+void ball_forecast_get(u16, void *);
+s16 angle_from_point(void *, s32, s32);
+u16 angle_diff(s16, s16);
+u8 rand_byte(void);
+u8 keeper_catch_chance_get(u8);
+s32 keeper_attackers_far(u8, u32);
+int keeper_ball_reach_zones_fill();
 
-s8 func_80082E90(void *p, u8 id, u8 *out, s32 *idx, s32 a4, s32 a5) {
+s8 keeper_save_move_pick(void *p, u8 id, u8 *out, s32 *idx, s32 a4, s32 a5) {
     s32 v[4];
     u8 best;
     u8 dist;
@@ -57,14 +57,14 @@ s8 func_80082E90(void *p, u8 id, u8 *out, s32 *idx, s32 a4, s32 a5) {
     s16 a;
 
     best = 0x63;
-    if (func_80086190(p, id, a4, a5) != 0) {
+    if (keeper_ball_reach_zones_fill(p, id, a4, a5) != 0) {
         dist = 0x63;
         *out = 0;
         *idx = 0;
         flag = D_800F7D28[23].spin < 1;
         if (D_800F7D28[23].speed > 0x46000 && D_800F7D28[23].unkCC < 0x28) {
-            r = func_80074FF8();
-            if (func_800793BC(id) < r) {
+            r = rand_byte();
+            if (keeper_catch_chance_get(id) < r) {
                 flag = 0;
             }
         }
@@ -93,7 +93,7 @@ s8 func_80082E90(void *p, u8 id, u8 *out, s32 *idx, s32 a4, s32 a5) {
         }
         if (dist == 0x63) {
             *out = 1;
-            if (func_80082DC8(id, 0xDEA99) == 0) {
+            if (keeper_attackers_far(id, 0xDEA99) == 0) {
                 lim = 0x12;
             } else {
                 lim = 0x11;
@@ -120,9 +120,9 @@ s8 func_80082E90(void *p, u8 id, u8 *out, s32 *idx, s32 a4, s32 a5) {
                 }
             }
             if (dist == 0x63) {
-                func_8002EAC8(0x14, v);
-                a = func_8004B5D0(p, v[0], v[1]);
-                if ((s16)func_8004CB38(a, D_800F9560[id]) >= 0x556) {
+                ball_forecast_get(0x14, v);
+                a = angle_from_point(p, v[0], v[1]);
+                if ((s16)angle_diff(a, D_800F9560[id]) >= 0x556) {
                     *out = 2;
                     for (i = 0; i < 8; i++) {
                         t = D_800FC1E8[i];

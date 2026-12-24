@@ -7,9 +7,9 @@ typedef struct { u8 pad[4]; s8 f4; u8 f5; u8 f6; } Team7;
 typedef struct { u8 pad[3]; u8 f3; u8 f4; u8 pad2[3]; } Slot8;
 extern Team7 D_800FA288[];
 extern Slot8 D_800FA338[2][20];
-void func_80019FB4(s32, u8);
+void lineup_undo_pending_move(s32, u8);
 
-s32 func_8001A288(u8 arg0) {
+s32 player_red_card(u8 arg0) {
     s32 team;
     u32 idx;
     s32 ret;
@@ -27,7 +27,7 @@ s32 func_8001A288(u8 arg0) {
         D_800FA288[team].f4++;
         D_800FA338[team][idx].f3 = 2;
         D_800FA288[team].f5++;
-        func_80019FB4(team, idx);
+        lineup_undo_pending_move(team, idx);
         ret = 1;
     }
     return ret;

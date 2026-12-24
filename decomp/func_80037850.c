@@ -13,22 +13,22 @@ typedef struct {
     s32 unk3C;
 } Obj;
 
-s32 func_8004CB38(s16, s16);
-s32 func_8004CB70(s16, s16);
-void func_8001C3F0(Obj *, u8, s32, s32, s32, s32);
+s32 angle_diff(s16, s16);
+s32 angle_sub_signed(s16, s16);
+void player_anim_start_turned(Obj *, u8, s32, s32, s32, s32);
 
-void func_80037850(Obj *o, u8 arg1, s16 dir) {
+void player_turn_anim_start(Obj *o, u8 arg1, s16 dir) {
     s32 anim;
 
     o->unk34 = o->unk3C;
-    if ((s16)func_8004CB38(o->dir, dir) < 0x300) {
+    if ((s16)angle_diff(o->dir, dir) < 0x300) {
         anim = 0xE8;
-    } else if (func_8004CB70(o->dir, dir) > 0) {
+    } else if (angle_sub_signed(o->dir, dir) > 0) {
         anim = 0xEA;
     } else {
         anim = 0xEB;
     }
     o->unk4 = dir;
     o->unk6 = dir;
-    func_8001C3F0(o, arg1, anim, 0x1C5, 0xE3, 0);
+    player_anim_start_turned(o, arg1, anim, 0x1C5, 0xE3, 0);
 }

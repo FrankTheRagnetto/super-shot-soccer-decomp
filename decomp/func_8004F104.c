@@ -25,13 +25,13 @@ typedef struct
 extern W D_800F7D28;
 s32 rsin(s32);
 s32 rcos_v3(s32);
-s32 func_80075D48(s32, s32);
-void func_8002EB04(s32, s32);
-void func_8004F104(void)
+s32 fixed_mul(s32, s32);
+void ball_trail_reset(s32, s32);
+void ball_step_back_one_frame(void)
 {
   W *w = &D_800F7D28;
   s16 ang = w->ang;
   s32 spd = w->speed;
- do { w->x += func_80075D48(rsin(ang), spd); w->z += func_80075D48(rcos_v3(ang), spd); w->y -= w->dy; } while (0);
-  func_8002EB04(w->y, w->dy);
+ do { w->x += fixed_mul(rsin(ang), spd); w->z += fixed_mul(rcos_v3(ang), spd); w->y -= w->dy; } while (0);
+  ball_trail_reset(w->y, w->dy);
 }

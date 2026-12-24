@@ -9,15 +9,15 @@ extern u16 D_800D1088[];
 extern u8 D_800FA490[];
 extern u8 D_800F9530[];
 extern Obj D_800F7D28[];
-void func_8002EBB4(u8);
-void func_8002EC18(u8);
-void func_8008BCCC(void);
-void func_8008ED80(void);
-void func_8002E6C8(s32);
-void func_8002017C(void);
-void func_80045058(void);
+void ball_hand_holder_clear_if(u8);
+void tackle_foot_mark_clear_if(u8);
+void goal_net_reset_wrap(void);
+void injury_time_pick(void);
+void match_objects_reset(s32);
+void player_looks_setup(void);
+void special_marks_clear(void);
 
-void func_80023864(s8 arg0)
+void match_period_reset(s8 arg0)
 {
     u16 i;
 
@@ -31,10 +31,10 @@ void func_80023864(s8 arg0)
     D_800E9665 = 1;
     D_800F0EE5 = D_800F0F42 = 0x17;
     D_800E977C = D_800D1088[D_8010C540];
-    func_8002EBB4(D_800F0F41);
-    func_8002EC18(D_800F0FAD);
+    ball_hand_holder_clear_if(D_800F0F41);
+    tackle_foot_mark_clear_if(D_800F0FAD);
     if (arg0 == 1) {
-        func_8008BCCC();
+        goal_net_reset_wrap();
     }
     D_800FB58C = 0;
     D_800FBE5C = 0;
@@ -45,8 +45,8 @@ void func_80023864(s8 arg0)
     D_800F9530[23] = 0;
     D_800F7D28[23].x = 0;
     D_800F7D28[23].y = 0;
-    func_8008ED80();
-    func_8002E6C8(1);
-    func_8002017C();
-    func_80045058();
+    injury_time_pick();
+    match_objects_reset(1);
+    player_looks_setup();
+    special_marks_clear();
 }

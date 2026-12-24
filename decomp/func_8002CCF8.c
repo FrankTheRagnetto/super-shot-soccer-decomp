@@ -9,12 +9,12 @@ extern u16 D_800F0FB0[];
 extern s8 D_800F0FA4[];
 extern u8 D_800FC1D8;
 
-int func_800969F4();
+int fade_visible_check();
 
-int func_8002CCF8(void) {
+int pause_requested(void) {
     int ret = 0;
 
-    if (func_800969F4() == 0 && D_800FB574 == 0 && D_800F7C18 == 0) {
+    if (fade_visible_check() == 0 && D_800FB574 == 0 && D_800F7C18 == 0) {
         switch (D_800E9664) {
         case 0:
         case 1:

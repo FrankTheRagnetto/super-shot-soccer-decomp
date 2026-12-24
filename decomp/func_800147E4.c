@@ -9,12 +9,12 @@ typedef struct {
 } Rec20;
 
 extern s32 D_800D079C;
-void func_80014AE0(void);
+void task_exit(void);
 
-void func_800147E4(void) {
-    func_80014AE0();
+void task_return_exit(void) {
+    task_exit();
 }
 
-s32 func_8001483C(void) {
+s32 task_stack_table_end_get(void) {
     return D_800D079C - 0x400;
 }

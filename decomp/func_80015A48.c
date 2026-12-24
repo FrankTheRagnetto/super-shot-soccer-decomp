@@ -73,14 +73,14 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800F7852;
 
 
-void func_80015A48(void) {
+void match_pause_tasks(void) {
     if (D_800F7852 == 0) {
         D_800F7852 = 1;
-        func_80014758(2);
-        func_80014758(3);
-        func_80014758(0xC);
-        func_80014758(0xD);
-        func_80014758(4);
-        func_8002E894();
+        task_pause(2);
+        task_pause(3);
+        task_pause(0xC);
+        task_pause(0xD);
+        task_pause(4);
+        match_pause_object_tasks();
     }
 }

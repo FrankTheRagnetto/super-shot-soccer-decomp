@@ -26,21 +26,21 @@ typedef struct Obj
 extern Obj D_800F7D28[24];
 extern u16 D_800FB536;
 extern u8 D_800EC58E;
-unsigned short func_800380E8(Obj *, u8, int);
-int func_80026070(u8);
-void func_8003C6B4(Obj *);
-void func_8004B548(Obj *);
+unsigned short player_aim_waypoint(Obj *, u8, int);
+int player_attack_dir(u8);
+void keep_out_of_restart_circle(Obj *);
+void player_target_to_formation_spot(Obj *);
 int ratan2_v4(int, int);
-void func_8004B974(Obj *, u8);
-int func_8002EA64(Obj *);
-void func_800149AC(int);
-void func_8003BD78(Obj *arg0, u8 arg1)
+void player_stop_stand(Obj *, u8);
+int player_action_changed(Obj *);
+void task_sleep(int);
+void player_take_restart_position(Obj *arg0, u8 arg1)
 {
   arg0->flags &= 0xDFFF;
   switch (D_800FB536)
   {
     case 0:
-      func_800380E8(arg0, arg1, 0);
+      player_aim_waypoint(arg0, arg1, 0);
       if (D_800EC58E == arg1)
     {
       if (arg0->unk90 > 0)
@@ -51,7 +51,7 @@ void func_8003BD78(Obj *arg0, u8 arg1)
       {
         arg0->unk90 = -0x222221;
       }
-      if (func_80026070(arg1) == 0)
+      if (player_attack_dir(arg1) == 0)
       {
         arg0->unk8C = 0x58BF2;
       }
@@ -62,12 +62,12 @@ void func_8003BD78(Obj *arg0, u8 arg1)
     }
     else
     {
-      func_8003C6B4(arg0);
+      keep_out_of_restart_circle(arg0);
     }
       arg0->x = arg0->unk8C;
       arg0->y = arg0->unk90;
       arg0->heading = (arg0->spin = (arg0->unk0A = ratan2_v4(arg0->x, arg0->y)));
-      func_8004B974(arg0, arg1);
+      player_stop_stand(arg0, arg1);
       break;
 
     case 1:
@@ -81,29 +81,29 @@ void func_8003BD78(Obj *arg0, u8 arg1)
     case 5:
 
     case 6:
-      func_8004B548(arg0);
-      func_8003C6B4(arg0);
+      player_target_to_formation_spot(arg0);
+      keep_out_of_restart_circle(arg0);
       arg0->x = arg0->unk8C;
       arg0->y = arg0->unk90;
       arg0->heading = (arg0->spin = (arg0->unk0A = ratan2_v4(arg0->x - D_800F7D28[23].x, arg0->y - D_800F7D28[23].y)));
-      func_8004B974(arg0, arg1);
+      player_stop_stand(arg0, arg1);
       break;
 
     case 7:
 
     case 8:
-      func_8004B548(arg0);
+      player_target_to_formation_spot(arg0);
       arg0->x = arg0->unk8C;
       arg0->y = arg0->unk90;
       arg0->heading = (arg0->spin = (arg0->unk0A = ratan2_v4(arg0->x - D_800F7D28[23].x, arg0->y - D_800F7D28[23].y)));
-      func_8004B974(arg0, arg1);
+      player_stop_stand(arg0, arg1);
       break;
 
   }
 
-  while (func_8002EA64(arg0) != 1)
+  while (player_action_changed(arg0) != 1)
   {
-    func_800149AC(1);
+    task_sleep(1);
   }
 
 }

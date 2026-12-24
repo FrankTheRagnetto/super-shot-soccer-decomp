@@ -75,7 +75,7 @@ extern u16 D_800E971E;
 extern M2C_UNK D_801029C0;
 
 
-void func_80079534(void) {
-    M2C_FIELD(&D_801029C0, s32 *, 0) = func_80015558(D_800E971C);
-    M2C_FIELD(&D_801029C0, s32 *, 4) = func_80015558(D_800E971E);
+void load_both_team_data(void) {
+    M2C_FIELD(&D_801029C0, s32 *, 0) = load_team_data(D_800E971C);
+    M2C_FIELD(&D_801029C0, s32 *, 4) = load_team_data(D_800E971E);
 }

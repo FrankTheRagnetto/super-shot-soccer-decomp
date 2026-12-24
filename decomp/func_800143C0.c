@@ -71,6 +71,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_800143C0(s32 arg0) {
+void fatal_error(s32 arg0) {
     SystemError(arg0 & 0xFF);
 }

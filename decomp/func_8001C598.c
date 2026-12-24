@@ -18,9 +18,9 @@ typedef struct {
 typedef struct { u8 b[0x38]; } S38;
 extern B D_800FA660[];
 extern u8 *D_800F9528;
-int func_800969F4();
+int fade_visible_check();
 
-void func_8001C598(O *arg0, u8 idx, u32 arg2, u16 arg3, s16 arg4, u8 arg5) {
+void player_anim_start_add_turn(O *arg0, u8 idx, u32 arg2, u16 arg3, s16 arg4, u8 arg5) {
     u8 *p;
     u8 *q;
     s16 d;
@@ -47,7 +47,7 @@ void func_8001C598(O *arg0, u8 idx, u32 arg2, u16 arg3, s16 arg4, u8 arg5) {
     D_800FA660[idx].f42 = 0;
     D_800FA660[idx].f40 = 0;
     D_800FA660[idx].f44 = 0;
-    arg0->b79 = (func_800969F4() == 0) << 2;
+    arg0->b79 = (fade_visible_check() == 0) << 2;
     n = (arg5 & 1) ^ n;
     h = n >> 1;
     arg0->u72.s = (arg5 & 0xFE) << 7;

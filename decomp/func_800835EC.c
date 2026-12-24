@@ -7,9 +7,9 @@ typedef struct { u8 pad[0x18]; s32 x; s32 z; u8 pad2[0x54 - 0x20]; s32 r; } Obj;
 
 extern Ball16 D_800F7918[];
 
-int func_80026070();
+int player_attack_dir();
 
-u16 func_800835EC(Obj *arg0, u8 arg1, s32 arg2) {
+u16 keeper_first_reachable_ball_frame(Obj *arg0, u8 arg1, s32 arg2) {
     u16 i;
     u16 found;
     s32 r;
@@ -23,7 +23,7 @@ u16 func_800835EC(Obj *arg0, u8 arg1, s32 arg2) {
     x = arg0->x;
     z = arg0->z;
 
-    if (func_80026070(arg1) == 0) {
+    if (player_attack_dir(arg1) == 0) {
         for (i = 4; i < 0x30; i++) {
             if (D_800F7918[i].t < arg2 && D_800F7918[i].x > 0x1103699
                 && D_800F7918[i].z > -0xA72B00 && D_800F7918[i].z < 0xA72B00) {

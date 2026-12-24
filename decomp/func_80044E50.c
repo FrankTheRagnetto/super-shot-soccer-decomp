@@ -5,7 +5,7 @@ typedef struct { s32 x; s32 y; s32 r; s32 pad; } Spot;
 typedef struct { u8 pad[0x18]; s32 x; s32 y; } Arg;
 extern Spot D_800F7918[30];
 
-s32 func_80044E50(Arg *a) {
+s32 ball_low_meeting_frame(Arg *a) {
     s32 unused[4];
     s32 i;
     s32 lim;

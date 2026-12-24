@@ -11,12 +11,12 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern u32 D_800FBE48;
-void func_80015044(s32 arg0, s32 arg1, u32 arg2)
+void player_head_reload(s32 arg0, s32 arg1, u32 arg2)
 {
   int new_var;
   new_var = arg1 & 0xFFFF;
-  func_80014B7C((arg0 + 0xD1) & 0xFFFF, D_800FBE48, 0x1800);
-  func_80074D6C(D_800FBE48, arg2, 0x1194U);
-  func_800152F8(arg2, new_var);
-  func_8002BDC0();
+  archive_read_entry((arg0 + 0xD1) & 0xFFFF, D_800FBE48, 0x1800);
+  mem_copy(D_800FBE48, arg2, 0x1194U);
+  model_link_slot(arg2, new_var);
+  replay_buffer_reset();
 }

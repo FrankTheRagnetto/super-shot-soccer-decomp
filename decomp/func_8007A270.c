@@ -19,22 +19,22 @@ extern s16 D_800DC410[];
 extern s32 D_800DCD50;
 extern u8 D_80079C8C[];
 
-void func_8008DFF0();
-void func_8007CA80();
-int func_8007A1BC();
-int func_80087958();
-int func_80079160();
-int func_8004F4F8();
-void func_8008EE60();
-void func_800921EC();
-int func_8004B908();
+void sfx_play();
+void ball_kick_reset();
+int shot_direction_recheck();
+int shot_power_gauge_get();
+int player_shot_power_get();
+int obj_in_attacking_half();
+void crowd_react_shot();
+void match_stats_count_shot();
+int dist2_to_attacked_goal();
 int SquareRoot0_v3();
-int func_80075118(u8);
-void func_8007DFBC();
-void func_8002DB80();
-int func_80014550();
+int rand_below(u8);
+void ball_set_launch_angle();
+void ball_path_refresh();
+int task_start();
 
-void func_8007A270(u8 arg0) {
+void ball_shoot_charged(u8 arg0) {
     s32 k;
     s32 n;
     s32 spd;
@@ -42,22 +42,22 @@ void func_8007A270(u8 arg0) {
     s32 d;
     s16 v;
 
-    func_8008DFF0(0xB);
-    func_8007CA80();
-    D_800F7D28[23].h4 = func_8007A1BC(arg0);
-    k = (func_80087958(arg0) * 0xFF) >> 8;
-    n = func_80079160(arg0);
+    sfx_play(0xB);
+    ball_kick_reset();
+    D_800F7D28[23].h4 = shot_direction_recheck(arg0);
+    k = (shot_power_gauge_get(arg0) * 0xFF) >> 8;
+    n = player_shot_power_get(arg0);
     if (n >= 0x10) {
         n = 0xF;
     }
-    if (func_8004F4F8(&D_800F7D28[arg0], arg0) == 0) {
-        func_8008EE60();
-        func_800921EC(8, arg0);
+    if (obj_in_attacking_half(&D_800F7D28[arg0], arg0) == 0) {
+        crowd_react_shot();
+        match_stats_count_shot(8, arg0);
         spd = (k << 12) + 0x78000;
         a = spd + 0xBAE;
         spd = a + k * 25;
         spd = spd + (n << 10);
-        d = SquareRoot0_v3(func_8004B908(&D_800F7D28[23], arg0)) << 12;
+        d = SquareRoot0_v3(dist2_to_attacked_goal(&D_800F7D28[23], arg0)) << 12;
         if (d < 0x555553) {
             d = 0x555553;
         }
@@ -68,14 +68,14 @@ void func_8007A270(u8 arg0) {
         if (k == 0xF) {
             v = v - (n >> 2);
         }
-        v = v + func_80075118(0xF - n);
+        v = v + rand_below(0xF - n);
     } else {
         spd = 0x64000;
         v = 0x1DD;
     }
     D_800F7D28[23].v30 = spd;
     D_800F7D28[23].v28 = D_800DCD50;
-    func_8007DFBC(v);
-    func_8002DB80();
-    func_80014550(D_80079C8C, 0x27);
+    ball_set_launch_angle(v);
+    ball_path_refresh();
+    task_start(D_80079C8C, 0x27);
 }

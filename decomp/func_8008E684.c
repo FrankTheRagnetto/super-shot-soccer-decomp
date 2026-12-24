@@ -16,8 +16,8 @@ typedef struct
 extern s32 D_8010B2E8;
 extern Chan D_8010C300[];
 extern Chan D_8010C390[];
-volatile short func_800C5784(s32, s32, s32, s16);
-void func_8008E684(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+volatile short SsUtAutoVol(s32, s32, s32, s16);
+void team_sfx_fade_to(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 vol;
   s32 cur;
@@ -37,7 +37,7 @@ void func_8008E684(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     if (id < 0x18)
     {
       cur = (D_8010C300[arg0].pos << 4) >> 16;
-      func_800C5784(id, cur, vol, arg3);
+      SsUtAutoVol(id, cur, vol, arg3);
       D_8010C300[arg0].n = arg3;
       D_8010C300[arg0].step = ((vol - cur) << 12) / arg3;
     }
@@ -48,7 +48,7 @@ void func_8008E684(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     if (id < 0x18)
     {
       cur = (D_8010C390[arg0].pos << 4) >> 16;
-      func_800C5784(id, cur, vol, arg3);
+      SsUtAutoVol(id, cur, vol, arg3);
       D_8010C390[arg0].n = arg3;
       D_8010C390[arg0].step = ((vol - cur) << 12) / arg3;
     }

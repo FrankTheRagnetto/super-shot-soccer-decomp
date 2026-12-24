@@ -15,10 +15,10 @@ typedef struct Obj {
 
 extern Obj D_800F7D28[24];
 
-int func_8004CB38();
-u32 func_80074FF8();
+int angle_diff();
+u32 rand_byte();
 
-int func_800355CC(Obj *self, s32 arg1, u8 idx, u16 kind)
+int slide_tackle_fall_roll(Obj *self, s32 arg1, u8 idx, u16 kind)
 {
     Obj *base = D_800F7D28;
     Obj *o = (Obj *)((idx << 8) + (u32)base);
@@ -26,8 +26,8 @@ int func_800355CC(Obj *self, s32 arg1, u8 idx, u16 kind)
     u32 d;
     u8 ret;
 
-    a = (s16)func_8004CB38(self->unk0A, o->unk0A);
-    d = func_80074FF8();
+    a = (s16)angle_diff(self->unk0A, o->unk0A);
+    d = rand_byte();
     if (kind == 0xDE) {
         if (a > 0x600) {
             if (o->unk6E >= 0x24 && o->unk6E < 0x70) {

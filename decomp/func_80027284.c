@@ -85,30 +85,30 @@ extern M2C_UNK D_800FC230;
 extern M2C_UNK D_800FC250;
 
 
-void func_80027284(void) {
+void team_positions_update(void) {
     if (D_800F7C70 == 0) {
         if (D_800F0FA7 == 0) {
-            func_80027BC4(&D_800FB5D8, 0, 0, D_800FB614, &D_800FC230);
-            func_80027BC4(&D_800FB5A8, 1, 0xB, D_800FB618, &D_800FC250);
-            func_80029300(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB5A0, 0);
-            func_8002968C(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB620, 0xB);
+            formation_script_run(&D_800FB5D8, 0, 0, D_800FB614, &D_800FC230);
+            formation_script_run(&D_800FB5A8, 1, 0xB, D_800FB618, &D_800FC250);
+            formation_targets_set(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB5A0, 0);
+            formation_targets_set_mirrored(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB620, 0xB);
             return;
         }
-        func_80027BC4(&D_800FB5D8, 1, 0, D_800FB614, &D_800FC230);
-        func_80027BC4(&D_800FB5A8, 0, 0xB, D_800FB618, &D_800FC250);
-        func_8002968C(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB5A0, 0);
-        func_80029300(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB620, 0xB);
+        formation_script_run(&D_800FB5D8, 1, 0, D_800FB614, &D_800FC230);
+        formation_script_run(&D_800FB5A8, 0, 0xB, D_800FB618, &D_800FC250);
+        formation_targets_set_mirrored(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB5A0, 0);
+        formation_targets_set(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB620, 0xB);
         return;
     }
     if (D_800F0FA7 == 0) {
-        func_80027BC4(&D_800FB5D8, 1, 0xB, D_800FB618, &D_800FC250);
-        func_80027BC4(&D_800FB5A8, 0, 0, D_800FB614, &D_800FC230);
-        func_8002968C(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB5A4, 0xB);
-        func_80029300(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB61C, 0);
+        formation_script_run(&D_800FB5D8, 1, 0xB, D_800FB618, &D_800FC250);
+        formation_script_run(&D_800FB5A8, 0, 0, D_800FB614, &D_800FC230);
+        formation_targets_set_mirrored(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB5A4, 0xB);
+        formation_targets_set(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB61C, 0);
         return;
     }
-    func_80027BC4(&D_800FB5D8, 0, 0xB, D_800FB618, &D_800FC250);
-    func_80027BC4(&D_800FB5A8, 1, 0, D_800FB614, &D_800FC230);
-    func_80029300(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB5A4, 0xB);
-    func_8002968C(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB61C, 0);
+    formation_script_run(&D_800FB5D8, 0, 0xB, D_800FB618, &D_800FC250);
+    formation_script_run(&D_800FB5A8, 1, 0, D_800FB614, &D_800FC230);
+    formation_targets_set(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB5A4, 0xB);
+    formation_targets_set_mirrored(M2C_FIELD(&D_800F7C68, s32 *, 0), M2C_FIELD(&D_800F7C68, s32 *, 4), *D_800FB61C, 0);
 }

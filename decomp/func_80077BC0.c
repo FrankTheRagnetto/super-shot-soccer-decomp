@@ -16,37 +16,37 @@ extern s16 D_80102900[];
 extern u8 D_80102906;
 extern u8 D_801028EE;
 
-void func_80077D68();
-void func_80077E8C();
-void func_8007801C();
-void func_800780F4();
-void func_800781C4();
-void func_800782E0();
-void func_80078808();
-void func_80078448();
-void func_800149AC();
+void camera_orbit_update_moving();
+void camera_follow_update();
+void camera_orbit_update();
+void camera_free_update();
+void cam_axis_step();
+void cam_angle_step();
+void camera_smooth_apply();
+void camera_zoom_update();
+void task_sleep();
 
-void func_80077BC0(void) {
+void camera_update_frame(void) {
     if (D_801028E4 != 2) {
         if (D_801028E4 == 0) {
             if (D_801029B4 == 0) {
-                func_80077D68();
+                camera_orbit_update_moving();
             } else {
-                func_80077E8C();
+                camera_follow_update();
             }
         } else if (D_801029B4 == 0) {
-            func_8007801C();
+            camera_orbit_update();
         } else {
-            func_800780F4();
+            camera_free_update();
         }
     } else {
-        func_800781C4(&D_801028B0[0], &D_801028D8[0], &D_801028F0[0], &D_80102920[0], 0x80);
-        func_800781C4(&D_801028B0[1], &D_801028D8[1], &D_801028F0[1], &D_80102920[1], 0x40);
-        func_800781C4(&D_801028B0[2], &D_801028D8[2], &D_801028F0[2], &D_80102920[2], 0x20);
-        func_800782E0(&D_801029B8[0], &D_801028CC[0], &D_801028E8[0], &D_80102900[0], 0x80);
-        func_800782E0(&D_801029B8[1], &D_801028CC[1], &D_801028E8[1], &D_80102900[1], 0x40);
-        func_80078808(D_80102906, D_801028EE);
-        func_80078448();
+        cam_axis_step(&D_801028B0[0], &D_801028D8[0], &D_801028F0[0], &D_80102920[0], 0x80);
+        cam_axis_step(&D_801028B0[1], &D_801028D8[1], &D_801028F0[1], &D_80102920[1], 0x40);
+        cam_axis_step(&D_801028B0[2], &D_801028D8[2], &D_801028F0[2], &D_80102920[2], 0x20);
+        cam_angle_step(&D_801029B8[0], &D_801028CC[0], &D_801028E8[0], &D_80102900[0], 0x80);
+        cam_angle_step(&D_801029B8[1], &D_801028CC[1], &D_801028E8[1], &D_80102900[1], 0x40);
+        camera_smooth_apply(D_80102906, D_801028EE);
+        camera_zoom_update();
     }
-    func_800149AC(1);
+    task_sleep(1);
 }

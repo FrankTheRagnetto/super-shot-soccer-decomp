@@ -13,32 +13,32 @@ extern char D_800989CA[];
 extern char D_800989EE[];
 extern char D_80098A12[];
 extern char D_80098A36[];
-int func_80093F7C();
-int func_8008DFF0();
-int func_800149AC();
-int func_80094164();
-int func_8008A2F4();
-int func_80088F10();
-int func_800890BC();
-int func_800892B0();
-int func_800942A8();
-int func_80093FAC();
-void func_80088C80(void)
+int script_start();
+int sfx_play();
+int task_sleep();
+int script_channel_start();
+int menu_cursor_updown();
+int pause_team_settings_run();
+int pause_camera_select_run();
+int pause_quit_confirm();
+int script_channel_stop();
+int script_is_running();
+void pause_menu_run(void)
 {
   u16 sp10;
   s32 loop;
   if (D_800FC1D8 == 0)
   {
-    func_80093F7C(D_800988AC, 0);
+    script_start(D_800988AC, 0);
   }
   else
   {
-    func_80093F7C(D_800988BE, 0);
+    script_start(D_800988BE, 0);
   }
-  func_8008DFF0(3);
-  func_800149AC(1);
-  func_80094164(1, D_800989A6);
-  func_800149AC(8);
+  sfx_play(3);
+  task_sleep(1);
+  script_channel_start(1, D_800989A6);
+  task_sleep(8);
   sp10 = 0;
   loop = 1;
   do
@@ -47,53 +47,53 @@ void func_80088C80(void)
     {
       loop = 0;
     }
-    if (func_8008A2F4(D_800FC1D8, &sp10, 4, 1) == 1)
+    if (menu_cursor_updown(D_800FC1D8, &sp10, 4, 1) == 1)
     {
       switch (sp10)
       {
         case 0:
-          func_80094164(1, D_800989A6);
+          script_channel_start(1, D_800989A6);
           break;
         case 1:
-          func_80094164(1, D_800989CA);
+          script_channel_start(1, D_800989CA);
           break;
         case 2:
-          func_80094164(1, D_800989EE);
+          script_channel_start(1, D_800989EE);
           break;
         case 3:
-          func_80094164(1, D_80098A12);
+          script_channel_start(1, D_80098A12);
           break;
       }
-      func_800149AC(4);
+      task_sleep(4);
     }
     if (D_800F0FB0[D_800FC1D8] & 0x40)
     {
-      func_8008DFF0(3);
+      sfx_play(3);
       switch (sp10)
       {
         case 0:
           loop = 0;
           break;
         case 1:
-          func_80088F10();
+          pause_team_settings_run();
           break;
         case 2:
-          func_800890BC();
+          pause_camera_select_run();
           break;
         case 3:
-          func_800892B0();
+          pause_quit_confirm();
           break;
       }
-      func_800149AC(1);
+      task_sleep(1);
     }
-    func_800149AC(1);
+    task_sleep(1);
   } while (loop != 0);
-  func_8008DFF0(4);
-  func_800942A8(1);
-  func_800942A8(2);
-  func_80094164(0, D_80098A36);
-  while (func_80093FAC() == 1)
+  sfx_play(4);
+  script_channel_stop(1);
+  script_channel_stop(2);
+  script_channel_start(0, D_80098A36);
+  while (script_is_running() == 1)
   {
-    func_800149AC(1);
+    task_sleep(1);
   }
 }

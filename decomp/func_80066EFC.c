@@ -50,19 +50,19 @@ typedef struct {
     u8 pad2A5;
     u8 who;
 } Ent;
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_80059E9C();
-void func_80067844(void *, u16 *, u8);
-u8 func_80074FF8(void);
-void func_80075EBC();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void fx_sprite_from_def();
+void fx_particle_init_jitter(void *, u16 *, u8);
+u8 rand_byte(void);
+void matrix_set_translation();
 int RotMatrixZYX_gte();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 void GsSortSprite_v3();
 
-s32 func_80066EFC(Ent *e, u8 mode, u8 side)
+s32 shotfx_spark_stream_draw(Ent *e, u8 mode, u8 side)
 {
     SVECTOR pos;
     SVECTOR scr;
@@ -91,11 +91,11 @@ s32 func_80066EFC(Ent *e, u8 mode, u8 side)
         *e->m3 = e->mat;
         *e->m4 = e->mat;
         *e->m5 = e->mat;
-        func_80075EBC(e->m0, e->vec);
-        func_80075EBC(e->m2, &D_800FB128[e->who]);
-        func_80075EBC(e->m3, &D_800DB384[0]);
-        func_80075EBC(e->m4, &D_800DB384[1]);
-        func_80075EBC(e->m5, &D_800DB384[2]);
+        matrix_set_translation(e->m0, e->vec);
+        matrix_set_translation(e->m2, &D_800FB128[e->who]);
+        matrix_set_translation(e->m3, &D_800DB384[0]);
+        matrix_set_translation(e->m4, &D_800DB384[1]);
+        matrix_set_translation(e->m5, &D_800DB384[2]);
         RotMatrixZYX_gte(&p->rot, e->m0);
         r = D_800FA660[e->who];
         r += 8;
@@ -103,12 +103,12 @@ s32 func_80066EFC(Ent *e, u8 mode, u8 side)
         RotMatrixZYX_gte(r++, e->m3);
         RotMatrixZYX_gte(r++, e->m4);
         RotMatrixZYX_gte(r, e->m5);
-        func_80075F1C(e->m0, &D_800D0CF8[e->who], e->m0);
-        func_80075F1C(e->m0, e->m2, e->m0);
-        func_80075F1C(e->m0, e->m3, e->m0);
-        func_80075F1C(e->m0, e->m4, e->m0);
-        func_80075F1C(e->m0, e->m5, e->m0);
-        func_80075DB8(e->m0, e->out);
+        matrix_compose_gte(e->m0, &D_800D0CF8[e->who], e->m0);
+        matrix_compose_gte(e->m0, e->m2, e->m0);
+        matrix_compose_gte(e->m0, e->m3, e->m0);
+        matrix_compose_gte(e->m0, e->m4, e->m0);
+        matrix_compose_gte(e->m0, e->m5, e->m0);
+        matrix_position_get(e->m0, e->out);
         o = e->out;
         pos.vx = o->vx >> 12;
         pos.vy = o->vy >> 12;
@@ -119,7 +119,7 @@ s32 func_80066EFC(Ent *e, u8 mode, u8 side)
         pos.vy = (-p->z >> 12) - 15;
         pos.vz = p->y >> 12;
     }
-    func_80059E9C(e->spr, &D_800D5CC8[t->spr], side);
+    fx_sprite_from_def(e->spr, &D_800D5CC8[t->spr], side);
     a = t->a;
     s = a + t->b;
     if (e->cnt < s) {
@@ -127,10 +127,10 @@ s32 func_80066EFC(Ent *e, u8 mode, u8 side)
             e->sv[0] = pos.vx;
             e->sv[1] = pos.vy;
             e->sv[2] = pos.vz;
-            func_8005982C(&e->cnt, side);
+            fx_timer_tick(&e->cnt, side);
             return 0;
         }
-        if (func_800598AC(side) == 0) {
+        if (special_fx_is_frozen(side) == 0) {
             if (t->rate == 0) {
                 if ((e->cnt - t->a) & 1) {
                     k = 0;
@@ -140,7 +140,7 @@ s32 func_80066EFC(Ent *e, u8 mode, u8 side)
             } else if (t->rate == 1) {
                 k = 1;
             } else {
-                k = func_80074FF8() % t->rate;
+                k = rand_byte() % t->rate;
                 if (k == 0) {
                     k++;
                 }
@@ -151,7 +151,7 @@ s32 func_80066EFC(Ent *e, u8 mode, u8 side)
                 }
                 for (i = 0; i < 30; i++) {
                     if (e->parts[i].alive == 0) {
-                        func_80067844(&e->parts[i], e->sv, mode);
+                        fx_particle_init_jitter(&e->parts[i], e->sv, mode);
                         e->count++;
                         break;
                     }
@@ -175,10 +175,10 @@ done:
             e->vec->vy = q->y + q->vy * q->t;
             e->vec->vz = q->z + q->vz * q->t;
             *e->m0 = e->mat;
-            func_80075EBC(e->m0, e->vec);
-            func_80075F1C(e->m1, e->m0, e->m0);
-            func_80075DB8(e->m0, e->out);
-            func_80075E38(e->out, &scr, D_800F0FA8);
+            matrix_set_translation(e->m0, e->vec);
+            matrix_compose_gte(e->m1, e->m0, e->m0);
+            matrix_position_get(e->m0, e->out);
+            point_project_to_screen(e->out, &scr, D_800F0FA8);
             if ((scr.vz >> 5) > 0) {
                 e->spr->x = scr.vx;
                 e->spr->y = scr.vy;
@@ -189,7 +189,7 @@ done:
                 e->spr->scalex = e->spr->scaley = t->c + ((t->d - t->c) * q->t) / t->life;
                 GsSortSprite_v3(e->spr, &D_800ECE48[D_800E9628], (u16)(scr.vz >> 5));
             }
-            func_8005982C(&q->t, side);
+            fx_timer_tick(&q->t, side);
         }
     }
     if (all != 0) {
@@ -198,6 +198,6 @@ done:
     e->sv[0] = pos.vx;
     e->sv[1] = pos.vy;
     e->sv[2] = pos.vz;
-    func_8005982C(&e->cnt, side);
+    fx_timer_tick(&e->cnt, side);
     return 0;
 }

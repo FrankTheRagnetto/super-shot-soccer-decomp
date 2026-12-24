@@ -73,8 +73,8 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern s32 D_80102BE0;
 
 
-void func_80088990(void) {
+void caption_tick(void) {
     if (D_80102BE0 > 0) {
-        D_80102BE0 = func_80029E4C();
+        D_80102BE0 = caption_sprite_draw();
     }
 }

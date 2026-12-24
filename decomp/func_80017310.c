@@ -12,26 +12,26 @@ extern u16 D_800F0E92;
 extern u16 D_800E9616;
 extern u16 D_800E971E;
 extern u16 D_800E971C;
-void func_80013324(s32);
-void func_800137A0(void);
-void func_80015C94(s32, s32);
-void func_800176B8(u16);
-void func_80017760(u16);
-void func_80017808(u16);
-void func_80017A70(void);
-int func_80018CD0(s32, s32);
-int func_80018E50();
-void func_80018E70();
-void func_800190CC(s32, s32, s32);
-void func_80019618(void);
-void func_8009688C(void);
-void func_80018D08();
-int func_80019000();
-void func_800192BC();
-int func_800175EC();
-void func_80016C94();
+void screen_mode_set(s32);
+void heap_reset(void);
+void tournament_round_screen(s32, s32);
+void cup_won_ending(u16);
+void league_won_ending(u16);
+void knockout_won_ending(u16);
+void competition_over_screen(void);
+int next_opponent(s32, s32);
+int knockout_opponent_call();
+void knockout_advance_round_call();
+void league_play_matchday(s32, s32, s32);
+void squad_match_to_kept_team0(void);
+void fade_clear(void);
+void cup_play_round();
+int league_opponent_on_matchday();
+void squad_prepare_next_match();
+int league_player_is_champion();
+void league_table_screen();
 
-s32 func_80017310(void) {
+s32 competition_after_match(void) {
     s32 a;
     s32 b;
     s32 flag;
@@ -48,24 +48,24 @@ s32 func_80017310(void) {
     id = D_800F0E8E;
     switch (D_800ECDF9) {
     case 1:
-        func_80018D08(id, D_800F9550, flag);
-        func_80019618();
+        cup_play_round(id, D_800F9550, flag);
+        squad_match_to_kept_team0();
         if (D_800F9550 < 3) {
             D_800F9550 = D_800F9550 + 1;
-            D_800E971E = func_80018CD0(id, D_800F9550);
+            D_800E971E = next_opponent(id, D_800F9550);
             if (D_800F9550 == 3) {
                 D_800F77AD = 0;
-                func_8009688C();
-                func_800137A0();
-                func_80013324(3);
+                fade_clear();
+                heap_reset();
+                screen_mode_set(3);
                 if (D_800E971E < 0x23) {
-                    func_80015C94(1, 2);
+                    tournament_round_screen(1, 2);
                 } else {
-                    func_80015C94(0, 2);
+                    tournament_round_screen(0, 2);
                 }
                 D_800F77AD = 0;
             }
-            func_800192BC();
+            squad_prepare_next_match();
             if (D_800E971E < 0x23) {
                 ret = 0;
             } else {
@@ -75,54 +75,54 @@ s32 func_80017310(void) {
             goto fail;
         } else if (D_800F9550 < 6) {
             D_800F9550 = D_800F9550 + 1;
-            D_800E971E = func_80018CD0(id, D_800F9550);
-            func_800192BC();
+            D_800E971E = next_opponent(id, D_800F9550);
+            squad_prepare_next_match();
             ret = 0;
         } else {
-            func_800176B8(D_800E971C);
+            cup_won_ending(D_800E971C);
             ret = 2;
         }
         break;
     case 2:
-        func_800190CC(id, D_800F9550, flag);
-        func_80019618();
+        league_play_matchday(id, D_800F9550, flag);
+        squad_match_to_kept_team0();
         if (D_800F9550 < 6) {
             D_800F9550 = D_800F9550 + 1;
-            D_800E971E = func_80019000(id, D_800F9550);
-            func_800192BC();
+            D_800E971E = league_opponent_on_matchday(id, D_800F9550);
+            squad_prepare_next_match();
             ret = 0;
         } else {
             D_800F77AD = 0;
-            func_8009688C();
-            func_800137A0();
-            func_80013324(3);
-            func_80016C94(0);
-            if (func_800175EC() != 0) {
+            fade_clear();
+            heap_reset();
+            screen_mode_set(3);
+            league_table_screen(0);
+            if (league_player_is_champion() != 0) {
                 goto fail;
             } else {
-                func_80017760(D_800E971C);
+                league_won_ending(D_800E971C);
                 ret = 2;
             }
         }
         break;
     case 3:
-        func_80018E70(id, D_800F9550);
-        func_80019618();
+        knockout_advance_round_call(id, D_800F9550);
+        squad_match_to_kept_team0();
         if (flag != 0) {
             goto fail;
         } else if (D_800F9550 < 3) {
             D_800F9550 = D_800F9550 + 1;
-            D_800E971E = func_80018E50(id, D_800F9550);
-            func_800192BC();
+            D_800E971E = knockout_opponent_call(id, D_800F9550);
+            squad_prepare_next_match();
             ret = 0;
         } else {
-            func_80017808(D_800E971C);
+            knockout_won_ending(D_800E971C);
             ret = 2;
         }
         break;
     fail:
-        func_800137A0();
-        func_80017A70();
+        heap_reset();
+        competition_over_screen();
     case 0:
         ret = 1;
         break;

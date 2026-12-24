@@ -8,8 +8,8 @@ extern u8 D_800E974C;
 extern u8 D_800E974D;
 extern P D_800F7D28[];
 extern s16 D_800F9560[];
-int func_8004CB38(int, int);
-int func_8003F954(int arg0, u8 arg1, u8 *arg2) {
+int angle_diff(int, int);
+int opponent_kicker_to_block_find(int arg0, u8 arg1, u8 *arg2) {
     int ret;
     u8 pl;
     P *p;
@@ -25,7 +25,7 @@ int func_8003F954(int arg0, u8 arg1, u8 *arg2) {
         p = &base[pl];
         if (p->f2 == 0x16) {
             if (D_800E9780[arg1] <= 0x89543) {
-                if ((s16)func_8004CB38(p->f80, D_800F9560[arg1]) > 0x200) {
+                if ((s16)angle_diff(p->f80, D_800F9560[arg1]) > 0x200) {
                     ret = 0;
                     *arg2 = pl;
                 }

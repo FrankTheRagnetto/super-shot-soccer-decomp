@@ -5,12 +5,12 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 typedef struct { u8 pad[0x1718]; s32 x; s32 z; } W;
 extern W D_800F7D28;
-s32 func_80026070(u8);
-s32 func_80082390(u8 arg0) {
+s32 player_attack_dir(u8);
+s32 ball_in_keeper_box(u8 arg0) {
     if (D_800F7D28.z < -0xB83C0F || D_800F7D28.z > 0xB83C0F) {
         return -1;
     }
-    if (func_80026070(arg0) == 0) {
+    if (player_attack_dir(arg0) == 0) {
         if (D_800F7D28.x > 0x12147A9) {
             return 0;
         }

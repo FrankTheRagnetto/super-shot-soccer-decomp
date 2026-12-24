@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef struct { u8 a; u8 b; u8 c; u8 d[20]; } Rec17;
 extern Rec17 D_800FA258[];
 
-void func_800198E8(void) {
+void lineups_reset_both(void) {
     int i;
     i = 0;
     do {

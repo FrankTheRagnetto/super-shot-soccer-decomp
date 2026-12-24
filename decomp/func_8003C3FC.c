@@ -12,16 +12,16 @@ typedef struct Obj {
 extern Obj D_800F7D28[24];
 extern u32 D_800E9780[24];
 extern s16 D_800F9560[24];
-s16 func_8004B5D0(void *, s32, s32);
-s16 func_8004B834(void *, u8);
-u16 func_8004CB38(s16, s16);
-s8 func_8004DB10(u16 *, u8, s32);
-int func_800743DC();
-u8 func_80074FF8(void);
-unsigned short func_80075088(void);
-u8 func_80075118(u8);
+s16 angle_from_point(void *, s32, s32);
+s16 angle_from_attacked_goal(void *, u8);
+u16 angle_diff(s16, s16);
+s8 player_side_of_x(u16 *, u8, s32);
+int pass_target_find();
+u8 rand_byte(void);
+unsigned short rand16(void);
+u8 rand_below(u8);
 
-s16 func_8003C3FC(Obj *arg0, u8 arg1, u16 *arg2, s16 arg3) {
+s16 ai_throwin_target_choose(Obj *arg0, u8 arg1, u16 *arg2, s16 arg3) {
     u8 list[8];
     s32 r;
     u16 i;
@@ -34,8 +34,8 @@ s16 func_8003C3FC(Obj *arg0, u8 arg1, u16 *arg2, s16 arg3) {
     s32 t;
     s16 a;
 
-    if (func_80074FF8() < 0x7F) {
-        r = func_800743DC(arg0, arg1, arg0->unk80);
+    if (rand_byte() < 0x7F) {
+        r = pass_target_find(arg0, arg1, arg0->unk80);
         if (r != 0x1F) {
             *arg2 = r;
             return arg3;
@@ -47,7 +47,7 @@ s16 func_8003C3FC(Obj *arg0, u8 arg1, u16 *arg2, s16 arg3) {
     } else {
         base = 12;
     }
-    ang = func_8004B834(arg0, arg1) + 0x800;
+    ang = angle_from_attacked_goal(arg0, arg1) + 0x800;
     cnt = 0;
     first = base;
     for (i = first; i < base + 10; i++) {
@@ -63,7 +63,7 @@ s16 func_8003C3FC(Obj *arg0, u8 arg1, u16 *arg2, s16 arg3) {
         if (D_800E9780[i] > 0xB1BE38) {
             continue;
         }
-        v = func_8004CB38(ang, D_800F9560[i]);
+        v = angle_diff(ang, D_800F9560[i]);
         if (v < 0x238) {
             list[cnt++] = i;
             if (cnt >= 4) {
@@ -72,26 +72,26 @@ s16 func_8003C3FC(Obj *arg0, u8 arg1, u16 *arg2, s16 arg3) {
         }
     }
     if (cnt != 0) {
-        v = list[func_80075118(cnt)];
+        v = list[rand_below(cnt)];
         return D_800F9560[v] + 0x800;
     }
     if (arg0->x > 0x1155559) {
-        if (func_8004DB10((u16 *)arg0, arg1, 0) == 1) {
+        if (player_side_of_x((u16 *)arg0, arg1, 0) == 1) {
             t = 0x1592C5A;
         } else {
             t = -0x12147A9;
         }
-        v = func_8004B5D0(arg0, t, 0);
-        return v + ((func_80075088() & 0xFF) - 0x80);
+        v = angle_from_point(arg0, t, 0);
+        return v + ((rand16() & 0xFF) - 0x80);
     } else if (arg0->x < -0x1155559) {
-        if (func_8004DB10((u16 *)arg0, arg1, 0) == 1) {
+        if (player_side_of_x((u16 *)arg0, arg1, 0) == 1) {
             t = -0x1592C5A;
         } else {
             t = 0x12147A9;
         }
-        v = func_8004B5D0(arg0, t, 0);
-        return v + ((func_80075088() & 0xFF) - 0x80);
+        v = angle_from_point(arg0, t, 0);
+        return v + ((rand16() & 0xFF) - 0x80);
     }
-    v = (func_80075088() & 0x1FF) - 0x100;
+    v = (rand16() & 0x1FF) - 0x100;
     return arg3 + v;
 }

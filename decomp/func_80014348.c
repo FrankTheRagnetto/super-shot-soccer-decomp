@@ -2,7 +2,7 @@
 typedef unsigned short u16;
 extern u16 D_800E971C;
 extern u16 D_800F0E8E;
-u16 func_80014348(void) {
+u16 player_team_set_from_home(void) {
     u16 var_a0;
 
     var_a0 = D_800E971C;
@@ -13,6 +13,6 @@ u16 func_80014348(void) {
     return var_a0;
 }
 
-u16 func_80014374(void) {
+u16 player_team_get(void) {
     return D_800F0E8E;
 }

@@ -66,18 +66,18 @@ extern u32 D_800ECE78[][0x800];
 extern s32 D_800E9628;
 extern s32 D_800F0FA8;
 extern MATRIX D_800FBE18;
-void func_80059E9C();
-int func_80075D48();
-void func_80075EBC();
+void fx_sprite_from_def();
+int fixed_mul();
+void matrix_set_translation();
 void RotMatrixYXZ_gte();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
-int func_8005A374();
-int func_800598AC(u8);
-void func_8005982C(u16 *, u8);
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
+int screen_quad_visible();
+int special_fx_is_frozen(u8);
+void fx_timer_tick(u16 *, u8);
 
-s32 func_8006365C(Work *w, u8 arg1, u8 arg2) {
+s32 shotfx_run_band_draw(Work *w, u8 arg1, u8 arg2) {
     GsSPRITE sp;
     VECTOR t;
     s16 pos[4][3];
@@ -88,7 +88,7 @@ s32 func_8006365C(Work *w, u8 arg1, u8 arg2) {
     s32 z;
 
     e = &D_800D4B8C[arg1];
-    func_80059E9C(&sp, &D_800D5CC8[e->frame], arg2);
+    fx_sprite_from_def(&sp, &D_800D5CC8[e->frame], arg2);
     o = &D_800F7D28[w->x626];
     ot = D_800ECE78[D_800E9628];
     if (w->x624 >= e->a + e->b) {
@@ -99,7 +99,7 @@ s32 func_8006365C(Work *w, u8 arg1, u8 arg2) {
         w->a.vy = w->v.vy;
         w->a.vz = w->v.vz;
         w->b = w->a;
-        w->b.vy -= func_80075D48(0xFC962, o->f64) >> 12;
+        w->b.vy -= fixed_mul(0xFC962, o->f64) >> 12;
     } else {
         w->v.vx = o->x >> 12;
         w->v.vy = -o->z >> 12;
@@ -110,54 +110,54 @@ s32 func_8006365C(Work *w, u8 arg1, u8 arg2) {
         for (i = 1; i < 15; i++) {
             w->w[i] = w->w[0];
         }
-        func_8005982C(&w->x624, arg2);
+        fx_timer_tick(&w->x624, arg2);
         return 0;
     }
     *(VECTOR *)w->m2 = w->a;
     w->rot->vx = 0;
     w->rot->vy = o->f8;
     w->rot->vz = 0;
-    func_80075EBC(w->m0, w->m2);
+    matrix_set_translation(w->m0, w->m2);
     RotMatrixYXZ_gte(w->rot, w->m0);
     *w->m2 = w->m;
     t.vx = 0;
     t.vy = 0;
     t.vz = 10;
-    func_80075EBC(w->m2, &t);
-    func_80075F1C(w->m0, w->m2, w->m0);
-    func_80075F1C(&D_800FBE18, w->m0, w->m0);
-    func_80075DB8(w->m0, w->out);
-    func_80075E38(w->out, pos[0], D_800F0FA8);
+    matrix_set_translation(w->m2, &t);
+    matrix_compose_gte(w->m0, w->m2, w->m0);
+    matrix_compose_gte(&D_800FBE18, w->m0, w->m0);
+    matrix_position_get(w->m0, w->out);
+    point_project_to_screen(w->out, pos[0], D_800F0FA8);
     *(VECTOR *)w->m2 = w->b;
     w->rot->vx = 0;
     w->rot->vy = o->f8;
     w->rot->vz = 0;
-    func_80075EBC(w->m0, w->m2);
+    matrix_set_translation(w->m0, w->m2);
     RotMatrixYXZ_gte(w->rot, w->m0);
     *w->m2 = w->m;
     t.vx = 0;
     t.vy = 0;
     t.vz = 10;
-    func_80075EBC(w->m2, &t);
-    func_80075F1C(w->m0, w->m2, w->m0);
-    func_80075F1C(&D_800FBE18, w->m0, w->m0);
-    func_80075DB8(w->m0, w->out);
-    func_80075E38(w->out, pos[1], D_800F0FA8);
+    matrix_set_translation(w->m2, &t);
+    matrix_compose_gte(w->m0, w->m2, w->m0);
+    matrix_compose_gte(&D_800FBE18, w->m0, w->m0);
+    matrix_position_get(w->m0, w->out);
+    point_project_to_screen(w->out, pos[1], D_800F0FA8);
     *w->m1 = D_800FBE18;
     for (i = 0; i < 15; i++) {
         *(VECTOR *)w->m2 = w->w[i];
         *w->m0 = w->m;
-        func_80075EBC(w->m0, w->m2);
-        func_80075F1C(&D_800FBE18, w->m0, w->m0);
-        func_80075DB8(w->m0, w->out);
-        func_80075E38(w->out, pos[2], D_800F0FA8);
+        matrix_set_translation(w->m0, w->m2);
+        matrix_compose_gte(&D_800FBE18, w->m0, w->m0);
+        matrix_position_get(w->m0, w->out);
+        point_project_to_screen(w->out, pos[2], D_800F0FA8);
         *(VECTOR *)w->m2 = w->w[i];
-        ((VECTOR *)w->m2)->vy -= func_80075D48(0xFC962, o->f64) >> 12;
+        ((VECTOR *)w->m2)->vy -= fixed_mul(0xFC962, o->f64) >> 12;
         *w->m0 = w->m;
-        func_80075EBC(w->m0, w->m2);
-        func_80075F1C(&D_800FBE18, w->m0, w->m0);
-        func_80075DB8(w->m0, w->out);
-        func_80075E38(w->out, pos[3], D_800F0FA8);
+        matrix_set_translation(w->m0, w->m2);
+        matrix_compose_gte(&D_800FBE18, w->m0, w->m0);
+        matrix_position_get(w->m0, w->out);
+        point_project_to_screen(w->out, pos[3], D_800F0FA8);
         if (w->x624 - e->a < 15) {
             if (w->x624 - e->a >= i) {
                 w->p[D_800E9628][i].u0 = w->p[D_800E9628][i].u1 = sp.u + (sp.w - 1) * (w->x624 - e->a - i + 1) / 15;
@@ -167,7 +167,7 @@ s32 func_8006365C(Work *w, u8 arg1, u8 arg2) {
             w->p[D_800E9628][i].u0 = w->p[D_800E9628][i].u1 = sp.u + (sp.w - 1) * (15 - i) / 15;
             w->p[D_800E9628][i].u2 = w->p[D_800E9628][i].u3 = sp.u + (sp.w - 1) * (14 - i) / 15;
         }
-        if (func_8005A374(pos)) {
+        if (screen_quad_visible(pos)) {
             w->p[D_800E9628][i].x0 = pos[0][0];
             w->p[D_800E9628][i].y0 = pos[0][1];
             w->p[D_800E9628][i].x1 = pos[1][0];
@@ -186,7 +186,7 @@ s32 func_8006365C(Work *w, u8 arg1, u8 arg2) {
             pos[1][j] = pos[3][j];
         }
     }
-    if (func_800598AC(arg2) == 0) {
+    if (special_fx_is_frozen(arg2) == 0) {
         for (i = 14; i > 0; i--) {
             w->w[i] = w->w[i - 1];
         }
@@ -195,6 +195,6 @@ s32 func_8006365C(Work *w, u8 arg1, u8 arg2) {
         w->v.vy = -o->z >> 12;
         w->v.vz = o->y >> 12;
     }
-    func_8005982C(&w->x624, arg2);
+    fx_timer_tick(&w->x624, arg2);
     return 0;
 }

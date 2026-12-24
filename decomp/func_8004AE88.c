@@ -25,13 +25,13 @@ typedef struct {
 } Obj;
 
 extern Obj D_800F7D28[24];
-void func_8004B000();
-void func_8002E9C0();
-void func_800149AC();
-void func_80045ADC();
-void func_80014AE0();
+void player_stumble_lose_ball();
+void player_task_start();
+void task_sleep();
+void special_shot_finish();
+void task_exit();
 
-void func_8004AE88(Obj *arg0, u8 arg1)
+void special27_shockwave_hit_loop(Obj *arg0, u8 arg1)
 {
     s32 x;
     s32 y;
@@ -63,12 +63,12 @@ void func_8004AE88(Obj *arg0, u8 arg1)
                 h = r->unk2 << 12;
                 if (D_800F7D28[i].z - h < 0xCCCCC) {
                     o->unk02 = 0x17;
-                    func_8002E9C0(func_8004B000, o, (u8)i);
+                    player_task_start(player_stumble_lose_ball, o, (u8)i);
                 }
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_80045ADC(arg1);
-    func_80014AE0();
+    special_shot_finish(arg1);
+    task_exit();
 }

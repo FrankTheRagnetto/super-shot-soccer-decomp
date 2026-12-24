@@ -1,11 +1,11 @@
 /* special_fx_12_setup - Prepares the pieces of the on-screen effect of special-shot kind 12 (shots 0x24-0x26, owned by teams 13 and 32) for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
-void func_80063374(s32 *, u16, u8, u8);
-void func_80066A28(s32 *, u16, u8, u8);
-void func_8005BBFC(s32 *, u16, u8, u8);
+void shotfx_run_band_init(s32 *, u16, u8, u8);
+void shotfx_spark_stream_init(s32 *, u16, u8, u8);
+void shotfx_ground_ring_init(s32 *, u16, u8, u8);
 
-void func_800546E0(s32 *p, u8 *q, u16 a, u8 b)
+void special_fx_12_setup(s32 *p, u8 *q, u16 a, u8 b)
 {
     *(u16 *)(p + 0x37C) = a;
     p[0] = 0x1F800000;
@@ -24,7 +24,7 @@ void func_800546E0(s32 *p, u8 *q, u16 a, u8 b)
     p[0x192] = 0x1F800178;
     p[0x234] = 0x1F800184;
     p[0x235] = 0x1F8001A4;
-    func_80063374(p, *(u16 *)(p + 0x37C), q[2], b);
-    func_80066A28(p + 0x18A, *(u16 *)(p + 0x37C), q[3], b);
-    func_8005BBFC(p + 0x234, *(u16 *)(p + 0x37C), q[4], b);
+    shotfx_run_band_init(p, *(u16 *)(p + 0x37C), q[2], b);
+    shotfx_spark_stream_init(p + 0x18A, *(u16 *)(p + 0x37C), q[3], b);
+    shotfx_ground_ring_init(p + 0x234, *(u16 *)(p + 0x37C), q[4], b);
 }

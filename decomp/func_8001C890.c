@@ -10,7 +10,7 @@ typedef struct {
 } A;
 extern s32 *D_800F9528;
 
-void func_8001C890(A *a) {
+void anim_reset(A *a) {
     u8 *p;
     a->f74 = 0x100;
     a->f78 = 0;

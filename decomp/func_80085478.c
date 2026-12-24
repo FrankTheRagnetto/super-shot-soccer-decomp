@@ -25,15 +25,15 @@ typedef struct Obj {
 
 extern s16 D_800F9560[];
 
-void func_8001C3B0();
-u32 func_8004B55C(void *);
-s16 func_8004B598(u16 *);
-u16 func_8004CB38(s16, s16);
-s16 func_8004CB70(s16, s16);
-u8 func_8004E038(void *, s8);
-void func_8001C3F0();
+void obj_anim_change();
+u32 obj_dist2_to_target(void *);
+s16 angle_from_anchor(u16 *);
+u16 angle_diff(s16, s16);
+s16 angle_sub_signed(s16, s16);
+u8 run_anim_matching_start_frame(void *, s8);
+void player_anim_start_turned();
 
-s32 func_80085478(Obj *o, u8 arg1, u16 arg2, u8 *arg3, s32 arg4) {
+s32 keeper_run_to_spot_facing_ball(Obj *o, u8 arg1, u16 arg2, u8 *arg3, s32 arg4) {
     u32 d;
     s16 h;
     s32 sel;
@@ -44,14 +44,14 @@ s32 func_80085478(Obj *o, u8 arg1, u16 arg2, u8 *arg3, s32 arg4) {
     ret = -1;
     switch (*arg3) {
     case 0:
-        d = func_8004B55C(o);
-        h = func_8004B598((u16 *)o);
+        d = obj_dist2_to_target(o);
+        h = angle_from_anchor((u16 *)o);
         o->unk82 = h;
         if (d < 0x1210) {
-            sel = ((s16)func_8004CB38(o->unk0A, D_800F9560[arg1]) > 0x100) << 1;
+            sel = ((s16)angle_diff(o->unk0A, D_800F9560[arg1]) > 0x100) << 1;
         } else {
             sel = 0x10;
-            t = (s16)func_8004CB38(h, D_800F9560[arg1]);
+            t = (s16)angle_diff(h, D_800F9560[arg1]);
             if (t > 0x555) {
                 sel = 0x28;
             } else if (t > 0x200) {
@@ -63,13 +63,13 @@ s32 func_80085478(Obj *o, u8 arg1, u16 arg2, u8 *arg3, s32 arg4) {
             o->spin = D_800F9560[arg1];
             o->accel = 0;
             o->speed = 0;
-            func_8001C3B0(o, arg1, arg2, 0x100, 0xE3, 0);
+            obj_anim_change(o, arg1, arg2, 0x100, 0xE3, 0);
             ret = 0;
             break;
         case 2:
             h = D_800F9560[arg1];
-            t = (s16)func_8004CB38(o->unk0A, h);
-            if (func_8004CB70(o->unk0A, D_800F9560[arg1]) < 0) {
+            t = (s16)angle_diff(o->unk0A, h);
+            if (angle_sub_signed(o->unk0A, D_800F9560[arg1]) < 0) {
                 side = 0;
                 if (t > 0x38E) {
                     h = o->unk0A + 0x200;
@@ -81,11 +81,11 @@ s32 func_80085478(Obj *o, u8 arg1, u16 arg2, u8 *arg3, s32 arg4) {
                 }
             }
             o->spin = h;
-            t = (s16)func_8004CB38(o->unk0A, D_800F9560[arg1]);
+            t = (s16)angle_diff(o->unk0A, D_800F9560[arg1]);
             t = (s16)(t / 14);
             o->accel = 0;
             o->speed = 0;
-            func_8001C3F0(o, arg1, 0x1DE, 0x100, t, side);
+            player_anim_start_turned(o, arg1, 0x1DE, 0x100, t, side);
             *arg3 = 1;
             break;
         case 0x28:
@@ -94,7 +94,7 @@ s32 func_80085478(Obj *o, u8 arg1, u16 arg2, u8 *arg3, s32 arg4) {
             o->speed = arg4 >> 1;
             o->accel = 0x5000;
             o->unk2C = arg4;
-            func_8001C3B0(o, arg1, 0x52, 0x1CC, 0xE3, 0);
+            obj_anim_change(o, arg1, 0x52, 0x1CC, 0xE3, 0);
             *arg3 = 9;
             break;
         case 0x10:
@@ -105,7 +105,7 @@ s32 func_80085478(Obj *o, u8 arg1, u16 arg2, u8 *arg3, s32 arg4) {
             o->spin = h;
             o->heading = h;
             o->accel = o->unk50;
-            func_8001C3B0(o, arg1, 0x38, 0x1C5, 0xE3, func_8004E038(o, 0));
+            obj_anim_change(o, arg1, 0x38, 0x1C5, 0xE3, run_anim_matching_start_frame(o, 0));
             *arg3 = 9;
             break;
         case 0x11:
@@ -116,8 +116,8 @@ s32 func_80085478(Obj *o, u8 arg1, u16 arg2, u8 *arg3, s32 arg4) {
             o->spin = h;
             o->heading = h;
             o->accel = o->unk50;
-            t = (func_8004CB70(h, D_800F9560[arg1]) < 0) ? 0x3B : 0x3A;
-            func_8001C3B0(o, arg1, t, 0x1C5, 0xE3, func_8004E038(o, 0));
+            t = (angle_sub_signed(h, D_800F9560[arg1]) < 0) ? 0x3B : 0x3A;
+            obj_anim_change(o, arg1, t, 0x1C5, 0xE3, run_anim_matching_start_frame(o, 0));
             *arg3 = 9;
             break;
         }
@@ -127,16 +127,16 @@ s32 func_80085478(Obj *o, u8 arg1, u16 arg2, u8 *arg3, s32 arg4) {
             o->spin = D_800F9560[arg1];
             o->accel = 0;
             o->speed = 0;
-            func_8001C3F0(o, arg1, arg2, 0x100, 0xE3, 0);
+            player_anim_start_turned(o, arg1, arg2, 0x100, 0xE3, 0);
             ret = 0;
         }
         break;
     case 9:
-        if (func_8004B55C(o) < 0x1210) {
+        if (obj_dist2_to_target(o) < 0x1210) {
             o->spin = D_800F9560[arg1];
             o->accel = 0;
             o->speed = 0;
-            func_8001C3F0(o, arg1, arg2, 0x100, 0xE3, 0);
+            player_anim_start_turned(o, arg1, arg2, 0x100, 0xE3, 0);
             ret = 0;
         }
         break;

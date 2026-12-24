@@ -22,10 +22,10 @@ extern u8 D_800FB540;
 extern u8 D_800F0F42;
 
 long SquareRoot0_v3();
-void func_8009208C();
-void func_80091F94();
+void own_goal_record();
+void goal_scorer_record();
 
-u8 func_8004EDA0(u8 arg0) {
+u8 goal_scorer_resolve(u8 arg0) {
     s32 dist;
     s32 dx;
     s32 dy;
@@ -57,11 +57,11 @@ u8 func_8004EDA0(u8 arg0) {
                 other = 0x1F;
             }
             d = D_800E9638[0].d;
-            func_80091F94(a, dist, c, other, d);
+            goal_scorer_record(a, dist, c, other, d);
             return a;
         }
         D_800FB540 = 1;
-        func_8009208C(1, dist);
+        own_goal_record(1, dist);
         return a;
     }
     if (D_800F0F42 == 0x17 || D_800F0F42 == 0) {
@@ -85,10 +85,10 @@ u8 func_8004EDA0(u8 arg0) {
             other = 0x1F;
         }
         d = D_800E9638[0].d;
-        func_80091F94(a, dist, c, other, d);
+        goal_scorer_record(a, dist, c, other, d);
     } else {
         D_800FB540 = 1;
-        func_8009208C(0xC, dist);
+        own_goal_record(0xC, dist);
     }
     return a;
 }

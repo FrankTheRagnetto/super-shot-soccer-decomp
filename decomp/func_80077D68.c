@@ -16,22 +16,22 @@ extern u8 D_801029B8[];
 extern u8 D_801028CC[];
 extern u8 D_801028E8[];
 extern u8 D_80102900[];
-void func_800785E4(s32);
-void func_800789D8(void);
-void func_80078808(u8, u8);
-void func_800781C4(u8 *, u8 *, u8 *, u8 *, s32);
-void func_800782E0(u8 *, u8 *, u8 *, u8 *, s32);
-void func_80078448(void);
+void camera_look_at_target_set(s32);
+void camera_eye_from_angles(void);
+void camera_smooth_apply(u8, u8);
+void cam_axis_step(u8 *, u8 *, u8 *, u8 *, s32);
+void cam_angle_step(u8 *, u8 *, u8 *, u8 *, s32);
+void camera_zoom_update(void);
 
-void func_80077D68(void) {
-    func_800785E4(D_801029A0);
+void camera_orbit_update_moving(void) {
+    camera_look_at_target_set(D_801029A0);
     D_801028C0[0] += D_80102988[0];
     D_801028C0[1] += D_80102988[1];
     D_801028C0[2] += D_80102988[2];
-    func_800789D8();
-    func_80078808(D_80102906, D_801028EE);
-    func_800781C4(D_801028A8, D_80102934, D_80102950, D_80102968, 0x10);
-    func_800782E0(D_801029B8, D_801028CC, D_801028E8, D_80102900, 0x80);
-    func_800782E0(D_801029B8 + 2, D_801028CC + 2, D_801028E8 + 2, D_80102900 + 2, 0x40);
-    func_80078448();
+    camera_eye_from_angles();
+    camera_smooth_apply(D_80102906, D_801028EE);
+    cam_axis_step(D_801028A8, D_80102934, D_80102950, D_80102968, 0x10);
+    cam_angle_step(D_801029B8, D_801028CC, D_801028E8, D_80102900, 0x80);
+    cam_angle_step(D_801029B8 + 2, D_801028CC + 2, D_801028E8 + 2, D_80102900 + 2, 0x40);
+    camera_zoom_update();
 }

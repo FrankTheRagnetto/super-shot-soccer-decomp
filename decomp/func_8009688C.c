@@ -8,11 +8,11 @@ extern s32 D_801165D0;
 extern s32 D_801165DC;
 extern s32 D_801165C8;
 extern s32 D_801165B8;
-void func_8009688C(void) {
+void fade_clear(void) {
     D_801165CC = 0;
     D_801165D0 = 0;
 }
-void func_800968A0(s32 n, s32 target) {
+void fade_to_level(s32 n, s32 target) {
     target <<= 12;
     D_801165DC = target;
     D_801165C8 = (target - D_801165D0) / n;

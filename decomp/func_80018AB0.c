@@ -9,8 +9,8 @@ typedef unsigned int u32;
 extern s32 D_800D08EC;
 extern s32 D_800D08F0;
 extern u8 D_800FA130[][17];
-s32 func_800A0F98();
-s32 func_80018AB0(s32 arg0)
+s32 rand();
+s32 knockout_advance_round(s32 arg0)
 {
   s32 i;
   s32 j;
@@ -29,7 +29,7 @@ s32 func_80018AB0(s32 arg0)
         w = arg0;
       }
       else
-        if (func_800A0F98() & 1)
+        if (rand() & 1)
       {
         w = D_800FA130[D_800D08F0][i];
       }

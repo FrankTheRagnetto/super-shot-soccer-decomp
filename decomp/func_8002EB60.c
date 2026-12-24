@@ -74,7 +74,7 @@ extern u8 D_800F0F40;
 extern u8 D_800F0F41;
 
 
-void func_8002EB60(void) {
+void ball_hand_holder_clear(void) {
     D_800F0F41 = 0xFF;
     D_800F0F40 = 0;
 }

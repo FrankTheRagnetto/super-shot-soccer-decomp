@@ -8,9 +8,9 @@ typedef unsigned int u32;
 extern u16 D_800F7D28;
 extern s32 D_800E9780[];
 
-s32 func_80026070(u8);
+s32 player_attack_dir(u8);
 
-s32 func_80082994(u8 arg0) {
+s32 keeper_may_rush_out(u8 arg0) {
     u8 v;
     void *base;
     s32 val;
@@ -18,7 +18,7 @@ s32 func_80082994(u8 arg0) {
     base = &D_800F7D28;
     v = arg0 & 0xFF;
     if ((u32)(M2C_FIELD(base, s32 *, 0x171C) + 0x2A691F) <= 0x54D23EU) {
-        if (func_80026070(v) == 0) {
+        if (player_attack_dir(v) == 0) {
             if ((s32)0x01A66667 >= M2C_FIELD(base, s32 *, 0x1718)) {
                 goto afterBoth;
             }

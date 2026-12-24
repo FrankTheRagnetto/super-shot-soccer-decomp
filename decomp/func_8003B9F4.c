@@ -34,18 +34,18 @@ extern Obj D_800F7D28[];
 extern u8 D_800F0EE5;
 extern u16 D_800F9560[];
 extern u8 D_800E9624;
-s32 func_8002EA64();
-s32 func_8003BCB4();
-void func_8004B974();
-u16 func_8004CB38(s16, s16);
-u8 func_80074FF8(void);
+s32 player_action_changed();
+s32 ball_within_reach();
+void player_stop_stand();
+u16 angle_diff(s16, s16);
+u8 rand_byte(void);
 int ratan2_v4();
-int func_8001C3F0();
-void func_800149AC();
-int func_80075D48();
-int func_8004FDCC();
+int player_anim_start_turned();
+void task_sleep();
+int fixed_mul();
+int ball_rebound_off_player();
 
-void func_8003B9F4(Obj *o, u8 idx) {
+void freekick_wall_player(Obj *o, u8 idx) {
     s32 x;
     s32 y;
     s16 h;
@@ -67,8 +67,8 @@ void func_8003B9F4(Obj *o, u8 idx) {
     o->heading = r;
     o->accel = 0;
     o->speed = 0;
-    func_8001C3F0(o, idx, 0x1E0, 0x100, 0xE3, 0);
-    func_800149AC(1);
+    player_anim_start_turned(o, idx, 0x1E0, 0x100, 0xE3, 0);
+    task_sleep(1);
     if (D_800F0EE5 != 0x17) {
         do {
             v = D_800F9560[idx];
@@ -76,36 +76,36 @@ void func_8003B9F4(Obj *o, u8 idx) {
             o->unk0A = v;
             o->heading = v;
             h = v;
-            func_800149AC(1);
+            task_sleep(1);
         } while (D_800F0EE5 != 0x17);
     }
-    low = func_80074FF8() < 0x66;
+    low = rand_byte() < 0x66;
     if (low == 1) {
-        func_8001C3F0(o, idx, 0x11E, 0x100, 0xE3, 0);
+        player_anim_start_turned(o, idx, 0x11E, 0x100, 0xE3, 0);
     }
     o->unkBD = 2;
     for (i = 0; i < 0x1E; i++) {
         o->unkBD++;
-        res = func_8003BCB4(o, idx, h);
+        res = ball_within_reach(o, idx, h);
         if (res == 1) {
-            s32 t = func_80075D48(0xEEEEE, o->unk64);
+            s32 t = fixed_mul(0xEEEEE, o->unk64);
             if (o->z <= D_800F7D28[23].z && D_800F7D28[23].z < t
-                && (s16)func_8004CB38(D_800F7D28[23].heading, D_800F9560[idx]) >= 0x5C8) {
-                func_8004FDCC(o, idx, ((func_80074FF8() + 0x100) * 4) & 0xFFFC, 0, res);
+                && (s16)angle_diff(D_800F7D28[23].heading, D_800F9560[idx]) >= 0x5C8) {
+                ball_rebound_off_player(o, idx, ((rand_byte() + 0x100) * 4) & 0xFFFC, 0, res);
                 D_800E9624 = 4;
             }
         }
         if (low == 0) {
-            if (func_8004CB38(o->spin, D_800F9560[idx]) > 0x400) {
+            if (angle_diff(o->spin, D_800F9560[idx]) > 0x400) {
                 break;
             }
         } else if (o->unk70 & 0x80) {
             break;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_8004B974(o, idx);
-    while (func_8002EA64(o) != 1) {
-        func_800149AC(3);
+    player_stop_stand(o, idx);
+    while (player_action_changed(o) != 1) {
+        task_sleep(3);
     }
 }

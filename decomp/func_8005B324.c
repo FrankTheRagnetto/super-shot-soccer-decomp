@@ -12,16 +12,16 @@ typedef struct {
     s16 unk3C; s16 unk3E; u16 unk40; u8 unk42;
 } Obj;
 extern Ent14 D_800D4600[]; extern Cam D_800F9428;
-Res *func_80071C5C(u8);
+Res *fx_anim_record_get(u8);
 
-void func_8005B324(Obj *arg0, u16 arg1, u8 arg2, u8 arg3) {
+void fx_sprite3d_init(Obj *arg0, u16 arg1, u8 arg2, u8 arg3) {
     RECT r;
     Res *res;
     int a, b, c;
     Ent14 *e;
     s16 x;
     e = &D_800D4600[arg2];
-    res = func_80071C5C(e->unk10);
+    res = fx_anim_record_get(e->unk10);
     arg0->unkC = D_800F9428.unk18 >> 12;
     arg0->unk10 = -D_800F9428.unk20 >> 12;
     arg0->unk14 = D_800F9428.unk1C >> 12;

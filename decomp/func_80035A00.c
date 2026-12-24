@@ -27,15 +27,15 @@ extern u32 D_800EC598[][22];
 extern u32 D_800E9780[];
 
 void D_80036370();
-void func_8002E9C0(void (*)(), Obj *, u8);
-void func_8004D0C8();
-void func_80045C30();
-int func_800355CC();
-int func_8004CEF4();
-void func_80035DBC();
-void func_80035F08();
+void player_task_start(void (*)(), Obj *, u8);
+void ball_deflect_off_player();
+void special_shot_interrupt();
+int slide_tackle_fall_roll();
+int tackle_foul_roll();
+void player_knocked_down_by_tackle();
+void player_knocked_over_hit();
 
-s32 func_80035A00(Obj *arg0, u8 arg1, u16 arg2, s8 arg3, u8 arg4) {
+s32 slide_tackle_contact_step(Obj *arg0, u8 arg1, u16 arg2, s8 arg3, u8 arg4) {
     s32 bx;
     s32 by;
     s32 dx;
@@ -53,9 +53,9 @@ s32 func_80035A00(Obj *arg0, u8 arg1, u16 arg2, s8 arg3, u8 arg4) {
             dy = (by - D_800F7D28[23].y) >> 12;
             if (dx * dx + dy * dy < 0x1210 && arg0->unkBD == 0 && D_800F0F42[0] != 0x17 && arg0->speed > 0xC000 && D_800F0F42[0] != 0 && D_800F0F42[0] != 0xB) {
                 D_800F7D28[D_800F0F42[0]].kick = 0x6A;
-                func_8002E9C0(D_80036370, &D_800F7D28[D_800F0F42[0]], D_800F0F42[0]);
-                func_8004D0C8(arg0, arg1, arg0->heading, 0);
-                func_80045C30(arg4);
+                player_task_start(D_80036370, &D_800F7D28[D_800F0F42[0]], D_800F0F42[0]);
+                ball_deflect_off_player(arg0, arg1, arg0->heading, 0);
+                special_shot_interrupt(arg4);
                 arg0->unkBD = 2;
             }
         }
@@ -65,31 +65,31 @@ s32 func_80035A00(Obj *arg0, u8 arg1, u16 arg2, s8 arg3, u8 arg4) {
             dx = (bx - D_800F7D28[arg4].x) >> 12;
             dy = (by - D_800F7D28[arg4].y) >> 12;
             if (dx * dx + dy * dy < 0x1210) {
-                r = func_800355CC(arg0, arg1, arg4, arg2);
+                r = slide_tackle_fall_roll(arg0, arg1, arg4, arg2);
                 if (arg3 == 0 && arg4 != D_800F0F41[0] && D_800E9780[arg4] < 0x4840 && D_800F7D28[23].z < 0x28F5C) {
-                    func_8004D0C8(arg0, arg1, arg0->heading, 0);
+                    ball_deflect_off_player(arg0, arg1, arg0->heading, 0);
                     arg3 = 1;
-                    func_80045C30(arg4);
+                    special_shot_interrupt(arg4);
                     arg0->unkBD = 0xF;
                     if (r == 0) {
-                        func_8004CEF4(arg0, arg1, arg4);
-                        func_80035DBC(arg1, arg4, arg0->heading, 1, 1);
-                        func_80045C30(arg1);
+                        tackle_foul_roll(arg0, arg1, arg4);
+                        player_knocked_down_by_tackle(arg1, arg4, arg0->heading, 1, 1);
+                        special_shot_interrupt(arg1);
                     } else {
-                        if (func_8004CEF4(arg0, arg1, arg4) != 1 && r == 3) {
+                        if (tackle_foul_roll(arg0, arg1, arg4) != 1 && r == 3) {
                             r = 2;
                         }
-                        func_80035F08(arg1, arg4, arg0->heading, r, 1, 1);
-                        func_80045C30(arg1);
+                        player_knocked_over_hit(arg1, arg4, arg0->heading, r, 1, 1);
+                        special_shot_interrupt(arg1);
                     }
                 } else {
                     if (r == 3) {
                         r = 2;
                     }
                     if (r == 0) {
-                        func_80035DBC(arg1, arg4, arg0->heading, 1, 1);
+                        player_knocked_down_by_tackle(arg1, arg4, arg0->heading, 1, 1);
                     } else {
-                        func_80035F08(arg1, arg4, arg0->heading, r, 1, 1);
+                        player_knocked_over_hit(arg1, arg4, arg0->heading, r, 1, 1);
                     }
                 }
             }

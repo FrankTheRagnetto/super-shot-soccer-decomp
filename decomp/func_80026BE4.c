@@ -11,10 +11,10 @@ typedef struct {
     s32 w1C;
 } Obj;
 extern s32 D_800F9428;
-void func_8004441C();
-s16 func_8004B834();
+void team_press_delay_reset();
+s16 angle_from_attacked_goal();
 
-void func_80026BE4(Obj *arg0, u8 arg1, s8 arg2, s8 arg3) {
+void team_ai_plan_reset(Obj *arg0, u8 arg1, s8 arg2, s8 arg3) {
     arg0->b2 = 0;
     arg0->b3 = 0;
     arg0->b4 = 0;
@@ -35,9 +35,9 @@ void func_80026BE4(Obj *arg0, u8 arg1, s8 arg2, s8 arg3) {
     if (arg3 == 1) {
         arg0->w18 = 0;
         arg0->w1C = 0;
-        func_8004441C(arg0, arg1);
+        team_press_delay_reset(arg0, arg1);
     }
     if (arg2 == 1) {
-        arg0->v0 = func_8004B834(&D_800F9428, arg1);
+        arg0->v0 = angle_from_attacked_goal(&D_800F9428, arg1);
     }
 }

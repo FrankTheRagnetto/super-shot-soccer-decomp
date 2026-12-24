@@ -23,10 +23,10 @@ extern Sprt D_800DCEB8;
 extern s32 D_800E9628;
 extern Ent14 D_800ECDD0[];
 
-void func_800AB668(Sprt *, Ent14 *, s32);
+void GsSortFastSprite(Sprt *, Ent14 *, s32);
 
 
-void func_80086F40(s32 arg0, s32 arg1, s32 arg2) {
+void team_name_label_draw(s32 arg0, s32 arg1, s32 arg2) {
     *(Sprt *)0x1F800000 = D_800DCEB8;
     *(s16 *)0x1F800004 = arg1;
     *(s16 *)0x1F800006 = arg2;
@@ -39,5 +39,5 @@ void func_80086F40(s32 arg0, s32 arg1, s32 arg2) {
     }
     *(s16 *)0x1F80000A = 0xC;
     *(s16 *)0x1F800008 = 0x20;
-    func_800AB668((Sprt *)0x1F800000, &D_800ECDD0[D_800E9628], 3);
+    GsSortFastSprite((Sprt *)0x1F800000, &D_800ECDD0[D_800E9628], 3);
 }

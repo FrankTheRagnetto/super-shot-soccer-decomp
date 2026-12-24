@@ -7,9 +7,9 @@ extern u32 D_800F9AA0;
 extern Obj D_800F7D28[];
 extern u8 D_800F9AA8[];
 extern u8 D_800F77C8;
-void func_80015044(u8, u16, u32);
-void func_8002017C(void);
-s32 func_8001548C(void) {
+void player_head_reload(u8, u16, u32);
+void player_looks_setup(void);
+s32 player_heads_refresh(void) {
     s32 ret = 0;
     s32 n = 0x12;
     u32 p = D_800F9AA0;
@@ -25,7 +25,7 @@ s32 func_8001548C(void) {
         o = &D_800F7D28[i];
         if (*q != o->unk6A) {
             *q = o->unk6A;
-            func_80015044(o->unk6A, n, p);
+            player_head_reload(o->unk6A, n, p);
             k = (u32)D_800F9AA8;
             k = (u32)D_800F7D28;
             ret = 1;
@@ -35,6 +35,6 @@ s32 func_8001548C(void) {
         p += 0x1194;
         n++;
     }
-    func_8002017C();
+    player_looks_setup();
     return ret;
 }

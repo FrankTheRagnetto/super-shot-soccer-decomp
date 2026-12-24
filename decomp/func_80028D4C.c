@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_80028D4C(void *arg0) {
+s32 formation_coord_decode(void *arg0) {
     return (M2C_FIELD(arg0, s8 *, 0) << 0x13) | (M2C_FIELD(arg0, u8 *, 1) << 0xB);
 }

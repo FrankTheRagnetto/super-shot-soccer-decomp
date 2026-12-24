@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { u16 flags; u8 pad[0x16]; s32 x; s32 z; u8 pad2[0x100 - 0x20]; } P;
 extern P D_800F7D28[];
 
-s32 func_8004E904(u8 arg0, s32 x, s32 z, u32 r2) {
+s32 count_opponents_near(u8 arg0, s32 x, s32 z, u32 r2) {
     s32 n = 0;
     s32 start, i;
     s32 dx, dz;

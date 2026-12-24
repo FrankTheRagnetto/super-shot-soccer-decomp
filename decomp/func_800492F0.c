@@ -20,19 +20,19 @@ extern u8  D_800F0F42;
 extern u32 D_800E9780[24];
 extern s16 D_800F9560[24];
 
-void func_8008EE90();
-void func_80035F08(u8, u8, s16, s32, s32, u8);
-void func_800149AC(s32);
-void func_80045ADC(u8);
-void func_80014AE0();
+void crowd_react_strike();
+void player_knocked_over_hit(u8, u8, s16, s32, s32, u8);
+void task_sleep(s32);
+void special_shot_finish(u8);
+void task_exit();
 
-void func_800492F0(u8 p)
+void special15_charge_knock_loop(u8 p)
 {
     s32 k;
     s32 i;
     u8 side;
 
-    func_8008EE90();
+    crowd_react_strike();
     side = p >= 11;
     for (k = 0; k < 0x24 && D_800F0F42 == p; k++) {
         for (i = 0; i < 0x16; i++) {
@@ -44,12 +44,12 @@ void func_800492F0(u8 p)
                 } else {
                     t = 1;
                 }
-                func_80035F08(p, i, D_800F9560[i], 8, 0, t);
+                player_knocked_over_hit(p, i, D_800F9560[i], 8, 0, t);
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_80045ADC(p);
+    special_shot_finish(p);
     D_800F7D28[p].kick = 0x6A;
-    func_80014AE0();
+    task_exit();
 }

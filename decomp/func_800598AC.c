@@ -5,7 +5,7 @@ extern s8 D_800FC1DC;
 extern s8 D_8010296D;
 extern s8 D_8010296C;
 
-s32 func_800598AC(u8 a) {
+s32 special_fx_is_frozen(u8 a) {
     if (D_800FC1DC != 0) {
         return 1;
     }

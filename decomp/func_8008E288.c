@@ -12,9 +12,9 @@ typedef struct {
 
 extern s32 D_8010B2E8;
 extern Chan D_8010C428[];
-void func_800C5784(s32, s32, s32, s16);
+void SsUtAutoVol(s32, s32, s32, s16);
 
-void func_8008E288(s32 arg0, s32 arg1, s32 arg2) {
+void ambient_fade_to(s32 arg0, s32 arg1, s32 arg2) {
     s32 vol;
     s32 cur;
     s16 id;
@@ -29,7 +29,7 @@ void func_8008E288(s32 arg0, s32 arg1, s32 arg2) {
     }
     if (id < 0x18) {
         cur = (D_8010C428[arg0].pos << 4) >> 16;
-        func_800C5784(id, cur, vol, arg2);
+        SsUtAutoVol(id, cur, vol, arg2);
         D_8010C428[arg0].n = arg2;
         D_8010C428[arg0].step = ((vol - cur) << 12) / arg2;
     }

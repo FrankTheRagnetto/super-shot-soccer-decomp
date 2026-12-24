@@ -14,7 +14,7 @@ typedef struct {
     s32 *list;
 } Obj8001EC38;
 
-void func_8001EC38(Obj8001EC38 *arg0, void *arg1, s32 arg2, s32 arg3) {
+void model_draw_prims(Obj8001EC38 *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 *list;
     s32 *base;
     s32 n;

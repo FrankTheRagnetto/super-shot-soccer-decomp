@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_800909A4(u16 arg0, u16 arg1) {
+s32 team_grid_index(u16 arg0, u16 arg1) {
     u32 temp_a0;
 
     temp_a0 = arg0 & 0xFFFF;

@@ -74,7 +74,7 @@ extern s8 D_80102840;
 extern s8 D_80102841;
 
 
-void func_80058B30(s32 arg0) {
+void special31_keeper_catch_signal(s32 arg0) {
     if ((u32) (arg0 & 0xFF) >= 0xBU) {
         D_80102841 = 1;
         return;

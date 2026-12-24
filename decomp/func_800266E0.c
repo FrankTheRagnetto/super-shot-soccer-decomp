@@ -19,9 +19,9 @@ extern u8 D_800F7908;
 extern s32 D_800F7C1C;
 extern u16 D_800FB532;
 extern s32 D_800E9658;
-u8 func_80026070();
+u8 player_attack_dir();
 
-void func_800266E0(u8 arg0, u8 arg1) {
+void offside_players_mark(u8 arg0, u8 arg1) {
     Obj *p;
     u16 i;
     s32 x;
@@ -42,7 +42,7 @@ void func_800266E0(u8 arg0, u8 arg1) {
     }
     D_800F7908 = 0;
     p = &D_800F7D28[arg0];
-    if (func_80026070(arg0) == 0) {
+    if (player_attack_dir(arg0) == 0) {
         lim = D_800F7C1C - 0x28F5C;
         for (i = arg0; i < arg0 + 10; p++, i++) {
             if (!(p->flags & 0x8000)) continue;

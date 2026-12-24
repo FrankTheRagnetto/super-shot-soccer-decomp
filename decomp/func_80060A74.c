@@ -49,18 +49,18 @@ extern s32 D_800F0FA8;
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
 
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_80059E9C();
-u32 func_80074FF8();
-void func_80061050();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void fx_sprite_from_def();
+u32 rand_byte();
+void shotfx_sparkcloud_spawn();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
 
-s32 func_80060A74(Fx *arg0, u8 arg1, u8 arg2) {
+s32 shotfx_ball_sparkcloud_draw(Fx *arg0, u8 arg1, u8 arg2) {
     GsSPRITE spr1;
     GsSPRITE spr2;
     VECTOR v;
@@ -77,17 +77,17 @@ s32 func_80060A74(Fx *arg0, u8 arg1, u8 arg2) {
 
     e = &D_800D4914[arg1];
     o = &D_800F9428;
-    func_80059E9C(&spr1, D_800D5FFC, arg2);
+    fx_sprite_from_def(&spr1, D_800D5FFC, arg2);
     if (arg0->time < e->start + e->len) {
         if (arg0->time < e->start) {
-            func_8005982C(&arg0->time, arg2);
+            fx_timer_tick(&arg0->time, arg2);
             return 0;
         }
         c.x = o->x >> 12;
         c.y = -o->z >> 12;
         c.z = o->y >> 12;
-        if (func_800598AC(arg2) == 0 && arg0->num + 1 < 30) {
-            n = func_80074FF8() % 3;
+        if (special_fx_is_frozen(arg2) == 0 && arg0->num + 1 < 30) {
+            n = rand_byte() % 3;
             if (arg0->time == e->start && n == 0) {
                 n = 1;
             }
@@ -95,7 +95,7 @@ s32 func_80060A74(Fx *arg0, u8 arg1, u8 arg2) {
                 if (arg0->num + 1 < 30) {
                     for (j = 0; j < 30; j++) {
                         if (arg0->part[j].on == 0) {
-                            func_80061050(&arg0->part[j], &c);
+                            shotfx_sparkcloud_spawn(&arg0->part[j], &c);
                             arg0->num++;
                             break;
                         }
@@ -106,14 +106,14 @@ s32 func_80060A74(Fx *arg0, u8 arg1, u8 arg2) {
             }
         }
     }
-    func_80059E9C(&spr1, &D_800D5CC8[e->spr1], arg2);
+    fx_sprite_from_def(&spr1, &D_800D5CC8[e->spr1], arg2);
     spr1.scalex = spr1.scaley = 0x400;
     spr1.rotate = 0;
-    func_80059E9C(&spr2, &D_800D5CC8[e->spr2], arg2);
+    fx_sprite_from_def(&spr2, &D_800D5CC8[e->spr2], arg2);
     spr2.scalex = spr2.scaley = 0x400;
     spr2.rotate = 0;
     arg0->done = 0;
-    if (func_800598AC(arg2) == 0) {
+    if (special_fx_is_frozen(arg2) == 0) {
         arg0->done = 1;
     }
     *arg0->m1 = D_800FBE18;
@@ -127,10 +127,10 @@ s32 func_80060A74(Fx *arg0, u8 arg1, u8 arg2) {
             }
             v.vz = p->z;
             *arg0->m0 = arg0->base;
-            func_80075EBC(arg0->m0, &v);
-            func_80075F1C(arg0->m1, arg0->m0, arg0->m0);
-            func_80075DB8(arg0->m0, &out);
-            func_80075E38(&out, &scr, D_800F0FA8);
+            matrix_set_translation(arg0->m0, &v);
+            matrix_compose_gte(arg0->m1, arg0->m0, arg0->m0);
+            matrix_position_get(arg0->m0, &out);
+            point_project_to_screen(&out, &scr, D_800F0FA8);
             if ((scr.z >> 5) > 0) {
                 p->rot = (p->bright << 10) / 255;
                 for (j = 0; j < 2; j++) {
@@ -147,7 +147,7 @@ s32 func_80060A74(Fx *arg0, u8 arg1, u8 arg2) {
                     GsSortSprite_v3(arg0->spr, &D_800ECE48[D_800E9628], scr.z >> 5);
                 }
             }
-            if (func_800598AC(arg2) == 0) {
+            if (special_fx_is_frozen(arg2) == 0) {
                 s32 d = p->vel;
                 if (d > 0) {
                     if (d * p->cnt >= 0x100) {
@@ -166,12 +166,12 @@ s32 func_80060A74(Fx *arg0, u8 arg1, u8 arg2) {
                     }
                 }
             }
-            func_8005982C(&p->cnt, arg2);
+            fx_timer_tick(&p->cnt, arg2);
         }
     }
     if (arg0->done != 0) {
         return 1;
     }
-    func_8005982C(&arg0->time, arg2);
+    fx_timer_tick(&arg0->time, arg2);
     return 0;
 }

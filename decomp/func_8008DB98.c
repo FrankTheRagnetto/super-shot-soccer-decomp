@@ -14,17 +14,17 @@ extern Fade D_8010C428[8];
 extern Fade D_8010C300[12];
 extern Fade D_8010C390[12];
 
-int func_8008E3B8();
-int func_8008E784();
+int ambient_stop();
+int team_sfx_stop();
 
-void func_8008DB98(void) {
+void sound_fades_update(void) {
     s32 i;
 
     for (i = 0; i < 8; i++) {
         if (D_8010C428[i].kind < 0x18 && D_8010C428[i].timer > 0) {
             D_8010C428[i].val += D_8010C428[i].step;
             if (--D_8010C428[i].timer == 0 && D_8010C428[i].val < 0x1000) {
-                func_8008E3B8(i);
+                ambient_stop(i);
             }
         }
     }
@@ -32,7 +32,7 @@ void func_8008DB98(void) {
         if (D_8010C300[i].kind < 0x18 && D_8010C300[i].timer > 0) {
             D_8010C300[i].val += D_8010C300[i].step;
             if (--D_8010C300[i].timer == 0 && D_8010C300[i].val < 0x1000) {
-                func_8008E784(i, 0);
+                team_sfx_stop(i, 0);
             }
         }
     }
@@ -40,7 +40,7 @@ void func_8008DB98(void) {
         if (D_8010C390[i].kind < 0x18 && D_8010C390[i].timer > 0) {
             D_8010C390[i].val += D_8010C390[i].step;
             if (--D_8010C390[i].timer == 0 && D_8010C390[i].val < 0x1000) {
-                func_8008E784(i, 1);
+                team_sfx_stop(i, 1);
             }
         }
     }

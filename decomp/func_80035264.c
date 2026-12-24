@@ -26,19 +26,19 @@ extern u8 D_800F0F42;
 extern u8 D_800F0EE5;
 extern Obj D_800F7D28[];
 
-void func_8002E960();
-void func_8002EBDC();
-void func_8002EC18();
-int func_8004CB38();
-u8 func_8004E1D0();
-int func_80075D48();
-int func_8004F280();
-int func_80035A00();
-void func_8001C3F0();
-void func_8001C598();
-void func_800149AC();
+void player_task_restart();
+void ball_foot_holder_set();
+void tackle_foot_mark_clear_if();
+int angle_diff();
+u8 run_cycle_phase();
+int fixed_mul();
+int intercept_heading_get();
+int slide_tackle_contact_step();
+void player_anim_start_turned();
+void player_anim_start_add_turn();
+void task_sleep();
 
-void func_80035264(Obj *arg0, u8 arg1) {
+void player_slide_tackle_task(Obj *arg0, u8 arg1) {
     s32 anim;
     s32 v30;
     s32 v2C;
@@ -69,8 +69,8 @@ void func_80035264(Obj *arg0, u8 arg1) {
     arg0->unk34 = v34;
     arg0->unk2C = v2C;
     if (arg0->unk6E >= 0x24 && arg0->unk6E < 0x70) {
-        flag = (u8)(func_8004E1D0(arg0) - 0xD) >= 0xA;
-        arg0->unk30 = func_80075D48(arg0->unk30, 0x800);
+        flag = (u8)(run_cycle_phase(arg0) - 0xD) >= 0xA;
+        arg0->unk30 = fixed_mul(arg0->unk30, 0x800);
     } else {
         arg0->unk30 = v30;
     }
@@ -85,26 +85,26 @@ void func_80035264(Obj *arg0, u8 arg1) {
     if (!ok) {
         a = arg0->unk6;
     } else {
-        a = func_8004F280(arg0, D_800F0F42, v30, 0x6000, v2C, 0x1B4E8, 0x14);
+        a = intercept_heading_get(arg0, D_800F0F42, v30, 0x6000, v2C, 0x1B4E8, 0x14);
     }
-    if ((s16)func_8004CB38(a, arg0->unkA) > 0x400) {
+    if ((s16)angle_diff(a, arg0->unkA) > 0x400) {
         a = arg0->unkA;
     }
     arg0->unk6 = a;
     arg0->unk4 = a;
     arg0->flags |= 0x4000;
-    func_8001C3F0(arg0, arg1, anim, 0x100, 0xE3, flag);
+    player_anim_start_turned(arg0, arg1, anim, 0x100, 0xE3, flag);
     if (flag == 0) {
-        func_8002EBDC(arg1, 1);
+        ball_foot_holder_set(arg1, 1);
     } else {
-        func_8002EBDC(arg1, 3);
+        ball_foot_holder_set(arg1, 3);
     }
     done = 0;
     t = D_800F0EE5;
     for (i = 0; i < n; i++) {
-        func_800149AC(1);
+        task_sleep(1);
         if (done == 0) {
-            done = func_80035A00(arg0, arg1, anim, 0, t);
+            done = slide_tackle_contact_step(arg0, arg1, anim, 0, t);
         }
     }
     if (anim == 0xDE) {
@@ -113,15 +113,15 @@ void func_80035264(Obj *arg0, u8 arg1) {
         arg0->unk34 = 7 - arg0->unk30 / 14;
     }
     while (!(arg0->unk70 & 0x80)) {
-        func_800149AC(1);
+        task_sleep(1);
         if (arg0->unk30 > 0x2000 && done == 0) {
-            done = func_80035A00(arg0, arg1, anim, 0, t);
+            done = slide_tackle_contact_step(arg0, arg1, anim, 0, t);
         }
     }
     arg0->unk34 = 0;
     arg0->unk30 = 0;
-    func_8001C598(arg0, arg1, 0, 0x100, 0xE3, 0);
+    player_anim_start_add_turn(arg0, arg1, 0, 0x100, 0xE3, 0);
     arg0->flags &= 0xBFFF;
-    func_8002EC18(arg1);
-    func_8002E960(arg1);
+    tackle_foot_mark_clear_if(arg1);
+    player_task_restart(arg1);
 }

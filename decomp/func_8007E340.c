@@ -15,9 +15,9 @@ typedef struct {
 extern T D_801029C8;
 extern s16 D_800F0E98[];
 extern u16 D_800F942E;
-u16 func_8004CB38(s16, s16);
+u16 angle_diff(s16, s16);
 
-void func_8007E340(void) {
+void shot_aftertouch_bend(void) {
     s16 temp_s0;
 
     if (D_801029C8.timer > 0) {
@@ -30,7 +30,7 @@ void func_8007E340(void) {
             D_801029C8.state = 1;
             return;
         }
-        if (func_8004CB38(D_801029C8.angle, temp_s0) >= 0x200) {
+        if (angle_diff(D_801029C8.angle, temp_s0) >= 0x200) {
             if (!((temp_s0 - D_801029C8.angle) & 0x800)) {
                 D_801029C8.state = 2;
                 D_800F942E = D_801029C8.speed;

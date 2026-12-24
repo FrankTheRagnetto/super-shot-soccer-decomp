@@ -7,15 +7,15 @@ extern u8 D_800E974C;
 extern u8 D_800E974D;
 extern s32 D_800E9628;
 extern Ot14 D_800ECDD0[];
-s32 func_800886EC(Ot14 *, s32, s32, s32, s32, s32);
+s32 hud_player_tag_draw(Ot14 *, s32, s32, s32, s32, s32);
 
-void func_80087358(void) {
+void hud_controlled_players_draw(void) {
     s32 pad[2];
     if (D_800F0FA7 == 0) {
-        func_800886EC(&D_800ECDD0[D_800E9628], 2, D_800E974C, -0x60, 0x50, 0);
-        func_800886EC(&D_800ECDD0[D_800E9628], 2, D_800E974D, 0x60, 0x50, 1);
+        hud_player_tag_draw(&D_800ECDD0[D_800E9628], 2, D_800E974C, -0x60, 0x50, 0);
+        hud_player_tag_draw(&D_800ECDD0[D_800E9628], 2, D_800E974D, 0x60, 0x50, 1);
     } else {
-        func_800886EC(&D_800ECDD0[D_800E9628], 2, D_800E974C, 0x60, 0x50, 1);
-        func_800886EC(&D_800ECDD0[D_800E9628], 2, D_800E974D, -0x60, 0x50, 0);
+        hud_player_tag_draw(&D_800ECDD0[D_800E9628], 2, D_800E974C, 0x60, 0x50, 1);
+        hud_player_tag_draw(&D_800ECDD0[D_800E9628], 2, D_800E974D, -0x60, 0x50, 0);
     }
 }

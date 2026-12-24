@@ -4,14 +4,14 @@ typedef int s32; typedef unsigned int u32;
 #define NULL 0
 typedef struct { s32 pad; s32 arr[8]; } Obj;
 extern u8 D_800D08AC[][8];
-Obj *func_80017F64();
+Obj *group_get();
 
-s32 func_80019000(s32 arg0, s32 arg1) {
+s32 league_opponent_on_matchday(s32 arg0, s32 arg1) {
     Obj *p;
     s32 i;
     s32 j;
 
-    p = func_80017F64(0);
+    p = group_get(0);
     if (p == NULL) {
         return -1;
     }

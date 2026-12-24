@@ -29,40 +29,40 @@ extern s16 D_800F9560[];
 extern u32 D_800E9780[];
 extern u8 D_800FBE5C;
 
-void func_800149AC(s32);
-u8 func_80026070(s16);
-s32 func_8002EA64(Obj *);
-void func_8003AD4C();
-void func_8003B4B8();
-s32 func_8003BF44(Obj *, s16);
-s32 func_8003C058(Obj *, s16, s32);
-u8 func_8003C128(Obj *, u8, u8, u16 *, s16);
-void func_8003C7BC(Obj *, u8, s16, s32);
-u8 func_80043198(Obj *, u8);
-u8 func_80043240(Obj *, u8, u32);
-void func_80045078(Obj *, u8, u8);
-s16 func_8004B5D0(Obj *, s32, s32);
-s16 func_8004B708(Obj *, u8);
-s16 func_8004B834(Obj *, u8);
-u32 func_8004B908(Obj *, u8);
-void func_8004B974(Obj *, u8);
-u16 func_8004CB38(s16, s16);
-s8 func_8004DB10(Obj *, u8, s32);
-s32 func_8004DC8C(Obj *, u8, u16 *);
-u16 func_800743DC(Obj *, u8, s16);
-u8 func_80074FF8(void);
-u8 func_80075118(u8);
-s32 func_80075D48(s32, s32);
-void func_80076C5C(void);
-void func_80077188();
-void func_80077194(s16);
-s16 func_8007A084(Obj *, u8, s32);
-s16 func_8007BA2C(Obj *, u8);
-int func_8007C2C4(u8, s32);
-void func_800878B4(u8);
-void func_800878F0(u8);
+void task_sleep(s32);
+u8 player_attack_dir(s16);
+s32 player_action_changed(Obj *);
+void set_piece_run_up_and_kick();
+void special_freekick_run_up_and_shoot();
+s32 pad_steer_aim(Obj *, s16);
+s32 heading_turn_limited(Obj *, s16, s32);
+u8 pad_read_set_piece_command(Obj *, u8, u8, u16 *, s16);
+void player_place_around_ball(Obj *, u8, s16, s32);
+u8 ai_shot_power_by_goal_distance(Obj *, u8);
+u8 ai_kick_power_by_distance(Obj *, u8, u32);
+void special_onball_start(Obj *, u8, u8);
+s16 angle_from_point(Obj *, s32, s32);
+s16 angle_between_objects(Obj *, u8);
+s16 angle_from_attacked_goal(Obj *, u8);
+u32 dist2_to_attacked_goal(Obj *, u8);
+void player_stop_stand(Obj *, u8);
+u16 angle_diff(s16, s16);
+s8 player_side_of_x(Obj *, u8, s32);
+s32 players_settled_check(Obj *, u8, u16 *);
+u16 pass_target_find(Obj *, u8, s16);
+u8 rand_byte(void);
+u8 rand_below(u8);
+s32 fixed_mul(s32, s32);
+void camera_cutscene_end(void);
+void controls_turn_set();
+void camera_yaw_set(s16);
+s16 shot_direction_get(Obj *, u8, s32);
+s16 pass_heading_or_cross(Obj *, u8);
+int ball_dir_to_lead_point(u8, s32);
+void kick_charge_start(u8);
+void shot_power_charge_78f0(u8);
 
-void func_8003A228(Obj *o, u8 id) {
+void freekick_take(Obj *o, u8 id) {
     u16 sp18;
     u16 sp1A;
     s32 off;
@@ -84,43 +84,43 @@ void func_8003A228(Obj *o, u8 id) {
     u32 diff;
 
     D_800F0F42 = 0x17;
-    ang = func_8004B834(&D_800F9428, id);
+    ang = angle_from_attacked_goal(&D_800F9428, id);
     off = -0x155;
     o->u6 = o->uA = ang;
     o->u80 = 0;
     if (o->side == 0) {
         off = 0x155;
     }
-    func_8003C7BC(o, id, ang + off, 0x204188);
-    func_8004B974(o, id);
-    func_800149AC(1);
-    func_80077188(0);
+    player_place_around_ball(o, id, ang + off, 0x204188);
+    player_stop_stand(o, id);
+    task_sleep(1);
+    controls_turn_set(0);
     if (o->flags & 4) {
         for (i = 0; i < 300; i++) {
-            if (func_8003BF44(o, 0x31C) == 1 && i > 0xF0) {
+            if (pad_steer_aim(o, 0x31C) == 1 && i > 0xF0) {
                 i = 0xF0;
             }
-            func_80077194(ang + o->u80);
-            func_8003C7BC(o, id, off + (ang + o->u80), 0x204188);
-            r = func_8003C128(o, id, 2, &sp18, ang + o->u80);
+            camera_yaw_set(ang + o->u80);
+            player_place_around_ball(o, id, off + (ang + o->u80), 0x204188);
+            r = pad_read_set_piece_command(o, id, 2, &sp18, ang + o->u80);
             if (r != 0) {
                 goto done;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
         r = 3;
     } else {
-        func_80077194(ang + o->u80);
-        func_8003C7BC(o, id, off + (ang + o->u80), 0x204188);
+        camera_yaw_set(ang + o->u80);
+        player_place_around_ball(o, id, off + (ang + o->u80), 0x204188);
         while (D_800ECDC8 != 1) {
-            func_800149AC(1);
+            task_sleep(1);
         }
-        func_800149AC(func_80075118(0x14) + 10);
-        if (func_8004DB10(o, id, 0) == 0) {
+        task_sleep(rand_below(0x14) + 10);
+        if (player_side_of_x(o, id, 0) == 0) {
             a = 0x7F;
             b = 0;
         } else {
-            dist = func_8004B908(o, id);
+            dist = dist2_to_attacked_goal(o, id);
             if (dist > 0x18773D1) {
                 a = 0xB3;
                 b = 0x33;
@@ -132,13 +132,13 @@ void func_8003A228(Obj *o, u8 id) {
                 b = 0xCC;
             }
         }
-        v = func_80074FF8();
+        v = rand_byte();
         if (v < b) {
             r = 4;
         } else if (v < a + b) {
             r = 3;
         } else {
-            sp18 = func_800743DC(o, id, ang + o->u80);
+            sp18 = pass_target_find(o, id, ang + o->u80);
             r = 3;
             if (sp18 < 0x17) {
                 r = 1;
@@ -146,16 +146,16 @@ void func_8003A228(Obj *o, u8 id) {
         }
         switch (r) {
         case 1:
-            d = (s16)(func_8004B708(o, sp18) - ang);
-            sp1A = func_80075118(2) + 2;
+            d = (s16)(angle_between_objects(o, sp18) - ang);
+            sp1A = rand_below(2) + 2;
             break;
         case 3:
-            ang2 = func_8004B834(o, id);
+            ang2 = angle_from_attacked_goal(o, id);
             st = 0xC;
             if (id < 0xB) {
                 st = 1;
             }
-            v = func_80074FF8();
+            v = rand_byte();
             dist = 0x71B8E4;
             if (v < 0x54) {
                 dist = 0xFFE001;
@@ -166,7 +166,7 @@ void func_8003A228(Obj *o, u8 id) {
             best = -1;
             k = 0x1F;
             for (i = st; i < st + 10; i++) {
-                if (func_8004CB38(ang2, D_800F9560[i]) > 0x600) {
+                if (angle_diff(ang2, D_800F9560[i]) > 0x600) {
                     diff = (dist < D_800E9780[i]) ? D_800E9780[i] - dist : dist - D_800E9780[i];
                     if (diff < best) {
                         best = diff;
@@ -177,17 +177,17 @@ void func_8003A228(Obj *o, u8 id) {
             if (k < 0x17) {
                 d = (s16)(D_800F9560[k] + 0x800);
                 d = (s16)(d - ang);
-                o->uC0 = func_80043240(o, id, D_800E9780[k]);
+                o->uC0 = ai_kick_power_by_distance(o, id, D_800E9780[k]);
             } else {
-                t = func_80074FF8();
+                t = rand_byte();
                 t -= 0x80;
                 d = t;
-                o->uC0 = (func_80074FF8() & 7) + 9;
+                o->uC0 = (rand_byte() & 7) + 9;
             }
-            sp1A = func_80075118(0xA) + 0xF;
+            sp1A = rand_below(0xA) + 0xF;
             break;
         case 4:
-            v = func_80074FF8();
+            v = rand_byte();
             y = 0;
             if (v < 0x54) {
                 y = 0xFFE17360;
@@ -195,60 +195,60 @@ void func_8003A228(Obj *o, u8 id) {
             if (v < 0xA8) {
                 y = 0x1E8CA0;
             }
-            d = (s16)(func_8004B5D0(o, func_80026070(id) == 0 ? 0xFE400000 : 0x1C00000, y) - ang);
-            o->uC0 = func_80043198(o, id);
-            sp1A = func_80075118(0xF) + 0xF;
+            d = (s16)(angle_from_point(o, player_attack_dir(id) == 0 ? 0xFE400000 : 0x1C00000, y) - ang);
+            o->uC0 = ai_shot_power_by_goal_distance(o, id);
+            sp1A = rand_below(0xF) + 0xF;
             break;
         }
-        while (func_8004DC8C(o, id, &sp1A) != 0) {
-            c = func_8003C058(o, 0x31C, d);
-            func_80077194(ang + o->u80);
-            func_8003C7BC(o, id, off + (ang + o->u80), 0x204188);
-            func_800149AC(1);
+        while (players_settled_check(o, id, &sp1A) != 0) {
+            c = heading_turn_limited(o, 0x31C, d);
+            camera_yaw_set(ang + o->u80);
+            player_place_around_ball(o, id, off + (ang + o->u80), 0x204188);
+            task_sleep(1);
             if (c == 0) {
                 break;
             }
         }
         if (r == 4) {
-            func_800878B4(id);
-            func_800878F0(id);
+            kick_charge_start(id);
+            shot_power_charge_78f0(id);
         }
         o->u6 = o->u4;
     }
 done:
     if (r < 4) {
-        func_80076C5C();
+        camera_cutscene_end();
     }
     D_800FBE5C = 0xA;
     d = (u16)(ang + o->u80) & 0xFFF;
     switch (r) {
     case 1:
-        func_8003AD4C(o, id, func_8007C2C4(sp18, func_80075D48(D_800F7D28[sp18].speed, 0x800)), 0x11, (u8)sp18);
+        set_piece_run_up_and_kick(o, id, ball_dir_to_lead_point(sp18, fixed_mul(D_800F7D28[sp18].speed, 0x800)), 0x11, (u8)sp18);
         break;
     case 2:
-        func_8003AD4C(o, id, d, 0x21, 0x1F);
+        set_piece_run_up_and_kick(o, id, d, 0x21, 0x1F);
         break;
     case 3:
-        func_80077188(d);
-        func_8007BA2C(o, id);
-        func_8003AD4C(o, id, d, 0x31, 0x1F);
+        controls_turn_set(d);
+        pass_heading_or_cross(o, id);
+        set_piece_run_up_and_kick(o, id, d, 0x31, 0x1F);
         break;
     case 4:
-        func_80077188(d);
-        func_8007A084(o, id, 1);
-        func_8003AD4C(o, id, d, 0x42, 0x1F);
+        controls_turn_set(d);
+        shot_direction_get(o, id, 1);
+        set_piece_run_up_and_kick(o, id, d, 0x42, 0x1F);
         break;
     case 0x95:
     case 0x96:
     case 0x97:
-        func_80045078(o, id, r + 0x80);
-        func_80077188(d);
-        func_8007A084(o, id, 1);
-        func_8003B4B8(o, id, d);
+        special_onball_start(o, id, r + 0x80);
+        controls_turn_set(d);
+        shot_direction_get(o, id, 1);
+        special_freekick_run_up_and_shoot(o, id, d);
         break;
     }
     o->u4 = o->u6 = D_800F9560[id];
-    while (func_8002EA64(o) != 1) {
-        func_800149AC(3);
+    while (player_action_changed(o) != 1) {
+        task_sleep(3);
     }
 }

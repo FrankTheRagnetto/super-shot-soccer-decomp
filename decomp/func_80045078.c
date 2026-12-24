@@ -21,21 +21,21 @@ void D_80047F84();
 void D_80048B38();
 void D_8004B1C0();
 
-void func_800143C0();
-void func_800145E4();
-void func_800149AC();
-void func_8002E9C0();
-void func_80044728();
-void func_800459B8();
-void func_80046320();
-void func_800495D4();
+void fatal_error();
+void task_start_arg2();
+void task_sleep();
+void player_task_start();
+void special_gauge_spend();
+void special_shot_start();
+void special_move_steer_loop();
+void special_steer_run();
 
-void func_80045078(Obj *arg0, u8 arg1, u8 arg2) {
+void special_onball_start(Obj *arg0, u8 arg1, u8 arg2) {
     s32 pri;
     s32 pri2;
     s32 sel;
 
-    func_80044728(arg1, arg2);
+    special_gauge_spend(arg1, arg2);
     if (arg1 < 0xB) {
         pri2 = 0xA;
         pri = 0xE;
@@ -51,23 +51,23 @@ void func_80045078(Obj *arg0, u8 arg1, u8 arg2) {
     case 6:
         arg0->state = 0x16;
         arg0->kick = arg2;
-        func_8002E9C0(D_80046C20, arg0, arg1);
+        player_task_start(D_80046C20, arg0, arg1);
         while (D_800F0F42 == arg1) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 4:
         arg0->state = 0x1C;
         arg0->kick = arg2;
-        func_8002E9C0(D_800474A8, arg0, arg1);
+        player_task_start(D_800474A8, arg0, arg1);
         while (D_800F0F42 == arg1 && arg0->state == 0x1C) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 7:
-        func_800459B8(arg1, arg2);
+        special_shot_start(arg1, arg2);
         while (D_800F0F42 == arg1) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 3:
@@ -75,90 +75,90 @@ void func_80045078(Obj *arg0, u8 arg1, u8 arg2) {
     case 18:
         arg0->state = 0x16;
         arg0->kick = arg2;
-        func_8002E9C0(D_8004703C, arg0, arg1);
+        player_task_start(D_8004703C, arg0, arg1);
         while (D_800F0F42 == arg1) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 9:
         arg0->kick = arg2;
-        func_8002E9C0(D_800476E0, arg0, arg1);
+        player_task_start(D_800476E0, arg0, arg1);
         while (D_800F0F42 == arg1) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 10:
         arg0->state = 0x1C;
         arg0->kick = arg2;
-        func_8002E9C0(D_80049074, arg0, arg1);
+        player_task_start(D_80049074, arg0, arg1);
         while (arg0->state == 0x1C && arg1 == D_800F0F42) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 11:
         arg0->kick = arg2;
-        func_8002E9C0(D_800479D8, arg0, arg1);
+        player_task_start(D_800479D8, arg0, arg1);
         while (D_800F0F42 == arg1) {
-            func_800149AC(1);
+            task_sleep(1);
         }
-        func_80046320(arg0, arg1, pri2, sel);
+        special_move_steer_loop(arg0, arg1, pri2, sel);
         break;
     case 12:
-        func_800495D4(arg0, arg1, arg2);
+        special_steer_run(arg0, arg1, arg2);
         break;
     case 13:
-        func_800459B8(arg1, arg2);
-        func_800145E4(D_80048EA8, pri, arg0, arg1);
-        func_80046320(arg0, arg1, pri2, sel);
+        special_shot_start(arg1, arg2);
+        task_start_arg2(D_80048EA8, pri, arg0, arg1);
+        special_move_steer_loop(arg0, arg1, pri2, sel);
         break;
     case 14:
         arg0->kick = arg2;
         arg0->state = 0x1C;
-        func_8002E9C0(D_80048428, arg0, arg1);
+        player_task_start(D_80048428, arg0, arg1);
         while (arg2 == arg0->kick && arg0->state == 0x1C) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 15:
         arg0->kick = arg2;
         arg0->unkBF = 0;
         arg0->state = 0x1C;
-        func_8002E9C0(D_80049478, arg0, arg1);
+        player_task_start(D_80049478, arg0, arg1);
         while (arg0->unkBF == 0 && arg0->state == 0x1C) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 16:
         arg0->kick = arg2;
         arg0->state = 0x1A;
-        func_8002E9C0(D_800482E8, arg0, arg1);
-        func_800145E4(D_80048244, pri, arg0, arg1);
+        player_task_start(D_800482E8, arg0, arg1);
+        task_start_arg2(D_80048244, pri, arg0, arg1);
         while (arg0->state == 0x1A) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 17:
         arg0->kick = arg2;
-        func_8002E9C0(D_80047F84, arg0, arg1);
+        player_task_start(D_80047F84, arg0, arg1);
         while (D_800F0F42 == arg1) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         break;
     case 19:
-        func_800459B8(arg1, arg2);
-        func_800145E4(D_80048B38, pri, arg0, arg1);
-        func_800149AC(8);
+        special_shot_start(arg1, arg2);
+        task_start_arg2(D_80048B38, pri, arg0, arg1);
+        task_sleep(8);
         break;
     case 32:
-        func_800459B8(arg1, arg2);
-        func_800145E4(D_8004B1C0, pri, arg1, arg2);
+        special_shot_start(arg1, arg2);
+        task_start_arg2(D_8004B1C0, pri, arg1, arg2);
         break;
     case 20:
     case 29:
-        func_800459B8(arg1, arg2);
+        special_shot_start(arg1, arg2);
         break;
     default:
-        func_800143C0(0x53, 0x32);
+        fatal_error(0x53, 0x32);
         break;
     }
 }

@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800FC374;
 
 
-s32 func_80046050(void) {
+s32 special_kind7_active(void) {
     if ((M2C_FIELD(&D_800FC374, u8 *, 0) == 7) || (M2C_FIELD(&D_800FC374, u8 *, 3) == 7)) {
         return 0;
     }

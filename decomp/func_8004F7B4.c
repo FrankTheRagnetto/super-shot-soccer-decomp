@@ -72,12 +72,12 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8004F7B4(u16 *arg0, u8 arg1) {
+void player_start_ball_trap(u16 *arg0, u8 arg1) {
     u8 temp_s0;
 
     temp_s0 = arg1 & 0xFF;
-    if (func_800462C4(temp_s0) == 0) {
+    if (ball_special_cannot_be_trapped(temp_s0) == 0) {
         M2C_FIELD(arg0, s8 *, 2) = 0x13;
-        func_8002E9C0(D_8004F564, arg0, temp_s0);
+        player_task_start(D_8004F564, arg0, temp_s0);
     }
 }

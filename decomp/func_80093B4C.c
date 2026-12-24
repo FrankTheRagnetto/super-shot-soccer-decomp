@@ -13,8 +13,8 @@ typedef double f64;
 extern u8 D_800F7C70;
 extern u8 D_8010C77B;
 extern u8 D_8010C77C;
-int func_8007717C();
-void func_80093B4C(s32 arg0, s32 arg1)
+int camera_focus_set();
+void scene_camera_follow(s32 arg0, s32 arg1)
 {
   int new_var;
   s32 var_a1;
@@ -51,5 +51,5 @@ void func_80093B4C(s32 arg0, s32 arg1)
 
   }
 
-  func_8007717C(var_a0, var_a1);
+  camera_focus_set(var_a0, var_a1);
 }

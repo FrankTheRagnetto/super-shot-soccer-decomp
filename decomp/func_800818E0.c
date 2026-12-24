@@ -11,9 +11,9 @@ typedef struct {
 
 extern u32 D_800E9780[];
 extern s16 D_800F9560[];
-int func_8004CB38();
+int angle_diff();
 
-u16 func_800818E0(Obj *arg0, u8 arg1, u32 arg2, s16 arg3) {
+u16 keeper_position_move_pick(Obj *arg0, u8 arg1, u32 arg2, s16 arg3) {
     u16 ret;
     s32 mode;
     s16 d;
@@ -58,7 +58,7 @@ u16 func_800818E0(Obj *arg0, u8 arg1, u32 arg2, s16 arg3) {
     }
     if (ret == 0) {
         if ((arg0->unk6E & 0xFFFE) == 0x1B4 || (arg0->unk6E & 0xFFFE) == 0) {
-            d = func_8004CB38(arg0->unkA, D_800F9560[arg1]);
+            d = angle_diff(arg0->unkA, D_800F9560[arg1]);
             if (d > 0x100) {
                 ret = 2;
             }
@@ -66,7 +66,7 @@ u16 func_800818E0(Obj *arg0, u8 arg1, u32 arg2, s16 arg3) {
             ret = 1;
         }
     } else {
-        d = func_8004CB38(arg3, D_800F9560[arg1]);
+        d = angle_diff(arg3, D_800F9560[arg1]);
         if (d < 0x600) {
             if (d > 0x200) {
                 ret++;

@@ -26,15 +26,15 @@ typedef struct { s32 x; s32 y; s32 z; s32 w; } TrailPoint;
 
 int rsin();
 int rcos_v3();
-int func_80075D48();
-void func_8002EAC8();
+int fixed_mul();
+void ball_forecast_get();
 int ratan2_v4();
-int func_8004CB38();
+int angle_diff();
 int SquareRoot0_v3();
-int func_80075D9C();
-void func_80030434();
+int div_or_zero();
+void dribble_push_ball_ahead_dir();
 
-void func_800340E8(Obj *arg0, u8 arg1, u8 arg2, s16 arg3, s32 arg4) {
+void player_steer_to_ball_trail(Obj *arg0, u8 arg1, u8 arg2, s16 arg3, s32 arg4) {
     TrailPoint pt;
     s32 buf[2];
     s16 a;
@@ -44,15 +44,15 @@ void func_800340E8(Obj *arg0, u8 arg1, u8 arg2, s16 arg3, s32 arg4) {
     s32 v;
 
     a = arg3 + arg0->unk0A;
-    dx = arg0->x - func_80075D48(rsin(a), arg4);
-    dy = arg0->y - func_80075D48(rcos_v3(a), arg4);
-    func_8002EAC8(arg2, &pt);
+    dx = arg0->x - fixed_mul(rsin(a), arg4);
+    dy = arg0->y - fixed_mul(rcos_v3(a), arg4);
+    ball_forecast_get(arg2, &pt);
     dx -= pt.x;
     dy -= pt.y;
     ang = ratan2_v4(dx, dy);
-    if ((s16)func_8004CB38(arg0->unk0A, ang) < 0x600) {
+    if ((s16)angle_diff(arg0->unk0A, ang) < 0x600) {
         arg0->heading = ang;
-        v = func_80075D9C((SquareRoot0_v3((dx >> 12) * (dx >> 12) + (dy >> 12) * (dy >> 12)) << 12) | 0x800, arg2);
+        v = div_or_zero((SquareRoot0_v3((dx >> 12) * (dx >> 12) + (dy >> 12) * (dy >> 12)) << 12) | 0x800, arg2);
         if (v > 0x32000) {
             v = 0x32000;
         }
@@ -60,6 +60,6 @@ void func_800340E8(Obj *arg0, u8 arg1, u8 arg2, s16 arg3, s32 arg4) {
         arg0->unk2C = v;
         arg0->accel = 0;
     } else {
-        func_80030434(buf, arg0, arg1, arg0->unk0A, arg2, 0x1CCC, arg4);
+        dribble_push_ball_ahead_dir(buf, arg0, arg1, arg0->unk0A, arg2, 0x1CCC, arg4);
     }
 }

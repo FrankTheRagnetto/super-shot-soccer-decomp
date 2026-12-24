@@ -31,19 +31,19 @@ typedef struct Kick
 } Kick;
 extern Kick D_800D29F8[];
 extern s16 D_800F9560[];
-int func_8002FC84();
-int func_8002E960();
-int func_8007BA2C();
-int func_8002FB58();
-int func_8004CB38();
-void func_8001C3F0();
-void func_8003426C();
-void func_800149AC();
-u32 func_8001C7B4();
-void func_8004BF44();
-void func_8004DD58();
-void func_8001C598();
-void func_8002F298(Obj *arg0, u8 arg1)
+int player_reach_ball_for_kick();
+int player_task_restart();
+int pass_heading_or_cross();
+int kick_anim_class();
+int angle_diff();
+void player_anim_start_turned();
+void kick_line_up_with_ball();
+void task_sleep();
+u32 anim_length();
+void player_kick_charged();
+void anim_wait_end();
+void player_anim_start_add_turn();
+void player_charged_kick_task(Obj *arg0, u8 arg1)
 {
   int dir;
   int r;
@@ -55,13 +55,13 @@ void func_8002F298(Obj *arg0, u8 arg1)
   s32 w;
   u16 ang;
   u16 i;
-  if (func_8002FC84(arg0, arg1, 0x2341) == (-1))
+  if (player_reach_ball_for_kick(arg0, arg1, 0x2341) == (-1))
   {
-    func_8002E960(arg1);
+    player_task_restart(arg1);
     return;
   }
-  dir = func_8007BA2C(arg0, arg1);
-  r = func_8002FB58(arg0, arg1, dir);
+  dir = pass_heading_or_cross(arg0, arg1);
+  r = kick_anim_class(arg0, arg1, dir);
   k = &D_800D29F8[r & 0xF];
   anim = k->unk8;
   off = k->unk4;
@@ -78,23 +78,23 @@ void func_8002F298(Obj *arg0, u8 arg1)
   {
     ang = (dir - k->unkA) & 0xFFF;
   }
-  func_8001C3F0(arg0, arg1, anim, 0x100, ((s16) func_8004CB38(ang, arg0->unkA)) / cnt, 0);
-  func_8003426C(arg0, arg1, cnt, dir, (s16) (ang + off), w, 0);
+  player_anim_start_turned(arg0, arg1, anim, 0x100, ((s16) angle_diff(ang, arg0->unkA)) / cnt, 0);
+  kick_line_up_with_ball(arg0, arg1, cnt, dir, (s16) (ang + off), w, 0);
   arg0->unk28 = 0x1000;
   arg0->unk6 = ang;
   arg0->unkC1 = cnt;
   arg0->unk24 = 0;
   for (i = 0; i < cnt; i++)
   {
-    func_800149AC(1);
+    task_sleep(1);
     arg0->unkC1--;
   }
 
-  arg0->unk34 = (-arg0->unk30) / ((u8) ((func_8001C7B4(anim) >> 2) + 1));
-  func_8004BF44(arg0, arg1, dir, 0);
-  func_8004DD58(arg0);
+  arg0->unk34 = (-arg0->unk30) / ((u8) ((anim_length(anim) >> 2) + 1));
+  player_kick_charged(arg0, arg1, dir, 0);
+  anim_wait_end(arg0);
   arg0->unk6 = D_800F9560[arg1];
-  func_8001C598(arg0, arg1, 0, 0x100, 0xE3, 0);
-  func_800149AC(4);
-  func_8002E960(arg1);
+  player_anim_start_add_turn(arg0, arg1, 0, 0x100, 0xE3, 0);
+  task_sleep(4);
+  player_task_restart(arg1);
 }

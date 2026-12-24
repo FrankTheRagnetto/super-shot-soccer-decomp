@@ -72,17 +72,17 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_800159D0(void) {
-    func_800147A8(2);
-    func_800147A8(3);
-    func_800147A8(4);
-    func_800147A8(5);
-    func_800147A8(7);
-    func_800147A8(0xC);
-    func_800147A8(0xD);
-    func_800147A8(0xA);
-    func_800147A8(0xB);
-    func_800147A8(0xE);
-    func_800147A8(0xF);
-    func_8002E844();
+void match_kill_tasks(void) {
+    task_kill(2);
+    task_kill(3);
+    task_kill(4);
+    task_kill(5);
+    task_kill(7);
+    task_kill(0xC);
+    task_kill(0xD);
+    task_kill(0xA);
+    task_kill(0xB);
+    task_kill(0xE);
+    task_kill(0xF);
+    match_kill_object_tasks();
 }

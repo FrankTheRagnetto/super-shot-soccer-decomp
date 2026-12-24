@@ -7,9 +7,9 @@ extern u16 D_80102944[3], D_801029B8[3];
 extern s16 D_801028CC[3], D_801028E8[3], D_80102900[3];
 extern s16 D_80102966, D_8010294A, D_80102930;
 extern s32 D_801029A0, D_80102934, D_80102950, D_80102968, D_80102994, D_80102998;
-int func_800789D8();
+int camera_eye_from_angles();
 
-void func_80076F50(void) {
+void camera_script_state_reset(void) {
     s32 y, z;
     D_801028E4 = 0;
     D_801028E5 = 0x17;
@@ -21,7 +21,7 @@ void func_80076F50(void) {
     z = D_801029B8[2];
     D_80102944[1] = y;
     D_80102944[2] = z;
-    func_800789D8(y, z);
+    camera_eye_from_angles(y, z);
     D_8010297E = 0x1F;
     D_801029B4 = 0;
     D_80102938 = 0;

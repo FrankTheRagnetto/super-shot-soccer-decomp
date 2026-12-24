@@ -74,24 +74,24 @@ extern u8 D_800F0F42;
 extern u8 D_800F7C71;
 
 
-void func_8004EF9C(s32, u8, s32, s32);
-void func_80079F84(s16, s32, s32, s32, s32, s32);
-void func_8007B3FC(u8, s16);
+void ball_touch_record(s32, u8, s32, s32);
+void ball_launch_start(s16, s32, s32, s32, s32, s32);
+void special_shot_f11_launch(u8, s16);
 
-void func_8004BE78(s32 arg0, u8 arg1, s16 arg2, s32 arg3, u16 arg4) {
+void special_move_knock_ball_ahead(s32 arg0, u8 arg1, s16 arg2, s32 arg3, u16 arg4) {
     u8 temp_s0;
 
     temp_s0 = D_800F0F42;
     if (temp_s0 == arg1) {
         D_800F7C71 = temp_s0;
-        func_8004EF9C(arg0, temp_s0, 6, 3);
+        ball_touch_record(arg0, temp_s0, 6, 3);
         D_800F0F42 = 0x17;
         switch (arg4) {
         case 0:
-            func_80079F84(arg2, arg3, 0, 0x24000, 0x1999, 1);
+            ball_launch_start(arg2, arg3, 0, 0x24000, 0x1999, 1);
             break;
         case 1:
-            func_8007B3FC(temp_s0, arg2);
+            special_shot_f11_launch(temp_s0, arg2);
             break;
         }
     }

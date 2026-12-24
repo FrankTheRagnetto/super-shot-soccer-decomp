@@ -23,19 +23,19 @@ extern s32 D_8010C7AC;
 extern s32 D_8010C7B0;
 extern s8 D_8010C7B4;
 extern s32 D_80092BA0;
-void func_80014550(int, int);
-void func_80014728(s32);
-void func_80014758(s32);
-void func_800147A8(s32);
-s32 func_80026490(u8);
-void func_8002E844(void);
-void func_80092BE8(void);
-void func_80093E4C(void);
-void func_80093EE4(void);
-int func_800149AC();
-int func_80096930();
+void task_start(int, int);
+void task_resume(s32);
+void task_pause(s32);
+void task_kill(s32);
+s32 skip_button_pressed(u8);
+void match_kill_object_tasks(void);
+void match_scene_stop(void);
+void scene_sort_team0_by_ball(void);
+void scene_sort_team1_by_ball(void);
+int task_sleep();
+int fade_out_black_wait();
 
-void func_800926E0(u16 arg0, u8 arg1, u8 arg2, u16 arg3) {
+void match_scene_play_at_spot(u16 arg0, u8 arg1, u8 arg2, u16 arg3) {
     D_8010C77A = arg1;
     D_8010C77B = arg1;
     D_8010C77C = arg2;
@@ -68,14 +68,14 @@ void func_800926E0(u16 arg0, u8 arg1, u8 arg2, u16 arg3) {
     if (D_800F7D28[11].x < -0x1B9C000) {
         D_800F7D28[11].x = -0x1B9C000;
     }
-    func_80014758(2);
-    func_80014758(4);
-    func_8002E844();
-    func_800147A8(0xC);
-    func_800147A8(0xD);
+    task_pause(2);
+    task_pause(4);
+    match_kill_object_tasks();
+    task_kill(0xC);
+    task_kill(0xD);
     D_800F7852 = 2;
-    func_80093E4C();
-    func_80093EE4();
+    scene_sort_team0_by_ball();
+    scene_sort_team1_by_ball();
     if (D_800F0FA7 == 0 && D_800F7C70 != 0) {
         D_8010C7AB = 1;
     } else if (D_800F0FA7 != 0 && D_800F7C70 == 0) {
@@ -86,18 +86,18 @@ void func_800926E0(u16 arg0, u8 arg1, u8 arg2, u16 arg3) {
     D_8010C7B4 = 1;
     D_8010C778 = 4;
     D_8010C784 = D_800DF2FC[arg0];
-    func_80014550((int)&D_80092BA0, 7);
-    func_800149AC(1);
+    task_start((int)&D_80092BA0, 7);
+    task_sleep(1);
     while (D_8010C7B4 == 1) {
         if (arg3 != 0) {
             arg3--;
-        } else if (func_80026490(0) == 1) {
+        } else if (skip_button_pressed(0) == 1) {
             break;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_80096930(4);
-    func_80092BE8();
-    func_80014728(2);
-    func_80014728(4);
+    fade_out_black_wait(4);
+    match_scene_stop();
+    task_resume(2);
+    task_resume(4);
 }

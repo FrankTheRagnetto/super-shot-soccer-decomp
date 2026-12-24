@@ -12,15 +12,15 @@ typedef float f32;
 typedef double f64;
 extern u8 D_8010477E;
 extern s32 D_80107160;
-void func_800149AC();
-volatile int func_8008D060(void)
+void task_sleep();
+volatile int music_request_pause(void)
 {
   s32 *new_var;
   if (((u8) D_8010477E) >= 0xFU)
   {
     do
     {
-      func_800149AC(1);
+      task_sleep(1);
     }
     while (((u8) D_8010477E) >= 0xFU);
   }

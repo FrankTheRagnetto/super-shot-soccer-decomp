@@ -7,7 +7,7 @@ typedef struct { u8 a, b, c, d, e, f, g; } S;
 extern S D_800FA288[];
 extern u8 D_80104771, D_800F77AF, D_800F7C5F;
 
-void func_80019894(void) {
+void match_team_records_reset(void) {
     s32 i;
     for (i = 0; i < 2; i++) {
         D_800FA288[i].d = 0;

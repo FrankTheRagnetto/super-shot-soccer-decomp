@@ -13,7 +13,7 @@ typedef double f64;
 extern u16 D_800F7D28;
 extern u8 D_800F955C;
 extern u8 D_8010284C;
-void func_80073C7C(u8 arg0)
+void control_mark_team0(u8 arg0)
 {
   char *new_var;
   u16 temp_a2;

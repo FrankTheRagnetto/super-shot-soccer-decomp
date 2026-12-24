@@ -50,14 +50,14 @@ typedef struct {
 extern Ent D_800D4B8C[];
 extern SpriteFrame D_800D5CC8[];
 extern Obj D_800F7D28[];
-void func_80059E9C();
-void func_800AACD8();
-void func_800AAC88();
-int func_800AABC8();
-int func_800AAC08();
-void func_800A0F88();
+void fx_sprite_from_def();
+void SetPolyFT4();
+void SetSemiTrans();
+int GetTPage();
+int GetClut();
+void memset();
 
-void func_80063374(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
+void shotfx_run_band_init(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
     GsSPRITE sp;
     s32 i, k;
     Ent *e;
@@ -65,22 +65,22 @@ void func_80063374(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
 
     e = &D_800D4B8C[arg2];
     o = &D_800F7D28[arg0->x626];
-    func_80059E9C(&sp, &D_800D5CC8[e->frame], arg3);
+    fx_sprite_from_def(&sp, &D_800D5CC8[e->frame], arg3);
     for (i = 0; i < 2; i++) {
         for (k = 0; k < 15; k++) {
-            func_800AACD8(&arg0->p[i][k]);
-            func_800AAC88(&arg0->p[i][k], 1);
+            SetPolyFT4(&arg0->p[i][k]);
+            SetSemiTrans(&arg0->p[i][k], 1);
             arg0->p[i][k].r0 = arg0->p[i][k].g0 = arg0->p[i][k].b0 = e->col;
             arg0->p[i][k].u0 = arg0->p[i][k].u1 = sp.u + ((sp.w - 1) * (16 - k)) / 15;
             arg0->p[i][k].u2 = arg0->p[i][k].u3 = sp.u + ((sp.w - 1) * (15 - k)) / 15;
             arg0->p[i][k].v0 = arg0->p[i][k].v2 = sp.v + sp.h - 1;
             arg0->p[i][k].v1 = arg0->p[i][k].v3 = sp.v;
             if (arg3 == 1) {
-                arg0->p[i][k].tpage = func_800AABC8((sp.attribute >> 24) & 3, 1, 0x300, 0x100);
-                arg0->p[i][k].clut = func_800AAC08(sp.cx, sp.cy);
+                arg0->p[i][k].tpage = GetTPage((sp.attribute >> 24) & 3, 1, 0x300, 0x100);
+                arg0->p[i][k].clut = GetClut(sp.cx, sp.cy);
             } else {
-                arg0->p[i][k].tpage = func_800AABC8((sp.attribute >> 24) & 3, 1, 0x340, 0x100);
-                arg0->p[i][k].clut = func_800AAC08(sp.cx, sp.cy);
+                arg0->p[i][k].tpage = GetTPage((sp.attribute >> 24) & 3, 1, 0x340, 0x100);
+                arg0->p[i][k].clut = GetClut(sp.cx, sp.cy);
             }
         }
     }
@@ -90,7 +90,7 @@ void func_80063374(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
     for (i = 1; i < 15; i++) {
         arg0->w[i] = arg0->w[0];
     }
-    func_800A0F88(&arg0->m, 0, 0x20);
+    memset(&arg0->m, 0, 0x20);
     for (i = 0; i < 3; i++) {
         arg0->m.m[i][i] = 0x1000;
     }

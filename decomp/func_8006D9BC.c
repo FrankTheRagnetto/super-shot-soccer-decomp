@@ -46,16 +46,16 @@ extern MATRIX D_800FBE18;
 extern SpriteFrame D_800D5CC8[];
 extern GsOT D_800ECE48[];
 extern s32 D_800E9628;
-u8 func_80026070();
-void func_8005982C(u16 *, u8);
-void func_80059E9C(GsSPRITE *, SpriteFrame *, s32);
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+u8 player_attack_dir();
+void fx_timer_tick(u16 *, u8);
+void fx_sprite_from_def(GsSPRITE *, SpriteFrame *, s32);
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
 
-s32 func_8006D9BC(W *w, u8 arg1, u8 arg2) {
+s32 fx31_catch_burst_draw(W *w, u8 arg1, u8 arg2) {
     SV sv;
     Seq *e;
     Obj *p;
@@ -74,7 +74,7 @@ s32 func_8006D9BC(W *w, u8 arg1, u8 arg2) {
         idx = 11;
     }
     p = &D_800F7D28[idx];
-    if (func_80026070(idx) == 1) {
+    if (player_attack_dir(idx) == 1) {
         off = -200;
     } else {
         off = 200;
@@ -99,19 +99,19 @@ s32 func_8006D9BC(W *w, u8 arg1, u8 arg2) {
         w->px = off + (p->x >> 12);
         w->py = -p->z >> 12;
         w->pz = p->y >> 12;
-        func_8005982C(&w->t, arg2);
+        fx_timer_tick(&w->t, arg2);
         return 0;
     }
     *w->m1 = D_800FBE18;
-    func_80059E9C(w->spr, &D_800D5CC8[e->frame], arg2);
+    fx_sprite_from_def(w->spr, &D_800D5CC8[e->frame], arg2);
     w->v->vx = w->px;
     w->v->vy = -100;
     w->v->vz = w->pz;
     *w->m0 = w->mat;
-    func_80075EBC(w->m0, w->v);
-    func_80075F1C(w->m1, w->m0, w->m0);
-    func_80075DB8(w->m0, w->m10);
-    func_80075E38(w->m10, &sv, D_800F0FA8);
+    matrix_set_translation(w->m0, w->v);
+    matrix_compose_gte(w->m1, w->m0, w->m0);
+    matrix_position_get(w->m0, w->m10);
+    point_project_to_screen(w->m10, &sv, D_800F0FA8);
     switch (mode) {
     case 0:
         for (i = 0, q = w->sub; i < 3; i++, q++) {
@@ -134,7 +134,7 @@ s32 func_8006D9BC(W *w, u8 arg1, u8 arg2) {
                     w->spr->r = w->spr->g = w->spr->b = col;
                     GsSortSprite_v3(w->spr, &D_800ECE48[D_800E9628], (s16)sv.vz >> 5);
                 }
-                func_8005982C(&q->t, arg2);
+                fx_timer_tick(&q->t, arg2);
             }
         }
         break;
@@ -149,6 +149,6 @@ s32 func_8006D9BC(W *w, u8 arg1, u8 arg2) {
         }
         break;
     }
-    func_8005982C(&w->t, arg2);
+    fx_timer_tick(&w->t, arg2);
     return 0;
 }

@@ -1,19 +1,19 @@
 /* special_fx_08_setup - Prepares the pieces of the on-screen effect of special-shot kind 8 (the ball trail, a colour, a spinning ball flash, 8005A508, a spark cloud and three more 3D pieces (8006DF1C, 8006E4EC, 8006F66C)) for one team, before special_fx_08_play runs it; kind 8 belongs to teams 14, 15 and 22 (record 8) (shots 0x18-0x1A). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
-int func_8005A508();
-int func_8005ABBC();
-int func_8005B810();
-int func_80060504();
-int func_80060A04();
-int func_8006DF1C();
-int func_8006E4EC();
-int func_8006F66C();
+int shotfx_gather_sprites_init();
+int shotfx_ball_flash_init();
+int shotfx_ball_trail_init();
+int fx_colour_set();
+int shotfx_ball_sparkcloud_init();
+int fx_piece_reset_0x5C();
+int fx_piece_reset_0x5A();
+int fx08_quad_burst_init();
 
 #define W(o) (*(void **)((u8 *)arg0 + (o)))
 #define ID (*(u16 *)((u8 *)arg0 + 0x698))
 
-void func_800537BC(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
+void special_fx_08_setup(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     ID = arg2;
     W(0x19C) = (void *)0x1F800000;
     W(0x198) = (void *)0x1F800020;
@@ -44,12 +44,12 @@ void func_800537BC(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     W(0x298) = (void *)0x1F8002B4;
     W(0x29C) = (void *)0x1F8002D8;
     W(0x2A0) = (void *)0x1F8002F8;
-    func_8005B810(arg0 + 0x198, ID, arg1[2], arg3);
-    func_80060504(arg0 + 0x268, ID, arg1[3], arg3);
-    func_8005ABBC(arg0 + 0x168, ID, arg1[4], arg3);
-    func_8005A508(arg0, ID, arg1[5], arg3);
-    func_80060A04(arg0 + 0x298, ID, arg1[6], arg3);
-    func_8006DF1C(arg0 + 0x46C, ID, arg1[7], arg3);
-    func_8006E4EC(arg0 + 0x4CC, ID, arg1[8], arg3);
-    func_8006F66C(arg0 + 0x52C, ID, arg1[9], arg3);
+    shotfx_ball_trail_init(arg0 + 0x198, ID, arg1[2], arg3);
+    fx_colour_set(arg0 + 0x268, ID, arg1[3], arg3);
+    shotfx_ball_flash_init(arg0 + 0x168, ID, arg1[4], arg3);
+    shotfx_gather_sprites_init(arg0, ID, arg1[5], arg3);
+    shotfx_ball_sparkcloud_init(arg0 + 0x298, ID, arg1[6], arg3);
+    fx_piece_reset_0x5C(arg0 + 0x46C, ID, arg1[7], arg3);
+    fx_piece_reset_0x5A(arg0 + 0x4CC, ID, arg1[8], arg3);
+    fx08_quad_burst_init(arg0 + 0x52C, ID, arg1[9], arg3);
 }

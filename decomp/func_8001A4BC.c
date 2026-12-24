@@ -8,10 +8,10 @@ extern int D_8010C558[];
 extern u8 D_800E971C;
 extern u8 D_800E971E;
 extern u8 D_800F9550;
-int func_8001A4BC(void) {
+int stub_return_zero(void) {
     return 0;
 }
-int func_8001A4C4(u8 *dst) {
+int save_data_pack(u8 *dst) {
     int i;
     int n;
     u8 *src;

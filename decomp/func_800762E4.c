@@ -5,15 +5,15 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 extern u8 D_801028D2;
 extern s8 D_80102974;
-void func_80076330(void);
-void func_80014590(void (*)(void), s32, s32);
-void func_8001BBC8(void);
+void camera_match_task(void);
+void task_start_arg1(void (*)(void), s32, s32);
+void stadium_flags_visibility_reset(void);
 
-void func_800762E4(u16 arg0, s32 arg1) {
+void camera_mode_set(u16 arg0, s32 arg1) {
     D_801028D2 = arg0;
     if (arg0 < 3) {
-        func_80014590(func_80076330, 5, arg1);
+        task_start_arg1(camera_match_task, 5, arg1);
     }
-    func_8001BBC8();
+    stadium_flags_visibility_reset();
     D_80102974 = 0;
 }

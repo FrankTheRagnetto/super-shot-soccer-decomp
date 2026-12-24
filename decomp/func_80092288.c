@@ -13,7 +13,7 @@ extern u8 D_8010C728[2][8];
 extern u8 D_8010C738[2][20];
 extern s32 D_8010C760;
 
-void func_80092288(s32 arg0, u8 arg1) {
+void match_stats_count_any_unused(s32 arg0, u8 arg1) {
     s32 side;
     u8 b;
 

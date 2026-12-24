@@ -14,12 +14,12 @@ extern char D_800D16A4;
 extern s32 D_800FC2A0;
 extern s32 D_800FC320;
 extern s32 D_800FC370;
-void func_800469C8(void)
+void special_palette_restore(void)
 {
   if (D_800FC370 == 1)
   {
     D_800FC370 = 0;
-    func_800A8110(&D_800D16A4, &D_800FC2A0);
-    func_800A8110((&D_800D16A4) + 8, &D_800FC320);
+    LoadImage(&D_800D16A4, &D_800FC2A0);
+    LoadImage((&D_800D16A4) + 8, &D_800FC320);
   }
 }

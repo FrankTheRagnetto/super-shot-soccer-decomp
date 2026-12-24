@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80061ED4(void *arg0, s16 arg1) {
+void fx_cam_model_piece_init(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 8) = arg1;
 }

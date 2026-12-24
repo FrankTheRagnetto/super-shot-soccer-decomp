@@ -7,9 +7,9 @@ typedef struct { u32 flg; short m[3][3]; short pad; s32 t[3]; u8 rest[0x50 - 0x2
 extern V D_80102DF8[2];
 extern GsCOORDINATE2 D_80102EB8[];
 
-void func_8008BD3C(int);
+void goal_scene_side_pieces_show(int);
 
-void func_80062768(void) {
+void fx_side_pieces_park(void) {
     V *p = D_80102DF8;
 
     D_80102EB8[16].t[0] = 0x400;
@@ -21,5 +21,5 @@ void func_80062768(void) {
     D_80102EB8[17].t[1] = -0x600;
     D_80102EB8[17].t[2] = -0x1400;
     p->flags &= ~0x40;
-    func_8008BD3C(0);
+    goal_scene_side_pieces_show(0);
 }

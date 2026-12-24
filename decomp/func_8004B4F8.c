@@ -4,18 +4,18 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-void func_800149AC(s32);
-void func_80045ADC(u8);
-void func_80014AE0(void);
+void task_sleep(s32);
+void special_shot_finish(u8);
+void task_exit(void);
 
-void func_8004B4F8(u8 arg0) {
+void special_keeper_catch_timer(u8 arg0) {
     s32 var_s0;
 
     var_s0 = 0x12B;
     do {
-        func_800149AC(1);
+        task_sleep(1);
         var_s0 -= 1;
     } while (var_s0 >= 0);
-    func_80045ADC(arg0);
-    func_80014AE0();
+    special_shot_finish(arg0);
+    task_exit();
 }

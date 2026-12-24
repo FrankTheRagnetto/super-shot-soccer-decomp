@@ -74,16 +74,16 @@ extern M2C_UNK D_800A09E0;
 extern M2C_UNK D_800A09F2;
 
 
-void func_80091BA4(u16 arg0) {
+void options_label_day_night(u16 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0 & 0xFFFF;
     switch (temp_a0) {                              /* irregular */
     case 0:
-        func_80094164(4, &D_800A09E0);
+        script_channel_start(4, &D_800A09E0);
         return;
     case 1:
-        func_80094164(4, &D_800A09F2);
+        script_channel_start(4, &D_800A09F2);
         return;
     }
 }

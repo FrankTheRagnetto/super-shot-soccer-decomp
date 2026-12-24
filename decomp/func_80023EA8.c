@@ -9,6 +9,6 @@ typedef struct { u8 pad[0x1718]; Vec3 v; } Big;
 extern Big D_800F7D28;
 extern Vec3 D_800FB578;
 
-void func_80023EA8(void) {
+void ball_pos_save(void) {
     D_800FB578 = D_800F7D28.v;
 }

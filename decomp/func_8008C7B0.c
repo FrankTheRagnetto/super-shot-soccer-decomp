@@ -8,9 +8,9 @@ extern u8 D_8010477E;
 extern Rgb3 D_80107160[];
 extern u8 D_80104788;
 extern Slot D_80107190[];
-int func_800149AC();
+int task_sleep();
 
-void func_8008C660(void) {
+void music_queue_pop(void) {
     s32 i;
 
     D_8010477E--;
@@ -23,9 +23,9 @@ void func_8008C660(void) {
     }
 }
 
-void func_8008C6CC(u16 id, s32 a, s32 b) {
+void cd_load_queue_push_file(u16 id, s32 a, s32 b) {
     while (D_80104788 >= 15) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     D_80107190[D_80104788].id = id;
     D_80107190[D_80104788].flag = 0;
@@ -34,7 +34,7 @@ void func_8008C6CC(u16 id, s32 a, s32 b) {
     D_80104788++;
 }
 
-s32 func_8008C7B0(u16 id) {
+s32 cd_load_queue_contains(u16 id) {
     s32 i;
 
     if (D_80104788 != 0) {
@@ -47,9 +47,9 @@ s32 func_8008C7B0(u16 id) {
     return 0;
 }
 
-void func_8008C808(u16 id) {
+void cd_load_queue_push_picture(u16 id) {
     while (D_80104788 >= 15) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     D_80107190[D_80104788].id = id;
     D_80107190[D_80104788].flag = 1;

@@ -55,16 +55,16 @@ extern Ball D_800F9428;
 extern MATRIX D_800FBE18;
 extern s32 D_800F0FA8;
 
-void func_8005982C();
-int func_800598AC();
-void func_80059B54(SVECTOR *, s16 *, u16);
-int func_8005A374();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void fx_timer_tick();
+int special_fx_is_frozen();
+void quad_around_segment(SVECTOR *, s16 *, u16);
+int screen_quad_visible();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 
-s32 func_800710D4(Trail *p, u8 kind, u8 speed)
+s32 fx_ground_streak_draw(Trail *p, u8 kind, u8 speed)
 {
     VECTOR v0;
     SVECTOR c[4];
@@ -94,10 +94,10 @@ s32 func_800710D4(Trail *p, u8 kind, u8 speed)
             p->hist[0][0].vx = ball->x >> 12;
             p->hist[0][0].vy = -ball->z >> 12;
             p->hist[0][0].vz = ball->y >> 12;
-            func_8005982C(&p->cnt, speed);
+            fx_timer_tick(&p->cnt, speed);
             return 0;
         }
-        if (func_800598AC(speed) == 0) {
+        if (special_fx_is_frozen(speed) == 0) {
             if (p->done == 0) {
                 if (p->n + 1 < 30) {
                     p->n++;
@@ -118,9 +118,9 @@ s32 func_800710D4(Trail *p, u8 kind, u8 speed)
                     out[1][1] = p->hist[1][0].vz;
                     out[1][2] = -p->hist[0][0].vy;
                     if (def->y + p->hist[0][0].vy > 30) {
-                        func_80059B54(c, out[0], def->y + p->hist[0][0].vy);
+                        quad_around_segment(c, out[0], def->y + p->hist[0][0].vy);
                     } else {
-                        func_80059B54(c, out[0], 0);
+                        quad_around_segment(c, out[0], 0);
                     }
                     if (p->n == 1) {
                         p->hist[0][1].vx = c[3].vx;
@@ -145,7 +145,7 @@ s32 func_800710D4(Trail *p, u8 kind, u8 speed)
             }
         }
     } else {
-        func_8005982C(&p->cnt, speed);
+        fx_timer_tick(&p->cnt, speed);
         return 0;
     }
     *p->m1 = D_800FBE18;
@@ -162,10 +162,10 @@ s32 func_800710D4(Trail *p, u8 kind, u8 speed)
                 }
             }
             p->vec->vz = p->hist[0][i].vz;
-            func_80075EBC(p->m0, p->vec);
-            func_80075F1C(p->m1, p->m0, p->m0);
-            func_80075DB8(p->m0, p->m5);
-            func_80075E38(p->m5, out[i], D_800F0FA8);
+            matrix_set_translation(p->m0, p->vec);
+            matrix_compose_gte(p->m1, p->m0, p->m0);
+            matrix_position_get(p->m0, p->m5);
+            point_project_to_screen(p->m5, out[i], D_800F0FA8);
         }
     }
     for (i = 0, e = p->e; i < p->n; i++, e++) {
@@ -183,10 +183,10 @@ s32 func_800710D4(Trail *p, u8 kind, u8 speed)
                 }
             }
             p->vec->vz = p->hist[i + 1][j].vz;
-            func_80075EBC(p->m0, p->vec);
-            func_80075F1C(p->m1, p->m0, p->m0);
-            func_80075DB8(p->m0, p->m5);
-            func_80075E38(p->m5, out[j + 3], D_800F0FA8);
+            matrix_set_translation(p->m0, p->vec);
+            matrix_compose_gte(p->m1, p->m0, p->m0);
+            matrix_position_get(p->m0, p->m5);
+            point_project_to_screen(p->m5, out[j + 3], D_800F0FA8);
         }
         if (ok) {
             for (m = 0; m < 2; m++) {
@@ -199,7 +199,7 @@ s32 func_800710D4(Trail *p, u8 kind, u8 speed)
                 e->p[D_800E9628][m].x3 = out[m + 4][0];
                 e->p[D_800E9628][m].y3 = out[m + 4][1];
                 e->p[D_800E9628][m].r0 = e->p[D_800E9628][m].g0 = e->p[D_800E9628][m].b0 = 0x80;
-                if (func_8005A374(out)) {
+                if (screen_quad_visible(out)) {
                     z = (out[m][2] + out[m + 1][2] + out[m + 3][2] + out[m + 4][2]) >> 7;
                     if (z > 0) {
                         addPrim(&ot[z], &e->p[D_800E9628][m]);
@@ -212,12 +212,12 @@ s32 func_800710D4(Trail *p, u8 kind, u8 speed)
             out[1][j] = out[4][j];
             out[2][j] = out[5][j];
         }
-        func_8005982C(&e->age, speed);
+        fx_timer_tick(&e->age, speed);
         if (e->age >= def->c) {
             e->age = 0;
             p->n--;
         }
     }
-    func_8005982C(&p->cnt, speed);
+    fx_timer_tick(&p->cnt, speed);
     return 0;
 }

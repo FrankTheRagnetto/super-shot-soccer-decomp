@@ -11,9 +11,9 @@ extern S3 D_80102944;
 extern V3 D_80102958;
 extern V3 D_801029A8;
 extern S3 D_801029B8;
-void func_800789D8(void);
+void camera_eye_from_angles(void);
 
-void func_80076E78(s16 arg0, s16 arg1, s32 arg2) {
+void camera_reset(s16 arg0, s16 arg1, s32 arg2) {
     D_801028E4 = 0;
     D_801028E5 = 0x17;
     D_801029A8.y = 0;
@@ -30,5 +30,5 @@ void func_80076E78(s16 arg0, s16 arg1, s32 arg2) {
     D_80102908[1] = 0xFD955559;
     D_80102908[2] = 0xFE333559;
     D_80102908[3] = 0x01CCCAA7;
-    func_800789D8();
+    camera_eye_from_angles();
 }

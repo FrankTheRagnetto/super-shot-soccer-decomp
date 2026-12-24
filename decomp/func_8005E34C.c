@@ -37,19 +37,19 @@ extern MATRIX D_800FBE18;
 extern s32 D_800F0FA8;
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
-u8 func_80074FF8(void);
-s32 func_800598AC(u8);
-void func_8005982C();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
-int func_80075D48();
-int func_80075D64();
+u8 rand_byte(void);
+s32 special_fx_is_frozen(u8);
+void fx_timer_tick();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
+int fixed_mul();
+int fixed_div();
 int SquareRoot12_v3();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
 
-s32 func_8005E34C(Work *arg0, u8 arg1, u8 arg2) {
+s32 shotfx_sprite_trail_draw(Work *arg0, u8 arg1, u8 arg2) {
     VECTOR d;
     VECTOR q;
     VECTOR r;
@@ -70,13 +70,13 @@ s32 func_8005E34C(Work *arg0, u8 arg1, u8 arg2) {
             arg0->pos.y = -b->z;
             arg0->pos.z = b->y;
         }
-        func_8005982C(&arg0->cnt, arg2);
+        fx_timer_tick(&arg0->cnt, arg2);
         return 0;
     }
-    if (func_800598AC(arg2) == 0) {
+    if (special_fx_is_frozen(arg2) == 0) {
         if (arg0->end == 0) {
             if (arg0->n < 9) {
-                arg0->frame[arg0->n] = (u8)(func_80074FF8() >> 3) % 3;
+                arg0->frame[arg0->n] = (u8)(rand_byte() >> 3) % 3;
                 arg0->n2 = arg0->n = arg0->n + 1;
             }
             for (i = arg0->n - 1; i > 0; i--) {
@@ -88,16 +88,16 @@ s32 func_8005E34C(Work *arg0, u8 arg1, u8 arg2) {
             } else {
                 arg0->pt[0] = arg0->pos;
             }
-            arg0->frame[0] = (u8)(func_80074FF8() >> 3) % 3;
+            arg0->frame[0] = (u8)(rand_byte() >> 3) % 3;
             d.vx = arg0->pt[1].x - arg0->pt[0].x;
             d.vz = arg0->pt[1].z - arg0->pt[0].z;
-            q.vx = func_80075D48(d.vx, d.vx);
-            q.vz = func_80075D48(d.vz, d.vz);
+            q.vx = fixed_mul(d.vx, d.vx);
+            q.vz = fixed_mul(d.vz, d.vz);
             len = SquareRoot12_v3(q.vx + q.vz);
             if (len > 0x32000) {
-                len = func_80075D64(0x32000, len);
-                q.vx = func_80075D48(d.vx, len);
-                q.vz = func_80075D48(d.vz, len);
+                len = fixed_div(0x32000, len);
+                q.vx = fixed_mul(d.vx, len);
+                q.vz = fixed_mul(d.vz, len);
                 r.vx = d.vx - q.vx;
                 r.vz = d.vz - q.vz;
                 for (i = 1; i < arg0->n; i++) {
@@ -118,21 +118,21 @@ s32 func_8005E34C(Work *arg0, u8 arg1, u8 arg2) {
         }
     }
     for (i = 1; i < arg0->n; i++) {
-        if (func_800598AC(arg2) == 0) {
+        if (special_fx_is_frozen(arg2) == 0) {
             arg0->pt[i].y -= 0xE000;
-            arg0->v->vx = (arg0->pt[i].x >> 12) + func_80074FF8() % 5 - func_80074FF8() % 10;
+            arg0->v->vx = (arg0->pt[i].x >> 12) + rand_byte() % 5 - rand_byte() % 10;
             arg0->v->vy = (arg0->pt[i].y >> 12) + arg0->cnt % 10;
-            arg0->v->vz = (arg0->pt[i].z >> 12) + func_80074FF8() % 5 - func_80074FF8() % 10;
+            arg0->v->vz = (arg0->pt[i].z >> 12) + rand_byte() % 5 - rand_byte() % 10;
         } else {
             arg0->v->vx = arg0->pt[i].x >> 12;
             arg0->v->vy = (arg0->pt[i].y >> 12) + arg0->cnt % 10;
             arg0->v->vz = arg0->pt[i].z >> 12;
         }
         *arg0->m0 = arg0->mat;
-        func_80075EBC(arg0->m0, arg0->v);
-        func_80075F1C(&D_800FBE18, arg0->m0, arg0->m0);
-        func_80075DB8(arg0->m0, arg0->m24);
-        func_80075E38(arg0->m24, &s, D_800F0FA8);
+        matrix_set_translation(arg0->m0, arg0->v);
+        matrix_compose_gte(&D_800FBE18, arg0->m0, arg0->m0);
+        matrix_position_get(arg0->m0, arg0->m24);
+        point_project_to_screen(arg0->m24, &s, D_800F0FA8);
         if ((s.vz >> 5) - 1 > 0) {
             *arg0->spr = arg0->img[arg0->frame[i]];
             arg0->spr->x = s.vx;
@@ -150,6 +150,6 @@ s32 func_8005E34C(Work *arg0, u8 arg1, u8 arg2) {
         arg0->pos.y = -D_800F7D28.z;
         arg0->pos.z = D_800F7D28.y;
     }
-    func_8005982C(&arg0->cnt, arg2);
+    fx_timer_tick(&arg0->cnt, arg2);
     return 0;
 }

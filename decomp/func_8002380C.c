@@ -74,12 +74,12 @@ extern s8 D_800ECDC8;
 extern u8 D_800F7852;
 
 
-void func_8002380C(s8 arg0) {
+void restart_play_on(s8 arg0) {
     D_800F7852 = 0;
-    func_800149AC(7);
+    task_sleep(7);
     D_800ECDC8 = 1;
     if (arg0 == 1) {
-        func_8008DFF0(1);
+        sfx_play(1);
     }
-    func_80023C30();
+    match_event_clear();
 }

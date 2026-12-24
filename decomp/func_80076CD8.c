@@ -7,13 +7,13 @@ extern u8 D_801028D2;
 extern u16 D_80102918;
 extern u8 D_80102974;
 extern void D_80076DD4();
-void func_80076F50(void);
-void func_80014590(void *, s32, s32);
-void func_80076CD8(u16 arg0) {
+void camera_script_state_reset(void);
+void task_start_arg1(void *, s32, s32);
+void camera_script_start(u16 arg0) {
     D_801028D2 = arg0 + 0x80;
     D_80102918 = arg0;
     D_80102974 = 0;
-    func_80076F50();
-    func_80014590(D_80076DD4, 5, arg0);
+    camera_script_state_reset();
+    task_start_arg1(D_80076DD4, 5, arg0);
     D_80102974 = 0;
 }

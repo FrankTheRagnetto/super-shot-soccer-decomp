@@ -11,7 +11,7 @@ typedef struct {
 
 extern S D_8010C7B8[];
 
-void func_80096400(s32 i, s32 x, s32 y) {
+void sprite_set_pos(s32 i, s32 x, s32 y) {
     D_8010C7B8[i].x = x << 12;
     D_8010C7B8[i].y = y << 12;
 }

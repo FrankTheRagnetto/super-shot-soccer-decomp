@@ -44,10 +44,10 @@ typedef struct {
 extern Plr D_800F7D28[];
 extern T1C D_800D505C[];
 
-int func_800AACD8();
-int func_800AAC88();
+int SetPolyFT4();
+int SetSemiTrans();
 
-void func_80068E38(Obj *arg0, u16 arg1, u8 arg2) {
+void fx27_column_init(Obj *arg0, u16 arg1, u8 arg2) {
     s32 i;
     s32 j;
     s32 n;
@@ -63,8 +63,8 @@ void func_80068E38(Obj *arg0, u16 arg1, u8 arg2) {
         b = (u8 *)(off + (s32)arg0);
         p = (u8 *)arg0 + (off + 0x38);
         for (j = 0; j < 5; j++) {
-            func_800AACD8(p);
-            func_800AAC88(p, 1);
+            SetPolyFT4(p);
+            SetSemiTrans(p, 1);
             b[0x3E] = 0xFF;
             b[0x3D] = 0xFF;
             b[0x3C] = 0xFF;

@@ -80,7 +80,7 @@ extern u8 D_800E974D;
 extern u8 D_800FBE5D;
 extern u8 D_800FBE5E;
 
-void func_8002D640(void) {
+void match_state_save(void) {
     Obj *obj;
     SaveObj *dst;
     s32 i;

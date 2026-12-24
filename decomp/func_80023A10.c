@@ -75,17 +75,17 @@ extern u16 D_800F77A8;
 extern s8 D_800FB585;
 
 
-u16 func_80023C44(void);
-void func_80023C30(void);
+u16 match_event_next(void);
+void match_event_clear(void);
 
-u16 func_80023A10(u16 arg0, u16 arg1, u16 arg2) {
+u16 match_event_wait_any(u16 arg0, u16 arg1, u16 arg2) {
     u16 temp;
 
     D_800FB585 = 1;
     while (D_800F1070 < D_800F77A8) {
-        temp = func_80023C44();
+        temp = match_event_next();
         if (arg0 == temp || arg1 == temp || arg2 == temp) {
-            func_80023C30();
+            match_event_clear();
             return temp;
         }
     }

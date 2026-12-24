@@ -3,12 +3,12 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32;
 
 extern s16 D_800F9560[];
-extern int func_80030BCC(void *obj, u8 idx);
-extern int func_8004CB38(s32 a, s32 b);
-extern void func_8001C3B0(void *obj, u8 idx, s32 a, s32 b, s32 c, s32 d);
-extern void func_80033F40(void *obj, s32 n);
+extern int carrier_chase_side(void *obj, u8 idx);
+extern int angle_diff(s32 a, s32 b);
+extern void obj_anim_change(void *obj, u8 idx, s32 a, s32 b, s32 c, s32 d);
+extern void player_wait_follow_facing(void *obj, s32 n);
 
-void func_800329F4(u8 *obj, u8 idx)
+void player_stand_face_ball(u8 *obj, u8 idx)
 {
     s16 *h;
     s16 *t = D_800F9560;
@@ -19,21 +19,21 @@ void func_800329F4(u8 *obj, u8 idx)
     *(s32 *)(obj + 0x34) = 0;
     *(s32 *)(obj + 0x30) = 0;
     *(s16 *)(obj + 6) = *h;
-    if (func_80030BCC(obj, idx) != 0) {
-        d = func_8004CB38(*(s16 *)(obj + 6), *h);
+    if (carrier_chase_side(obj, idx) != 0) {
+        d = angle_diff(*(s16 *)(obj + 6), *h);
         *(s16 *)(obj + 6) = *h;
         if (d < 0x100 || (*(u16 *)(obj + 0x6E) & 0xFFFE) != 4) {
-            v = (s16)func_8004CB38(*(s16 *)(obj + 0xA), *h);
+            v = (s16)angle_diff(*(s16 *)(obj + 0xA), *h);
             v /= 8;
-            func_8001C3B0(obj, idx, 4, 0x100, v, 0);
+            obj_anim_change(obj, idx, 4, 0x100, v, 0);
         } else {
-            func_8001C3B0(obj, idx, 0, 0x100, 0xE3, 0);
+            obj_anim_change(obj, idx, 0, 0x100, 0xE3, 0);
         }
     } else {
         *(s16 *)(obj + 6) = *h;
-        v = (s16)func_8004CB38(*(s16 *)(obj + 0xA), *h);
+        v = (s16)angle_diff(*(s16 *)(obj + 0xA), *h);
         v /= 8;
-        func_8001C3B0(obj, idx, 0, 0x100, v, 0);
+        obj_anim_change(obj, idx, 0, 0x100, v, 0);
     }
-    func_80033F40(obj, 8);
+    player_wait_follow_facing(obj, 8);
 }

@@ -22,14 +22,14 @@ extern s32 D_800FC388[2];
 extern s32 D_800F7918[2];
 extern u8 D_80049B68[];
 extern u8 D_80049C68[];
-int func_8002E9C0();
-int func_800149AC();
+int player_task_start();
+int task_sleep();
 int rsin();
 int rcos_v3();
-int func_80075D48();
-int func_80075B6C();
+int fixed_mul();
+int segments_intersect();
 
-void func_80049DCC(u8 arg0) {
+void special31_keeper_wall_wait(u8 arg0) {
     s32 side;
     Obj *p;
     s32 i;
@@ -43,27 +43,27 @@ void func_80049DCC(u8 arg0) {
         side = 0;
     }
     p = &D_800F7D28[side];
-    func_8002E9C0(D_80049B68, p, (u8)side);
+    player_task_start(D_80049B68, p, (u8)side);
     for (i = 0; i < 0x11D; i++) {
         D_800FC388[0] = p->x;
         D_800FC388[1] = p->y;
         if (D_800E9780[side] < 0x1C6E39 && D_800F7D28[23].z < 0x555554) {
             ang = p->angle + 0x400;
-            s = func_80075D48(rsin(ang), 0x555553);
-            c = func_80075D48(rcos_v3(ang), 0x555553);
+            s = fixed_mul(rsin(ang), 0x555553);
+            c = fixed_mul(rcos_v3(ang), 0x555553);
             a.x = D_800FC388[0] + s;
             a.y = D_800FC388[1] + c;
             b.x = D_800FC388[0] - s;
             b.y = D_800FC388[1] - c;
-            if (func_80075B6C(a.x >> 12, a.y >> 12, b.x >> 12, b.y >> 12,
+            if (segments_intersect(a.x >> 12, a.y >> 12, b.x >> 12, b.y >> 12,
                               D_800F7D28[23].x >> 12, D_800F7D28[23].y >> 12,
                               D_800F7918[0] >> 12, D_800F7918[1] >> 12) == 1) {
                 D_800F7D28[23].w = 0;
-                func_8002E9C0(D_80049C68, p, (u8)side);
-                func_800149AC(0xB4);
+                player_task_start(D_80049C68, p, (u8)side);
+                task_sleep(0xB4);
                 return;
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
 }

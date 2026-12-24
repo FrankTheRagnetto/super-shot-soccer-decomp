@@ -9,10 +9,10 @@ typedef struct Obj {
     u8 pad38[0x100 - 0x38];
 } Obj;
 
-u32 func_800415E0(void *, u8, s32);
-u8 func_8004407C(u8, u16);
-u16 func_8004CB38(s16, s16);
-u8 func_80074FF8(void);
+u32 ai_offball_special_try(void *, u8, s32);
+u8 percent_scale_u8(u8, u16);
+u16 angle_diff(s16, s16);
+u8 rand_byte(void);
 
 extern u16 D_800FB536;
 extern Obj D_800F7D28[24];
@@ -20,7 +20,7 @@ extern u8 D_800F0F42;
 extern u32 D_800E9780[24];
 extern s16 D_800F9560[24];
 
-u8 func_80040CFC(Obj *arg0, u8 arg1, u8 *arg2) {
+u8 ai_tackle_choose(Obj *arg0, u8 arg1, u8 *arg2) {
     u8 t[0x20];
     u32 r;
     u32 d;
@@ -30,7 +30,7 @@ u8 func_80040CFC(Obj *arg0, u8 arg1, u8 *arg2) {
     u8 n;
 
     if (D_800FB536 != 9) return 0;
-    r = func_800415E0(arg0, arg1, 0);
+    r = ai_offball_special_try(arg0, arg1, 0);
     if (r != 0x6A) return (u8)(r | 0x80);
     d = D_800E9780[arg1];
     if (d > 0x718E4) return 0;
@@ -41,48 +41,48 @@ u8 func_80040CFC(Obj *arg0, u8 arg1, u8 *arg2) {
     if (d <= 0x28D70) {
         k = 200;
         if (D_800F7D28[D_800F0F42].speed == 0) k = 400;
-        t[0xF] = func_8004407C(t[0xF], k);
-        t[0x10] = func_8004407C(t[0x10], k);
-        t[0x11] = func_8004407C(t[0x11], k);
+        t[0xF] = percent_scale_u8(t[0xF], k);
+        t[0x10] = percent_scale_u8(t[0x10], k);
+        t[0x11] = percent_scale_u8(t[0x11], k);
     }
-    a = func_8004CB38(arg0->unk0A, D_800F9560[arg1]);
-    b = func_8004CB38(arg0->unk0A, D_800F7D28[D_800F0F42].unk0A + 0x800);
+    a = angle_diff(arg0->unk0A, D_800F9560[arg1]);
+    b = angle_diff(arg0->unk0A, D_800F7D28[D_800F0F42].unk0A + 0x800);
     n = a > 0x200;
     if (a > 0x600) n++;
     if (b > 0x200) n += 3;
     if (b > 0x600) n += 3;
     switch (n) {
     case 0:
-        t[0x10] = func_8004407C(t[0x10], 0x1E);
+        t[0x10] = percent_scale_u8(t[0x10], 0x1E);
     case 3:
         if (D_800E9780[arg1] <= 0xA28F) return 3;
         if (D_800E9780[arg1] > 0x28D70) break;
-        t[0x11] = func_8004407C(t[0x11], 200);
+        t[0x11] = percent_scale_u8(t[0x11], 200);
         break;
     case 1:
     case 7:
-        if (D_800E9780[arg1] <= 0x12320) t[0x10] = func_8004407C(t[0x10], 0x96);
-        t[0xF] = func_8004407C(t[0xF], 0x1E);
+        if (D_800E9780[arg1] <= 0x12320) t[0x10] = percent_scale_u8(t[0x10], 0x96);
+        t[0xF] = percent_scale_u8(t[0xF], 0x1E);
         break;
     case 5:
-        t[0x10] = func_8004407C(t[0x10], 0x1E);
+        t[0x10] = percent_scale_u8(t[0x10], 0x1E);
     case 2:
-        t[0xF] = func_8004407C(t[0xF], 0x1E);
-        t[0x11] = func_8004407C(t[0x11], 0x1E);
+        t[0xF] = percent_scale_u8(t[0xF], 0x1E);
+        t[0x11] = percent_scale_u8(t[0x11], 0x1E);
         break;
     case 4:
     case 6:
-        t[0xF] = func_8004407C(t[0xF], 0x14);
-        t[0x11] = func_8004407C(t[0x11], 0x14);
-        t[0x10] = func_8004407C(t[0x10], 0x14);
+        t[0xF] = percent_scale_u8(t[0xF], 0x14);
+        t[0x11] = percent_scale_u8(t[0x11], 0x14);
+        t[0x10] = percent_scale_u8(t[0x10], 0x14);
         break;
     case 8:
-        t[0xF] = func_8004407C(t[0xF], 0x14);
-        t[0x11] = func_8004407C(t[0x11], 0x14);
-        t[0x10] = func_8004407C(t[0x10], 0x32);
+        t[0xF] = percent_scale_u8(t[0xF], 0x14);
+        t[0x11] = percent_scale_u8(t[0x11], 0x14);
+        t[0x10] = percent_scale_u8(t[0x10], 0x32);
         break;
     }
-    if (func_80074FF8() < t[0xF]) return 1;
-    if (d > 0x4840 && func_80074FF8() < t[0x11]) return 3;
+    if (rand_byte() < t[0xF]) return 1;
+    if (d > 0x4840 && rand_byte() < t[0x11]) return 3;
     return 0;
 }

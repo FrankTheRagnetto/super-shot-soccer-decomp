@@ -11,9 +11,9 @@ typedef struct {
 
 extern Glyph D_800DF9A8[];
 
-void func_8007553C(void *, u16, s16, s16, s32, s32, s32, u16 *, u8, u8, u8);
+void text_draw_glyphs(void *, u16, s16, s16, s32, s32, s32, u16 *, u8, u8, u8);
 
-void func_80075374(void *arg0, u16 arg1, s16 arg2, s16 arg3, u8 *str, u8 arg5, u8 arg6, u8 arg7) {
+void text_draw_name10(void *arg0, u16 arg1, s16 arg2, s16 arg3, u8 *str, u8 arg5, u8 arg6, u8 arg7) {
     u16 *buf;
     s32 i;
     s32 n;
@@ -33,5 +33,5 @@ void func_80075374(void *arg0, u16 arg1, s16 arg2, s16 arg3, u8 *str, u8 arg5, u
         width += D_800DF9A8[c].w;
         *buf++ = c | 0x2000;
     }
-    func_8007553C(arg0, arg1, arg2, arg3, 1, width, n, (u16 *)0x1F800300, arg5, arg6, arg7);
+    text_draw_glyphs(arg0, arg1, arg2, arg3, 1, width, n, (u16 *)0x1F800300, arg5, arg6, arg7);
 }

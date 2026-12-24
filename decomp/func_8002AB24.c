@@ -16,15 +16,15 @@ extern GsOT D_800F78E0[];
 extern VECTOR D_800FB4C0;
 extern MATRIX D_800FBE18;
 
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
-int func_80075D64();
-int func_80075D48();
-void func_800AADF8();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
+int fixed_div();
+int fixed_mul();
+void GsSortLine();
 
-void func_8002AB24(s32 arg0) {
+void pitch_border_lines_draw(s32 arg0) {
     Scr scr[4];
     s32 i;
     s16 sx0, sy0, sx1, sy1;
@@ -34,10 +34,10 @@ void func_8002AB24(s32 arg0) {
     GsLINE *ln;
 
     for (i = 0; i < 4; i++) {
-        func_80075EBC(&D_800D0CD8, &D_800D1424[i]);
-        func_80075F1C(&D_800FBE18, &D_800D0CD8, (MATRIX *)0x1F800000);
-        func_80075DB8((MATRIX *)0x1F800000, &D_800FB4C0);
-        func_80075E38(&D_800FB4C0, &scr[i], D_800F0FA8);
+        matrix_set_translation(&D_800D0CD8, &D_800D1424[i]);
+        matrix_compose_gte(&D_800FBE18, &D_800D0CD8, (MATRIX *)0x1F800000);
+        matrix_position_get((MATRIX *)0x1F800000, &D_800FB4C0);
+        point_project_to_screen(&D_800FB4C0, &scr[i], D_800F0FA8);
     }
     ln = &D_800DB3E4;
     for (i = 0; i < 4; i++) {
@@ -83,22 +83,22 @@ void func_8002AB24(s32 arg0) {
             y1 = sy1 << 12;
             if ((c0 & 1) > 0) {
                 lim = -0xC0000;
-                y0 += func_80075D48(func_80075D64(x0 - lim, x0 - x1), y1 - y0);
+                y0 += fixed_mul(fixed_div(x0 - lim, x0 - x1), y1 - y0);
                 x0 = -0xC0000;
             }
             if ((c0 & 2) > 0) {
                 lim = 0xC0000;
-                y0 += func_80075D48(func_80075D64(x0 - lim, x0 - x1), y1 - y0);
+                y0 += fixed_mul(fixed_div(x0 - lim, x0 - x1), y1 - y0);
                 x0 = 0xC0000;
             }
             if ((c0 & 4) > 0) {
                 lim = -0xC0000;
-                y1 += func_80075D48(func_80075D64(x1 - lim, x1 - x0), y0 - y1);
+                y1 += fixed_mul(fixed_div(x1 - lim, x1 - x0), y0 - y1);
                 x1 = -0xC0000;
             }
             if ((c0 & 8) > 0) {
                 lim = 0xC0000;
-                y1 += func_80075D48(func_80075D64(x1 - lim, x1 - x0), y0 - y1);
+                y1 += fixed_mul(fixed_div(x1 - lim, x1 - x0), y0 - y1);
                 x1 = 0xC0000;
             }
             c1 = 0;
@@ -114,22 +114,22 @@ void func_8002AB24(s32 arg0) {
             }
             if ((c1 & 1) > 0) {
                 lim = -0x78000;
-                x0 += func_80075D48(func_80075D64(y0 - lim, y0 - y1), x1 - x0);
+                x0 += fixed_mul(fixed_div(y0 - lim, y0 - y1), x1 - x0);
                 y0 = -0x78000;
             }
             if ((c1 & 2) > 0) {
                 lim = 0x78000;
-                x0 += func_80075D48(func_80075D64(y0 - lim, y0 - y1), x1 - x0);
+                x0 += fixed_mul(fixed_div(y0 - lim, y0 - y1), x1 - x0);
                 y0 = 0x78000;
             }
             if ((c1 & 4) > 0) {
                 lim = -0x78000;
-                x1 += func_80075D48(func_80075D64(y1 - lim, y1 - y0), x0 - x1);
+                x1 += fixed_mul(fixed_div(y1 - lim, y1 - y0), x0 - x1);
                 y1 = -0x78000;
             }
             if ((c1 & 8) > 0) {
                 lim = 0x78000;
-                x1 += func_80075D48(func_80075D64(y1 - lim, y1 - y0), x0 - x1);
+                x1 += fixed_mul(fixed_div(y1 - lim, y1 - y0), x0 - x1);
                 y1 = 0x78000;
             }
             sx0 = x0 >> 12;
@@ -141,7 +141,7 @@ void func_8002AB24(s32 arg0) {
         ln->y0 = sy0;
         ln->x1 = sx1;
         ln->y1 = sy1;
-        func_800AADF8(ln, &D_800F78E0[arg0], 0);
+        GsSortLine(ln, &D_800F78E0[arg0], 0);
     next:;
     }
 }

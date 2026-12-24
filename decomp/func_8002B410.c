@@ -20,25 +20,25 @@ extern s32 D_800FBDF4;
 extern s32 D_800FBE0C;
 extern s32 D_800FBDF0;
 extern s32 D_800FBDEC;
-extern s32 func_80075D48(s32, s32);
-extern u32 func_80074FF8(void);
+extern s32 fixed_mul(s32, s32);
+extern u32 rand_byte(void);
 
-void func_8002B410(u16 i, s32 arg1)
+void rain_streak_spawn(u16 i, s32 arg1)
 {
     s32 t;
 
     D_800FB668[i].f4 = D_800FBE08;
     D_800FB668[i].f8 = arg1;
     D_800FB668[i].angle = i << 13;
-    t = func_80075D48(i << 13, D_800FBE10) + D_800FBDFC;
-    D_800FB668[i].f10 = func_80075D48(D_800FBE04, t);
-    D_800FB668[i].f14 = func_80075D48(D_800FBDF4, t);
-    t = func_80075D48(D_800FB668[i].angle, D_800FBE0C) + D_800FBDF0;
-    D_800FB668[i].x = func_80075D48(D_800FBE04, t) >> 12;
-    D_800FB668[i].y = func_80075D48(D_800FBDF4, t) >> 12;
+    t = fixed_mul(i << 13, D_800FBE10) + D_800FBDFC;
+    D_800FB668[i].f10 = fixed_mul(D_800FBE04, t);
+    D_800FB668[i].f14 = fixed_mul(D_800FBDF4, t);
+    t = fixed_mul(D_800FB668[i].angle, D_800FBE0C) + D_800FBDF0;
+    D_800FB668[i].x = fixed_mul(D_800FBE04, t) >> 12;
+    D_800FB668[i].y = fixed_mul(D_800FBDF4, t) >> 12;
     D_800FBE08 += D_800FBDEC;
     if (D_800FBE08 > 0xC0000) {
         D_800FBE08 -= 0x180000;
-        D_800FBDEC = (func_80074FF8() & 0x7F) + 0x50000;
+        D_800FBDEC = (rand_byte() & 0x7F) + 0x50000;
     }
 }

@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern s32 D_80102BE0;
 
 
-void func_8008895C(void) {
+void caption_clear(void) {
     D_80102BE0 = 0;
 }

@@ -9,9 +9,9 @@ typedef struct {
     u8 pad2[0x100 - 0x1C];
 } Unk800F7D28;
 extern Unk800F7D28 D_800F7D28[];
-extern s32 func_8004E4D0(u8, s32);
+extern s32 most_advanced_teammate_find(u8, s32);
 
-s32 func_8004E690(u8 arg0) {
-    s32 i = func_8004E4D0(arg0, 0);
+s32 most_advanced_teammate_x(u8 arg0) {
+    s32 i = most_advanced_teammate_find(arg0, 0);
     return D_800F7D28[i].unk18;
 }

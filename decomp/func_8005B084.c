@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8005B084(void *arg0, u16 arg1) {
+void shotfx_ball_sparkle_init(void *arg0, u16 arg1) {
     M2C_FIELD(arg0, s8 *, 7) = 0;
     M2C_FIELD(arg0, s8 *, 6) = 0;
     M2C_FIELD(arg0, u16 *, 4) = arg1;

@@ -53,13 +53,13 @@ extern T14 D_800D5CC8[];
 extern T14 D_800ECE48[];
 extern s32 D_800E9628;
 extern u16 D_800FC404;
-void *func_8002008C(u8);
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_80059E9C();
+void *object_screen_pos_get(u8);
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void fx_sprite_from_def();
 void GsSortSprite_v3(GsSPRITE *, T14 *, u16);
 
-s32 func_8005ABCC(Ctx *arg0, u8 arg1, u8 arg2) {
+s32 shotfx_ball_flash_draw(Ctx *arg0, u8 arg1, u8 arg2) {
     Pos pos;
     Fx *e;
     u16 s0;
@@ -81,12 +81,12 @@ s32 func_8005ABCC(Ctx *arg0, u8 arg1, u8 arg2) {
         s6 = e->hold - d;
     } else if (arg0->t < e->hold + e->in) {
         if (arg0->t < e->in) {
-            func_8005982C(&arg0->t, arg2);
+            fx_timer_tick(&arg0->t, arg2);
             return 0;
         }
         s0 = s6 = arg0->t - e->in;
     }
-    if (func_800598AC(arg2) == 0) {
+    if (special_fx_is_frozen(arg2) == 0) {
             if (arg0->t < e->fout + e->fhold + e->fin + e->in) {
             if (arg0->t >= e->fhold + e->fin + e->in) {
                 if (s0 < e->fin) {
@@ -111,20 +111,20 @@ s32 func_8005ABCC(Ctx *arg0, u8 arg1, u8 arg2) {
             }
         }
     }
-    func_8005982C(&arg0->t, arg2);
+    fx_timer_tick(&arg0->t, arg2);
     if (e->fixed) {
         src = &D_800FC404;
         for (k = 0; k < 3; k++) {
             ((u16 *)&pos)[k] = src[k];
         }
     } else {
-        src = func_8002008C(0x17);
+        src = object_screen_pos_get(0x17);
         for (k = 0; k < 3; k++) {
             ((u16 *)&pos)[k] = src[k];
         }
     }
     if (((s16)pos.z >> 5) - 1 > 0) {
-        func_80059E9C(arg0->spr, &D_800D5CC8[e->spr1], arg2);
+        fx_sprite_from_def(arg0->spr, &D_800D5CC8[e->spr1], arg2);
         arg0->spr->x = pos.x;
         arg0->spr->y = pos.y;
         arg0->spr->scalex = (e->aA << 11) / ((s16)pos.z >> 5) + s6 * e->a8;
@@ -133,7 +133,7 @@ s32 func_8005ABCC(Ctx *arg0, u8 arg1, u8 arg2) {
         arg0->spr->rotate = arg0->t * 0x16800;
         GsSortSprite_v3(arg0->spr, &D_800ECE48[D_800E9628], ((s16)pos.z >> 5) - 1);
         GsSortSprite_v3(arg0->spr, &D_800ECE48[D_800E9628], ((s16)pos.z >> 5) - 1);
-        func_80059E9C(arg0->spr, &D_800D5CC8[e->spr2], arg2);
+        fx_sprite_from_def(arg0->spr, &D_800D5CC8[e->spr2], arg2);
         arg0->spr->x = pos.x;
         arg0->spr->y = pos.y;
         q = e->aA;

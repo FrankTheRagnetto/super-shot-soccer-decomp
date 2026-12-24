@@ -19,14 +19,14 @@ extern s8 D_800F955D;
 extern u16 D_800F77BC[];
 extern s32 D_800E9780[];
 extern s16 D_800F9560[];
-u8 func_80026070(short);
-s16 func_8004B7AC(u16);
-u16 func_8004CB38(s16, s16);
-s32 func_800734D4(void *);
+u8 player_attack_dir(short);
+s16 pad_direction_world(u16);
+u16 angle_diff(s16, s16);
+s32 player_selectable(void *);
 int ratan2_v4();
 int SquareRoot0_v3();
 
-u8 func_8007350C(u8 arg0, u8 arg1, s8 arg2) {
+u8 player_best_to_control(u8 arg0, u8 arg1, s8 arg2) {
     s32 mode;
     u32 min;
     u8 i;
@@ -44,7 +44,7 @@ u8 func_8007350C(u8 arg0, u8 arg1, s8 arg2) {
     best = arg1;
     mode = arg2;
     if (D_800F0F42 != 0x17) {
-        if (func_80026070(arg0) == 0) {
+        if (player_attack_dir(arg0) == 0) {
             v = D_800F7D28[23].x - 0x1C00000;
         } else {
             v = D_800F7D28[23].x + 0x1C00000;
@@ -58,16 +58,16 @@ u8 func_8007350C(u8 arg0, u8 arg1, s8 arg2) {
         }
         t = D_800F77BC[pad] & 0xF000;
         if (pad != -1 && t) {
-            ang2 = func_8004B7AC(pad);
+            ang2 = pad_direction_world(pad);
             for (i = arg0; i < arg0 + 10; i++) {
-                if (i != arg1 && func_800734D4(&D_800F7D28[i]) == 0) {
+                if (i != arg1 && player_selectable(&D_800F7D28[i]) == 0) {
                     sq = SquareRoot0_v3(D_800E9780[i]);
-                    d = func_8004CB38(ang, D_800F9560[i]);
+                    d = angle_diff(ang, D_800F9560[i]);
                     if (d > 0x400) {
                         d *= 2;
                     }
                     dist = sq * (d + 0x100);
-                    dist += sq * (func_8004CB38(ang2, D_800F9560[i]) + 0x600);
+                    dist += sq * (angle_diff(ang2, D_800F9560[i]) + 0x600);
                     if (dist < min) {
                         min = dist;
                         best = i;
@@ -75,13 +75,13 @@ u8 func_8007350C(u8 arg0, u8 arg1, s8 arg2) {
                 }
             }
             sq = SquareRoot0_v3(D_800E9780[arg1]);
-            dist = sq * (func_8004CB38(ang, D_800F9560[arg1]) + 0x100);
-            dist += sq * (func_8004CB38(ang2, D_800F9560[arg1]) + 0x600);
+            dist = sq * (angle_diff(ang, D_800F9560[arg1]) + 0x100);
+            dist += sq * (angle_diff(ang2, D_800F9560[arg1]) + 0x600);
         } else {
             for (i = arg0; i < arg0 + 10; i++) {
-                if (i != arg1 && func_800734D4(&D_800F7D28[i]) == 0) {
+                if (i != arg1 && player_selectable(&D_800F7D28[i]) == 0) {
                     sq = SquareRoot0_v3(D_800E9780[i]);
-                    d = func_8004CB38(ang, D_800F9560[i]) + 0x100;
+                    d = angle_diff(ang, D_800F9560[i]) + 0x100;
                     if (d > 0x400) {
                         d *= 2;
                     }
@@ -93,14 +93,14 @@ u8 func_8007350C(u8 arg0, u8 arg1, s8 arg2) {
                 }
             }
             sq = SquareRoot0_v3(D_800E9780[arg1]);
-            dist = sq * (func_8004CB38(ang, D_800F9560[arg1]) + 0x100);
+            dist = sq * (angle_diff(ang, D_800F9560[arg1]) + 0x100);
         }
     } else {
         ang = (D_800F7D28[23].heading + 0x800) & 0xFFF;
         for (i = arg0; i < arg0 + 10; i++) {
-            if (i != arg1 && func_800734D4(&D_800F7D28[i]) == 0) {
+            if (i != arg1 && player_selectable(&D_800F7D28[i]) == 0) {
                 sq = SquareRoot0_v3(D_800E9780[i]);
-                d = func_8004CB38(ang, D_800F9560[i]) + 0x100;
+                d = angle_diff(ang, D_800F9560[i]) + 0x100;
                 dist = sq * d;
                 if (dist < min) {
                     min = dist;
@@ -109,7 +109,7 @@ u8 func_8007350C(u8 arg0, u8 arg1, s8 arg2) {
             }
         }
         sq = SquareRoot0_v3(D_800E9780[arg1]);
-        dist = sq * (func_8004CB38(ang, D_800F9560[arg1]) + 0x100);
+        dist = sq * (angle_diff(ang, D_800F9560[arg1]) + 0x100);
     }
     if (mode == 1) {
         min >>= 4;

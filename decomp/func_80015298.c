@@ -72,13 +72,13 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80015298(s32 arg0, s32 arg1) {
+void tim_load_side(s32 arg0, s32 arg1) {
     u32 temp_a0;
 
-    temp_a0 = func_80014C04(arg0 & 0xFFFF);
+    temp_a0 = archive_load_temp(arg0 & 0xFFFF);
     if (arg1 == 0) {
-        func_80074890(temp_a0, 0, 0, 0, 0);
+        tim_upload_offset(temp_a0, 0, 0, 0, 0);
         return;
     }
-    func_80074890(temp_a0, 0x40, 0, 0x10, 0);
+    tim_upload_offset(temp_a0, 0x40, 0, 0x10, 0);
 }

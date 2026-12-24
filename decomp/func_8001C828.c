@@ -16,7 +16,7 @@ typedef struct {
     s16 f7C;
 } A;
 
-u8 func_8001C828(A *a) {
+u8 anim_frames_left(A *a) {
     s16 r = a->f71 - a->f73;
     if (a->f74 != 0) {
         r = (r << 8) / a->f74;
@@ -27,7 +27,7 @@ u8 func_8001C828(A *a) {
     return r;
 }
 
-void func_8001C87C(A *a, s32 unused, s16 x, u8 y) {
+void player_anim_queue(A *a, s32 unused, s16 x, u8 y) {
     a->f7C = x;
     a->f7B = y;
     a->f7A = 1;

@@ -39,10 +39,10 @@ typedef struct {
 
 extern Plr8006D8C4 D_800F7D28[];
 
-s32 func_80026070(s32);
-void func_800A0F88(void *, s32, s32);
+s32 player_attack_dir(s32);
+void memset(void *, s32, s32);
 
-void func_8006D8C4(Obj8006D8C4 *arg0) {
+void shotfx_goal_fx_init(Obj8006D8C4 *arg0) {
     Plr8006D8C4 *plr;
     s32 off;
     Sub8006D8C4 *sub;
@@ -55,7 +55,7 @@ void func_8006D8C4(Obj8006D8C4 *arg0) {
         idx = 11;
     }
     plr = &D_800F7D28[idx];
-    if (func_80026070(idx) == 1) {
+    if (player_attack_dir(idx) == 1) {
         off = -200;
     } else {
         off = 200;
@@ -73,7 +73,7 @@ void func_8006D8C4(Obj8006D8C4 *arg0) {
         sub->x98 = 0;
         sub++;
     } while (i >= 0);
-    func_800A0F88(mat, 0, 0x20);
+    memset(mat, 0, 0x20);
     for (i = 0; i < 3; i++) {
         mat->m[i][i] = 0x1000;
     }

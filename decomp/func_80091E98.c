@@ -9,7 +9,7 @@ extern u8 D_8010C774;
 extern Unk12 D_8010C5A8[32];
 extern Unk8 D_8010C728[2];
 extern u8 D_8010C738[2][20];
-void func_80091E98(void) {
+void match_records_clear(void) {
     s32 i;
     s32 j;
     s32 k;

@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern s8 D_801029E0;
 
 
-s8 func_8007FC3C(void) {
+s8 ball_is_in_net(void) {
     return D_801029E0 != 0;
 }

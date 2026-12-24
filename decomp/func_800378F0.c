@@ -13,29 +13,29 @@ typedef struct Obj {
     u8 pad80[0x100 - 0x80];
 } Obj;
 extern s16 D_800F9560[24];
-int func_8004CB70(int, int);
-void func_8001C3F0(Obj *, int, int, int, int, int);
-void func_800149AC(int);
+int angle_sub_signed(int, int);
+void player_anim_start_turned(Obj *, int, int, int, int, int);
+void task_sleep(int);
 
-void func_800378F0(Obj *o, u8 idx, s16 ang)
+void run_turnaround_short(Obj *o, u8 idx, s16 ang)
 {
     s32 flag;
 
     o->accel = -(o->speed / 8);
     o->heading = o->unk0A;
-    if (func_8004CB70(D_800F9560[idx], ang) > 0) {
+    if (angle_sub_signed(D_800F9560[idx], ang) > 0) {
         flag = 0;
         o->spin = o->unk0A - 0x400;
     } else {
         flag = 1;
         o->spin = o->unk0A + 0x400;
     }
-    func_8001C3F0(o, idx, 0x76, 0x100, 0x38, flag);
+    player_anim_start_turned(o, idx, 0x76, 0x100, 0x38, flag);
     while (o->unk73 < 7) {
         if (o->unk02 != o->action) {
             return;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     o->unk7E = 0xE3;
     o->heading = ang;
@@ -46,6 +46,6 @@ void func_800378F0(Obj *o, u8 idx, s16 ang)
         if (o->unk02 != o->action) {
             return;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
 }

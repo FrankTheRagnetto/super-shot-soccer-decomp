@@ -27,16 +27,16 @@ extern u8 D_800F0F42;
 extern Obj D_800F7D28[];
 extern s32 D_800F9458;
 extern s16 D_800F9560[];
-void func_8002E960(u8);
-s16 func_8004C9E4(s16, s16, s16);
-u16 func_8004CB38(s16, s16);
-void func_8004CC2C(u8);
-void func_8004CD60(void *, u8, s32, s16);
-void func_8001C3F0();
-void func_800149AC();
+void player_task_restart(u8);
+s16 angle_turn_toward(s16, s16, s16);
+u16 angle_diff(s16, s16);
+void ball_stop_if_owner(u8);
+void ball_stick_to_feet(void *, u8, s32, s16);
+void player_anim_start_turned();
+void task_sleep();
 int SquareRoot0_v3();
 
-void func_80049748(Obj *o, u8 id) {
+void special12_charge_run(Obj *o, u8 id) {
     u32 d;
     u16 v;
     s32 i;
@@ -45,7 +45,7 @@ void func_80049748(Obj *o, u8 id) {
     s32 found;
     s32 j;
 
-    func_8004CC2C(id);
+    ball_stop_if_owner(id);
     o->unk34 = 0;
     o->unk30 = 0;
     o->rotY = o->dir = D_800F9560[id];
@@ -56,12 +56,12 @@ void func_80049748(Obj *o, u8 id) {
         o->unk30 = (d - 0x5F92C) / 30;
     }
     v = 0;
-    func_8001C3F0(o, id, 0x38, 0, 0xE3, 0);
+    player_anim_start_turned(o, id, 0x38, 0, 0xE3, 0);
     for (i = 0; i < 30; i++) {
         home = id < 11;
         v += 0x22;
         o->unk74 = v;
-        func_800149AC(1);
+        task_sleep(1);
     }
     o->unk74 = 0x280;
     o->unk2C = 0x3C000;
@@ -75,7 +75,7 @@ void func_80049748(Obj *o, u8 id) {
     do {
         for (j = start; j < start + 11; j++) {
             if ((o->flags & 0xA000) == 0x8000 && D_800E9780[j] <= 0x378C8
-                && (s16)func_8004CB38(o->dir, D_800F9560[j]) >= 0x78F) {
+                && (s16)angle_diff(o->dir, D_800F9560[j]) >= 0x78F) {
                 found = 1;
                 break;
             }
@@ -83,11 +83,11 @@ void func_80049748(Obj *o, u8 id) {
         if (found == 1) {
             break;
         }
-        o->dir = func_8004C9E4(o->dir, o->unk80, 0x44);
+        o->dir = angle_turn_toward(o->dir, o->unk80, 0x44);
         i++;
         o->rotY = o->unkA;
-        func_8004CD60(o, id, 0x5F92C, o->rotY);
-        func_800149AC(1);
+        ball_stick_to_feet(o, id, 0x5F92C, o->rotY);
+        task_sleep(1);
     } while (i < 60);
     o->dir = o->rotY = D_800F9560[id];
     if (id == D_800F0F42) {
@@ -95,5 +95,5 @@ void func_80049748(Obj *o, u8 id) {
     }
     o->unkD1 = 0x6A;
     o->unk2C = o->unk5C;
-    func_8002E960(id);
+    player_task_restart(id);
 }

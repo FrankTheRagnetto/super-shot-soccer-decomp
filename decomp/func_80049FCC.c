@@ -32,15 +32,15 @@ extern u32 D_800E9780[24];
 extern s16 D_800F9560[24];
 extern Vec D_800FC388;
 
-int func_80035DBC();
-int func_80045C30();
-int func_8004CB38();
-int func_8004CB70();
-int func_80075D48();
-int func_80079F84();
-int func_800149AC();
+int player_knocked_down_by_tackle();
+int special_shot_interrupt();
+int angle_diff();
+int angle_sub_signed();
+int fixed_mul();
+int ball_launch_start();
+int task_sleep();
 
-void func_80049FCC(u8 arg0) {
+void special23_barrier_repel(u8 arg0) {
     Obj *o;
     u8 team;
     s32 n;
@@ -62,14 +62,14 @@ void func_80049FCC(u8 arg0) {
         }
         if (D_800E9780[arg0] <= 0x12320 && D_800FC388.z + 0x4CCCCB >= D_800F7D28[23].z) {
             if (D_800F0F42 < 0x17) {
-                func_80035DBC(arg0, D_800F0F42, o->spin, 0, 1);
+                player_knocked_down_by_tackle(arg0, D_800F0F42, o->spin, 0, 1);
             } else if (D_800F7D28[23].kick != 0x6A) {
-                func_80045C30(D_800F7D28[23].unkD0);
+                special_shot_interrupt(D_800F7D28[23].unkD0);
             }
             b = D_800F7D28[23].heading + 0x800;
             h = D_800F9560[arg0];
-            d = func_8004CB38(h, b);
-            if (func_8004CB70(h, b) <= 0) {
+            d = angle_diff(h, b);
+            if (angle_sub_signed(h, b) <= 0) {
                 t = h - d;
             } else {
                 t = h + d;
@@ -77,17 +77,17 @@ void func_80049FCC(u8 arg0) {
             a = t;
             D_800F0EE5 = 0x17;
             D_800F0F42 = 0x17;
-            sp = func_80075D48(D_800F7D28[23].speed, 0x1333);
+            sp = fixed_mul(D_800F7D28[23].speed, 0x1333);
             if (sp < 0x3C000) {
                 sp = 0x3C000;
             }
             if (sp > 0xC8000) {
                 sp = 0xC8000;
             }
-            func_80079F84(a, sp, 0, 0, 0x2000, 1);
+            ball_launch_start(a, sp, 0, 0, 0x2000, 1);
             return;
         }
-        func_800149AC(1);
+        task_sleep(1);
         n++;
         if (n >= 0xBA) {
             return;

@@ -1,16 +1,16 @@
 /* special_fx_28_setup - Prepares the five on-screen pieces of the effect of special-move kind 28 (a no-ball move of Senegal, Ireland and Ecuador, probably "Desert Rally" / "Celtic Magic" / "Condor Wing") for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
-int func_8006D2B4();
-int func_8005FBCC();
-int func_80066A28();
-int func_80060A04();
-int func_80063374();
+int fx_trail_init_6D2B4();
+int shotfx_rising_model_init();
+int shotfx_spark_stream_init();
+int shotfx_ball_sparkcloud_init();
+int shotfx_run_band_init();
 
 #define W(o) (*(void **)((u8 *)arg0 + (o)))
 #define ID (*(u16 *)((u8 *)arg0 + 0xE34))
 
-void func_80057C00(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
+void special_fx_28_setup(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     ID = arg2;
     W(0) = (void *)0x1F800000;
     W(4) = (void *)0x1F800024;
@@ -36,9 +36,9 @@ void func_80057C00(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     W(0x638) = (void *)0x1F80024C;
     W(0x63C) = (void *)0x1F800270;
     W(0x640) = (void *)0x1F800290;
-    func_8006D2B4(arg0, ID, arg1[2], arg3);
-    func_8005FBCC(arg0 + 0x380, ID, arg1[3], arg3);
-    func_80066A28(arg0 + 0x390, ID, arg1[4], arg3);
-    func_80060A04(arg0 + 0x638, ID, arg1[5], arg3);
-    func_80063374(arg0 + 0x80C, ID, arg1[6], arg3);
+    fx_trail_init_6D2B4(arg0, ID, arg1[2], arg3);
+    shotfx_rising_model_init(arg0 + 0x380, ID, arg1[3], arg3);
+    shotfx_spark_stream_init(arg0 + 0x390, ID, arg1[4], arg3);
+    shotfx_ball_sparkcloud_init(arg0 + 0x638, ID, arg1[5], arg3);
+    shotfx_run_band_init(arg0 + 0x80C, ID, arg1[6], arg3);
 }

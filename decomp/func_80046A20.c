@@ -4,9 +4,9 @@ typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; u8 pad[0x16]; s32 x; u8 pad2[0xE4]; } Obj;
 extern Obj D_800F7D28[];
 extern u32 D_800EC598[][22];
-u8 func_80026070(short);
+u8 player_attack_dir(short);
 
-s32 func_80046A20(u8 arg0) {
+s32 nearest_teammate_ahead_find(u8 arg0) {
     u8 buf[16];
     s32 x;
     u16 start;
@@ -21,7 +21,7 @@ s32 func_80046A20(u8 arg0) {
     if (arg0 < 0xB) start = 1;
     p = &D_800F7D28[start];
     n = 0;
-    if (func_80026070(arg0) == 0) {
+    if (player_attack_dir(arg0) == 0) {
         for (i = start; i < start + 10; p++, i++) {
             if ((p->flags & 0xA000) == 0x8000 && arg0 != i) {
                 if (p->x < x) buf[n++] = i;

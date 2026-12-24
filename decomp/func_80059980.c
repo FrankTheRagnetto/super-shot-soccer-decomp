@@ -8,7 +8,7 @@ int ratan2_v4();
 int rcos_v3();
 int rsin();
 
-void func_80059980(SVECTOR *out, P3 *p, u16 w) {
+void fx_ribbon_edge_points(SVECTOR *out, P3 *p, u16 w) {
     VECTOR d1;
     VECTOR d2;
     VECTOR a;

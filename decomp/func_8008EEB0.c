@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern s32 D_8010C550;
 
 
-void func_8008EEB0(void) {
+void crowd_react_foul(void) {
     D_8010C550 = 6;
 }

@@ -42,24 +42,24 @@ extern u8 D_800F7D28[][0x100];
 extern MATRIX D_800FBE18;
 extern s32 D_800F0FA8;
 
-void func_80075EBC(MATRIX *, VECTOR *);
-s32 func_800598AC(s32);
-u32 func_80074FF8(void);
+void matrix_set_translation(MATRIX *, VECTOR *);
+s32 special_fx_is_frozen(s32);
+u32 rand_byte(void);
 s32 rcos_v3(s32);
 s32 rsin(s32);
-s32 func_80075D48(s32, s32);
-void func_80059E9C(TexInfo *, TexEnt *, s32);
-u16 func_800AABC8(s32, s32, s32, s32);
-u16 func_800AAC08(s32, s32);
+s32 fixed_mul(s32, s32);
+void fx_sprite_from_def(TexInfo *, TexEnt *, s32);
+u16 GetTPage(s32, s32, s32, s32);
+u16 GetClut(s32, s32);
 void RotMatrixYXZ_gte(SVECTOR *, MATRIX *);
-void func_80075F1C(MATRIX *, MATRIX *, MATRIX *);
-void func_80075DB8(MATRIX *, void *);
-void func_80075E38(void *, u16 *, s32);
-void func_80059B54(SVECTOR *, u16 *, u16);
-s32 func_8005A374(s16 *);
-void func_8005982C(u16 *, s32);
+void matrix_compose_gte(MATRIX *, MATRIX *, MATRIX *);
+void matrix_position_get(MATRIX *, void *);
+void point_project_to_screen(void *, u16 *, s32);
+void quad_around_segment(SVECTOR *, u16 *, u16);
+s32 screen_quad_visible(s16 *);
+void fx_timer_tick(u16 *, s32);
 
-s32 func_800682B4(Obj *p, u8 idx, u8 mode)
+s32 fx27_ray_cone_draw(Obj *p, u8 idx, u8 mode)
 {
     s16 unk[4][3];
     TexInfo tex;
@@ -90,7 +90,7 @@ s32 func_800682B4(Obj *p, u8 idx, u8 mode)
         t = (s16)(p->timer - e->start);
     } else {
         if (p->timer != e->start) {
-            func_8005982C(&p->timer, mode);
+            fx_timer_tick(&p->timer, mode);
             return 0;
         }
         t = (s16)(p->timer - e->start);
@@ -101,13 +101,13 @@ s32 func_800682B4(Obj *p, u8 idx, u8 mode)
     tr.vx = 0;
     tr.vy = 0;
     tr.vz = e->z >> 12;
-    func_80075EBC(p->m8, &tr);
+    matrix_set_translation(p->m8, &tr);
     p->sv10->vx = 0;
     p->sv10->vy = p->rot;
     p->sv10->vz = 0;
     for (j = 0; j < 8; j++) {
-        if (func_800598AC(mode) == 0) {
-            r = func_80074FF8() % 3;
+        if (special_fx_is_frozen(mode) == 0) {
+            r = rand_byte() % 3;
             if (r != p->sel[j]) {
                 p->sel[j] = r;
             } else {
@@ -116,9 +116,9 @@ s32 func_800682B4(Obj *p, u8 idx, u8 mode)
             p->seg[j].a[0] = p->cx;
             p->seg[j].a[1] = p->cy;
             p->seg[j].a[2] = p->cz;
-            p->seg[j].b[0] = p->cx + (func_80075D48(e->radius, rcos_v3((p->ang[j] + p->spd[j] * t) % 4096)) >> 12);
+            p->seg[j].b[0] = p->cx + (fixed_mul(e->radius, rcos_v3((p->ang[j] + p->spd[j] * t) % 4096)) >> 12);
             p->seg[j].b[1] = 0;
-            p->seg[j].b[2] = p->cz - (func_80075D48(e->radius, rsin((p->ang[j] + p->spd[j] * t) % 4096)) >> 12);
+            p->seg[j].b[2] = p->cz - (fixed_mul(e->radius, rsin((p->ang[j] + p->spd[j] * t) % 4096)) >> 12);
         }
         pts[0][0] = p->seg[j].a[0];
         pts[0][1] = p->seg[j].a[1];
@@ -131,18 +131,18 @@ s32 func_800682B4(Obj *p, u8 idx, u8 mode)
         pts[5][0] = p->seg[j].b[0];
         pts[5][1] = p->seg[j].b[1];
         pts[5][2] = p->seg[j].b[2];
-        func_80059E9C(&tex, &D_800D5CC8[e->tbl[p->sel[j]]], mode);
+        fx_sprite_from_def(&tex, &D_800D5CC8[e->tbl[p->sel[j]]], mode);
         for (i = 0; i < 5; i++) {
             p->prim[D_800E9628][j][i].u0 = p->prim[D_800E9628][j][i].u2 = tex.u;
             p->prim[D_800E9628][j][i].u1 = p->prim[D_800E9628][j][i].u3 = tex.u + tex.w - 1;
             p->prim[D_800E9628][j][i].v0 = p->prim[D_800E9628][j][i].v1 = tex.v + tex.h * i / 5;
             p->prim[D_800E9628][j][i].v2 = p->prim[D_800E9628][j][i].v3 = tex.v + (u8)(tex.h * (i + 1) / 5 - 1);
             if (mode == 1) {
-                p->prim[D_800E9628][j][i].tpage = func_800AABC8(tex.tp & 3, 1, 0x300, 0x100);
-                p->prim[D_800E9628][j][i].clut = func_800AAC08(tex.cx, tex.cy);
+                p->prim[D_800E9628][j][i].tpage = GetTPage(tex.tp & 3, 1, 0x300, 0x100);
+                p->prim[D_800E9628][j][i].clut = GetClut(tex.cx, tex.cy);
             } else {
-                p->prim[D_800E9628][j][i].tpage = func_800AABC8(tex.tp & 3, 1, 0x340, 0x100);
-                p->prim[D_800E9628][j][i].clut = func_800AAC08(tex.cx, tex.cy);
+                p->prim[D_800E9628][j][i].tpage = GetTPage(tex.tp & 3, 1, 0x340, 0x100);
+                p->prim[D_800E9628][j][i].clut = GetClut(tex.cx, tex.cy);
             }
         }
         for (i = 0; i < 6; i++) {
@@ -150,16 +150,16 @@ s32 func_800682B4(Obj *p, u8 idx, u8 mode)
             p->vC->vx = pts[i][0];
             p->vC->vy = pts[i][1];
             p->vC->vz = pts[i][2];
-            func_80075EBC(p->m0, p->vC);
+            matrix_set_translation(p->m0, p->vC);
             RotMatrixYXZ_gte(p->sv10, p->m0);
-            func_80075F1C(p->m0, p->m8, p->m0);
-            func_80075F1C(p->m4, p->m0, p->m0);
-            func_80075DB8(p->m0, p->m14);
-            func_80075E38(p->m14, scr[i], D_800F0FA8);
+            matrix_compose_gte(p->m0, p->m8, p->m0);
+            matrix_compose_gte(p->m4, p->m0, p->m0);
+            matrix_position_get(p->m0, p->m14);
+            point_project_to_screen(p->m14, scr[i], D_800F0FA8);
         }
         for (i = 0; i < 5; i++) {
             if (((s16)scr[i][2] >> 4) > 0) {
-                func_80059B54(out, scr[i], 5000 / ((s16)scr[i][2] >> 4));
+                quad_around_segment(out, scr[i], 5000 / ((s16)scr[i][2] >> 4));
                 p->prim[D_800E9628][j][i].x0 = out[0].vx;
                 p->prim[D_800E9628][j][i].y0 = out[0].vy;
                 p->prim[D_800E9628][j][i].x1 = out[3].vx;
@@ -171,7 +171,7 @@ s32 func_800682B4(Obj *p, u8 idx, u8 mode)
                 quad[3][1] = out[3].vy;
                 quad[3][2] = out[3].vz;
                 if ((d = (s16)scr[i + 1][2] >> 4) > 0) {
-                    func_80059B54(out, scr[i], 5000 / d);
+                    quad_around_segment(out, scr[i], 5000 / d);
                     p->prim[D_800E9628][j][i].y2 = out[1].vy;
                     p->prim[D_800E9628][j][i].x3 = out[2].vx;
                     p->prim[D_800E9628][j][i].y3 = out[2].vy;
@@ -182,7 +182,7 @@ s32 func_800682B4(Obj *p, u8 idx, u8 mode)
                     quad[2][0] = out[2].vx;
                     quad[2][1] = out[2].vy;
                     quad[2][2] = out[2].vz;
-                    if (func_8005A374(quad[0]) != 0) {
+                    if (screen_quad_visible(quad[0]) != 0) {
                         if ((d = ((s16)scr[i][2] + (s16)scr[i + 1][2]) >> 6) >= 0) {
                             addPrim(&ot[d], &p->prim[D_800E9628][j][i]);
                         }
@@ -191,6 +191,6 @@ s32 func_800682B4(Obj *p, u8 idx, u8 mode)
             }
         }
     }
-    func_8005982C(&p->timer, mode);
+    fx_timer_tick(&p->timer, mode);
     return 0;
 }

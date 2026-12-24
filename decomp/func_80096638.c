@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_801165D8;
 
 
-void func_80096638(u8 arg0) {
+void fade_set_layer(u8 arg0) {
     D_801165D8 = arg0;
 }

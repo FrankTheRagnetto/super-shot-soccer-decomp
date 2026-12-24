@@ -2,7 +2,7 @@
 typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 flags; char pad[0x16]; s32 x; s32 z; char pad2[0xE0]; } P;
 extern P D_800F7D28[];
-s32 func_8004EA4C(u8 arg0, u8 arg1, s32 x, s32 z, s32 dx, s32 dz) {
+s32 team_player_in_box(u8 arg0, u8 arg1, s32 x, s32 z, s32 dx, s32 dz) {
     s32 x1 = x + dx;
     s32 x0 = x - dx;
     s32 z0 = z - dz;

@@ -31,15 +31,15 @@ typedef struct {
     MATRIX mat;
     u8 who;
 } Ent;
-void *func_8002008C(u8);
-int func_80075EBC();
+void *object_screen_pos_get(u8);
+int matrix_set_translation();
 void RotMatrixYXZ_gte();
 void RotMatrixZYX_gte();
-int func_80075F1C();
-int func_80075DB8();
-void func_80075E38();
+int matrix_compose_gte();
+int matrix_position_get();
+void point_project_to_screen();
 
-s32 func_8006C580(Ent *e, u8 mode)
+s32 fx_anchor_point_update(Ent *e, u8 mode)
 {
     u16 loc[3];
     u8 *t = &D_800D5250[mode];
@@ -58,7 +58,7 @@ s32 func_8006C580(Ent *e, u8 mode)
         D_800FC410.vy = -p->z;
         D_800FC410.vz = p->y;
         for (i = 0; i < 3; i++) {
-            D_800FC404[i] = ((u16 *)func_8002008C(0x17))[i];
+            D_800FC404[i] = ((u16 *)object_screen_pos_get(0x17))[i];
         }
         return 0;
     case 2:
@@ -83,7 +83,7 @@ s32 func_8006C580(Ent *e, u8 mode)
         break;
     default:
         for (i = 0; i < 3; i++) {
-            D_800FC404[i] = ((u16 *)func_8002008C(0x17))[i];
+            D_800FC404[i] = ((u16 *)object_screen_pos_get(0x17))[i];
         }
         return 0;
     }
@@ -98,12 +98,12 @@ s32 func_8006C580(Ent *e, u8 mode)
         e->vec->vx = p->x >> 12;
         e->vec->vy = 0;
         e->vec->vz = p->y >> 12;
-        func_80075EBC(e->m0, e->vec);
-        func_80075EBC(e->m2, v);
-        func_80075EBC(e->m3, &D_800DB2E4[0]);
-        func_80075EBC(e->m4, &D_800DB2E4[3]);
-        func_80075EBC(e->m5, &D_800DB2E4[4]);
-        func_80075EBC(e->m6, &D_800DB2E4[5]);
+        matrix_set_translation(e->m0, e->vec);
+        matrix_set_translation(e->m2, v);
+        matrix_set_translation(e->m3, &D_800DB2E4[0]);
+        matrix_set_translation(e->m4, &D_800DB2E4[3]);
+        matrix_set_translation(e->m5, &D_800DB2E4[4]);
+        matrix_set_translation(e->m6, &D_800DB2E4[5]);
         RotMatrixYXZ_gte(&p->rot, e->m0);
         RotMatrixZYX_gte(r++, e->m3);
         r++;
@@ -111,36 +111,36 @@ s32 func_8006C580(Ent *e, u8 mode)
         RotMatrixZYX_gte(r++, e->m5);
         RotMatrixZYX_gte(r++, e->m6);
         RotMatrixZYX_gte(r + 3, e->m2);
-        func_80075F1C(e->m0, m, e->m0);
-        func_80075F1C(e->m0, e->m2, e->m0);
-        func_80075F1C(e->m0, e->m3, e->m0);
-        func_80075F1C(e->m0, e->m4, e->m0);
-        func_80075F1C(e->m0, e->m5, e->m0);
-        func_80075F1C(e->m0, e->m6, e->m0);
+        matrix_compose_gte(e->m0, m, e->m0);
+        matrix_compose_gte(e->m0, e->m2, e->m0);
+        matrix_compose_gte(e->m0, e->m3, e->m0);
+        matrix_compose_gte(e->m0, e->m4, e->m0);
+        matrix_compose_gte(e->m0, e->m5, e->m0);
+        matrix_compose_gte(e->m0, e->m6, e->m0);
     } else if (*t == 3) {
         e->vec->vx = p->x >> 12;
         e->vec->vy = 0;
         e->vec->vz = p->y >> 12;
-        func_80075EBC(e->m0, e->vec);
-        func_80075EBC(e->m2, v);
-        func_80075EBC(e->m3, &D_800DB2E4[0]);
-        func_80075EBC(e->m4, &D_800DB2E4[2]);
+        matrix_set_translation(e->m0, e->vec);
+        matrix_set_translation(e->m2, v);
+        matrix_set_translation(e->m3, &D_800DB2E4[0]);
+        matrix_set_translation(e->m4, &D_800DB2E4[2]);
         RotMatrixYXZ_gte(&p->rot, e->m0);
         RotMatrixZYX_gte(r++, e->m3);
         RotMatrixZYX_gte(r++, e->m4);
         RotMatrixZYX_gte(r + 6, e->m2);
-        func_80075F1C(e->m0, m, e->m0);
-        func_80075F1C(e->m0, e->m2, e->m0);
-        func_80075F1C(e->m0, e->m3, e->m0);
-        func_80075F1C(e->m0, e->m4, e->m0);
+        matrix_compose_gte(e->m0, m, e->m0);
+        matrix_compose_gte(e->m0, e->m2, e->m0);
+        matrix_compose_gte(e->m0, e->m3, e->m0);
+        matrix_compose_gte(e->m0, e->m4, e->m0);
     }
-    func_80075DB8(e->m0, e->out);
+    matrix_position_get(e->m0, e->out);
     D_800FC410.vx = e->out->vx;
     D_800FC410.vy = e->out->vy;
     D_800FC410.vz = e->out->vz;
-    func_80075F1C(e->m1, e->m0, e->m0);
-    func_80075DB8(e->m0, e->out);
-    func_80075E38(e->out, loc, D_800F0FA8);
+    matrix_compose_gte(e->m1, e->m0, e->m0);
+    matrix_position_get(e->m0, e->out);
+    point_project_to_screen(e->out, loc, D_800F0FA8);
     d = D_800FC404;
     s = loc;
     for (i = 0; i < 3; i++) {

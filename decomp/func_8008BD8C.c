@@ -58,13 +58,13 @@ extern GsCOORDINATE2 D_80102EB8[];
 extern Ent8 D_80103458[];
 extern s8 D_801034E8;
 extern Src28 D_801046D0[];
-void func_8008B43C(void *, void *);
-int func_800ACA88();
-int func_800AD848();
-int func_800AC028();
-int func_800ABFF8();
-int func_800AE4D8();
-void func_8008BD8C(void)
+void coord_set_rotation(void *, void *);
+int GsSetRefView2();
+int GsGetLws();
+int GsSetLightMatrix();
+int GsSetLsMatrix_v3();
+int GsSortObject5J();
+void goal_scene_draw(void)
 {
   MATRIX ls;
   MATRIX lw;
@@ -88,36 +88,36 @@ void func_8008BD8C(void)
     }
 
   }
-  func_8008B43C(&D_80102E90, &D_80102E40);
+  coord_set_rotation(&D_80102E90, &D_80102E40);
   for (i = 0; i < 16; i++)
   {
-    func_8008B43C(&D_80103458[i], &D_80102EB8[i]);
+    coord_set_rotation(&D_80103458[i], &D_80102EB8[i]);
   }
 
   for (i = 16; i < 18; i++)
   {
-    func_8008B43C(&D_80103458[i], &D_80102EB8[i]);
+    coord_set_rotation(&D_80103458[i], &D_80102EB8[i]);
   }
 
-  func_800ACA88(&D_80102E98);
+  GsSetRefView2(&D_80102E98);
   o = D_80102CB8;
   for (i = 0; i < 16; i++)
   {
-    func_800AD848(o->coord2, &lw, &ls);
-    func_800AC028(&lw);
-    func_800ABFF8(&ls);
-    func_800AE4D8(o, &D_800ECDD0[D_800E9628], 11, 0x1F800000);
+    GsGetLws(o->coord2, &lw, &ls);
+    GsSetLightMatrix(&lw);
+    GsSetLsMatrix_v3(&ls);
+    GsSortObject5J(o, &D_800ECDD0[D_800E9628], 11, 0x1F800000);
     o++;
   }
 
   o = &D_80102CB8[16];
   for (i = 0; i < 2; i++)
   {
-    func_800AD848(o->coord2, &lw, &ls);
-    func_800AC028(&lw);
+    GsGetLws(o->coord2, &lw, &ls);
+    GsSetLightMatrix(&lw);
     new_var = 0x1F800000;
-    func_800ABFF8(&ls);
-    func_800AE4D8(o, &D_800ECDD0[D_800E9628], 11, new_var);
+    GsSetLsMatrix_v3(&ls);
+    GsSortObject5J(o, &D_800ECDD0[D_800E9628], 11, new_var);
     o++;
   }
 

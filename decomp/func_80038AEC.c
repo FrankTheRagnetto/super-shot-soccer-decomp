@@ -39,21 +39,21 @@ extern u8 D_800F0EE5;
 extern u8 D_800F7C71;
 extern u16 D_800FB536;
 
-s32 func_8002EA64(u16 *);
-s32 func_80038660(void *);
-s32 func_800389EC(u16 *, u8);
-void func_8004871C(void *, u8);
-u32 func_8004B600();
-s16 func_8004B834(void *, u8);
-void func_8004B974(void *, u8);
-u8 func_8004E038(void *, s8);
-void func_8004E264(u16 *, unsigned int);
-s32 func_8004E420(u8);
-void func_8001C3F0();
-void func_800149AC();
-int func_80038784();
+s32 player_action_changed(u16 *);
+s32 player_in_run_anim(void *);
+s32 take_ball_passing_by(u16 *, u8);
+void ai_first_time_shot_wait(void *, u8);
+u32 obj_dist2_to_point();
+s16 angle_from_attacked_goal(void *, u8);
+void player_stop_stand(void *, u8);
+u8 run_anim_matching_start_frame(void *, s8);
+void player_return_to_routine(u16 *, unsigned int);
+s32 last_holder_is_teammate(u8);
+void player_anim_start_turned();
+void task_sleep();
+int run_to_ball_arrival_spot();
 
-void func_80038AEC(Obj *o, u8 id) {
+void pass_receiver_wait_and_meet(Obj *o, u8 id) {
     Pos2 pos;
     u8 side;
     u8 n;
@@ -64,42 +64,42 @@ void func_80038AEC(Obj *o, u8 id) {
     side = id >= 11;
     D_80102850[n = side].b4 = 1;
     if (D_80102850[n].kind == 1) {
-        if (func_80038660(o) == -1) {
-            o->spin = o->unk80 = func_8004B834(o, id);
+        if (player_in_run_anim(o) == -1) {
+            o->spin = o->unk80 = angle_from_attacked_goal(o, id);
             o->speed = o->unk38;
             o->unk2C = o->unk54;
             o->accel = (o->unk54 - o->unk38) / 3;
-            func_8001C3F0(o, id, 0x38, 0x1C5, 0xE3, 12);
+            player_anim_start_turned(o, id, 0x38, 0x1C5, 0xE3, 12);
         } else {
-            o->spin = o->unk80 = func_8004B834(o, id);
+            o->spin = o->unk80 = angle_from_attacked_goal(o, id);
             o->unk2C = o->unk54;
             o->accel = (o->unk54 - o->speed) / 3;
             if ((o->unk6E & 0xFFFE) != 0x38) {
-                func_8001C3F0(o, id, 0x38, 0x1C5, 0xE3, func_8004E038(o, 0));
+                player_anim_start_turned(o, id, 0x38, 0x1C5, 0xE3, run_anim_matching_start_frame(o, 0));
             }
         }
     } else {
-        if (func_80038660(o) == 0) {
+        if (player_in_run_anim(o) == 0) {
             o->accel = -(o->speed / 8);
             k = 0;
-            while (k < 8 && func_8004E420(id) != -1) {
-                func_800149AC(1);
+            while (k < 8 && last_holder_is_teammate(id) != -1) {
+                task_sleep(1);
                 k++;
             }
             o->spin = D_800F9560[id];
-            func_8004B974(o, id);
+            player_stop_stand(o, id);
         }
     }
     o->unk7E = 0xAA;
     o->heading = o->spin;
-    while (func_8004E420(id) == 0) {
+    while (last_holder_is_teammate(id) == 0) {
         if (D_80102850[side].b2 != D_800F0F42) {
             goto end;
         }
         if (D_800FB536 == 9 && id != D_80102850[side].pl) {
             goto end;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     if (D_800FB536 == 9 && id != D_80102850[side].pl) {
         goto end;
@@ -116,9 +116,9 @@ void func_80038AEC(Obj *o, u8 id) {
     }
 retry:
     if (D_800F7D28[23].kick != 0x6A) {
-        func_8004871C(o, id);
+        ai_first_time_shot_wait(o, id);
     }
-    r = func_80038784(o, id, 2);
+    r = run_to_ball_arrival_spot(o, id, 2);
     if (r == 0) {
         pos.x = o->x;
         pos.y = o->y;
@@ -126,30 +126,30 @@ retry:
     n = (u8)(*(u8 *)&D_800F7D28[23].unk6C + 5);
     for (k = 0; k < n; k++) {
         if (r == 0) {
-            if (func_8004B600(o, pos.x, pos.y) >= 0xB65) {
+            if (obj_dist2_to_point(o, pos.x, pos.y) >= 0xB65) {
                 goto retry;
             }
         }
-        if (func_800389EC((u16 *)o, id) == 1) {
+        if (take_ball_passing_by((u16 *)o, id) == 1) {
             break;
         }
         if (o->action == 0x19) {
             break;
         }
         if (D_800F0F42 != 0x17 || c != D_800F7C71) {
-            func_8004E264((u16 *)o, id);
+            player_return_to_routine((u16 *)o, id);
             break;
         }
         if (r == 1) {
             o->heading = o->spin = D_800F9560[id];
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     if (k == n) {
         o->heading = o->spin = D_800F9560[id];
     }
 end:
-    while (func_8002EA64((u16 *)o) != 1) {
-        func_800149AC(1);
+    while (player_action_changed((u16 *)o) != 1) {
+        task_sleep(1);
     }
 }

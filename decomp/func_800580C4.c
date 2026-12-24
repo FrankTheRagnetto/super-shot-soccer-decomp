@@ -21,12 +21,12 @@ typedef struct {
     u16 unk490;
 } S800580C4;
 
-void func_8006C534(void *a, u16 b, u8 c, u8 d);
-void func_8005ABBC(void *a, u16 b, u8 c, u8 d);
-void func_8005EBB4(void *a, u16 b, u8 c, u8 d);
-void func_8006CCF8(void *a, u16 b, u8 c, u8 d);
+void fx_matrix_reset_28(void *a, u16 b, u8 c, u8 d);
+void shotfx_ball_flash_init(void *a, u16 b, u8 c, u8 d);
+void shotfx_ball_light_rays_init(void *a, u16 b, u8 c, u8 d);
+void fx_model_piece_init_b(void *a, u16 b, u8 c, u8 d);
 
-void func_800580C4(S800580C4 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
+void special_fx_29_setup(S800580C4 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     u8 t;
 
     arg0->unk490 = arg2;
@@ -43,8 +43,8 @@ void func_800580C4(S800580C4 *arg0, u8 *arg1, s32 arg2, s32 arg3) {
     arg0->p24 = (void *)0x1F8000F8;
     arg0->p4C = (void *)0x1F800104;
     arg0->p470 = (void *)0x1F800128;
-    func_8006C534(arg0, arg0->unk490, arg1[2], t);
-    func_8005ABBC(&arg0->p4C, arg0->unk490, arg1[3], t);
-    func_8005EBB4((char *)arg0 + 0x7C, arg0->unk490, arg1[4], t);
-    func_8006CCF8(&arg0->p470, arg0->unk490, arg1[5], t);
+    fx_matrix_reset_28(arg0, arg0->unk490, arg1[2], t);
+    shotfx_ball_flash_init(&arg0->p4C, arg0->unk490, arg1[3], t);
+    shotfx_ball_light_rays_init((char *)arg0 + 0x7C, arg0->unk490, arg1[4], t);
+    fx_model_piece_init_b(&arg0->p470, arg0->unk490, arg1[5], t);
 }

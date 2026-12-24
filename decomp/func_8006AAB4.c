@@ -30,17 +30,17 @@ typedef struct {
     s16 rad; s16 ang; s16 rot;
     u16 cnt; u8 who;
 } Ent;
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
 int rcos_v3();
 int rsin();
 void RotMatrixYXZ_gte();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075ED8();
-void func_8001C0D0();
+void matrix_set_translation();
+void matrix_compose_gte();
+void gte_set_matrix();
+void model_draw_all();
 
-s32 func_8006AAB4(Ent *e, u8 sel, u8 side)
+s32 fx02_model_orbit_draw(Ent *e, u8 sel, u8 side)
 {
     Tbl *t = &D_800D517C[sel];
     Obj *p = &D_800F7D28[e->who];
@@ -64,7 +64,7 @@ s32 func_8006AAB4(Ent *e, u8 sel, u8 side)
         return 1;
     }
     if (cnt >= s) {
-        if (func_800598AC(side) == 0) {
+        if (special_fx_is_frozen(side) == 0) {
             e->rad = t->rad1;
             e->rot += t->r1;
             e->rot %= 0x1000;
@@ -76,13 +76,13 @@ s32 func_8006AAB4(Ent *e, u8 sel, u8 side)
         u16 n;
         s32 k;
         if (cnt < a) {
-            func_8005982C(&e->cnt, side);
+            fx_timer_tick(&e->cnt, side);
             return 0;
         }
         n = cnt - a;
         k = n;
         i = n;
-        if (func_800598AC(side) == 0) {
+        if (special_fx_is_frozen(side) == 0) {
             if (t->b != 0) {
                 e->rot = 0;
                 for (j = 0; j < n; j++) {
@@ -108,7 +108,7 @@ s32 func_8006AAB4(Ent *e, u8 sel, u8 side)
     e->vec->vx = e->rad * rcos_v3(e->ang) >> 12;
     e->vec->vy = 0;
     e->vec->vz = -e->rad * rsin(e->ang) >> 12;
-    func_80075EBC(e->m0, e->vec);
+    matrix_set_translation(e->m0, e->vec);
     e->sv->vx = 0;
     e->sv->vy = e->rot;
     e->sv->vz = 0;
@@ -117,12 +117,12 @@ s32 func_8006AAB4(Ent *e, u8 sel, u8 side)
     e->vec->vx = p->x >> 12;
     e->vec->vy = -p->z >> 12;
     e->vec->vz = p->y >> 12;
-    func_80075EBC(e->m2, e->vec);
-    func_80075F1C(e->m0, e->m3, e->m0);
-    func_80075F1C(e->m2, e->m0, e->m0);
-    func_80075F1C(e->m1, e->m0, e->m0);
-    func_80075ED8(e->m0);
-    func_8001C0D0(buf, D_800E9628, q->u8_, 0xB);
-    func_8005982C(&e->cnt, side);
+    matrix_set_translation(e->m2, e->vec);
+    matrix_compose_gte(e->m0, e->m3, e->m0);
+    matrix_compose_gte(e->m2, e->m0, e->m0);
+    matrix_compose_gte(e->m1, e->m0, e->m0);
+    gte_set_matrix(e->m0);
+    model_draw_all(buf, D_800E9628, q->u8_, 0xB);
+    fx_timer_tick(&e->cnt, side);
     return 0;
 }

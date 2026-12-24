@@ -74,15 +74,15 @@ extern s32 D_800E9650;
 extern u32 D_800E9654;
 
 
-u32 func_80014B9C(s32 arg0) {
+u32 archive_load_keep(s32 arg0) {
     u32 temp_s0;
     u32 temp_s1;
 
     temp_s1 = D_800E9654;
-    temp_s0 = func_80014B7C(arg0 & 0xFFFF, temp_s1, D_800E9650);
+    temp_s0 = archive_read_entry(arg0 & 0xFFFF, temp_s1, D_800E9650);
     if (temp_s1 != D_800E9654) {
-        func_800143C0(0x53, 0x13);
+        fatal_error(0x53, 0x13);
     }
-    func_800137DC(temp_s0);
+    heap_alloc(temp_s0);
     return temp_s1;
 }

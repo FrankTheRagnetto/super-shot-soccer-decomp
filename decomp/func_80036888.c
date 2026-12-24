@@ -6,13 +6,13 @@ typedef struct Obj {
 } Obj;
 extern u8 D_800E9612;
 extern u8 D_800E9613;
-void func_8001C3F0(Obj *, u8, s32, s32, s32, s32);
-void func_800149AC(s32);
-void func_8004DD58(Obj *);
-void func_8001C704(Obj *, u8, s32, s32, s32, s32);
-void func_8004E264(Obj *, u8);
+void player_anim_start_turned(Obj *, u8, s32, s32, s32, s32);
+void task_sleep(s32);
+void anim_wait_end(Obj *);
+void player_anim_start(Obj *, u8, s32, s32, s32, s32);
+void player_return_to_routine(Obj *, u8);
 
-void func_80036888(Obj *obj, u8 id, u8 kind, s32 a)
+void player_stumble(Obj *obj, u8 id, u8 kind, s32 a)
 {
     s32 b;
     s32 c;
@@ -36,12 +36,12 @@ void func_80036888(Obj *obj, u8 id, u8 kind, s32 a)
         b = 4;
         break;
     }
-    func_8001C3F0(obj, id, a, 0x100, 0xE3, b);
-    func_800149AC(1);
+    player_anim_start_turned(obj, id, a, 0x100, 0xE3, b);
+    task_sleep(1);
     obj->accel = -(obj->speed / 12);
-    func_8004DD58(obj);
-    func_8001C704(obj, id, c, 0x100, 0xE3, 0);
-    func_8004DD58(obj);
+    anim_wait_end(obj);
+    player_anim_start(obj, id, c, 0x100, 0xE3, 0);
+    anim_wait_end(obj);
     obj->flags &= ~0x2000;
-    func_8004E264(obj, id);
+    player_return_to_routine(obj, id);
 }

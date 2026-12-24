@@ -40,31 +40,31 @@ extern Obj D_800F7D28[24];
 extern S2AAC D_800D2AAC;
 extern s16 D_800F9560[24];
 
-int func_8002FC84();
-int func_8002E960();
-void func_800459B8();
-void func_8008EE80();
-int func_8004CB70();
-int func_8001C7E4();
-void func_8001C3F0();
-void func_8004CD60();
-void func_800149AC();
-int func_8004CB38();
-void func_8003426C();
-u8 func_8001C7B4();
-void func_8004C3B4();
-int func_8004E4D0();
-int func_8002E9C0();
-int func_80046FC0();
-int func_8004B708();
-void func_8002E9EC();
-void func_8004DD58();
-void func_8001C598();
+int player_reach_ball_for_kick();
+int player_task_restart();
+void special_shot_start();
+void crowd_react_hush();
+int angle_sub_signed();
+int anim_speed_for_frames();
+void player_anim_start_turned();
+void ball_stick_to_feet();
+void task_sleep();
+int angle_diff();
+void kick_line_up_with_ball();
+u8 anim_length();
+void special_pass_release();
+int most_advanced_teammate_find();
+int player_task_start();
+int special_pass_receiver_wait();
+int angle_between_objects();
+void match_event_push();
+void anim_wait_end();
+void player_anim_start_add_turn();
 
 typedef struct { u8 a; u8 b; u8 c; u8 d; u8 e; u8 f; } Rec6;
 extern Rec6 D_80102850[2];
 
-void func_8004703C(Obj *arg0, u8 arg1) {
+void special_pass_windup_and_pass(Obj *arg0, u8 arg1) {
     u8 kick;
     s16 head;
     s32 v;
@@ -81,33 +81,33 @@ void func_8004703C(Obj *arg0, u8 arg1) {
     s16 t;
 
     kick = arg0->kick;
-    if (func_8002FC84(arg0, arg1, 0xB64) == -1) {
+    if (player_reach_ball_for_kick(arg0, arg1, 0xB64) == -1) {
         arg0->kick = 0x6A;
-        func_8002E960(arg1);
+        player_task_restart(arg1);
         return;
     }
-    func_800459B8(arg1, kick);
-    func_8008EE80();
+    special_shot_start(arg1, kick);
+    crowd_react_hush();
     n = 30;
     kick = kick / 3;
     if (kick == 3) {
         n = 60;
     }
-    v = func_8004E4D0(arg1, 0xDEA99);
+    v = most_advanced_teammate_find(arg1, 0xDEA99);
     team = arg1 >= 11;
     m = team;
-    func_8002E9C0(func_80046FC0, &D_800F7D28[v], (u8)v);
+    player_task_start(special_pass_receiver_wait, &D_800F7D28[v], (u8)v);
     D_80102850[m].b = 0;
     D_80102850[m].c = arg1;
     D_80102850[m].d = v;
     D_80102850[m].f = 0;
     D_80102850[m].e = 0;
-    arg0->spin = head = func_8004B708(arg0, (u8)v);
+    arg0->spin = head = angle_between_objects(arg0, (u8)v);
     D_800F7D28[23].accel = arg0->accel = -(arg0->speed / 12);
     D_800F7D28[23].speed = arg0->speed;
     D_800F7D28[23].heading = arg0->heading;
-    neg = func_8004CB70(arg0->unk0A, head) < 0;
-    func_8001C3F0(arg0, arg1, 0xC, func_8001C7E4(0xC, n), 0x71, neg);
+    neg = angle_sub_signed(arg0->unk0A, head) < 0;
+    player_anim_start_turned(arg0, arg1, 0xC, anim_speed_for_frames(0xC, n), 0x71, neg);
     switch (kick) {
     case 3:
         when = 1;
@@ -120,12 +120,12 @@ void func_8004703C(Obj *arg0, u8 arg1) {
         break;
     }
     for (i = 0; i < n; i++) {
-        func_8004CD60(arg0, arg1, 0x28F5C, arg0->unk0A);
+        ball_stick_to_feet(arg0, arg1, 0x28F5C, arg0->unk0A);
         if (i == when) {
             D_80102850[team].a = 1;
-            func_8002E9EC(0, arg1, (u8)v);
+            match_event_push(0, arg1, (u8)v);
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     m = D_800D2AAC.c;
     s6 = D_800D2AAC.d;
@@ -144,21 +144,21 @@ void func_8004703C(Obj *arg0, u8 arg1) {
     if (m == 0) {
         m = 1;
     }
-    func_8001C3F0(arg0, arg1, s6, 0x100, 0x71, 0x18);
-    arg0->unk7E = (s16)func_8004CB38(ang, arg0->unk0A) / m;
-    func_8003426C(arg0, arg1, m, head, (s16)(ang + s4), fp, 1);
+    player_anim_start_turned(arg0, arg1, s6, 0x100, 0x71, 0x18);
+    arg0->unk7E = (s16)angle_diff(ang, arg0->unk0A) / m;
+    kick_line_up_with_ball(arg0, arg1, m, head, (s16)(ang + s4), fp, 1);
     arg0->spin = ang;
     arg0->vz = 0;
     arg0->gravity = 0x1000;
-    func_800149AC(m);
+    task_sleep(m);
     arg0->unk2C = arg0->speed = 0x23000;
-    arg0->accel = -arg0->speed / (u8)((func_8001C7B4(s6) >> 1) + 1);
-    func_8004C3B4(arg0, arg1, v, kick);
-    func_8004DD58(arg0);
+    arg0->accel = -arg0->speed / (u8)((anim_length(s6) >> 1) + 1);
+    special_pass_release(arg0, arg1, v, kick);
+    anim_wait_end(arg0);
     t = D_800F9560[arg1];
-    func_8001C598(arg0, arg1, s6 & 1, 0x100, 0xE3, 0);
+    player_anim_start_add_turn(arg0, arg1, s6 & 1, 0x100, 0xE3, 0);
     arg0->spin = t;
-    func_800149AC(2);
+    task_sleep(2);
     arg0->kick = 0x6A;
-    func_8002E960(arg1);
+    player_task_restart(arg1);
 }

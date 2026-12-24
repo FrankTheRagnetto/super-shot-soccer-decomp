@@ -21,11 +21,11 @@ typedef struct {
     s32 u1734;
 } Game;
 extern Game D_800F7D28;
-void func_8002EB04();
-void func_800270F0(s32, s32);
-void func_80027284();
+void ball_trail_reset();
+void formation_zone_set(s32, s32);
+void team_positions_update();
 
-void func_80025B5C(void) {
+void penalty_shootout_setup(void) {
     u16 i;
     s32 pos;
 
@@ -36,9 +36,9 @@ void func_80025B5C(void) {
     D_800F7D28.u1734 = 0;
     D_800F7D28.u1730 = 0;
     D_800F7D28.u1728 = 0;
-    func_8002EB04();
-    func_800270F0(0, 0x2F);
-    func_80027284();
+    ball_trail_reset();
+    formation_zone_set(0, 0x2F);
+    team_positions_update();
     pos = -0x488887;
     for (i = 1; i < 11; i++) {
         if (D_800F7D28.pl[i].flags & 0x8000) {

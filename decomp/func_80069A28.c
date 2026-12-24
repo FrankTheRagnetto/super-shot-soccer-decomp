@@ -66,14 +66,14 @@ extern s32 D_800E9628;
 extern u32 D_800ECE78[][0x800];
 extern MATRIX D_800FBE18;
 extern s32 D_800F0FA8;
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
-int func_8005A374();
-void func_8005982C();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
+int screen_quad_visible();
+void fx_timer_tick();
 
-s32 func_80069A28(Thing *arg0, u8 arg1, u8 arg2) {
+s32 fx_ground_disc_draw(Thing *arg0, u8 arg1, u8 arg2) {
     SV3 out[9];
     SV3 quad[4];
     Pt g[9];
@@ -102,7 +102,7 @@ s32 func_80069A28(Thing *arg0, u8 arg1, u8 arg2) {
         arg0->f174 = src->x >> 12;
         arg0->f176 = 0;
         arg0->f178 = src->y >> 12;
-        func_8005982C(&arg0->f17A, arg2);
+        fx_timer_tick(&arg0->f17A, arg2);
         return 0;
     } else {
         d = cur - tab->a;
@@ -122,10 +122,10 @@ s32 func_80069A28(Thing *arg0, u8 arg1, u8 arg2) {
         arg0->v8->vx = g[i].x;
         arg0->v8->vy = 0;
         arg0->v8->vz = g[i].z;
-        func_80075EBC(arg0->m0, arg0->v8);
-        func_80075F1C(arg0->m4, arg0->m0, arg0->m0);
-        func_80075DB8(arg0->m0, arg0->mC);
-        func_80075E38(arg0->mC, &out[i], D_800F0FA8);
+        matrix_set_translation(arg0->m0, arg0->v8);
+        matrix_compose_gte(arg0->m4, arg0->m0, arg0->m0);
+        matrix_position_get(arg0->m0, arg0->mC);
+        point_project_to_screen(arg0->mC, &out[i], D_800F0FA8);
     }
     idx[0][0] = 1;
     idx[0][1] = 0;
@@ -161,7 +161,7 @@ s32 func_80069A28(Thing *arg0, u8 arg1, u8 arg2) {
         quad[2].y = arg0->poly[D_800E9628][i].y2;
         quad[3].x = arg0->poly[D_800E9628][i].x3;
         quad[3].y = arg0->poly[D_800E9628][i].y3;
-        if (func_8005A374(quad) != 0) {
+        if (screen_quad_visible(quad) != 0) {
             addPrim(&ot[0x7FF], &arg0->poly[D_800E9628][i]);
         }
     }
@@ -173,6 +173,6 @@ s32 func_80069A28(Thing *arg0, u8 arg1, u8 arg2) {
     arg0->f176 = 0;
     arg0->f176 = 0;
     arg0->f178 = src->y >> 12;
-    func_8005982C(&arg0->f17A, arg2);
+    fx_timer_tick(&arg0->f17A, arg2);
     return 0;
 }

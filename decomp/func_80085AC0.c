@@ -13,7 +13,7 @@ typedef struct Obj {
     u8 padD6[0x100 - 0xD6];
 } Obj;
 
-u16 func_8004CB38(s16, s16);
+u16 angle_diff(s16, s16);
 
 extern Obj D_800F7D28[24];
 extern u8 D_800F0FA7;
@@ -21,7 +21,7 @@ extern u8 D_800F0EE5;
 extern u32 D_800E9780[24];
 extern s16 D_800F9560[24];
 
-s32 func_80085AC0(u8 arg0) {
+s32 keeper_carrier_unmarked_rush_ok(u8 arg0) {
     Obj *p;
     s32 i;
     s32 bx;
@@ -52,7 +52,7 @@ s32 func_80085AC0(u8 arg0) {
             p = &D_800F7D28[a];
             for (i = a; i < a + 10; p++, i = (u16)(i + 1)) {
                 if ((p->flags & 0xA000) == 0x8000 && D_800F0EE5 != i && bx < p->x) {
-                    if (func_8004CB38(h, D_800F9560[i]) < 0x2AA) return -1;
+                    if (angle_diff(h, D_800F9560[i]) < 0x2AA) return -1;
                 }
             }
             p = &D_800F7D28[b];
@@ -64,7 +64,7 @@ s32 func_80085AC0(u8 arg0) {
             p = &D_800F7D28[a];
             for (i = a; i < a + 10; p++, i = (u16)(i + 1)) {
                 if ((p->flags & 0xA000) == 0x8000 && D_800F0EE5 != i && p->x < bx) {
-                    if (func_8004CB38(h, D_800F9560[i]) < 0x2AA) return -1;
+                    if (angle_diff(h, D_800F9560[i]) < 0x2AA) return -1;
                 }
             }
             p = &D_800F7D28[b];

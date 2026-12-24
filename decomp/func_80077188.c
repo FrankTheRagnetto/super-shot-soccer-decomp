@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u16 D_800F958C;
 
 
-void func_80077188(u16 arg0) {
+void controls_turn_set(u16 arg0) {
     D_800F958C = arg0;
 }

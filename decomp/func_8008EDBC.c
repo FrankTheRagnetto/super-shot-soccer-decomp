@@ -12,25 +12,25 @@ typedef float f32;
 typedef double f64;
 extern s32 D_8008EF10;
 extern s32 D_8010C550;
-int func_80014550();
-int func_8008E0E4();
-int func_8008E288();
-int func_8008E370();
-void func_8008E3B8();
-void func_8008EDBC(void)
+int task_start();
+int ambient_play();
+int ambient_fade_to();
+int ambient_get_volume();
+void ambient_stop();
+void ambient_start_crowd(void)
 {
-  if (func_8008E370(0) == 0)
+  if (ambient_get_volume(0) == 0)
   {
-    func_8008E0E4(0, 0, 0x80, 0x78);
-    func_8008E0E4(1, 0, 0x80, 0x78);
+    ambient_play(0, 0, 0x80, 0x78);
+    ambient_play(1, 0, 0x80, 0x78);
   }
   else
   {
-    func_8008E288(0, 0x80, 0x78);
-    func_8008E288(1, 0x80, 0x78);
+    ambient_fade_to(0, 0x80, 0x78);
+    ambient_fade_to(1, 0x80, 0x78);
   }
-  func_8008E3B8(3);
-  func_8008E3B8(6);
+  ambient_stop(3);
+  ambient_stop(6);
   D_8010C550 = 0;
-  func_80014550(&D_8008EF10, 8);
+  task_start(&D_8008EF10, 8);
 }

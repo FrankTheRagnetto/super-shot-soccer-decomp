@@ -14,10 +14,10 @@ typedef struct {
 
 extern Rec D_8010C7B8[];
 
-void func_800964EC(s32 i) {
+void sprite_show(s32 i) {
     D_8010C7B8[i].b0 = D_8010C7B8[i].bC4;
 }
 
-u16 func_80096518(s32 i) {
+u16 sprite_get_clut_x(s32 i) {
     return (D_8010C7B8 + i)->h54;
 }

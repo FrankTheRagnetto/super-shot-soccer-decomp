@@ -9,10 +9,10 @@ extern s16 D_800F0FAE;
 extern Pad D_800F0FB0;
 extern Pad D_800F77BC;
 extern Pos D_800FC368;
-void func_8001477C(s32 a, s32 b);
-void func_800149AC(s32 a);
+void task_set_sleep(s32 a, s32 b);
+void task_sleep(s32 a);
 
-void func_800925D0(void) {
+void debug_cheat_task(void) {
     while (1) {
         if (D_800F0FB0.pressed & 1) {
             D_800FC368.x = 0x64000;
@@ -30,10 +30,10 @@ void func_800925D0(void) {
             }
         }
         if (D_800F0FB0.pressed & 2) {
-            func_8001477C(0x10, 900);
-            func_8001477C(0x1B, 900);
+            task_set_sleep(0x10, 900);
+            task_set_sleep(0x1B, 900);
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
 }
-void func_800926D8(void) { }
+void stub_800926D8(void) { }

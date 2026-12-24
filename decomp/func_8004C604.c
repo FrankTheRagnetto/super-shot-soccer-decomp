@@ -22,14 +22,14 @@ extern u8 D_800F0F42;
 extern u8 D_800F0EE5;
 
 int ratan2_v4();
-int func_8004CB70();
-void func_8001C3F0();
-void func_800149AC();
-void func_8004EF9C();
-void func_8002E9EC();
-void func_8007C2E8();
+int angle_sub_signed();
+void player_anim_start_turned();
+void task_sleep();
+void ball_touch_record();
+void match_event_push();
+void ball_pass_to_player();
 
-void func_8004C604(Obj *arg0, u8 arg1, u16 arg2) {
+void player_pass_to_teammate(Obj *arg0, u8 arg1, u16 arg2) {
     s32 x;
     s32 y;
     s16 ang;
@@ -42,21 +42,21 @@ void func_8004C604(Obj *arg0, u8 arg1, u16 arg2) {
         x -= 0xB17E4;
     }
     ang = ratan2_v4(-x, -y);
-    if (func_8004CB70(arg0->spin, ang) > 0) {
-        func_8001C3F0(arg0, arg1, 0x7E, 0x100, 0xE3, 0);
+    if (angle_sub_signed(arg0->spin, ang) > 0) {
+        player_anim_start_turned(arg0, arg1, 0x7E, 0x100, 0xE3, 0);
     } else {
-        func_8001C3F0(arg0, arg1, 0x7E, 0x100, 0x71, 1);
+        player_anim_start_turned(arg0, arg1, 0x7E, 0x100, 0x71, 1);
     }
     arg0->heading = ang;
     arg0->spin = ang;
-    func_800149AC(1);
+    task_sleep(1);
     while (arg0->unk73 < 9) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     D_800F7C71 = arg1;
-    func_8004EF9C(arg0, arg1, 0, 0);
+    ball_touch_record(arg0, arg1, 0, 0);
     D_800F0F42 = 0x17;
     D_800F0EE5 = 0x17;
-    func_8002E9EC(1, arg1, (u8)arg2);
-    func_8007C2E8((u8)arg2, 0x12000);
+    match_event_push(1, arg1, (u8)arg2);
+    ball_pass_to_player((u8)arg2, 0x12000);
 }

@@ -21,10 +21,10 @@ extern s32 D_800F9458;
 extern u32 D_800E9780[24];
 extern s16 D_800F9560[24];
 
-void func_8004CCD8(u8, s32, s32);
-void func_800149AC(int);
+void ball_push_keep_dir_if_owner(u8, s32, s32);
+void task_sleep(int);
 
-s32 func_8002FC84(Obj *arg0, u8 arg1, u32 arg2) {
+s32 player_reach_ball_for_kick(Obj *arg0, u8 arg1, u32 arg2) {
     s32 s;
     s32 i;
     s32 ret;
@@ -35,7 +35,7 @@ s32 func_8002FC84(Obj *arg0, u8 arg1, u32 arg2) {
             if (arg0->speed < s) {
                 s = arg0->speed;
             }
-            func_8004CCD8(arg1, s, -(s / 15));
+            ball_push_keep_dir_if_owner(arg1, s, -(s / 15));
         }
         for (i = 0; i < 8; i++) {
             if (arg1 != D_800F0F42) goto fail;
@@ -43,7 +43,7 @@ s32 func_8002FC84(Obj *arg0, u8 arg1, u32 arg2) {
             if (arg1 != D_800F0F42) goto fail;
             if (arg2 >= D_800E9780[arg1]) break;
             arg0->heading = arg0->spin = D_800F9560[D_800F0F42];
-            func_800149AC(1);
+            task_sleep(1);
         }
         goto ok;
 fail:
@@ -55,7 +55,7 @@ ok:
         if (arg0->speed < s) {
             s = arg0->speed;
         }
-        func_8004CCD8(arg1, s, -(s / 10));
+        ball_push_keep_dir_if_owner(arg1, s, -(s / 10));
         return 0;
     }
 }

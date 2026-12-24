@@ -17,7 +17,7 @@ typedef struct
   char p4[0x100 - 0xE4];
 } P;
 extern P D_800F7D28[];
-void func_80079BD8(void)
+void ball_object_reset(void)
 {
   short new_var;
   new_var = 2;

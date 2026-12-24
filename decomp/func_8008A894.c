@@ -16,7 +16,7 @@ extern u8 D_800F77AF;
 extern u8 D_800F77B1;
 extern u8 D_800F7C5F;
 extern u8 D_80104771;
-void func_8008A894(void)
+void team1_tactics_default(void)
 {
   char *new_var;
   D_80104771 = 6;

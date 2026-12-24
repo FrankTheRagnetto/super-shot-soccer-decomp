@@ -74,7 +74,7 @@ extern M2C_UNK D_800FB628;
 
 
 typedef struct { s16 a,b,c,d; } S80029E38;
-void func_80029E38(s16 arg0) {
+void caption_select(s16 arg0) {
     S80029E38 *p = (S80029E38 *)&D_800FB628;
     p->c = 0;
     p->d = arg0;

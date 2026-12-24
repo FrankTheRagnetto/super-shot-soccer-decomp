@@ -11,16 +11,16 @@ typedef struct Obj {
     u8  padC1[0x100 - 0xC1];
 } Obj;
 extern Obj D_800F7D28[24];
-u8 func_80026070(short);
-s16 func_8004B5D0(void *, s32, s32);
-s32 func_8004B600(void *, s32, s32);
-void func_8004B680(u16 *, s16, s32, u16 **);
-s32 func_8004B758(void *, u8);
-u8 func_8004EB10(u8, u8, s32, s32, s32, s32);
-u8 func_8004EBE4(s32);
-u8 func_80074FF8(void);
+u8 player_attack_dir(short);
+s16 angle_from_point(void *, s32, s32);
+s32 obj_dist2_to_point(void *, s32, s32);
+void point_at_angle_from_obj(u16 *, s16, s32, u16 **);
+s32 dist2_between_objects(void *, u8);
+u8 players_in_box_list(u8, u8, s32, s32, s32, s32);
+u8 players_in_box_get(s32);
+u8 rand_byte(void);
 
-Vec2 func_8007B778(Obj *arg1, u8 arg2) {
+Vec2 kick_target_in_box_pick(Obj *arg1, u8 arg2) {
     Vec2 pt;
     s32 gx;
     u8 n;
@@ -32,15 +32,15 @@ Vec2 func_8007B778(Obj *arg1, u8 arg2) {
     s32 dx;
     s32 dy;
 
-    if (func_80026070(arg2) == 0) {
+    if (player_attack_dir(arg2) == 0) {
         gx = -0x170A3D4;
     } else {
         gx = 0x170A3D4;
     }
-    n = func_8004EB10(arg2 < 11 ? 1 : 12, arg2, gx, 0, 0x4F5C2B, 0xB83C10);
+    n = players_in_box_list(arg2 < 11 ? 1 : 12, arg2, gx, 0, 0x4F5C2B, 0xB83C10);
     if (n != 0) {
         if (n == 1) {
-            p = func_8004EBE4(0);
+            p = players_in_box_get(0);
             pt.x = D_800F7D28[p].x;
             pt.y = D_800F7D28[p].y;
             goto done;
@@ -49,8 +49,8 @@ Vec2 func_8007B778(Obj *arg1, u8 arg2) {
         if (arg1->shot_power < 10) {
             bd = -1;
             for (i = 0; i < n; i++) {
-                p = func_8004EBE4((u8)i);
-                d = func_8004B758(arg1, p);
+                p = players_in_box_get((u8)i);
+                d = dist2_between_objects(arg1, p);
                 if (d > 0xA3C29 && d < bd) {
                     bd = d;
                     best = p;
@@ -59,8 +59,8 @@ Vec2 func_8007B778(Obj *arg1, u8 arg2) {
         } else {
             bd = 0;
             for (i = 0; i < n; i++) {
-                p = func_8004EBE4((u8)i);
-                d = func_8004B758(arg1, p);
+                p = players_in_box_get((u8)i);
+                d = dist2_between_objects(arg1, p);
                 if (bd < d) {
                     bd = d;
                     best = p;
@@ -76,11 +76,11 @@ Vec2 func_8007B778(Obj *arg1, u8 arg2) {
     pt.x = gx;
     pt.y = 0;
 done:
-    if ((u32)func_8004B600(arg1, pt.x, pt.y) <= 0x523320) {
-        func_8004B680((u16 *)arg1, func_8004B5D0(arg1, pt.x, pt.y), 0x91110E, (u16 **)&pt);
+    if ((u32)obj_dist2_to_point(arg1, pt.x, pt.y) <= 0x523320) {
+        point_at_angle_from_obj((u16 *)arg1, angle_from_point(arg1, pt.x, pt.y), 0x91110E, (u16 **)&pt);
     }
-    dx = func_80074FF8() * 0x3333 - 0x111110;
-    dy = func_80074FF8() * 0x3333 - 0x111110;
+    dx = rand_byte() * 0x3333 - 0x111110;
+    dy = rand_byte() * 0x3333 - 0x111110;
     pt.x += dx;
     pt.y += dy;
     return pt;

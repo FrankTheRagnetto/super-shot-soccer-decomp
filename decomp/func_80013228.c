@@ -13,7 +13,7 @@ extern s32 D_800E9628;
 extern OT14 D_800F78E0[];
 extern u8 D_800E977E;
 
-void func_80013228(void) {
+void frame_clear_bg(void) {
     if (D_800E9610 != 0) {
         if (D_800E9610 == 2) {
             if (D_800F77AA == 1) {

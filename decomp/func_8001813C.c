@@ -10,7 +10,7 @@ typedef struct {
 
 extern u8 D_800D0810[];
 
-s32 func_8001813C(s32 n, Pair *out, Pair *a, Pair *b) {
+s32 group_pick_higher_pair(s32 n, Pair *out, Pair *a, Pair *b) {
     if (a->y == b->y) {
         if (a->x == n) {
             *out = *a;

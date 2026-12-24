@@ -19,11 +19,11 @@ typedef struct
 extern u32 D_800E9780[];
 extern Obj D_800F7D28[];
 extern Obj D_800F7918;
-s32 func_8004B5D0(u16 *, s32, s32);
-s32 func_8004CB38(s32, s32);
-volatile unsigned short func_8004B9B0(u16 *, s32, u8);
-void func_80030324(u16 *, u8, s16, s32, s32, s32);
-s32 func_800389EC(u16 *arg0, u8 arg1)
+s32 angle_from_point(u16 *, s32, s32);
+s32 angle_diff(s32, s32);
+volatile unsigned short player_gain_ball(u16 *, s32, u8);
+void dribble_push_ball_ahead(u16 *, u8, s16, s32, s32, s32);
+s32 take_ball_passing_by(u16 *arg0, u8 arg1)
 {
   s32 a;
   u16 **new_var;
@@ -34,11 +34,11 @@ s32 func_800389EC(u16 *arg0, u8 arg1)
     {
       return 0;
     }
-    a = func_8004B5D0(*new_var, D_800F7D28[23].f18, D_800F7D28[23].f1C);
-    if (((s16) func_8004CB38(a, func_8004B5D0(*new_var, D_800F7918.f10, D_800F7918.f14))) > 0x400)
+    a = angle_from_point(*new_var, D_800F7D28[23].f18, D_800F7D28[23].f1C);
+    if (((s16) angle_diff(a, angle_from_point(*new_var, D_800F7918.f10, D_800F7918.f14))) > 0x400)
     {
-      func_8004B9B0(*new_var, 5, arg1);
-      func_80030324(*new_var, arg1, *((s16 *) (((u8 *) (*new_var)) + 0xA)), 4, 0x1CCC, 0x1B4E8);
+      player_gain_ball(*new_var, 5, arg1);
+      dribble_push_ball_ahead(*new_var, arg1, *((s16 *) (((u8 *) (*new_var)) + 0xA)), 4, 0x1CCC, 0x1B4E8);
       return 1;
     }
   }

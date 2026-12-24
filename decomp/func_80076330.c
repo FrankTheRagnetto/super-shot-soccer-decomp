@@ -50,17 +50,17 @@ extern V3 D_80102988;
 extern V3 D_801029A8;
 extern S3 D_801029B8;
 
-void func_800149AC(s32);
-s32 func_800292D4(void);
-s32 func_80075D48(s32, s32);
-void func_80076C04(s32);
-void func_800785E4(s32);
-void func_80078808(s32, s32);
-void func_800789D8(void);
-void func_800AC268(s32);
+void task_sleep(s32);
+s32 attack_dir_of_side_in_play(void);
+s32 fixed_mul(s32, s32);
+void camera_limits_from_preset(s32);
+void camera_look_at_target_set(s32);
+void camera_smooth_apply(s32, s32);
+void camera_eye_from_angles(void);
+void GsSetProjection(s32);
 s32 rsin();
 
-void func_80076330(s32 arg0) {
+void camera_match_task(s32 arg0) {
     s32 dist;
     s32 ang;
     u16 n;
@@ -75,8 +75,8 @@ void func_80076330(s32 arg0) {
     s32 t;
 
     D_8010293C = 0;
-    func_800AC268(D_800F0FA8 = D_800DA284[D_801028FC].proj);
-    func_80076C04(D_801028FC);
+    GsSetProjection(D_800F0FA8 = D_800DA284[D_801028FC].proj);
+    camera_limits_from_preset(D_801028FC);
     D_801028E5 = 0x17;
     D_801029A8.y = 0;
     D_801029A8.x = 0;
@@ -85,7 +85,7 @@ void func_80076330(s32 arg0) {
     dist = D_800DA284[D_801028FC].dist;
     if (arg0 == 1) {
         D_801029B8.x = ang;
-        D_801028A8 = dist + func_80075D48(0xF5C28, D_800DA284[D_801028FC].zoom);
+        D_801028A8 = dist + fixed_mul(0xF5C28, D_800DA284[D_801028FC].zoom);
         D_801029B8.y = 0;
     } else {
         D_801029B8.x &= 0xFFF;
@@ -98,25 +98,25 @@ void func_80076330(s32 arg0) {
     D_80102944.y = D_801029B8.y;
     d = D_801028A8 / 10;
     e = -d;
-    func_800785E4(0);
-    if (func_800292D4() == 0) {
+    camera_look_at_target_set(0);
+    if (attack_dir_of_side_in_play() == 0) {
         D_80102988.x = e;
     } else {
         D_80102988.x = d;
     }
     n = 0;
     D_801028C0.x += D_80102988.x;
-    func_800789D8();
+    camera_eye_from_angles();
     D_80102958.x = D_801028B0.x;
     D_80102958.y = D_801028B0.y;
     D_80102958.z = D_801028B0.z;
     while (1) {
-        func_800785E4(0);
+        camera_look_at_target_set(0);
         z = D_800F7D28[23].z;
         if (z < 0xF5C28) {
             z = 0xF5C28;
         }
-        v = func_80075D48(z, D_800DA284[D_801028FC].zoom);
+        v = fixed_mul(z, D_800DA284[D_801028FC].zoom);
         if (D_8010293C == 0) {
             {
                 s32 k = dist + v;
@@ -153,9 +153,9 @@ void func_80076330(s32 arg0) {
         v = 0;
         if (D_80102908[3] < y) {
             v = D_80102908[3] - y;
-            v = func_80075D48(rsin(D_801029B8.y, D_80102908[3]), v);
+            v = fixed_mul(rsin(D_801029B8.y, D_80102908[3]), v);
         }
-        if (func_800292D4() == 0) {
+        if (attack_dir_of_side_in_play() == 0) {
             if (D_80102908[0] < x) {
                 v += x - D_80102908[0];
             }
@@ -183,14 +183,14 @@ void func_80076330(s32 arg0) {
         D_801028C0.x += D_80102988.x;
         D_801028C0.y += D_80102988.y;
         D_801028C0.z += D_80102988.z;
-        func_800789D8();
-        func_80078808(n, n);
+        camera_eye_from_angles();
+        camera_smooth_apply(n, n);
         D_80102964 = -(D_80102964 << 12) / 0x1600;
         D_800F7C98.x2 += D_80102964;
         if (n < 12) {
             n++;
         }
         D_800F958C = 0;
-        func_800149AC(1);
+        task_sleep(1);
     }
 }

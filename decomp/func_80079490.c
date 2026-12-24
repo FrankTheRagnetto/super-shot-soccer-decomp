@@ -7,7 +7,7 @@ typedef struct { u8 data[0x20]; } Rec;                 /* 0x20 */
 extern Entry D_800FA338[][20];
 extern Rec *D_801029C0[];
 
-Rec *func_80079490(u8 i) {
+Rec *player_stats_get(u8 i) {
     s32 team = 0;
 
     if (i >= 11) {

@@ -7,7 +7,7 @@ typedef struct { u8 a, b, c, d, e, f, g, h; } S;
 extern S D_800FA298[];
 extern S D_800FA338[];
 
-void func_800195AC(void) {
+void squad_kept_to_match_team0(void) {
     s32 i;
     for (i = 0; i < 20; i++) {
         if (i < 11) {

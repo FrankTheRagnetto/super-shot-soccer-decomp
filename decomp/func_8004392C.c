@@ -34,14 +34,14 @@ extern u8 D_800F0F42;
 extern u32 D_800E9780[];
 extern s16 D_800F9560[];
 
-int func_8004339C();
-int func_8004B834();
-int func_8004CB38();
-int func_8001A4BC();
-int func_8004B634();
-int func_8004B5D0();
+int ai_close_down_heading();
+int angle_from_attacked_goal();
+int angle_diff();
+int stub_return_zero();
+int obj_dist_to_point();
+int angle_from_point();
 
-void func_8004392C(Obj *o, u8 p, P3 *t) {
+void ai_press_style_cover_inside(Obj *o, u8 p, P3 *t) {
     s32 bx;
     s32 lim;
     s32 by;
@@ -79,15 +79,15 @@ void func_8004392C(Obj *o, u8 p, P3 *t) {
         o->unkC9 = 1;
         o->unk80 = k + 0x800;
     } else if (d < lim || t->unk13 == 0) {
-        o->unk80 = func_8004339C(o, p);
-        a = func_8004CB38(func_8004B834(&D_800F7D28[D_800F0F42], D_800F0F42), D_800F9560[p]);
+        o->unk80 = ai_close_down_heading(o, p);
+        a = angle_diff(angle_from_attacked_goal(&D_800F7D28[D_800F0F42], D_800F0F42), D_800F9560[p]);
         o->unkC9 = 1;
-        if (a < 0x600 && func_8001A4BC(p) == 0) {
+        if (a < 0x600 && stub_return_zero(p) == 0) {
             o->unkC9 = 2;
         }
     } else {
-        d = func_8004B634(o, bx, v);
-        h = func_8004B5D0(o, bx, v);
+        d = obj_dist_to_point(o, bx, v);
+        h = angle_from_point(o, bx, v);
         if (o->speed == 0) {
             if (d < 0x88888) {
                 c = 0;
@@ -108,7 +108,7 @@ void func_8004392C(Obj *o, u8 p, P3 *t) {
             }
         }
         o->unk80 = h;
-        if (func_8001A4BC(p) == -1 && c == 2) {
+        if (stub_return_zero(p) == -1 && c == 2) {
             c = 1;
         }
         o->unkC9 = c;

@@ -14,17 +14,17 @@ typedef struct {
 
 extern D_800F7D28_t D_800F7D28;
 extern s32 D_80079C8C;
-void func_8008DFF0(s32);
-void func_8007CA80(void);
-void func_8007DFBC(s32);
-void func_8002DB80(void);
-void func_80014550(void *, s32);
+void sfx_play(s32);
+void ball_kick_reset(void);
+void ball_set_launch_angle(s32);
+void ball_path_refresh(void);
+void task_start(void *, s32);
 
-void func_80079EA0(s32 arg0, s16 arg1) {
+void ball_kick_preset(s32 arg0, s16 arg1) {
     s32 var_s2;
 
-    func_8008DFF0(0xA);
-    func_8007CA80();
+    sfx_play(0xA);
+    ball_kick_reset();
     D_800F7D28.x1704 = arg1;
     switch (arg0) {
     case 0:
@@ -48,7 +48,7 @@ void func_80079EA0(s32 arg0, s16 arg1) {
         var_s2 = 0x80;
         break;
     }
-    func_8007DFBC(var_s2);
-    func_8002DB80();
-    func_80014550(&D_80079C8C, 0x27);
+    ball_set_launch_angle(var_s2);
+    ball_path_refresh();
+    task_start(&D_80079C8C, 0x27);
 }

@@ -12,7 +12,7 @@ typedef float f32;
 typedef double f64;
 extern u8 D_800F0F42;
 extern u16 D_800F7D28;
-void func_80051128(u8 arg0, s32 arg1, s32 arg2)
+void ball_push_down_if_owner(u8 arg0, s32 arg1, s32 arg2)
 {
   int new_var;
   if ((arg0 & 0xFF) == D_800F0F42)

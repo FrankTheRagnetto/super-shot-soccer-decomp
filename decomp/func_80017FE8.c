@@ -5,13 +5,13 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 typedef struct { s32 x; s32 ids[1]; } E;
 extern s32 D_800D0838;
-E *func_80017F64(s32);
+E *group_get(s32);
 
-E *func_80017FE8(s32 arg0) {
+E *group_find_team(s32 arg0) {
     s32 i, j;
     E *p;
     for (i = 0; i < 16; i++) {
-        p = func_80017F64(i);
+        p = group_get(i);
         if (p == NULL) {
             return NULL;
         }

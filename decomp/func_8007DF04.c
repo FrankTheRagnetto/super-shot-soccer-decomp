@@ -2,12 +2,12 @@
 #include "m2c_macros.h"
 int SquareRoot0_v3(int);
 short ratan2_v4(int, int);
-short func_80075D9C(int, int);
+short div_or_zero(int, int);
 extern char D_800F7D28[];
 #define F32(o) (*(int *)(p + (o)))
 #define F16(o) (*(short *)(p + (o)))
 
-void func_8007DF04(void) {
+void ball_aim_at_target(void) {
     char *p = D_800F7D28;
     int dx, dy, d;
     dx = F32(0x178C) - F32(0x1718);
@@ -19,5 +19,5 @@ void func_8007DF04(void) {
     if (d < 900) d = 900;
     if (d > 0xC400000) d = 0xC400000;
     F32(0x17B8) = d;
-    F16(0x176C) = func_80075D9C(SquareRoot0_v3(d) << 12, F32(0x1730));
+    F16(0x176C) = div_or_zero(SquareRoot0_v3(d) << 12, F32(0x1730));
 }

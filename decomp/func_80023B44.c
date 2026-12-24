@@ -4,17 +4,17 @@ typedef int s32; typedef unsigned int u32;
 
 extern u16 D_800DF5E8[];
 extern u8 D_800F77AC;
-void func_80027284(void);
-s32 func_80023A10(u16, u16, u16);
-void func_800149AC(s32);
+void team_positions_update(void);
+s32 match_event_wait_any(u16, u16, u16);
+void task_sleep(s32);
 
-s32 func_80023B44(u16 arg0, u16 arg1, u16 arg2, s32 arg3) {
+s32 set_piece_wait_kick(u16 arg0, u16 arg1, u16 arg2, s32 arg3) {
     s32 ret;
     u16 val;
 
     for (;;) {
-        func_80027284();
-        ret = func_80023A10(arg0, arg1, arg2);
+        team_positions_update();
+        ret = match_event_wait_any(arg0, arg1, arg2);
         if (ret != 0) {
             return ret;
         }
@@ -26,6 +26,6 @@ s32 func_80023B44(u16 arg0, u16 arg1, u16 arg2, s32 arg3) {
         if (D_800F77AC != val) {
             return 0;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
 }

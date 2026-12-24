@@ -10,7 +10,7 @@ typedef struct { HalfB h0; HalfB h1; u8 pad[0x20]; } ElemB;
 typedef struct { u16 cnt; s16 flags; } Hdr;
 typedef struct { u8 pad[8]; s32 *data; } Model;
 
-void func_800205D8(Model *arg0, u16 arg1, u16 arg2) {
+void model_clut_replace(Model *arg0, u16 arg1, u16 arg2) {
     s32 *base;
     s32 *p;
     s32 ngrp;

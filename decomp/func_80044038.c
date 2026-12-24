@@ -4,7 +4,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 typedef struct { u16 flags; u8 pad[254]; } E;
 extern E D_800F7D28[];
-s32 func_80044038(s32 arg0, u8 arg1) {
+s32 opponent_keeper_is_down(s32 arg0, u8 arg1) {
     s32 i = 0;
     if (arg1 < 11) {
         i = 11;

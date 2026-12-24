@@ -20,12 +20,12 @@ extern u32 D_800EC598[][22];
 extern u8 D_800F0F42;
 extern Obj D_800F7D28[];
 
-void func_8004CEF4();
-void func_8004D0C8();
-int func_8004CB38();
-void func_80035F08();
+void tackle_foul_roll();
+void ball_deflect_off_player();
+int angle_diff();
+void player_knocked_over_hit();
 
-s32 func_8004AB98(Obj *arg0, u8 arg1, u8 arg2) {
+s32 special_tackle_charge_hit(Obj *arg0, u8 arg1, u8 arg2) {
     s32 a3;
 
     if (arg2 == 0x17 || D_800EC598[arg1][arg2] >= 0x19A1) {
@@ -35,12 +35,12 @@ s32 func_8004AB98(Obj *arg0, u8 arg1, u8 arg2) {
             arg0->accel = -(arg0->speed / 4);
             arg0->unkBD = 4;
             if (D_800F0F42 == arg2) {
-                func_8004CEF4(arg0, arg1, arg2);
-                func_8004D0C8(arg0, arg1, arg0->heading, 0);
+                tackle_foul_roll(arg0, arg1, arg2);
+                ball_deflect_off_player(arg0, arg1, arg0->heading, 0);
             }
             if (arg2 != 0 && arg2 != 0xB) {
-                a3 = ((s16)func_8004CB38(arg0->heading, D_800F7D28[D_800F0F42].spin) > 0x400) ? 6 : 7;
-                func_80035F08(arg1, arg2, arg0->heading, a3, 0, 1);
+                a3 = ((s16)angle_diff(arg0->heading, D_800F7D28[D_800F0F42].spin) > 0x400) ? 6 : 7;
+                player_knocked_over_hit(arg1, arg2, arg0->heading, a3, 0, 1);
             }
             return 1;
         }

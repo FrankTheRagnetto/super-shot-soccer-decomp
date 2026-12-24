@@ -25,29 +25,29 @@ typedef struct Obj
   s16 unk7E;
   s16 unk80;
 } Obj;
-int func_800308F8();
-int func_8004CB70();
-void func_8001C3F0();
-void func_8004D524();
-void func_800149AC();
-void func_80030324();
-void func_8004DD58();
-void func_8001C598();
-void func_800306B0();
-void func_800316A4(Obj *obj, u8 arg1)
+int dribble_catch_up_ball();
+int angle_sub_signed();
+void player_anim_start_turned();
+void player_run_to_ball_point();
+void task_sleep();
+void dribble_push_ball_ahead();
+void anim_wait_end();
+void player_anim_start_add_turn();
+void dribble_follow_through();
+void dribble_turn_back(Obj *obj, u8 arg1)
 {
   s16 h;
   s32 flag;
   s32 k;
   s16 t;
   h = obj->unk80;
-  if (func_800308F8(obj, arg1, 0x30, 0x180, 0xB64) == (-1))
+  if (dribble_catch_up_ball(obj, arg1, 0x30, 0x180, 0xB64) == (-1))
   {
     return;
   }
   obj->speed = 0;
   obj->accel = 0;
-  if (func_8004CB70(obj->spin, h) <= 0)
+  if (angle_sub_signed(obj->spin, h) <= 0)
   {
     flag = 0;
     t = obj->unk0A + 0x71C;
@@ -58,24 +58,24 @@ void func_800316A4(Obj *obj, u8 arg1)
     t = obj->unk0A - 0x71C;
   }
   obj->spin = t;
-  func_8001C3F0(obj, arg1, 0x6A, 0x180, 0xB, flag);
-  func_8004D524(obj, 6, 0x800, 0x1B4E8);
-  func_800149AC(5);
+  player_anim_start_turned(obj, arg1, 0x6A, 0x180, 0xB, flag);
+  player_run_to_ball_point(obj, 6, 0x800, 0x1B4E8);
+  task_sleep(5);
   obj->unk7E = 0x16C;
   obj->spin = h;
   obj->accel = 0x2000;
   obj->heading = h;
   obj->speed = 0;
   obj->unk2C = obj->unk4C;
-  func_80030324(obj, arg1, h, 0xE, 0x1CCC, 0x1B4E8);
-  func_8004DD58(obj);
+  dribble_push_ball_ahead(obj, arg1, h, 0xE, 0x1CCC, 0x1B4E8);
+  anim_wait_end(obj);
   k = 0x1C;
   if (!(obj->unk6E & 1))
   {
     k = 4;
   }
-  func_8001C598(obj, arg1, 0x24, 0x180, 0xE3, k);
+  player_anim_start_add_turn(obj, arg1, 0x24, 0x180, 0xE3, k);
   obj->spin = h;
   obj->heading = h;
-  func_800306B0(obj, arg1, 1, h, h, 8, 8);
+  dribble_follow_through(obj, arg1, 1, h, h, 8, 8);
 }

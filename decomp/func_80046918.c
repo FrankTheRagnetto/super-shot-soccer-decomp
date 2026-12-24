@@ -14,9 +14,9 @@ extern volatile unsigned char D_800D16A4;
 extern s32 D_800FC2A0;
 extern s32 D_800FC320;
 extern s32 D_800FC370;
-void func_80046918(void)
+void special_palette_backup(void)
 {
   D_800FC370 = 0;
-  func_800A8170(&D_800D16A4, &D_800FC2A0);
-  func_800A8170((&D_800D16A4) + 8, &D_800FC320);
+  StoreImage(&D_800D16A4, &D_800FC2A0);
+  StoreImage((&D_800D16A4) + 8, &D_800FC320);
 }

@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { u8 a; u8 b; s16 x[18]; s16 y[18]; s16 z[18]; } S;
 extern S D_801029E0;
 extern s16 *D_80102B60[];
-void func_8007EF40(void) {
+void goal_net_reset(void) {
     s16 i;
     D_801029E0.a = 0;
     D_801029E0.b = 0;

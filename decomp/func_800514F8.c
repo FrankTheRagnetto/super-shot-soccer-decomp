@@ -4,12 +4,12 @@ typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 extern void (*D_800D3A40[])(s32, u16, u8, u8);
 extern u16 D_800F9594;
 extern u16 D_800FC400[];
-void func_800514B0(void);
-void func_800514D0(void);
-void func_80071A74(u8 *, u16);
-s32 func_80071C9C(u16);
+void fx_wait_one_frame(void);
+void special_fx_task_end(void);
+void special_fx_routine_get(u8 *, u16);
+s32 special_sound_script_get(u16);
 
-void func_800514F8(u8 arg0, u16 arg1, u16 arg2, s32 arg3) {
+void special_fx_task(u8 arg0, u16 arg1, u16 arg2, s32 arg3) {
     u8 sp[2];
     u16 *p;
     u16 *base;
@@ -25,8 +25,8 @@ void func_800514F8(u8 arg0, u16 arg1, u16 arg2, s32 arg3) {
     if (arg2 == 0xFFFF) {
         *p = 0;
     }
-    func_800514B0();
-    func_80071A74(sp, arg1);
-    D_800D3A40[sp[0]](func_80071C9C(arg1), *p, arg0, sp[1]);
-    func_800514D0();
+    fx_wait_one_frame();
+    special_fx_routine_get(sp, arg1);
+    D_800D3A40[sp[0]](special_sound_script_get(arg1), *p, arg0, sp[1]);
+    special_fx_task_end();
 }

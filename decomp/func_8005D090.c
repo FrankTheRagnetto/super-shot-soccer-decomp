@@ -15,15 +15,15 @@ typedef struct {
 } W;
 extern Ent D_800D41FC[];
 extern SpriteFrame D_800D5CC8[];
-void func_800AAC88();
-u16 func_800AABC8();
-u16 func_800AAC08();
+void SetSemiTrans();
+u16 GetTPage();
+u16 GetClut();
 typedef struct { unsigned addr : 24; unsigned len : 8; u8 r0, g0, b0, code; } P_TAG;
 #define setlen(p, _len) (((P_TAG *)(p))->len = (u8)(_len))
 #define setcode(p, _code) (((P_TAG *)(p))->code = (u8)(_code))
 #define setPolyFT4(p) setlen(p, 9), setcode(p, 0x2C)
 
-void func_8005D090(W *w, u16 arg1, u8 arg2, u8 mode) {
+void shotfx_ball_ribbon_init(W *w, u16 arg1, u8 arg2, u8 mode) {
     Ent *e;
     SpriteFrame *f;
     s32 i;
@@ -34,21 +34,21 @@ void func_8005D090(W *w, u16 arg1, u8 arg2, u8 mode) {
     for (i = 0; i < 2; i++) {
         for (n = 0; n < e->count - 1; n++) {
             setPolyFT4(&w->p[i][n]);
-            func_800AAC88(&w->p[i][n], 1);
+            SetSemiTrans(&w->p[i][n], 1);
             w->p[i][n].r0 = e->r;
             w->p[i][n].g0 = e->g;
             w->p[i][n].b0 = e->b;
             w->p[i][n].u0 = w->p[i][n].u1 = w->p[i][n].u2 = w->p[i][n].u3 = f->u;
             w->p[i][n].v0 = w->p[i][n].v1 = w->p[i][n].v2 = w->p[i][n].v3 = f->v + (n * 16) / e->count;
             if (mode == 1) {
-                w->p[i][n].tpage = func_800AABC8((f->attribute >> 24) & 3, 1, 0x300, 0x100);
+                w->p[i][n].tpage = GetTPage((f->attribute >> 24) & 3, 1, 0x300, 0x100);
             } else {
-                w->p[i][n].tpage = func_800AABC8((f->attribute >> 24) & 3, 1, 0x340, 0x100);
+                w->p[i][n].tpage = GetTPage((f->attribute >> 24) & 3, 1, 0x340, 0x100);
             }
             if (mode == 1) {
-                w->p[i][n].clut = func_800AAC08(f->clut_x + 0x3C0, f->clut_y + 0x1C0);
+                w->p[i][n].clut = GetClut(f->clut_x + 0x3C0, f->clut_y + 0x1C0);
             } else {
-                w->p[i][n].clut = func_800AAC08(f->clut_x + 0x3E0, f->clut_y + 0x1C0);
+                w->p[i][n].clut = GetClut(f->clut_x + 0x3E0, f->clut_y + 0x1C0);
             }
         }
     }

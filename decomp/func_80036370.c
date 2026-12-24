@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 extern u8 D_800E9658;
 
-void func_80036370(void *arg0, s32 arg1) {
+void player_stagger_ball_poked(void *arg0, s32 arg1) {
     s32 temp_s1;
     u16 temp_v1;
 
@@ -17,9 +17,9 @@ void func_80036370(void *arg0, s32 arg1) {
     temp_v1 = M2C_FIELD(arg0, u16 *, 0xA);
     M2C_FIELD(arg0, u16 *, 4) = temp_v1;
     M2C_FIELD(arg0, u16 *, 6) = temp_v1;
-    func_8001C3F0(arg0, temp_s1, 0xEC, 0x100, 0xE3, 0);
-    func_800149AC(0xA);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) -((s32) M2C_FIELD(arg0, s32 *, 0x30) / func_8001C828(arg0));
-    func_8004DD58(arg0);
-    func_8002E960(temp_s1);
+    player_anim_start_turned(arg0, temp_s1, 0xEC, 0x100, 0xE3, 0);
+    task_sleep(0xA);
+    M2C_FIELD(arg0, s32 *, 0x34) = (s32) -((s32) M2C_FIELD(arg0, s32 *, 0x30) / anim_frames_left(arg0));
+    anim_wait_end(arg0);
+    player_task_restart(temp_s1);
 }

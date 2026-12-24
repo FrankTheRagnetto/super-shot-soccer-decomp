@@ -53,13 +53,13 @@ extern s32 D_800E9628;
 extern u8 D_800ECE78[][0x2000];
 extern Ent D_800EC480[];
 extern MATRIX D_800FBE18;
-void func_800A0F88();
+void memset();
 long RotMatrixYXZ_gte();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075ED8();
-void func_8001C0D0();
-s32 func_8005E08C(Work *w)
+void matrix_set_translation();
+void matrix_compose_gte();
+void gte_set_matrix();
+void model_draw_all();
+s32 shotfx_spin_pair_draw_unused(Work *w)
 {
   VECTOR v;
   MATRIX **new_var;
@@ -76,7 +76,7 @@ s32 func_8005E08C(Work *w)
     w->rot.vy = o->unk0A;
     w->rot.vz += 0x200 + (i * 0x800);
     e = &D_800EC480[i];
-    func_800A0F88(w->m, 0, 0x20);
+    memset(w->m, 0, 0x20);
     for (j = 0; j <= (3 - 1); j++)
     {
       w->m->m[j][j] = 0x1000;
@@ -87,10 +87,10 @@ s32 func_8005E08C(Work *w)
     v.vy = (-o->z) >> 12;
     v.vz = o->y >> 12;
     RotMatrixYXZ_gte(&w->rot, *new_var);
-    func_80075EBC(w->m, &v);
-    func_80075F1C(&D_800FBE18, w->m, *new_var);
-    func_80075ED8(*new_var);
-    func_8001C0D0(pk, D_800E9628, e->unk8, 0xB);
+    matrix_set_translation(w->m, &v);
+    matrix_compose_gte(&D_800FBE18, w->m, *new_var);
+    gte_set_matrix(*new_var);
+    model_draw_all(pk, D_800E9628, e->unk8, 0xB);
   }
 
   w->count++;

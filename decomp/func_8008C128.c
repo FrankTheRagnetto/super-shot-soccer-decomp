@@ -14,32 +14,32 @@ extern u8 D_80104FB8;
 extern u8 D_80104FC0[];
 extern u16 D_80104FCC;
 extern u8 D_8010715C;
-extern void func_8008C288(void);
-extern void func_8008CC54(void);
-extern void func_8008CA54(char *, CdlFILE *);
-extern int func_8008CBCC(CdlFILE *);
-extern int func_8008CCAC(int, void *);
-extern int func_800759E8(int);
-extern void func_80014550(void *, int);
+extern void cd_music_task(void);
+extern void cd_mode_data(void);
+extern void cd_search_file_retry(char *, CdlFILE *);
+extern int cd_seek_wait(CdlFILE *);
+extern int cd_read_sectors_wait(int, void *);
+extern int bcd_to_int(int);
+extern void task_start(void *, int);
 
-void func_8008C128(void) {
+void cd_system_init(void) {
     CdlFILE file;
     s32 m, s;
 
     D_80104F98 = 1;
     while (1) {
         D_80104FB8 = 1;
-        func_8008CC54();
-        func_8008CA54(D_80011734, &file);
-        if (func_8008CBCC(&file) != 0) continue;
-        if (func_8008CCAC(((file.size + 0x7FF) & ~0x7FF) / 2048, D_80104FC0) == 0) break;
+        cd_mode_data();
+        cd_search_file_retry(D_80011734, &file);
+        if (cd_seek_wait(&file) != 0) continue;
+        if (cd_read_sectors_wait(((file.size + 0x7FF) & ~0x7FF) / 2048, D_80104FC0) == 0) break;
     }
     D_80104F9C = D_80104FCC;
-    func_8008CA54(D_80011748, &file);
-    m = func_800759E8(file.pos.minute);
-    s = func_800759E8(file.pos.second);
-    D_80104FB0 = (m * 60 + s) * 75 + func_800759E8(file.pos.sector);
-    func_80014550(func_8008C288, 0);
+    cd_search_file_retry(D_80011748, &file);
+    m = bcd_to_int(file.pos.minute);
+    s = bcd_to_int(file.pos.second);
+    D_80104FB0 = (m * 60 + s) * 75 + bcd_to_int(file.pos.sector);
+    task_start(cd_music_task, 0);
     D_80104F98 = 0;
     D_80104788 = 0;
     D_8010477E = 0;

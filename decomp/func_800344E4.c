@@ -30,17 +30,17 @@ extern u8 D_800F0F42;
 extern u16 D_800F77BC[];
 extern Obj D_800F7D28[];
 
-void func_8002E960(u8);
-void func_80034B5C(void *, u8);
-void func_80034F04(void *, u8);
-int func_80034868();
-int func_800393C8();
-int func_8004E038();
-int func_8004F194();
-int func_8001C3F0();
-int func_800149AC();
+void player_task_restart(u8);
+void tackle_from_side(void *, u8);
+void tackle_from_behind(void *, u8);
+int player_lunge_tackle();
+int tackle_angle_class();
+int run_anim_matching_start_frame();
+int heading_to_intercept_owner();
+int player_anim_start_turned();
+int task_sleep();
 
-void func_800344E4(Obj *arg0, u8 arg1) {
+void player_challenge_carrier_task(Obj *arg0, u8 arg1) {
     s32 r;
     u32 lim;
     s32 i;
@@ -49,7 +49,7 @@ void func_800344E4(Obj *arg0, u8 arg1) {
     s32 t;
     u16 f;
 
-    r = func_800393C8(arg0, arg1);
+    r = tackle_angle_class(arg0, arg1);
     switch (r) {
     case 0:
         lim = 0x7A61;
@@ -63,7 +63,7 @@ void func_800344E4(Obj *arg0, u8 arg1) {
     }
     if (lim < D_800EC598[arg1][D_800F0EE5]) {
         if ((arg0->unk6E & 0xFFFE) != 0x38) {
-            func_8001C3F0(arg0, arg1, 0x38, 0x180, 0xE3, func_8004E038(arg0, 0));
+            player_anim_start_turned(arg0, arg1, 0x38, 0x180, 0xE3, run_anim_matching_start_frame(arg0, 0));
         } else {
             arg0->unk7E = 0xE3;
         }
@@ -87,10 +87,10 @@ void func_800344E4(Obj *arg0, u8 arg1) {
             if (D_800F0EE5 == 0x17) {
                 goto end;
             }
-            t = func_8004F194(arg0, arg1);
+            t = heading_to_intercept_owner(arg0, arg1);
             arg0->unk6 = t;
             arg0->unk4 = t;
-            r = func_800393C8(arg0, arg1);
+            r = tackle_angle_class(arg0, arg1);
             switch (r) {
             case 0:
                 lim = 0x7A61;
@@ -105,7 +105,7 @@ void func_800344E4(Obj *arg0, u8 arg1) {
             if (D_800EC598[arg1][D_800F0EE5] < lim) {
                 break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     }
     if ((u32)(D_800F7D28[D_800F0F42].unk6E - 0x24) >= 0x4C) {
@@ -113,15 +113,15 @@ void func_800344E4(Obj *arg0, u8 arg1) {
     }
     switch (r) {
     case 0:
-        func_80034868(arg0, arg1);
+        player_lunge_tackle(arg0, arg1);
         break;
     case 1:
-        func_80034B5C(arg0, arg1);
+        tackle_from_side(arg0, arg1);
         break;
     case 2:
-        func_80034F04(arg0, arg1);
+        tackle_from_behind(arg0, arg1);
         break;
     }
 end:
-    func_8002E960(arg1);
+    player_task_restart(arg1);
 }

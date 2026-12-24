@@ -76,12 +76,12 @@ extern u8 D_800F7C5E;
 extern u8 D_800F7C5F;
 
 
-void func_8001A34C(void) {
-    func_8008A894();
-    func_80091E98();
-    func_8008A56C();
-    func_8008A768(0, 1, 1, D_800F77AE, (s32) D_800F7C5E);
-    func_8008A768(1, 1, 1, D_800F77AF, (s32) D_800F7C5F);
-    func_80019894();
-    func_800198E8();
+void match_teams_reset(void) {
+    team1_tactics_default();
+    match_records_clear();
+    team_attitude_update();
+    team_player_roles_set(0, 1, 1, D_800F77AE, (s32) D_800F7C5E);
+    team_player_roles_set(1, 1, 1, D_800F77AF, (s32) D_800F7C5F);
+    match_team_records_reset();
+    lineups_reset_both();
 }

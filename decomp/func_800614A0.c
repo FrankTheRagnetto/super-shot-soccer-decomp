@@ -39,22 +39,22 @@ extern Ent D_800D49B4[];
 extern u8 D_800D5CC8[][0x14];
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_80059E9C();
-void func_80061B70(void *, u8);
-void func_80061D90(void *);
-Anim *func_80071C7C(unsigned int);
-u8 func_80074FF8(void);
-void func_80061888();
-void func_800A0F88();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void fx_sprite_from_def();
+void shotfx_patch_corners_at_target(void *, u8);
+void fx_quad_edge_lengths(void *);
+Anim *sprite_anim_get(unsigned int);
+u8 rand_byte(void);
+void shotfx_particle_spawn_on_edge();
+void memset();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
 
-s32 func_800614A0(W *w, u8 id, u8 arg2)
+s32 shotfx_particles_draw(W *w, u8 id, u8 arg2)
 {
     VECTOR out;
     s32 pad[2];
@@ -67,20 +67,20 @@ s32 func_800614A0(W *w, u8 id, u8 arg2)
     s32 r;
 
     e = &D_800D49B4[id];
-    desc = func_80071C7C(e->anim);
+    desc = sprite_anim_get(e->anim);
     if (w->timer >= e->a + e->b) {
         return 1;
     }
     if (e->a < w->timer) {
         if (w->started == 0) {
-            func_80061B70(w, id);
-            func_80061D90(w);
+            shotfx_patch_corners_at_target(w, id);
+            fx_quad_edge_lengths(w);
             w->started = 1;
         }
-        r = func_800598AC(arg2);
+        r = special_fx_is_frozen(arg2);
         t = &w->timer;
         if (r == 0) {
-            func_80074FF8();
+            rand_byte();
             i = 0;
             do {
                 if (w->count + 1 >= 30) {
@@ -88,7 +88,7 @@ s32 func_800614A0(W *w, u8 id, u8 arg2)
                 }
                 for (j = 0; j < 30; j++) {
                     if (w->p[j].active == 0) {
-                        func_80061888(&w->p[j], w);
+                        shotfx_particle_spawn_on_edge(&w->p[j], w);
                         w->p[j].nframes = desc->n;
                         w->count++;
                         break;
@@ -98,7 +98,7 @@ s32 func_800614A0(W *w, u8 id, u8 arg2)
             } while (i < 30);
         }
     } else {
-        func_8005982C(&w->timer, arg2);
+        fx_timer_tick(&w->timer, arg2);
         return 0;
     }
     {
@@ -107,15 +107,15 @@ s32 func_800614A0(W *w, u8 id, u8 arg2)
                 w->v->vx = p->x;
                 w->v->vy = p->y;
                 w->v->vz = p->z;
-                func_800A0F88(w->m, 0, 0x20);
+                memset(w->m, 0, 0x20);
                 for (j = 0; j < 3; j++) {
                     w->m->m[j][j] = 0x1000;
                 }
-                func_80075EBC(w->m, w->v);
-                func_80075F1C(&D_800FBE18, w->m, w->m);
-                func_80075DB8(w->m, &out);
-                func_80075E38(&out, &s, D_800F0FA8);
-                func_80059E9C(w->spr, D_800D5CC8[desc->frame[p->frame]], arg2);
+                matrix_set_translation(w->m, w->v);
+                matrix_compose_gte(&D_800FBE18, w->m, w->m);
+                matrix_position_get(w->m, &out);
+                point_project_to_screen(&out, &s, D_800F0FA8);
+                fx_sprite_from_def(w->spr, D_800D5CC8[desc->frame[p->frame]], arg2);
                 w->spr->x = s.x;
                 w->spr->y = s.y;
                 w->spr->rotate = 0;
@@ -125,8 +125,8 @@ s32 func_800614A0(W *w, u8 id, u8 arg2)
                     w->spr->r = w->spr->g = w->spr->b = 0x60;
                     GsSortSprite_v3(w->spr, &D_800ECE48[D_800E9628], (s.z >> 5) - 1);
                 }
-                func_8005982C(&p->timer, arg2);
-                if (func_800598AC(arg2) == 0 && desc->dur[p->frame] < p->timer) {
+                fx_timer_tick(&p->timer, arg2);
+                if (special_fx_is_frozen(arg2) == 0 && desc->dur[p->frame] < p->timer) {
                     p->timer = 0;
                     p->frame++;
                     if (p->frame >= p->nframes) {
@@ -136,6 +136,6 @@ s32 func_800614A0(W *w, u8 id, u8 arg2)
             }
         }
     }
-    func_8005982C(t, arg2);
+    fx_timer_tick(t, arg2);
     return 0;
 }

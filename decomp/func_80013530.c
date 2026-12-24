@@ -10,21 +10,21 @@ extern s16 D_800F0E7C;
 extern s16 D_800E97DC;
 extern u16 D_800F9594;
 
-int func_80013664();
+int clear_screen_vram();
 int GsInitGraph_v2();
 int GsInitGraph2_v2();
 int GsDefDispBuff_v2();
-int func_80013300();
+int set_clear_color();
 int DrawSync_v2();
 int GsInit3D_v3();
-int func_800965C0();
-int func_800149AC();
+int fade_init();
+int task_sleep();
 
-void func_80013324(s32 arg0) {
+void screen_mode_set(s32 arg0) {
     if ((arg0 == 2 || arg0 == 3) && D_800F7C74 == arg0) {
         return;
     }
-    func_80013664();
+    clear_screen_vram();
     switch (arg0) {
     case 0:
         GsInitGraph_v2(0x180, 0xF0, 4, 1, 0);
@@ -55,15 +55,15 @@ void func_80013324(s32 arg0) {
         D_800F0E7C = 0x1E;
         D_800E97DC = 0x1F;
     }
-    func_80013300(0, 0, 0);
-    func_80013664();
+    set_clear_color(0, 0, 0);
+    clear_screen_vram();
     DrawSync_v2(0);
     GsInit3D_v3();
-    func_800965C0();
+    fade_init();
     if (arg0 >= 2 && D_800F9594 < 0x28) {
-        func_800149AC(2);
+        task_sleep(2);
     }
 }
 
-void func_80013530(void) {
+void empty_stub_after_screen_mode(void) {
 }

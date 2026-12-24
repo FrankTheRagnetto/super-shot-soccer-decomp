@@ -15,26 +15,26 @@ extern u8 D_800F7C5F;
 extern s8 D_800F955C;
 extern s8 D_800F955D;
 
-void func_80093F7C(u8 *, s32);
-void func_800149AC(s32);
-void func_8009B6F4(s32, s32);
-s32 func_8009B928(s32);
-void func_800941A0(void);
+void script_start(u8 *, s32);
+void task_sleep(s32);
+void team_setup_menu_init(s32, s32);
+s32 team_setup_menu_update(s32);
+void script_stop(void);
 
-void func_800894D8(void) {
-    func_80093F7C(&D_80098BFE, 0);
-    func_800149AC(1);
+void prematch_team_setup_screen(void) {
+    script_start(&D_80098BFE, 0);
+    task_sleep(1);
     D_800DF5DC.a = D_800F77AE;
     D_800DF5DC.b = D_800F77AF;
     D_800DF5E4.a = D_800F7C5E;
     D_800DF5E4.b = D_800F7C5F;
-    func_8009B6F4(D_800F955C, D_800F955D);
-    while (func_8009B928(0) >= 0 && func_8009B928(1) >= 0) {
-        func_800149AC(1);
+    team_setup_menu_init(D_800F955C, D_800F955D);
+    while (team_setup_menu_update(0) >= 0 && team_setup_menu_update(1) >= 0) {
+        task_sleep(1);
     }
     D_800F77AE = D_800DF5DC.a;
     D_800F77AF = D_800DF5DC.b;
     D_800F7C5E = D_800DF5E4.a;
     D_800F7C5F = D_800DF5E4.b;
-    func_800941A0();
+    script_stop();
 }

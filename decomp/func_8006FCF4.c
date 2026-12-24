@@ -11,10 +11,10 @@ extern Fade D_800D53B8[];
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
 
-void func_800AB088();
-void func_8005982C();
+void GsSortBoxFill();
+void fx_timer_tick();
 
-s32 func_8006FCF4(FadeWork *w, u8 idx, u8 arg2) {
+s32 shotfx_screen_flash(FadeWork *w, u8 idx, u8 arg2) {
     Fade *e;
     u16 a, b, d, t;
     s32 ab, abc;
@@ -46,8 +46,8 @@ s32 func_8006FCF4(FadeWork *w, u8 idx, u8 arg2) {
     w->box->h = 0xF0;
     w->box->r = w->box->g = w->box->b = col;
     w->box->attribute = 0x60000000;
-    func_800AB088(w->box, &D_800ECE48[D_800E9628], 0);
+    GsSortBoxFill(w->box, &D_800ECE48[D_800E9628], 0);
 skip:
-    func_8005982C(&w->t, arg2);
+    fx_timer_tick(&w->t, arg2);
     return 0;
 }

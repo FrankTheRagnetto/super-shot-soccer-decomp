@@ -29,20 +29,20 @@ typedef struct Obj {
 extern Obj D_800F7D28[24];
 extern void D_8007B4F0();
 
-void func_8008DFF0(int);
-void func_800561AC(u8);
-void func_8007CA80(void);
-u32 func_8004B634(Obj *, s32, s32);
-int func_80075D64(int, int);
-int func_80075D48(int, int);
+void sfx_play(int);
+void special19_kick_mark(u8);
+void ball_kick_reset(void);
+u32 obj_dist_to_point(Obj *, s32, s32);
+int fixed_div(int, int);
+int fixed_mul(int, int);
 int rsin(int);
 int rcos_v3(int);
-void func_8004B600(Obj *, s32, s32);
-int func_8004B5D0(Obj *, s32, s32);
-void func_8002DB80(void);
-void func_80014550(void *, int);
+void obj_dist2_to_point(Obj *, s32, s32);
+int angle_from_point(Obj *, s32, s32);
+void ball_path_refresh(void);
+void task_start(void *, int);
 
-s16 func_8007C35C(u8 arg0, u8 arg1) {
+s16 special19_pass_to_player(u8 arg0, u8 arg1) {
     s32 x;
     s32 y;
     s16 heading;
@@ -50,9 +50,9 @@ s16 func_8007C35C(u8 arg0, u8 arg1) {
     s32 n;
     s32 sp;
 
-    func_8008DFF0(9);
-    func_800561AC(arg0);
-    func_8007CA80();
+    sfx_play(9);
+    special19_kick_mark(arg0);
+    ball_kick_reset();
     if (D_800F7D28[23].z <= 0) {
         D_800F7D28[23].z = 0x1000;
     }
@@ -62,25 +62,25 @@ s16 func_8007C35C(u8 arg0, u8 arg1) {
     y = D_800F7D28[arg1].y;
     if (D_800F7D28[arg1].speed > 0xA000) {
         heading = D_800F7D28[arg1].heading;
-        sp = func_80075D48(D_800F7D28[arg1].speed, func_80075D64(func_8004B634(&D_800F7D28[23], x, y), 0x64000));
-        x -= func_80075D48(rsin(heading), sp);
-        y -= func_80075D48(rcos_v3(heading), sp);
+        sp = fixed_mul(D_800F7D28[arg1].speed, fixed_div(obj_dist_to_point(&D_800F7D28[23], x, y), 0x64000));
+        x -= fixed_mul(rsin(heading), sp);
+        y -= fixed_mul(rcos_v3(heading), sp);
     }
     D_800F7D28[23].unk8C = x;
     D_800F7D28[23].unk90 = y;
-    func_8004B600(&D_800F7D28[23], x, y);
+    obj_dist2_to_point(&D_800F7D28[23], x, y);
     sp = 0x78000;
-    d = func_8004B634(&D_800F7D28[23], x, y);
-    n = func_80075D64(d, 0x78000) >> 12;
+    d = obj_dist_to_point(&D_800F7D28[23], x, y);
+    n = fixed_div(d, 0x78000) >> 12;
     if (n < 0xC) {
         n = 0xC;
         sp = d / 0xC;
     }
     D_800F7D28[23].unk6C = n;
     D_800F7D28[23].speed = sp;
-    heading = func_8004B5D0(&D_800F7D28[23], x, y) & 0xFFF;
+    heading = angle_from_point(&D_800F7D28[23], x, y) & 0xFFF;
     D_800F7D28[23].heading = heading;
-    func_8002DB80();
-    func_80014550(D_8007B4F0, 0x27);
+    ball_path_refresh();
+    task_start(D_8007B4F0, 0x27);
     return heading;
 }

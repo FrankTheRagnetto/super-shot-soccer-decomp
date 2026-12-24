@@ -11,9 +11,9 @@ typedef struct Obj {
 extern Obj D_800F7D28[24];
 extern u32 D_800EC598[][22];
 
-int func_80026070();
+int player_attack_dir();
 
-u8 func_8004E4D0(u8 idx, u32 thr) {
+u8 most_advanced_teammate_find(u8 idx, u32 thr) {
     u16 start;
     s32 best;
     Obj *o;
@@ -26,7 +26,7 @@ u8 func_8004E4D0(u8 idx, u32 thr) {
     }
     best = start;
     o = &D_800F7D28[start];
-    if (func_80026070(idx) == 0) {
+    if (player_attack_dir(idx) == 0) {
         bx = 0x1C00000;
         for (i = start; i < start + 10; o++, i++) {
             if ((o->flags & 0xA000) == 0x8000 && idx != i && thr < D_800EC598[idx][i] && o->x < bx) {

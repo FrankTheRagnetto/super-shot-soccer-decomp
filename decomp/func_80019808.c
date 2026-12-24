@@ -5,14 +5,14 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 typedef struct { u8 a, b, c, d, e, f, g; s8 h; } S;
 extern S D_800FA298[];
-u32 func_80074FF8(void);
+u32 rand_byte(void);
 
-void func_80019808(void) {
+void roster_condition_drift(void) {
     s32 i;
     s32 v;
     for (i = 0; i < 20; i++) {
         v = D_800FA298[i].h;
-        if (func_80074FF8() > 0x80) {
+        if (rand_byte() > 0x80) {
             v++;
         } else {
             v--;

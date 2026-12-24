@@ -55,22 +55,22 @@ extern GsCOORDINATE2 D_80102EB8[];
 extern s32 D_800F7C98;
 extern GsOT D_800ECE48[];
 extern s32 D_800E9628;
-u8 func_80026070();
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_8008B43C(void *, void *);
-int func_8008BD3C();
+u8 player_attack_dir();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void coord_set_rotation(void *, void *);
+int goal_scene_side_pieces_show();
 int rcos_v3();
 int rsin();
-void func_80075EBC();
-void func_8008A9BC();
-void func_800ACA88();
-void func_800AD848();
-void func_800AC028();
-void func_800ABFF8();
-void func_800AE4D8();
+void matrix_set_translation();
+void goal_scene_side_pieces_wave();
+void GsSetRefView2();
+void GsGetLws();
+void GsSetLightMatrix();
+void GsSetLsMatrix_v3();
+void GsSortObject5J();
 
-s32 func_8006CD20(Thing *m, u8 a, u8 id) {
+s32 fx29_keeper_model_draw(Thing *m, u8 a, u8 id) {
     MATRIX ls;
     MATRIX lw;
     s32 pad[18];
@@ -92,7 +92,7 @@ s32 func_8006CD20(Thing *m, u8 a, u8 id) {
         m->rot.vx = 0;
         m->rot.vy = src->unk0A;
         m->rot.vz = 0;
-        if (func_80026070(m->i1F) == 0) {
+        if (player_attack_dir(m->i1F) == 0) {
             m->px = (src->x >> 12) + ((rcos_v3(m->rot.vy) * 500) >> 12) + t->dx;
             m->pz = (src->y >> 12) - ((rsin(m->rot.vy) * 500) >> 12) + t->dz;
             m->py = (-src->z >> 12) - t->dy;
@@ -101,22 +101,22 @@ s32 func_8006CD20(Thing *m, u8 a, u8 id) {
             m->pz = (src->y >> 12) - ((rsin(m->rot.vy) * 500) >> 12) - t->dz;
             m->py = (-src->z >> 12) - t->dy;
         }
-        func_8008BD3C(1);
-        func_80075EBC(&D_80102EB8[m->i1E].coord, &m->px);
-        func_8008B43C(&m->rot, &D_80102EB8[m->i1E]);
+        goal_scene_side_pieces_show(1);
+        matrix_set_translation(&D_80102EB8[m->i1E].coord, &m->px);
+        coord_set_rotation(&m->rot, &D_80102EB8[m->i1E]);
         D_80102EB8[m->i1E].flg = 0;
-        if (func_800598AC(id) == 0) {
-            func_8008A9BC();
+        if (special_fx_is_frozen(id) == 0) {
+            goal_scene_side_pieces_wave();
         }
-        func_800ACA88(&D_800F7C98);
-        func_800AD848(obj->coord2, &lw, &ls);
-        func_800AC028(&lw);
-        func_800ABFF8(&ls);
-        func_800AE4D8(obj, &D_800ECE48[D_800E9628], 3, m->unk0);
-        func_8008BD3C(0);
-        func_8005982C(&m->cnt, id);
+        GsSetRefView2(&D_800F7C98);
+        GsGetLws(obj->coord2, &lw, &ls);
+        GsSetLightMatrix(&lw);
+        GsSetLsMatrix_v3(&ls);
+        GsSortObject5J(obj, &D_800ECE48[D_800E9628], 3, m->unk0);
+        goal_scene_side_pieces_show(0);
+        fx_timer_tick(&m->cnt, id);
         return 0;
     }
-    func_8005982C(&m->cnt, id);
+    fx_timer_tick(&m->cnt, id);
     return 0;
 }

@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern u16 D_800F7D28;
-void func_8002EA8C(u8 arg0, s32 arg1)
+void player_action_force(u8 arg0, s32 arg1)
 {
   u8 temp_a0;
   u16 *new_var;
@@ -23,5 +23,5 @@ void func_8002EA8C(u8 arg0, s32 arg1)
   temp_v0 = (typeof(D_800F7D28) *) ((char *) ((typeof(D_800F7D28) *) (((char *) new_var) + (temp_a0 << 8))));
   *((u8 *) (((char *) temp_v0) + 2)) = temp_a1;
   *((u8 *) (((char *) temp_v0) + 3)) = temp_a1;
-  func_8002E960(temp_a0, temp_a1);
+  player_task_restart(temp_a0, temp_a1);
 }

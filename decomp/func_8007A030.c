@@ -12,7 +12,7 @@ typedef float f32;
 typedef double f64;
 extern u16 D_800F7D28;
 extern s32 D_801029C8;
-void func_8007A030(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
+void ball_relaunch(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   char *new_var;
   new_var = (char *) (&D_800F7D28);
@@ -22,8 +22,8 @@ void func_8007A030(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
   *((s32 *) (((char *) (&D_800F7D28)) + 0x1724)) = arg3;
   *((s16 *) (((char *) (&D_800F7D28)) + 0x1706)) = 0;
   *((s32 *) (((char *) (&D_800F7D28)) + 0x1728)) = arg4;
-  func_8007E218();
-  func_8002DB80();
+  ball_landing_point_set();
+  ball_path_refresh();
   *((s32 *) (((char *) (&D_801029C8)) + 0)) = 0;
   *((s32 *) (((char *) (&D_801029C8)) + 4)) = 0;
 }

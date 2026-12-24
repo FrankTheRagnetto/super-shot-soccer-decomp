@@ -17,13 +17,13 @@ typedef struct {
 } Obj8004D7DC;
 
 
-s32 func_80075D48(s32);
+s32 fixed_mul(s32);
 
-s32 func_8004D7DC(s32 arg0, s32 arg1, u16 arg2) {
+s32 start_speed_for_distance(s32 arg0, s32 arg1, u16 arg2) {
     s32 ret;
 
     if (arg0 > 0) {
-        ret = (arg0 + func_80075D48((((arg2 - 1) * arg2) / 2) << 12)) / arg2;
+        ret = (arg0 + fixed_mul((((arg2 - 1) * arg2) / 2) << 12)) / arg2;
     } else {
         ret = 0;
     }

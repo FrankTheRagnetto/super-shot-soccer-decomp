@@ -18,43 +18,43 @@ extern u8 D_800F0F42;
 extern void D_8002EDB4();
 extern void D_8002EE78();
 
-int func_8004B7E8();
-u32 func_800743DC();
-u8 func_8003F800();
-void func_8002E9C0();
-void func_8002E9EC();
-void func_800149AC();
+int pad_direction_or_facing();
+u32 pass_target_find();
+u8 player_deep_in_attack_half();
+void player_task_start();
+void match_event_push();
+void task_sleep();
 
-void func_8003F688(Obj *obj, u8 side, u8 pad) {
+void human_pass_button(Obj *obj, u8 side, u8 pad) {
     u32 who;
     u16 *a;
 
     obj->unkBF = 0;
-    who = func_800743DC(obj, side, func_8004B7E8());
+    who = pass_target_find(obj, side, pad_direction_or_facing());
     if (who < 0x17) {
-        D_80102850[pad].a = func_8003F800(side, who);
+        D_80102850[pad].a = player_deep_in_attack_half(side, who);
         D_80102850[pad].b = 0;
         D_80102850[pad].side = side;
         D_80102850[pad].who = who;
         D_80102850[pad].f = 0;
         D_80102850[pad].e = 0;
         obj->unk02 = 0x16;
-        func_8002E9C0(D_8002EDB4, obj, side);
-        func_8002E9EC(0, side, who);
+        player_task_start(D_8002EDB4, obj, side);
+        match_event_push(0, side, who);
         a = &D_800F7910[pad];
         do {
             if (D_800F0F42 != side) {
                 goto end;
             }
-            func_800149AC(1);
+            task_sleep(1);
         } while (*a & D_800F77BC[pad]);
     } else {
         obj->unk02 = 0x16;
-        func_8002E9C0(D_8002EE78, obj, side);
+        player_task_start(D_8002EE78, obj, side);
     }
     while (D_800F0F42 == side) {
-        func_800149AC(1);
+        task_sleep(1);
     }
 end:
-    func_800149AC(1);
+    task_sleep(1);
 }

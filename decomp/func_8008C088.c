@@ -11,21 +11,21 @@ extern s32 D_800F7C98;
 extern GsDOBJ5 D_80102DF8;
 extern s32 D_801033B8;
 extern s32 D_801034D8;
-void func_8008B43C(void *, void *);
-void func_800ACA88(void *);
-void func_800AD848(s32 *, MATRIX *, MATRIX *);
-void func_800AC028(MATRIX *);
-void func_800ABFF8(MATRIX *);
-void func_800AE4D8(GsDOBJ5 *, GsOT *, s32, void *);
+void coord_set_rotation(void *, void *);
+void GsSetRefView2(void *);
+void GsGetLws(s32 *, MATRIX *, MATRIX *);
+void GsSetLightMatrix(MATRIX *);
+void GsSetLsMatrix_v3(MATRIX *);
+void GsSortObject5J(GsDOBJ5 *, GsOT *, s32, void *);
 
-void func_8008C088(void) {
+void goal_scene_side_pieces_draw_unused(void) {
     MATRIX ls;
     MATRIX lw;
 
-    func_8008B43C(&D_801034D8, &D_801033B8);
-    func_800ACA88(&D_800F7C98);
-    func_800AD848(D_80102DF8.coord2, &lw, &ls);
-    func_800AC028(&lw);
-    func_800ABFF8(&ls);
-    func_800AE4D8(&D_80102DF8, &D_800ECE48[D_800E9628], 6, (void *)0x1F800000);
+    coord_set_rotation(&D_801034D8, &D_801033B8);
+    GsSetRefView2(&D_800F7C98);
+    GsGetLws(D_80102DF8.coord2, &lw, &ls);
+    GsSetLightMatrix(&lw);
+    GsSetLsMatrix_v3(&ls);
+    GsSortObject5J(&D_80102DF8, &D_800ECE48[D_800E9628], 6, (void *)0x1F800000);
 }

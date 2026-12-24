@@ -12,41 +12,41 @@ typedef struct {
     s32 unk8C; s32 unk90;
 } Obj;
 
-int func_80075D48(int, int);
-int func_80075D9C(int, int);
+int fixed_mul(int, int);
+int div_or_zero(int, int);
 int rsin(int);
 int rcos_v3(int);
 
-void func_8007E5E4(Obj *o) {
+void object_ground_bounce(Obj *o) {
     int m;
     int t;
 
     if (o->vz < -0x3000) {
-        o->vz = -func_80075D48(o->vz, 0x947);
+        o->vz = -fixed_mul(o->vz, 0x947);
         if (o->vz < 0x3000) {
             o->vz = 0;
         }
-        o->speed = func_80075D48(o->speed, 0xC00);
+        o->speed = fixed_mul(o->speed, 0xC00);
         if (o->unk6C != 0) {
             return;
         }
-        o->unk6C = func_80075D9C(o->vz, o->gravity) << 1;
+        o->unk6C = div_or_zero(o->vz, o->gravity) << 1;
         if (o->accel == 0) {
             m = o->speed * o->unk6C;
         } else {
-            t = func_80075D9C(o->speed, o->accel);
+            t = div_or_zero(o->speed, o->accel);
             if (t < o->unk6C) {
                 int s = o->speed; m = (o->accel + s) * t;
             } else {
                 int s = o->speed; m = (o->accel + s) * o->unk6C;
             }
         }
-        o->unk8C = o->x - func_80075D48(rsin(o->heading), m);
-        o->unk90 = o->y - func_80075D48(rcos_v3(o->heading), m);
+        o->unk8C = o->x - fixed_mul(rsin(o->heading), m);
+        o->unk90 = o->y - fixed_mul(rcos_v3(o->heading), m);
     } else {
         o->vz = 0;
         if (o->accel == 0) {
-            o->speed = func_80075D48(o->speed, 0xF85);
+            o->speed = fixed_mul(o->speed, 0xF85);
         }
         o->unk8C = o->x;
         o->unk90 = o->y;

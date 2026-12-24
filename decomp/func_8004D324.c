@@ -9,7 +9,7 @@ extern Player D_800F7D28[];
 extern Ball D_800FC3C8;
 s32 ratan2_v4(s32, s32);
 
-void func_8004D324(Obj *arg0) {
+void steer_around_player_unused(Obj *arg0) {
     s16 a;
 
     if (arg0->unkB8 >= 0x240 && D_800F7D28[D_800FC3C8.unk0].unk30 == 0) {

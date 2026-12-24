@@ -21,9 +21,9 @@ extern Col4 D_800DDB90[];
 extern s16 D_8010B2E8;
 extern s16 D_8010C2FA;
 extern s16 D_8010C2F6;
-void func_800C5814(s32, s32, s32, s32, s32, s32, s32, s32);
+void SsUtKeyOn(s32, s32, s32, s32, s32, s32, s32, s32);
 
-void func_8008DFF0(s32 arg0) {
+void sfx_play(s32 arg0) {
     u8 a;
     u8 b;
     u8 c;
@@ -36,12 +36,12 @@ void func_8008DFF0(s32 arg0) {
     d = D_800DDB90[arg0].d;
     e = D_8010B2E8;
     if (arg0 < 9) {
-        func_800C5814(d, D_8010C2FA, 0, a, b, c, e, e);
+        SsUtKeyOn(d, D_8010C2FA, 0, a, b, c, e, e);
     } else {
-        func_800C5814(d, D_8010C2F6, 0, a, b, c, e, e);
+        SsUtKeyOn(d, D_8010C2F6, 0, a, b, c, e, e);
     }
 }
 
-void func_8008E098(void) {
+void sfx_empty_stub(void) {
 }
 

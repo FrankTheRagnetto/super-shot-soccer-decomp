@@ -17,7 +17,7 @@ typedef struct {
 extern u8 D_8010284C;
 extern Player D_800F7D28[];
 
-void func_80073D54(u8 i) {
+void control_mark_cpu(u8 i) {
     if (D_8010284C == 1) {
         D_800F7D28[i].unk3 = 8;
         D_800F7D28[i].unkC3 = 8;

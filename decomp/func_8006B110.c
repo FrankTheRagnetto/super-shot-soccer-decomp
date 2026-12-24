@@ -27,17 +27,17 @@ extern s32 D_800F0FA8;
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
 extern SpriteFrame D_800D5CC8[];
-void func_80075EBC();
+void matrix_set_translation();
 void RotMatrixZYX_gte();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
-u32 func_80074FF8();
-void func_80059E9C();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
+u32 rand_byte();
+void fx_sprite_from_def();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
-void func_8005982C();
+void fx_timer_tick();
 
-s32 func_8006B110(Work *arg0, u8 arg1, u8 arg2) {
+s32 fx27_stunned_sparks_draw(Work *arg0, u8 arg1, u8 arg2) {
     s32 unused[10];
     s16 pos[22][3];
     s16 out[22][3];
@@ -68,22 +68,22 @@ s32 func_8006B110(Work *arg0, u8 arg1, u8 arg2) {
         arg0->v->vy = 0;
         arg0->v->vz = pos[i][2];
         *arg0->m0 = arg0->mat;
-        func_80075EBC(arg0->m0, arg0->v);
-        func_80075EBC(arg0->v, &D_800FB128[idx[i]]);
+        matrix_set_translation(arg0->m0, arg0->v);
+        matrix_set_translation(arg0->v, &D_800FB128[idx[i]]);
         RotMatrixZYX_gte(&D_800F7D30[idx[i]].r, arg0->m0);
         k = idx[i]; q = D_800FA660[k].v; RotMatrixZYX_gte(q + 8, arg0->v);
-        { MATRIX *mm = D_800D0CF8; k = idx[i]; k <<= 5; mm = (MATRIX *)(k + (u32)mm); func_80075F1C(arg0->m0, mm, arg0->m0); }
-        func_80075F1C(arg0->m0, arg0->v, arg0->m0);
-        func_80075F1C(arg0->m1, arg0->m0, arg0->m0);
-        func_80075DB8(arg0->m0, arg0->m2);
-        func_80075E38(arg0->m2, out[i], D_800F0FA8);
+        { MATRIX *mm = D_800D0CF8; k = idx[i]; k <<= 5; mm = (MATRIX *)(k + (u32)mm); matrix_compose_gte(arg0->m0, mm, arg0->m0); }
+        matrix_compose_gte(arg0->m0, arg0->v, arg0->m0);
+        matrix_compose_gte(arg0->m1, arg0->m0, arg0->m0);
+        matrix_position_get(arg0->m0, arg0->m2);
+        point_project_to_screen(arg0->m2, out[i], D_800F0FA8);
     }
     for (i = 0; i < n; i++) {
-        r = (u8)(func_80074FF8() % 3);
+        r = (u8)(rand_byte() % 3);
         if (r == arg0->last[idx[i]].frame) {
             r = (r + 1) % 3;
         }
-        func_80059E9C(arg0->spr, &D_800D5CC8[tab->f[r]], arg2);
+        fx_sprite_from_def(arg0->spr, &D_800D5CC8[tab->f[r]], arg2);
         if ((out[i][2] >> 4) > 0) {
             arg0->spr->scalex = 0x64000 / (out[i][2] >> 4);
             arg0->spr->scaley = 0x64000 / (out[i][2] >> 4);
@@ -98,6 +98,6 @@ s32 func_8006B110(Work *arg0, u8 arg1, u8 arg2) {
         ret = 0;
         arg0->last[idx[i]].frame = r;
     }
-    func_8005982C(&arg0->count, arg2);
+    fx_timer_tick(&arg0->count, arg2);
     return ret;
 }

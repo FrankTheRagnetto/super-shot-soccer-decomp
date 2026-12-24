@@ -22,9 +22,9 @@ extern s32 D_801165DC;
 extern s32 D_800E9628;
 extern Ent D_800ECDD0[];
 
-void func_800AB088(Spr *, Ent *, u8);
+void GsSortBoxFill(Spr *, Ent *, u8);
 
-void func_80096644(void) {
+void fade_update(void) {
     s32 v;
 
     if (D_801165CC != 0) {
@@ -38,6 +38,6 @@ void func_80096644(void) {
             D_801165D0 = D_801165DC;
         }
         D_801165B8.r = D_801165B8.g = D_801165B8.b = D_801165D0 >> 12;
-        func_800AB088(&D_801165B8, &D_800ECDD0[D_800E9628], D_801165D8);
+        GsSortBoxFill(&D_801165B8, &D_800ECDD0[D_800E9628], D_801165D8);
     }
 }

@@ -20,7 +20,7 @@ extern Hit D_800E9638[2];
 extern u8 D_800FC376;
 extern u8 D_800FC379;
 
-void func_8004EF9C(Obj *arg0, u8 arg1, u8 arg2, u8 arg3) {
+void ball_touch_record(Obj *arg0, u8 arg1, u8 arg2, u8 arg3) {
     D_800E9638[1].a = D_800E9638[0].a;
     D_800E9638[1].b = D_800E9638[0].b;
     D_800E9638[1].c = D_800E9638[0].c;

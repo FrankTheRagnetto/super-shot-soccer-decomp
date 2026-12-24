@@ -10,7 +10,7 @@ extern u8 D_800F7851;
 extern u8 D_800E965C;
 extern u8 D_800F7853;
 
-void func_8008EC30(s32 arg0, s32 arg1) {
+void match_weather_time_set(s32 arg0, s32 arg1) {
     switch (arg0 * 2 + arg1) {
     case 0:
         D_800F9552 = 0;

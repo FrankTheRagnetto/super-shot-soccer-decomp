@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern M2C_UNK D_800FC3B8;
 
 
-u8 func_8004EBE4(s32 arg0) {
+u8 players_in_box_get(s32 arg0) {
     return *((__typeof__(D_800FC3B8) *)((char *)(__typeof__(D_800FC3B8) *)((char *)&D_800FC3B8 + (arg0 & 0xFF))));
 }

@@ -39,14 +39,14 @@ extern u8 D_800FC1E8[];
 extern T20 D_800D1A4C[];
 extern T20 D_800D172C[];
 extern T20 D_800D18BC[];
-u16 func_8004CB38(s16, s16);
-s32 func_80050024(Obj *, u8);
-s16 func_8005141C();
-u8 func_80074FF8(void);
-int func_80051160();
-int func_8004FDCC(Obj *, u8, u16, s32, s32);
+u16 angle_diff(s16, s16);
+s32 ball_at_player_feet(Obj *, u8);
+s16 player_wanted_heading();
+u8 rand_byte(void);
+int ball_trap_spots_rate();
+int ball_rebound_off_player(Obj *, u8, u16, s32, s32);
 
-s32 func_8004FA94(Obj *o, u8 id, s32 arg2) {
+s32 ball_trap_move_pick(Obj *o, u8 id, s32 arg2) {
     s16 a;
     s16 b;
     s32 r;
@@ -72,21 +72,21 @@ s32 func_8004FA94(Obj *o, u8 id, s32 arg2) {
     }
     if (D_800F7D28[23].u30 <= 0x77FFF) {
         a = o->u4;
-        b = func_8005141C(o, id);
+        b = player_wanted_heading(o, id);
         if (o->u6E >= 0x24 && o->u6E < 0x70) {
-            if ((s16)func_8004CB38(o->uA, a) > 0x200) {
+            if ((s16)angle_diff(o->uA, a) > 0x200) {
                 a = o->uA;
             }
             d = o->u30;
             if (d < 0xA000) {
                 d = 0xA000;
             }
-            r = func_80051160(o, a, d);
+            r = ball_trap_spots_rate(o, a, d);
             t = D_800D1A4C;
             kind = 2;
         } else {
-            r = func_80051160(o, a, 0);
-            if ((s16)func_8004CB38(b, o->uA) < 0x200) {
+            r = ball_trap_spots_rate(o, a, 0);
+            if ((s16)angle_diff(b, o->uA) < 0x200) {
                 t = D_800D172C;
                 kind = 0;
             } else {
@@ -119,7 +119,7 @@ s32 func_8004FA94(Obj *o, u8 id, s32 arg2) {
                 return 0;
             }
         }
-        if (arg2 == 1 && func_80050024(o, id) == arg2) {
+        if (arg2 == 1 && ball_at_player_feet(o, id) == arg2) {
             d = D_800F7D28[23].u20;
             if (d < 0) {
                 d = 0;
@@ -127,15 +127,15 @@ s32 func_8004FA94(Obj *o, u8 id, s32 arg2) {
             if (d > 0x111110) {
                 d = 0x111110;
             }
-            func_8004FDCC(o, id, ((d >> 14) + 0x80) * 16, 1, arg2);
+            ball_rebound_off_player(o, id, ((d >> 14) + 0x80) * 16, 1, arg2);
             return -1;
         }
         return -1;
     }
     if (arg2 == 1) {
-        r = func_80050024(o, id);
+        r = ball_at_player_feet(o, id);
         if (r == arg2) {
-            func_8004FDCC(o, id, (func_80074FF8() + 0x100) * 4, 1, r);
+            ball_rebound_off_player(o, id, (rand_byte() + 0x100) * 4, 1, r);
         }
     }
     return -1;

@@ -74,41 +74,41 @@ typedef char sss_check_Obj[((sizeof(Obj)) == 0x100) ? (1) : (-1)];
 extern Obj D_800F7D28[];
 extern u8 D_800F0EE5;
 extern u8 D_800F7C71;
-int func_80046084();
-int func_8004F69C();
-void func_8004F104();
-int func_80075D48();
-int func_80074FF8();
-int func_80045C30();
-int func_8004B9B0();
-int func_80030324();
-int func_80051128();
-int func_80079F84();
-int func_8004EF9C();
-int func_8002E9EC();
-int func_8007243C();
-void func_8004FDCC(Obj *arg0, u8 arg1, u16 arg2, s32 arg3, s32 arg4)
+int special_shot_on_touch();
+int player_knocked_by_ball();
+void ball_step_back_one_frame();
+int fixed_mul();
+int rand_byte();
+int special_shot_interrupt();
+int player_gain_ball();
+int dribble_push_ball_ahead();
+int ball_push_down_if_owner();
+int ball_launch_start();
+int ball_touch_record();
+int match_event_push();
+int control_request_switch_to();
+void ball_rebound_off_player(Obj *arg0, u8 arg1, u16 arg2, s32 arg3, s32 arg4)
 {
   s32 doit;
   s32 spd;
   s32 h;
   s32 flag;
   s16 ang;
-  if (func_80046084(arg1) == 1)
+  if (special_shot_on_touch(arg1) == 1)
   {
-    func_8004F69C(arg1);
+    player_knocked_by_ball(arg1);
     return;
   }
   doit = 1;
-  func_8004F104();
+  ball_step_back_one_frame();
   arg0->unkBD = 4;
   spd = D_800F7D28[23].speed;
   if (spd > arg0->speed)
   {
-    spd = func_80075D48(spd, arg2);
-    h = func_80075D48(D_800F7D28[23].vz, arg2);
+    spd = fixed_mul(spd, arg2);
+    h = fixed_mul(D_800F7D28[23].vz, arg2);
     flag = 1;
-    ang = (func_80074FF8() - 0x80) * 8;
+    ang = (rand_byte() - 0x80) * 8;
     ang = D_800F7D28[23].heading + ((s16) (ang + 0x800));
   }
   else
@@ -119,31 +119,31 @@ void func_8004FDCC(Obj *arg0, u8 arg1, u16 arg2, s32 arg3, s32 arg4)
  do { } while (0);
       if (D_800F0EE5 != 0x17)
       {
-        func_80045C30(D_800F0EE5);
+        special_shot_interrupt(D_800F0EE5);
       }
     }
-    func_8004B9B0(arg0, 5, arg1);
-    func_80030324(arg0, arg1, arg0->unk0A, 4, 0x1CCC, 0x1B4E8);
+    player_gain_ball(arg0, 5, arg1);
+    dribble_push_ball_ahead(arg0, arg1, arg0->unk0A, 4, 0x1CCC, 0x1B4E8);
     doit = 0;
-    func_80051128(arg1, 0, 0x555553);
+    ball_push_down_if_owner(arg1, 0, 0x555553);
   }
   else
   {
-    spd = func_80075D48(arg0->speed, 0xCCC);
-    ang = (func_80074FF8() - 0x80) * 8;
+    spd = fixed_mul(arg0->speed, 0xCCC);
+    ang = (rand_byte() - 0x80) * 8;
     h = 0;
     flag = 0;
     ang = ang + arg0->unk0A;
   }
   if (doit == 1)
   {
-    func_80079F84(ang, spd, D_800F7D28[23].accel, h, 0x2000, flag);
+    ball_launch_start(ang, spd, D_800F7D28[23].accel, h, 0x2000, flag);
     D_800F7C71 = arg1;
-    func_8004EF9C(arg0, arg1, 7, 3);
-    func_8002E9EC(7, arg1, 0);
+    ball_touch_record(arg0, arg1, 7, 3);
+    match_event_push(7, arg1, 0);
   }
   if ((((arg1 != 0) && (arg1 != 0xB)) && (arg4 == 1)) && (arg0->unk02 < 0x13))
   {
-    func_8007243C(arg1);
+    control_request_switch_to(arg1);
   }
 }

@@ -9,15 +9,15 @@ extern Slot D_800FA338[][20];
 extern u16 D_800E971C;
 extern u16 D_800E971E;
 extern Team D_800DBEEC[];
-u8 *func_800795C0();
-int func_80079650();
+u8 *lineup_player_stats_get();
+int player_position_get();
 
-u8 func_80079988(u8 a, u8 b) {
+u8 player_rating_f(u8 a, u8 b) {
     u8 *p;
     u8 r;
 
-    p = func_800795C0(a, b);
-    switch (func_80079650(a, b)) {
+    p = lineup_player_stats_get(a, b);
+    switch (player_position_get(a, b)) {
     case 0:
         r = (p[0x11] + p[0x12] + p[0x10] + p[0x13] + 3) / 4;
         break;
@@ -38,7 +38,7 @@ u8 func_80079988(u8 a, u8 b) {
     return r;
 }
 
-s32 func_80079A94(u8 a, u8 b) {
+s32 lineup_player_has_special(u8 a, u8 b) {
     u8 c;
     u16 t;
     s32 i;
@@ -59,7 +59,7 @@ s32 func_80079A94(u8 a, u8 b) {
     return 0;
 }
 
-s32 func_80079B4C(u8 a, u8 b) {
+s32 lineup_player_sent_off(u8 a, u8 b) {
     u8 k;
 
     k = D_800FA258[a].idx[b];

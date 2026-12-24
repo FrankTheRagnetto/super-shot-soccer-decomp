@@ -5,7 +5,7 @@ typedef struct { u16 flags; u8 pad[0xFE]; } P;
 extern P D_800F7D28[];
 extern u8 D_800E974C, D_800E974D;
 
-s32 func_80043344(u32 arg0) {
+s32 opponent_in_special_dribble(u32 arg0) {
     s32 var_a1;
 
     var_a1 = -1;

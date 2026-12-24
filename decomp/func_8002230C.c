@@ -15,22 +15,22 @@ extern VECTOR D_800E9638;
 extern u16 D_800F0FAE;
 extern u16 D_800F0E90;
 extern u16 D_800F0E92;
-void func_80023EA8();
-void func_800237AC(u8);
-int func_80026070();
-u16 func_80026B70(s32, s32, s32, s32, s32, s32);
-void func_80044F18(s32);
-u8 func_80075118(u8);
-void func_80076C5C(void);
-void func_8008A930(void);
-void func_8008A958(void);
-void func_8008BC44(void);
-void func_8008BC6C(void);
-void func_8008EE70(void);
-void func_800149AC();
-void func_800926E0();
+void ball_pos_save();
+void restart_prepare(u8);
+int player_attack_dir();
+u16 point_box_region(s32, s32, s32, s32, s32, s32);
+void special_shots_cancel(s32);
+u8 rand_below(u8);
+void camera_cutscene_end(void);
+void goal_scene_start(void);
+void goal_scene_stop(void);
+void own_goal_scene_start(void);
+void overlay_objects_stop_b(void);
+void crowd_react_goal(void);
+void task_sleep();
+void match_scene_play_at_spot();
 
-void func_8002230C(u8 id, u8 mode) {
+void goal_celebration_run(u8 id, u8 mode) {
     s32 x;
     s32 z;
     s32 nz;
@@ -38,28 +38,28 @@ void func_8002230C(u8 id, u8 mode) {
 
     D_800F7C70 = D_800E9620 = id;
     D_800ECDF8 = 0;
-    func_80023EA8(-0x1D11110);
-    func_800237AC(0);
-    func_8008EE70();
+    ball_pos_save(-0x1D11110);
+    restart_prepare(0);
+    crowd_react_goal();
     D_800FBE5C = 2;
-    func_800149AC(0xA);
+    task_sleep(0xA);
     if (D_800F0F42 == D_800FB586) {
         D_800FB58E = 9;
     } else {
         x = D_800E9638.vy;
         z = D_800E9638.vz;
         nz = -z;
-        if (func_80026070(D_800FB586) != 1) {
+        if (player_attack_dir(D_800FB586) != 1) {
             x = -x;
             nz = z;
         }
-        D_800FB58E = func_80026B70(x, nz, 0x111110C, 0x17FFFF9, -0xAAAAA7, 0xAAAAA7);
+        D_800FB58E = point_box_region(x, nz, 0x111110C, 0x17FFFF9, -0xAAAAA7, 0xAAAAA7);
     }
     if (mode == 0) {
-        func_8008A930();
-        func_800149AC(0x32);
-        func_80044F18(1);
-        k = func_80075118(8);
+        goal_scene_start();
+        task_sleep(0x32);
+        special_shots_cancel(1);
+        k = rand_below(8);
         if (D_800F0FAE > 0x2800 && D_800F0E96 != 0) {
             if (id == 0 && D_800F0E90 <= D_800F0E92) {
                 k = 8;
@@ -75,7 +75,7 @@ void func_8002230C(u8 id, u8 mode) {
             if (D_800FB586 == 0) {
                 k = 3;
             }
-            func_800926E0(k, (u8)D_800FB586, 0, 0xA);
+            match_scene_play_at_spot(k, (u8)D_800FB586, 0, 0xA);
         } else {
             if (D_800FB586 >= 0x17) {
                 D_800FB586 = 0xC;
@@ -83,30 +83,30 @@ void func_8002230C(u8 id, u8 mode) {
             if (D_800FB586 == 0xB) {
                 k = 3;
             }
-            func_800926E0(k, (u8)D_800FB586, 0xB, 0xA);
+            match_scene_play_at_spot(k, (u8)D_800FB586, 0xB, 0xA);
         }
-        func_8008A958();
+        goal_scene_stop();
     } else {
-        func_8008BC44();
-        func_800149AC(0x32);
-        func_80044F18(1);
+        own_goal_scene_start();
+        task_sleep(0x32);
+        special_shots_cancel(1);
         if (id == 0) {
             if (D_800FB586 >= 0x17) {
                 D_800FB586 = 0xC;
             }
-            func_800926E0(9, (u8)D_800FB586, 0xB, 0xA);
+            match_scene_play_at_spot(9, (u8)D_800FB586, 0xB, 0xA);
         } else {
             if (D_800FB586 >= 0x17) {
                 D_800FB586 = 1;
             }
-            func_800926E0(9, (u8)D_800FB586, 0, 0xA);
+            match_scene_play_at_spot(9, (u8)D_800FB586, 0, 0xA);
         }
-        func_8008BC6C();
+        overlay_objects_stop_b();
         D_800E9620 = id;
         D_800F7C70 = id;
     }
-    func_800149AC(1);
+    task_sleep(1);
     D_800FBE5C = 3;
-    func_800149AC(1);
-    func_80076C5C();
+    task_sleep(1);
+    camera_cutscene_end();
 }

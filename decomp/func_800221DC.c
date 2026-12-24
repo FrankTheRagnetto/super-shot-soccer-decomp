@@ -14,26 +14,26 @@ extern u16 D_800FB58C;
 extern u8 D_800F7CD6;
 extern u8 D_800ECDF8;
 
-void func_80026B18();
-void func_8004ED80(void);
-void func_8008EDBC(void);
-void func_80024B1C(s32);
-void func_8008BCCC(void);
-void func_8002E6C8(s32);
-void func_800253B0(void);
-void func_8002E7C8(void);
-void func_80072004(s32);
-void func_80076C5C(void);
-void func_80096710(s32);
-void func_800149AC(s32);
-void func_8002380C(s32);
-void func_80088870(s32, u8);
-void func_80027284(void);
-u16 func_80023A10(s32, s32, s32);
-void func_8007436C(void);
-s32 func_80072174(void);
+void offside_reset();
+void ball_touch_history_reset(void);
+void ambient_start_crowd(void);
+void teams_refresh_for_restart(s32);
+void goal_net_reset_wrap(void);
+void match_objects_reset(s32);
+void kickoff_setup(void);
+void players_start_all_tasks(void);
+void control_setup_kickoff(s32);
+void camera_cutscene_end(void);
+void fade_in_black(s32);
+void task_sleep(s32);
+void restart_play_on(s32);
+void match_event_announce(s32, u8);
+void team_positions_update(void);
+u16 match_event_wait_any(s32, s32, s32);
+void control_resume_with_keepers(void);
+s32 control_switch_tasks_start(void);
 
-void func_800221DC(void) {
+void restart_kickoff(void) {
     u16 temp_v0;
 
     D_800ECDC8 = 0;
@@ -41,28 +41,28 @@ void func_800221DC(void) {
     D_800FB530 = 0;
     D_800F0EE5 = 0x17;
     D_800F0F42 = 0x17;
-    func_80026B18();
-    func_8004ED80();
-    func_8008EDBC();
-    func_80024B1C(1);
-    func_8008BCCC();
-    func_8002E6C8(1);
-    func_800253B0();
-    func_8002E7C8();
-    func_80072004(0);
+    offside_reset();
+    ball_touch_history_reset();
+    ambient_start_crowd();
+    teams_refresh_for_restart(1);
+    goal_net_reset_wrap();
+    match_objects_reset(1);
+    kickoff_setup();
+    players_start_all_tasks();
+    control_setup_kickoff(0);
     D_800FBE5C = 8;
-    func_80076C5C();
-    func_80096710(4);
-    func_800149AC(1);
-    func_8002380C(1);
-    func_80088870(0, D_800F7C70);
+    camera_cutscene_end();
+    fade_in_black(4);
+    task_sleep(1);
+    restart_play_on(1);
+    match_event_announce(0, D_800F7C70);
     while (1) {
-        func_80027284();
-        temp_v0 = func_80023A10(5, 0x25, 0);
+        team_positions_update();
+        temp_v0 = match_event_wait_any(5, 0x25, 0);
         if (temp_v0 != 0) {
             break;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     do {
         D_800FB58C = temp_v0;
@@ -72,7 +72,7 @@ void func_800221DC(void) {
     do {
         D_800ECDF8 = 1;
     } while (0);
-    func_8007436C();
-    func_800149AC(1);
-    func_80072174();
+    control_resume_with_keepers();
+    task_sleep(1);
+    control_switch_tasks_start();
 }

@@ -8,7 +8,7 @@ extern u8 D_800DD204[][11];
 extern u8 D_800DD2A0[][11];
 extern u8 D_800DD33C[][11];
 
-void func_8008A768(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void team_player_roles_set(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     s32 i;
 
     for (i = 0; i < 11; i++) {

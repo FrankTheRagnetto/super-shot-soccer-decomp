@@ -14,7 +14,7 @@ extern u8 D_800F0FA7;
 extern SVec D_800ECD38[];
 extern s32 D_801029A8;
 
-s32 func_800244AC(void) {
+s32 shootout_is_decided(void) {
     s32 d;
 
     if (D_800F0E96 == 4) {
@@ -60,7 +60,7 @@ s32 func_800244AC(void) {
     return 0;
 }
 
-void func_80024618(u8 arg0) {
+void camera_aim_nudge_by_owner_unused(u8 arg0) {
     if (D_800F0F42 != 0x17 && D_800F9530[D_800F0F42] == 1) {
         if (arg0 == D_800F0FA7) {
             if (D_800ECD38[D_800F0F42].x >= -0x103) {

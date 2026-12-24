@@ -4,10 +4,10 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-void func_80059674(void) {
-    func_80015354(0x1A1, 0x1DC);
-    func_80015354(0x1A7, 0x1DD);
-    func_80015354(0x1B3, 0x1DE);
-    func_80015354(0x1A1, 0x1E1);
-    func_80015354(0x1A7, 0x1E2);
+void special_fx_load_test_models_unused(void) {
+    model_load_slot(0x1A1, 0x1DC);
+    model_load_slot(0x1A7, 0x1DD);
+    model_load_slot(0x1B3, 0x1DE);
+    model_load_slot(0x1A1, 0x1E1);
+    model_load_slot(0x1A7, 0x1E2);
 }

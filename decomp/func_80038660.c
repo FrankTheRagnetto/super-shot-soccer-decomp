@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 typedef struct { u8 pad[0x6E]; u16 v; } S;
 
-s32 func_80038660(S *arg0) {
+s32 player_in_run_anim(S *arg0) {
     u16 x = arg0->v;
     if (x >= 0x24 && x < 0x70 && x != 0x52) {
         return 0;

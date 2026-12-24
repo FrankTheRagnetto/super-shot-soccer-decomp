@@ -6,7 +6,7 @@ extern u8 D_800E977E, D_800F77AA, D_800F7C59;
 extern H D_800DB410;
 extern C3 D_800DB3FC, D_800FBDE8, D_800FBE00;
 extern C3 D_800DB404[];
-void func_8002B6C4(void) {
+void sky_ground_colors_init(void) {
     D_800E977E = 2;
     D_800F77AA = 1;
     D_800DB410.c.r = D_800DB3FC.r;

@@ -74,15 +74,15 @@ extern M2C_UNK D_800990E4;
 extern u8 D_800F77AD;
 
 
-void func_80017A70(void) {
+void competition_over_screen(void) {
     D_800F77AD = 0;
-    func_80074B04(0x192);
-    func_80013300(0, 0, 0);
-    func_800149AC(2);
-    func_8009688C();
+    tim_load(0x192);
+    set_clear_color(0, 0, 0);
+    task_sleep(2);
+    fade_clear();
     D_800F77AD = 2;
-    func_80013324(3);
-    func_80093FF4(&D_800990E4, 1);
+    screen_mode_set(3);
+    script_play_fresh_wait(&D_800990E4, 1);
     D_800F77AD = 0;
-    func_800149AC(2);
+    task_sleep(2);
 }

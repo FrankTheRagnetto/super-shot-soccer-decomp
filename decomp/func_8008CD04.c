@@ -5,7 +5,7 @@ extern u16 D_80104F9C;
 extern Pair D_80104FD0[];
 void SystemError(s32, s32);
 
-Pair *func_8008CD04(Pair *ret, u16 i) {
+Pair *archive_entry_info_get(Pair *ret, u16 i) {
     Pair p; /* unused: only reproduces the 0x28 frame */
     Pair *q;
 

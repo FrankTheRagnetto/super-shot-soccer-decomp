@@ -4,7 +4,7 @@ typedef struct { s32 x, z; } P2;
 typedef struct { char pad[0x18]; s32 x; s32 z; char pad2[0x6C]; s32 tx; s32 tz; char pad3[4]; P2 pts[1]; } O;
 typedef struct { char pad[0x1718]; s32 x; s32 z; } G;
 extern G D_800F7D28;
-s32 func_80038080(O *arg0, s32 arg1, u16 arg2) {
+s32 target_near_ball(O *arg0, s32 arg1, u16 arg2) {
     G *g = &D_800F7D28;
     s32 x, z, dx, dz;
     x = g->x + arg0->pts[arg2].x;

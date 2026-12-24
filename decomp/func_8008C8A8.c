@@ -11,13 +11,13 @@ typedef struct {
 extern s32 D_80104F98;
 extern u8 D_80104798[];
 
-void func_8008CD04();
-void func_8008CD70();
-int func_8008CBCC();
-int func_8008CCAC();
-void func_80074D6C();
+void archive_entry_info_get();
+void archive_offset_to_cdpos();
+int cd_seek_wait();
+int cd_read_sectors_wait();
+void mem_copy();
 
-s32 func_8008C8A8(u16 arg0, u8 *arg1, u32 arg2) {
+s32 archive_read_entry_to(u16 arg0, u8 *arg1, u32 arg2) {
     CdLoc loc;
     u8 buf[24];
     s32 size;
@@ -26,39 +26,39 @@ s32 func_8008C8A8(u16 arg0, u8 *arg1, u32 arg2) {
 
     D_80104F98 = 1;
     while (1) {
-        func_8008CD04(&loc, arg0);
-        func_8008CD70(loc.pos, loc.size, buf);
+        archive_entry_info_get(&loc, arg0);
+        archive_offset_to_cdpos(loc.pos, loc.size, buf);
         size = loc.size;
-        if (func_8008CBCC(buf) == -1) {
+        if (cd_seek_wait(buf) == -1) {
             continue;
         }
         t = (size + 0x7FF) & ~0x7FF;
         if (t <= arg2) {
-            if (func_8008CCAC(t / 0x800, arg1) == -1) {
+            if (cd_read_sectors_wait(t / 0x800, arg1) == -1) {
                 continue;
             }
             break;
         }
         if (size > 0x800) {
             n = size / 0x800;
-            if (func_8008CCAC(n, arg1) == -1) {
+            if (cd_read_sectors_wait(n, arg1) == -1) {
                 continue;
             }
             n <<= 11;
             arg1 += n;
             loc.pos += n;
-            func_8008CD70(loc.pos, loc.size, buf);
+            archive_offset_to_cdpos(loc.pos, loc.size, buf);
             size -= n;
         }
         if (size > 0) {
-            if (func_8008CBCC(buf) == -1) {
+            if (cd_seek_wait(buf) == -1) {
                 continue;
             }
-            if (func_8008CCAC(1, D_80104798) == -1) {
+            if (cd_read_sectors_wait(1, D_80104798) == -1) {
                 continue;
             }
             n = size >> 11;
-            func_80074D6C(D_80104798, arg1, size - (n << 11));
+            mem_copy(D_80104798, arg1, size - (n << 11));
         }
         break;
     }

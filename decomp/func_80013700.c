@@ -25,9 +25,9 @@ extern T20 D_800F78E0[];
 extern B20 D_800ECE00[];
 extern B2000 D_800ECE78[];
 extern B8 D_800F7C20[];
-void func_800137A0(void);
-void func_800151FC(void);
-void func_80013700(void)
+void heap_reset(void);
+void camera_init_projection(void);
+void frame_buffers_reset(void)
 {
   s32 i;
   s32 one = 1;
@@ -46,6 +46,6 @@ void func_80013700(void)
     D_800ECDD0[i].type = 3;
   }
 
-  func_800137A0();
-  func_800151FC();
+  heap_reset();
+  camera_init_projection();
 }

@@ -15,13 +15,13 @@ extern s32 D_800FB298[][4];
 extern s8 D_800FBE4D;
 int rsin(int);
 int rcos_v3(int);
-int func_8001D768(int, int, int);
-int func_8004CA70(int, int);
+int angle_blend(int, int, int);
+int angle_midpoint(int, int);
 
 #define SX(b) ((s32)((b) << 24) >> 20)
 #define NX(b) ((-((s32)((b) << 24) >> 4)) >> 16)
 
-void func_8001DE8C(u8 *arg0, u8 *arg1, u8 arg2)
+void replay_pose_blend_step(u8 *arg0, u8 *arg1, u8 arg2)
 {
     s32 n;
     s16 *src;
@@ -58,9 +58,9 @@ void func_8001DE8C(u8 *arg0, u8 *arg1, u8 arg2)
         D_800FB4B0[2] = rsin(a) * (s8)arg1[9];
         D_800FB4B0[3] = rcos_v3(a) * (s8)arg1[9];
         for (i = 0; i < 15; i++) {
-            u8 *q0 = p + 0xB; u8 *q1 = p + 0xC; u8 *q2 = p + 0xD; u8 *r0 = arg1 + 0xB; u8 *r1 = arg1 + 0xC; u8 *r2 = arg1 + 0xD; dst[0] = func_8001D768(SX(q0[i * 3]), SX(r0[i * 3]), w);
-            dst[1] = func_8001D768(SX(q1[i * 3]), SX(r1[i * 3]), w);
-            dst[2] = func_8001D768(SX(q2[i * 3]), SX(r2[i * 3]), w);
+            u8 *q0 = p + 0xB; u8 *q1 = p + 0xC; u8 *q2 = p + 0xD; u8 *r0 = arg1 + 0xB; u8 *r1 = arg1 + 0xC; u8 *r2 = arg1 + 0xD; dst[0] = angle_blend(SX(q0[i * 3]), SX(r0[i * 3]), w);
+            dst[1] = angle_blend(SX(q1[i * 3]), SX(r1[i * 3]), w);
+            dst[2] = angle_blend(SX(q2[i * 3]), SX(r2[i * 3]), w);
             dst += 4;
         }
         } break;
@@ -77,9 +77,9 @@ void func_8001DE8C(u8 *arg0, u8 *arg1, u8 arg2)
         for (i = 0; i < 15; i++) {
             u8 *q0 = p + 0xB; u8 *q1 = p + 0xC; u8 *q2 = p + 0xD; u8 *r0 = arg1 + 0xB; u8 *r1 = arg1 + 0xC; u8 *r2 = arg1 + 0xD; s32 t;
             j = D_800D0A70[i];
-            dst[0] = func_8001D768(SX(q0[t = j * 3]), SX(r0[i * 3]), w);
-            dst[1] = func_8001D768(NX(q1[t]), SX(r1[i * 3]), w);
-            dst[2] = func_8001D768(NX(q2[t]), SX(r2[i * 3]), w);
+            dst[0] = angle_blend(SX(q0[t = j * 3]), SX(r0[i * 3]), w);
+            dst[1] = angle_blend(NX(q1[t]), SX(r1[i * 3]), w);
+            dst[2] = angle_blend(NX(q2[t]), SX(r2[i * 3]), w);
             dst += 4;
         }
         } break;
@@ -96,9 +96,9 @@ void func_8001DE8C(u8 *arg0, u8 *arg1, u8 arg2)
         for (i = 0; i < 15; i++) {
             u8 *q0 = p + 0xB; u8 *q1 = p + 0xC; u8 *q2 = p + 0xD; u8 *r0 = arg1 + 0xB; u8 *r1 = arg1 + 0xC; u8 *r2 = arg1 + 0xD; s32 t;
             j = D_800D0A70[i];
-            dst[0] = func_8001D768(SX(q0[i * 3]), SX(r0[t = j * 3]), w);
-            dst[1] = func_8001D768(SX(q1[i * 3]), NX(r1[t]), w);
-            dst[2] = func_8001D768(SX(q2[i * 3]), NX(r2[t]), w);
+            dst[0] = angle_blend(SX(q0[i * 3]), SX(r0[t = j * 3]), w);
+            dst[1] = angle_blend(SX(q1[i * 3]), NX(r1[t]), w);
+            dst[2] = angle_blend(SX(q2[i * 3]), NX(r2[t]), w);
             dst += 4;
         }
         } break;
@@ -115,9 +115,9 @@ void func_8001DE8C(u8 *arg0, u8 *arg1, u8 arg2)
         for (i = 0; i < 15; i++) {
             u8 *q0 = p + 0xB; u8 *q1 = p + 0xC; u8 *q2 = p + 0xD; u8 *r0 = arg1 + 0xB; u8 *r1 = arg1 + 0xC; u8 *r2 = arg1 + 0xD; s32 t;
             j = D_800D0A70[i];
-            dst[0] = func_8001D768(SX(q0[t = j * 3]), SX(r0[t]), w);
-            dst[1] = -func_8001D768(SX(q1[t]), SX(r1[t]), w);
-            dst[2] = -func_8001D768(SX(q2[t]), SX(r2[t]), w);
+            dst[0] = angle_blend(SX(q0[t = j * 3]), SX(r0[t]), w);
+            dst[1] = -angle_blend(SX(q1[t]), SX(r1[t]), w);
+            dst[2] = -angle_blend(SX(q2[t]), SX(r2[t]), w);
             dst += 4;
         }
         } break;
@@ -144,9 +144,9 @@ void func_8001DE8C(u8 *arg0, u8 *arg1, u8 arg2)
     v2[3] = (v2[3] + D_800FB4B0[3]) >> 1;
     if (D_800FBE4D > 0) {
         for (i = 0; i < 15; i++) {
-            dst[0] = func_8004CA70(dst[0], src[0]);
-            dst[1] = func_8004CA70(dst[1], src[1]);
-            dst[2] = func_8004CA70(dst[2], src[2]);
+            dst[0] = angle_midpoint(dst[0], src[0]);
+            dst[1] = angle_midpoint(dst[1], src[1]);
+            dst[2] = angle_midpoint(dst[2], src[2]);
             src += 4;
             dst += 4;
         }

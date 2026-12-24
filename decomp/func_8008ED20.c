@@ -10,11 +10,11 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
-s32 func_8008ED20(void)
+s32 scene_variant_random(void)
 {
   s32 var_a0;
   int temp_v0;
-  temp_v0 = func_80074FF8();
+  temp_v0 = rand_byte();
   var_a0 = 0;
   if (temp_v0 >= 0x99U)
   {

@@ -19,12 +19,12 @@ extern SpriteFrame D_800D5CC8[];
 extern u16 D_800FC404;
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
-void * func_8002008C(u8);
-void func_8005982C(u16 *, u8);
-void func_80059E9C(GsSPRITE *, SpriteFrame *, s32);
+void * object_screen_pos_get(u8);
+void fx_timer_tick(u16 *, u8);
+void fx_sprite_from_def(GsSPRITE *, SpriteFrame *, s32);
 int GsSortSprite_v3();
 
-s32 func_8006D004(Fx *arg0, u8 arg1, u8 arg2) {
+s32 fx_ball_glow_step(Fx *arg0, u8 arg1, u8 arg2) {
     u16 sf[3];
     u16 *src;
     s32 i;
@@ -43,7 +43,7 @@ s32 func_8006D004(Fx *arg0, u8 arg1, u8 arg2) {
         s = e->b;
         c = e->c1;
     } else if (t < e->t0) {
-        func_8005982C(&arg0->time, arg2);
+        fx_timer_tick(&arg0->time, arg2);
         return 0;
     } else {
         dt = t - e->t0;
@@ -56,13 +56,13 @@ s32 func_8006D004(Fx *arg0, u8 arg1, u8 arg2) {
             sf[i] = src[i];
         }
     } else {
-        src = func_8002008C(0x17);
+        src = object_screen_pos_get(0x17);
         for (i = 0; i < 3; i++) {
             sf[i] = src[i];
         }
     }
     if (((s16)sf[2] >> 5) - 1 > 0) {
-        func_80059E9C(arg0->spr, &D_800D5CC8[e->frame], arg2);
+        fx_sprite_from_def(arg0->spr, &D_800D5CC8[e->frame], arg2);
         arg0->spr->x = sf[0];
         arg0->spr->y = sf[1];
         arg0->spr->scalex = arg0->spr->scaley = s;
@@ -74,6 +74,6 @@ s32 func_8006D004(Fx *arg0, u8 arg1, u8 arg2) {
         }
         GsSortSprite_v3(arg0->spr, &D_800ECE48[D_800E9628], (u16)(((s16)sf[2] >> 5) - 1));
     }
-    func_8005982C(&arg0->time, arg2);
+    fx_timer_tick(&arg0->time, arg2);
     return 0;
 }

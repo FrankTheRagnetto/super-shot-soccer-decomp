@@ -11,12 +11,12 @@ extern Vec D_800FB128[];
 extern s32 D_800FB298[][4];
 extern u8 D_800D0A70[];
 extern u16 D_800FB4F2;
-s16 func_8004CA70(s16, s16);
-void func_8001D7D8(Obj *, Key *, u8);
+s16 angle_midpoint(s16, s16);
+void pose_blend_step(Obj *, Key *, u8);
 int rsin();
 int rcos_v3();
 
-void func_8001CC6C(void) {
+void players_pose_build(void) {
     Vec *t;
     Obj *o;
     s32 i;
@@ -33,7 +33,7 @@ void func_8001CC6C(void) {
             k = o->keys;
             k += o->u72.b[1] >> 1;
             if (o->unk79 != 0) {
-                func_8001D7D8(o, k, i);
+                pose_blend_step(o, k, i);
                 continue;
             }
             base = o->unk0A - D_800FB4F2;
@@ -67,9 +67,9 @@ void func_8001CC6C(void) {
                 a1 = base + (k->a << 4);
                 a2 = base + (k->b << 4);
                 for (j = 0; j < 15; j++, p++) {
-                    (*p)[0] = func_8004CA70((*p)[0], k->rot[j][0] << 4);
-                    (*p)[1] = func_8004CA70((*p)[1], k->rot[j][1] << 4);
-                    (*p)[2] = func_8004CA70((*p)[2], k->rot[j][2] << 4);
+                    (*p)[0] = angle_midpoint((*p)[0], k->rot[j][0] << 4);
+                    (*p)[1] = angle_midpoint((*p)[1], k->rot[j][1] << 4);
+                    (*p)[2] = angle_midpoint((*p)[2], k->rot[j][2] << 4);
                 }
                 t->x = (t->x + k->x) >> 1;
                 } else {
@@ -77,9 +77,9 @@ void func_8001CC6C(void) {
                 a2 = base - (k->b << 4);
                 for (j = 0; j < 15; j++, p++) {
                     n = D_800D0A70[j];
-                    (*p)[0] = func_8004CA70((*p)[0], k->rot[n][0] << 4);
-                    (*p)[1] = func_8004CA70((*p)[1], -(k->rot[n][1] << 4));
-                    (*p)[2] = func_8004CA70((*p)[2], -(k->rot[n][2] << 4));
+                    (*p)[0] = angle_midpoint((*p)[0], k->rot[n][0] << 4);
+                    (*p)[1] = angle_midpoint((*p)[1], -(k->rot[n][1] << 4));
+                    (*p)[2] = angle_midpoint((*p)[2], -(k->rot[n][2] << 4));
                 }
                 t->x = (t->x - k->x) >> 1;
                 }

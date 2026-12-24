@@ -31,38 +31,38 @@ extern u16 D_800FB596;
 extern u8 D_800F0F42;
 extern u8 D_800E9624;
 
-s32 func_8004B5D0(Obj *, s32, s32);
-s32 func_8004CB70(s32, s32);
-s32 func_8004CB38(s32, s32);
-void func_8001C3F0(Obj *, s32, s32, s32, s32, s32);
-s32 func_80075D48(s32, s32);
+s32 angle_from_point(Obj *, s32, s32);
+s32 angle_sub_signed(s32, s32);
+s32 angle_diff(s32, s32);
+void player_anim_start_turned(Obj *, s32, s32, s32, s32, s32);
+s32 fixed_mul(s32, s32);
 s32 rsin(s32);
 s32 rcos_v3(s32);
-void func_8004D734(Obj *, Vec *, u8);
-void func_8004D648(Obj *, Vec *, u8);
-void func_800149AC(s32);
-void func_8002EB78(s32, s32);
-void func_8002EBDC(s32, s32);
-s32 func_80086620(Obj *, s32);
-s32 func_80086740(Obj *, s32);
-s32 func_80026070(s32);
-u32 func_8001C828(Obj *);
-void func_8004ED28(Obj *, s32);
-s32 func_8002BB48(s32, s32);
-s32 func_8002BB1C(s32, s32);
-void func_8004F104(void);
-s32 func_80046084(s32);
-void func_80086544(Obj *, s32);
-void func_8004D0C8(Obj *, s32, s32, s32);
-void func_8002E9EC(s32, s32, s32);
-void func_8001C704(Obj *, s32, s32, s32, s32, s32);
-void func_8001C598(Obj *, s32, s32, s32, s32, s32);
-void func_8004DDB0(Obj *, s32);
-void func_8004DD58(Obj *);
-void func_8002EBB4(s32);
-void func_8002EC18(s32);
+void move_to_point_in_frames(Obj *, Vec *, u8);
+void obj_jump_to_point_in_frames(Obj *, Vec *, u8);
+void task_sleep(s32);
+void ball_hand_holder_set(s32, s32);
+void ball_foot_holder_set(s32, s32);
+s32 keeper_try_catch(Obj *, s32);
+s32 keeper_try_parry(Obj *, s32);
+s32 player_attack_dir(s32);
+u32 anim_frames_left(Obj *);
+void obj_brake_to_anim_end(Obj *, s32);
+s32 ball_near_hand(s32, s32);
+s32 ball_near_foot(s32, s32);
+void ball_step_back_one_frame(void);
+s32 special_shot_on_touch(s32);
+void keeper_knocked_back(Obj *, s32);
+void ball_deflect_off_player(Obj *, s32, s32, s32);
+void match_event_push(s32, s32, s32);
+void player_anim_start(Obj *, s32, s32, s32, s32, s32);
+void player_anim_start_add_turn(Obj *, s32, s32, s32, s32, s32);
+void anim_wait_frame(Obj *, s32);
+void anim_wait_end(Obj *);
+void ball_hand_holder_clear_if(s32);
+void tackle_foot_mark_clear_if(s32);
 
-void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
+void keeper_save_run(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
 {
     Vec off;
     Vec pos;
@@ -100,7 +100,7 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
     ang = e->fC;
     rad = e->f8;
     p->dir = (D_800F7D28[23].dir2 + 0x800) & 0xFFF;
-    if (func_8004CB70(p->dir, func_8004B5D0(p, tgt->x, tgt->y)) > 0) {
+    if (angle_sub_signed(p->dir, angle_from_point(p, tgt->x, tgt->y)) > 0) {
         anim ^= 1;
         ang = (s16)-ang;
     }
@@ -112,12 +112,12 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
         n = 0x100;
         cnt = e->b0;
     }
-    q = func_8004CB38(p->dir, p->fA);
+    q = angle_diff(p->dir, p->fA);
     if (cnt < 2) {
         cnt = 2;
     }
     q = q / (cnt >> 1);
-    func_8001C3F0(p, pl, anim, n, q, 0);
+    player_anim_start_turned(p, pl, anim, n, q, 0);
     if (e->f10 == 1) {
         u16 sd = anim & 1;
         if (sd == 0) {
@@ -125,16 +125,16 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
         } else {
             a = p->dir - D_800D3188[idx].a;
         }
-        r = func_80075D48(D_800D3188[idx].b, 0x999);
-        pos.x = p->x - func_80075D48(rsin(a), r);
-        pos.y = p->y - func_80075D48(rcos_v3(a), r);
-        func_8004D734(p, &pos, cnt);
+        r = fixed_mul(D_800D3188[idx].b, 0x999);
+        pos.x = p->x - fixed_mul(rsin(a), r);
+        pos.y = p->y - fixed_mul(rcos_v3(a), r);
+        move_to_point_in_frames(p, &pos, cnt);
     } else {
         p->vy = 0;
         p->speed = 0;
     }
     while (e->b2 > p->f73) {
-        func_800149AC(1);
+        task_sleep(1);
         cnt--;
     }
     cur = saved;
@@ -147,16 +147,16 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
     if (side == 0) {
         q = 1;
     }
-    func_8002EB78(pl, q);
-    func_8002EBDC(pl, q);
+    ball_hand_holder_set(pl, q);
+    ball_foot_holder_set(pl, q);
     if (cnt < 2) {
         cnt = 2;
     }
     if (kind < 2) {
         n = cnt - 1;
-        off.x = func_80075D48(rsin(p->dir + ang), rad);
-        off.y = func_80075D48(rcos_v3(p->dir + ang), rad);
-        off.z = func_80075D48(e->f4, p->f64);
+        off.x = fixed_mul(rsin(p->dir + ang), rad);
+        off.y = fixed_mul(rcos_v3(p->dir + ang), rad);
+        off.z = fixed_mul(e->f4, p->f64);
         dx = (D_800F7918[n].x - tgt->x) >> 12;
         dy = (D_800F7918[n].y - tgt->y) >> 12;
         r = dx * dx + dy * dy;
@@ -184,18 +184,18 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
         off.z = 0;
         off.y = 0;
         off.x = 0;
-        pos.x = p->x - func_80075D48(rsin(a), r);
-        pos.y = p->y - func_80075D48(rcos_v3(a), r);
-        pos.z = func_80075D48(p->f64, D_800D3188[idx].c);
+        pos.x = p->x - fixed_mul(rsin(a), r);
+        pos.y = p->y - fixed_mul(rcos_v3(a), r);
+        pos.z = fixed_mul(p->f64, D_800D3188[idx].c);
     }
     if (e->b2 != 0) {
-        func_8004D648(p, &pos, cnt);
+        obj_jump_to_point_in_frames(p, &pos, cnt);
     } else {
-        func_8004D734(p, &pos, cnt);
+        move_to_point_in_frames(p, &pos, cnt);
     }
     hit = 0;
     if (kind < 2) {
-        func_800149AC(cnt);
+        task_sleep(cnt);
         dx = (D_800F7D28[23].x + off.x - p->x) >> 12;
         dy = (D_800F7D28[23].y + off.y - p->y) >> 12;
         h = D_800F7D28[23].z - off.z - p->z;
@@ -204,11 +204,11 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
             hit = 1;
             bn = D_800F7D28[23].speed;
             if (kind == 0 || (anim & 0xFFFE) == 0x148) {
-                if (func_80086620(p, pl) == -1) {
+                if (keeper_try_catch(p, pl) == -1) {
                     return;
                 }
             } else {
-                if (func_80086740(p, pl) == -1) {
+                if (keeper_try_parry(p, pl) == -1) {
                     return;
                 }
             }
@@ -218,7 +218,7 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
             p->speed = 0x28000;
         }
         if (kind == 0) {
-            if (func_80026070(pl) == 0) {
+            if (player_attack_dir(pl) == 0) {
                 t = p->dir2 - 0xA01;
             } else {
                 t = p->dir2 - 0x201;
@@ -230,8 +230,8 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
         if (p->z < 0x1B4E8) {
             p->f74 = 0x100;
         }
-        p->speed = func_80075D48(p->speed, 0xC00);
-        dv = func_8001C828(p) >> 1;
+        p->speed = fixed_mul(p->speed, 0xC00);
+        dv = anim_frames_left(p) >> 1;
         if (dv == 0) {
             dv = 1;
         }
@@ -244,14 +244,14 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
             if (p->speed > 0x28000) {
                 p->speed = 0x28000;
             }
-            p->speed = func_80075D48(p->speed, 0xC00);
-            func_8004ED28(p, pl);
+            p->speed = fixed_mul(p->speed, 0xC00);
+            obj_brake_to_anim_end(p, pl);
         }
         if (!hit && D_800F0F42 == 0x17 &&
-            (p->fBE == 1 || func_8002BB48(pl, 0xB64) == 1 || func_8002BB1C(pl, 0xB64) == 1)) {
+            (p->fBE == 1 || ball_near_hand(pl, 0xB64) == 1 || ball_near_foot(pl, 0xB64) == 1)) {
             q = D_800F9560[pl] & 0xFFF;
-            func_8004F104();
-            if (func_80026070(pl) == 0) {
+            ball_step_back_one_frame();
+            if (player_attack_dir(pl) == 0) {
                 if (q >= 0x800) {
                     q = (q < 0xC00) << 11;
                 }
@@ -260,16 +260,16 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
                     q = (q > 0x400) << 11;
                 }
             }
-            if (func_80046084(pl) == 1) {
-                func_80086544(p, pl);
+            if (special_shot_on_touch(pl) == 1) {
+                keeper_knocked_back(p, pl);
             } else {
-                func_8004D0C8(p, pl, q, 1);
+                ball_deflect_off_player(p, pl, q, 1);
                 D_800E9624 = 4;
-                func_8002E9EC(10, pl, 0);
+                match_event_push(10, pl, 0);
                 hit = 1;
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     p->vy = 0;
     p->vy = 0;
@@ -291,14 +291,14 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
     switch ((u16)m) {
     case 0x13A:
         if (bn < 0x46000) {
-            func_8001C704(p, pl, 0x1F2, 0x100, 0xE3, last);
+            player_anim_start(p, pl, 0x1F2, 0x100, 0xE3, last);
         } else {
             p->speed = 0x14000;
             p->vy = -0x14CC;
             p->dir2 = p->fA;
-            func_8001C704(p, pl, 0x1F4, 0x100, 0xE3, last);
+            player_anim_start(p, pl, 0x1F4, 0x100, 0xE3, last);
         }
-        func_8004DD58(p);
+        anim_wait_end(p);
         p->vy = 0;
         p->speed = 0;
         break;
@@ -317,14 +317,14 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
             p->dir = q;
             p->dir2 = q;
             p->f2C = 0x6000;
-            func_8001C704(p, pl, 0x1F6, 0x100, 0xE3, last);
-            func_8004DDB0(p, 0x14);
+            player_anim_start(p, pl, 0x1F6, 0x100, 0xE3, last);
+            anim_wait_frame(p, 0x14);
             p->vy = -0x800;
         } else {
-            func_8001C704(p, pl, 0x1E, 0x100, 0xE3, last);
+            player_anim_start(p, pl, 0x1E, 0x100, 0xE3, last);
         }
         do { p->f79 = 0; } while (0);
-        func_8004DD58(p);
+        anim_wait_end(p);
         p->f2C = 0;
         p->vy = 0;
         p->speed = 0;
@@ -334,29 +334,29 @@ void func_80083E10(Obj *p, u8 pl, u8 idx, u8 kind, s32 n, Vec *tgt, s8 flag)
     case 0x15C:
     case 0x15E:
     case 0x160:
-        func_8001C598(p, pl, 0x1FE, 0x100, 0xE3, last);
+        player_anim_start_add_turn(p, pl, 0x1FE, 0x100, 0xE3, last);
         if (last & 1) {
             p->dir = p->dir - 0x400;
         } else {
             p->dir = p->dir + 0x400;
         }
         p->fA = p->dir;
-        func_8004DD58(p);
+        anim_wait_end(p);
         break;
     case 0x156:
-        func_8001C704(p, pl, 0x110, 0x100, 0xE3, last + 0x10);
+        player_anim_start(p, pl, 0x110, 0x100, 0xE3, last + 0x10);
         p->f79 = 0;
-        func_8004DD58(p);
+        anim_wait_end(p);
         break;
     }
     p->flags &= ~0x2000;
     if (D_800F0F42 == pl) {
-        func_8001C704(p, pl, 0x10, 0x100, 0xE3, last);
+        player_anim_start(p, pl, 0x10, 0x100, 0xE3, last);
         while (p->f2 == p->f3) {
-            func_800149AC(1);
+            task_sleep(1);
         }
     } else {
-        func_8002EBB4(pl);
-        func_8002EC18(pl);
+        ball_hand_holder_clear_if(pl);
+        tackle_foot_mark_clear_if(pl);
     }
 }

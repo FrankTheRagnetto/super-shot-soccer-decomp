@@ -14,9 +14,9 @@ typedef struct {
     u8 pad98[0x100 - 0x98];
 } Player;
 extern Player D_800F7D28[];
-s32 func_80075D9C(s32, u16);
+s32 div_or_zero(s32, u16);
 
-void func_8007E170(s32 arg0) {
+void ball_set_lift_fraction(s32 arg0) {
     s32 v;
     s32 d;
 
@@ -28,9 +28,9 @@ void func_8007E170(s32 arg0) {
     d = D_800F7D28[0x17].unk20 - D_800F7D28[0x17].unk94;
     if (d != 0) {
         if (d > 0) {
-            D_800F7D28[0x17].unk24 -= func_80075D9C(d, D_800F7D28[0x17].unk6C);
+            D_800F7D28[0x17].unk24 -= div_or_zero(d, D_800F7D28[0x17].unk6C);
         } else {
-            D_800F7D28[0x17].unk24 += func_80075D9C(-d, D_800F7D28[0x17].unk6C);
+            D_800F7D28[0x17].unk24 += div_or_zero(-d, D_800F7D28[0x17].unk6C);
         }
     }
 }

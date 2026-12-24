@@ -4,8 +4,8 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-extern void func_80033AF8(s32, u8, s32, s32, s32, s32, s32);
+extern void run_curve_move(s32, u8, s32, s32, s32, s32, s32);
 
-void func_800333CC(s32 arg0, u8 arg1) {
-    func_80033AF8(arg0, arg1, 0xCC, 0x34, 0x180, 6, 0xFF);
+void run_curve_slight(s32 arg0, u8 arg1) {
+    run_curve_move(arg0, arg1, 0xCC, 0x34, 0x180, 6, 0xFF);
 }

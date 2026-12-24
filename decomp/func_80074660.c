@@ -12,15 +12,15 @@ typedef float f32;
 typedef double f64;
 extern u8 D_800E9719;
 extern u8 D_8010285C;
-int func_80073DAC();
-int func_80073E60();
-void func_80074660(void)
+int control_release_team0();
+int control_give_team0();
+void control_to_pass_receiver_team0(void)
 {
   long long new_var2;
   u8 new_var;
-  func_80073DAC(D_800E9719);
+  control_release_team0(D_800E9719);
   new_var = D_8010285C;
   new_var2 = new_var;
   new_var2 = new_var2;
-  func_80073E60((int) new_var2);
+  control_give_team0((int) new_var2);
 }

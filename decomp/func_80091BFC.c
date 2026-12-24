@@ -74,16 +74,16 @@ extern M2C_UNK D_800A0A08;
 extern M2C_UNK D_800A0A1E;
 
 
-void func_80091BFC(u16 arg0) {
+void options_label_weather(u16 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0 & 0xFFFF;
     switch (temp_a0) {                              /* irregular */
     case 0:
-        func_80094164(5, &D_800A0A08);
+        script_channel_start(5, &D_800A0A08);
         return;
     case 1:
-        func_80094164(5, &D_800A0A1E);
+        script_channel_start(5, &D_800A0A1E);
         return;
     }
 }

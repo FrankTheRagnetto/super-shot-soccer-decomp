@@ -37,10 +37,10 @@ extern Step D_800D47B4[];
 extern s32 D_800E9628;
 extern u8 D_800ECE78[][0x2000];
 
-int func_800598AC(u8);
-void func_8005982C(u16 *, u8);
+int special_fx_is_frozen(u8);
+void fx_timer_tick(u16 *, u8);
 
-s32 func_8005F4A0(Work *arg0, u8 arg1, u8 arg2) {
+s32 shotfx_fullscreen_flash_draw(Work *arg0, u8 arg1, u8 arg2) {
     u8 unused[16];
     u32 *ot;
     u16 t;
@@ -52,12 +52,12 @@ s32 func_8005F4A0(Work *arg0, u8 arg1, u8 arg2) {
         return 1;
     }
     if (arg0->unk54 < lim->time) {
-        func_8005982C(&arg0->unk54, arg2);
+        fx_timer_tick(&arg0->unk54, arg2);
         return 0;
     }
     t = arg0->unk54 - lim->time;
     ot = (u32 *)D_800ECE78[D_800E9628];
-    if (func_800598AC(arg2) == 0) {
+    if (special_fx_is_frozen(arg2) == 0) {
         switch (arg0->unk57) {
         case 1:
             c = t * 20;
@@ -81,6 +81,6 @@ s32 func_8005F4A0(Work *arg0, u8 arg1, u8 arg2) {
     q->p.r0 = q->p.g0 = q->p.b0 = arg0->unk58;
     ((P_TAG *)&arg0->poly[D_800E9628])->addr = ((P_TAG *)ot)->addr;
     ((P_TAG *)ot)->addr = (u32)&arg0->poly[D_800E9628];
-    func_8005982C(&arg0->unk54, arg2);
+    fx_timer_tick(&arg0->unk54, arg2);
     return 0;
 }

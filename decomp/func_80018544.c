@@ -4,12 +4,12 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 extern u8 D_800D0810[];
-s32 func_800A0F98(void);
-void func_80018488(s32, s32, s32);
+s32 rand(void);
+void group_set_result_teams(s32, s32, s32);
 
-void func_80018544(s32 arg0, s32 arg1) {
-    s32 a = D_800D0810[arg0] + (func_800A0F98() & 0xF);
-    s32 b = D_800D0810[arg1] + (func_800A0F98() & 0xF);
+void group_simulate_match(s32 arg0, s32 arg1) {
+    s32 a = D_800D0810[arg0] + (rand() & 0xF);
+    s32 b = D_800D0810[arg1] + (rand() & 0xF);
     s32 r;
     if (b < a) {
         r = 0;
@@ -18,5 +18,5 @@ void func_80018544(s32 arg0, s32 arg1) {
     } else {
         r = 2;
     }
-    func_80018488(arg0, arg1, r);
+    group_set_result_teams(arg0, arg1, r);
 }

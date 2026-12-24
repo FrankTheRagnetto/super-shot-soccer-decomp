@@ -6,14 +6,14 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { s32 a, b; } V2;
 typedef struct { V2 ab; s32 c; } V3;
 typedef struct { u8 pad[6]; u8 f6; } S;
-S *func_80079490(u8);
+S *player_stats_get(u8);
 extern V2 D_800DC0E8;
 extern s32 D_800DC0F0[];
 
-V3 func_80078F10(u8 arg1) {
+V3 player_dribble_chase_speed_get(u8 arg1) {
     V3 v;
     S *p;
     s32 i;
-    i = func_80079490(arg1)->f6; v.ab = D_800DC0E8; v.c = D_800DC0F0[i];
+    i = player_stats_get(arg1)->f6; v.ab = D_800DC0E8; v.c = D_800DC0F0[i];
     return v;
 }

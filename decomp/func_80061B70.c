@@ -15,13 +15,13 @@ typedef struct {
 } W;
 extern Ent D_800D49B4[];
 extern s32 D_800FC388[];
-void func_800A0F88();
-void func_80075EBC();
+void memset();
+void matrix_set_translation();
 long RotMatrixYXZ_gte();
-void func_80075F1C();
-void func_80075DB8();
+void matrix_compose_gte();
+void matrix_position_get();
 
-void func_80061B70(W *w, u8 arg1) {
+void shotfx_patch_corners_at_target(W *w, u8 arg1) {
     VECTOR out;
     SVECTOR rot;
     Ent *e;
@@ -33,27 +33,27 @@ void func_80061B70(W *w, u8 arg1) {
         w->v->vx = e->x[i];
         w->v->vy = 0;
         w->v->vz = e->z[i];
-        func_800A0F88(w->m0, 0, 0x20);
-        func_800A0F88(w->m1, 0, 0x20);
+        memset(w->m0, 0, 0x20);
+        memset(w->m1, 0, 0x20);
         for (j = 0; j < 3; j++) {
             w->m0->m[j][j] = 0x1000;
         }
-        func_80075EBC(w->m0, w->v);
+        matrix_set_translation(w->m0, w->v);
         rot.vx = 0;
         rot.vz = 0;
         rot.vy = e->rot;
         RotMatrixYXZ_gte(&rot, w->m1);
-        func_80075F1C(w->m1, w->m0, w->m0);
+        matrix_compose_gte(w->m1, w->m0, w->m0);
         w->v->vx = D_800FC388[0] >> 12;
         w->v->vy = 0;
         w->v->vz = D_800FC388[1] >> 12;
-        func_800A0F88(w->m1, 0, 0x20);
+        memset(w->m1, 0, 0x20);
         for (j = 0; j < 3; j++) {
             w->m1->m[j][j] = 0x1000;
         }
-        func_80075EBC(w->m1, w->v);
-        func_80075F1C(w->m1, w->m0, w->m0);
-        func_80075DB8(w->m0, &out);
+        matrix_set_translation(w->m1, w->v);
+        matrix_compose_gte(w->m1, w->m0, w->m0);
+        matrix_position_get(w->m0, &out);
         w->pos[i].x = out.vx >> 12;
         w->pos[i].y = 0;
         w->pos[i].z = out.vz >> 12;

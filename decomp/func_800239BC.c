@@ -77,13 +77,13 @@ extern u16 D_800F0E92;
 extern u8 D_800F0E96;
 
 
-void func_800239BC(void) {
+void match_reset_score(void) {
     D_800F0E92 = 0;
     D_800F0E90 = 0;
     D_800E9616 = 0;
     D_800E9614 = 0;
     D_800F0E96 = 0;
-    func_80026CF4();
-    func_80023864(0);
-    func_80044690();
+    formation_data_refresh();
+    match_period_reset(0);
+    special_gauge_reset();
 }

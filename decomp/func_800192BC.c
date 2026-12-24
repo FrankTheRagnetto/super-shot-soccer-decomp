@@ -9,18 +9,18 @@ extern u8 D_80104770;
 extern u8 D_800F77AE;
 extern u8 D_800F7C5E;
 extern u8 D_801028FC;
-int func_8001A3D4();
-int func_80019698();
-int func_80019808();
-int func_800195AC();
-void func_80019528();
+int roster_random_condition();
+int roster_swap_team0();
+int roster_condition_drift();
+int squad_kept_to_match_team0();
+void roster_init();
 
-void func_800192BC(void) {
+void squad_prepare_next_match(void) {
     s32 i;
     s32 j;
 
     for (i = 0; i < 20; i++) {
-        D_800FA298[i].b7 = func_8001A3D4(0);
+        D_800FA298[i].b7 = roster_random_condition(0);
         if (D_800FA298[i].b3 == 1) {
             D_800FA298[i].b3 = 0;
         }
@@ -56,15 +56,15 @@ void func_800192BC(void) {
         if (D_800FA298[i].b3 == 2) {
             for (j = 11; j < 20; j++) {
                 if (D_800FA298[j].b3 == 0) {
-                    func_80019698(i, j);
+                    roster_swap_team0(i, j);
                     break;
                 }
             }
         }
     }
-    func_80019808();
-    func_800195AC();
-    func_80019528(D_800FA3D8);
+    roster_condition_drift();
+    squad_kept_to_match_team0();
+    roster_init(D_800FA3D8);
     D_80104770 = D_800FA288[0];
     D_800F77AE = D_800FA288[1];
     D_800F7C5E = D_800FA288[2];

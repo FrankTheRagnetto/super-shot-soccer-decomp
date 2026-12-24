@@ -12,17 +12,17 @@ extern s16 D_80102930;
 extern s16 D_8010294A;
 extern s16 D_80102966;
 
-int func_80075D48();
-void func_800AC268();
+int fixed_mul();
+void GsSetProjection();
 
-void func_80078448(void)
+void camera_zoom_update(void)
 {
     s16 old;
     s16 v;
 
     if (D_801028E6 == 1) {
-        D_800F0FA8 = (D_800F0FA8 + (func_80075D48(D_801028A8, D_8010292C) >> 12)) >> 1;
-        func_800AC268(D_800F0FA8);
+        D_800F0FA8 = (D_800F0FA8 + (fixed_mul(D_801028A8, D_8010292C) >> 12)) >> 1;
+        GsSetProjection(D_800F0FA8);
         return;
     }
     if (D_801028D3 & 8) {
@@ -72,5 +72,5 @@ end:
         D_80102930 = 0;
     }
 call:
-    func_800AC268(D_800F0FA8);
+    GsSetProjection(D_800F0FA8);
 }

@@ -38,22 +38,22 @@ extern Kick D_800D2A88[];
 extern u16 D_800F7D0C[];
 extern u16 D_800F77BC[];
 extern s16 D_800F9560[];
-u8 func_8001C7B4(u16);
-void func_8002E960(u8);
-s32 func_8004B908(void *, u8);
-void func_8004C174(s32, u8, s16, u16);
-u16 func_8004CB38(s16, s16);
-void func_8004DD58(void *);
-s16 func_8007A084(s32, u8, s32);
-int func_80087958();
-int func_8002FC84();
-int func_8002FA94();
-void func_8001C3F0();
-void func_8001C598();
-void func_8003426C();
-void func_800149AC();
+u8 anim_length(u16);
+void player_task_restart(u8);
+s32 dist2_to_attacked_goal(void *, u8);
+void player_shoot_basic(s32, u8, s16, u16);
+u16 angle_diff(s16, s16);
+void anim_wait_end(void *);
+s16 shot_direction_get(s32, u8, s32);
+int shot_power_gauge_get();
+int player_reach_ball_for_kick();
+int shot_anim_class();
+void player_anim_start_turned();
+void player_anim_start_add_turn();
+void kick_line_up_with_ball();
+void task_sleep();
 
-void func_8002F4EC(Obj *o, u8 idx) {
+void player_shoot_task(Obj *o, u8 idx) {
     s32 flag;
     u8 wait;
     s16 ang;
@@ -71,12 +71,12 @@ void func_8002F4EC(Obj *o, u8 idx) {
     Kick *e;
 
     wait = o->unkBF;
-    if (func_8002FC84(o, idx, 0x19A1) == -1) {
-        func_8002E960(idx);
+    if (player_reach_ball_for_kick(o, idx, 0x19A1) == -1) {
+        player_task_restart(idx);
         return;
     }
-    ang = func_8007A084((s32)o, idx, 0);
-    k = func_8002FA94(o, idx, ang);
+    ang = shot_direction_get((s32)o, idx, 0);
+    k = shot_anim_class(o, idx, ang);
     flag = k & 0x80;
     k &= 0xF;
     o->spin = ang;
@@ -84,11 +84,11 @@ void func_8002F4EC(Obj *o, u8 idx) {
     D_800F7D28[23].speed = o->speed;
     D_800F7D28[23].heading = o->heading;
     if (k < 4) {
-        b = func_80087958(idx) & 0xFE;
+        b = shot_power_gauge_get(idx) & 0xFE;
         if (flag) {
             b |= 1;
         }
-        func_8001C3F0(o, idx, 0xC, 0x100, 0x71, b);
+        player_anim_start_turned(o, idx, 0xC, 0x100, 0x71, b);
         if (o->flags & 4) {
             if (wait == 0) {
                 m = o->flags & 3;
@@ -96,21 +96,21 @@ void func_8002F4EC(Obj *o, u8 idx) {
                     if (!(D_800F7D0C[m] & D_800F77BC[m])) {
                         break;
                     }
-                    if (func_80087958(idx) >= 16) {
+                    if (shot_power_gauge_get(idx) >= 16) {
                         break;
                     }
-                    func_800149AC(1);
+                    task_sleep(1);
                 }
             } else {
-                func_800149AC(1);
+                task_sleep(1);
             }
         } else {
-            func_800149AC(o->shot_power);
+            task_sleep(o->shot_power);
         }
-        if ((u32)func_8004B908(o, idx) > 0x3FF001) {
+        if ((u32)dist2_to_attacked_goal(o, idx) > 0x3FF001) {
             k = (u8)(k + 2);
         }
-        if ((u16)func_80087958(idx) >= 8) {
+        if ((u16)shot_power_gauge_get(idx) >= 8) {
             k = (u8)(k + 1);
         }
     }
@@ -134,40 +134,40 @@ void func_8002F4EC(Obj *o, u8 idx) {
         dir = (ang - e->aA) & 0xFFF;
     }
     if (k < 4) {
-        func_8001C3F0(o, idx, anim, 0x100, 0x71, b);
-        o->unk7E = (s16)func_8004CB38(dir, o->unk0A) / n;
-        func_8003426C(o, idx, n, ang, (s16)(dir + off), v, 0);
+        player_anim_start_turned(o, idx, anim, 0x100, 0x71, b);
+        o->unk7E = (s16)angle_diff(dir, o->unk0A) / n;
+        kick_line_up_with_ball(o, idx, n, ang, (s16)(dir + off), v, 0);
         o->spin = dir;
         o->vz = 0;
         o->gravity = 0x1000;
-        func_800149AC(n);
-        o->accel = -o->speed / (u8)((func_8001C7B4(anim) >> 2) + 1);
-        func_8004C174((s32)o, idx, ang, 0);
-        func_8004DD58(o);
+        task_sleep(n);
+        o->accel = -o->speed / (u8)((anim_length(anim) >> 2) + 1);
+        player_shoot_basic((s32)o, idx, ang, 0);
+        anim_wait_end(o);
         s = D_800F9560[idx];
-        func_8001C598(o, idx, 0, 0x100, 0xE3, 0);
+        player_anim_start_add_turn(o, idx, 0, 0x100, 0xE3, 0);
         o->spin = s;
     } else {
-        func_8001C3F0(o, idx, anim, 0x100, 0, b);
-        func_8003426C(o, idx, n, ang, (s16)(dir + off), v, 1);
-        func_800149AC(5);
+        player_anim_start_turned(o, idx, anim, 0x100, 0, b);
+        kick_line_up_with_ball(o, idx, n, ang, (s16)(dir + off), v, 1);
+        task_sleep(5);
         o->unk7E = 0xB6;
         o->spin = dir;
         o->vz = 0;
         o->gravity = 0x1000;
-        func_800149AC(10);
-        func_8004C174((s32)o, idx, ang, 0);
+        task_sleep(10);
+        player_shoot_basic((s32)o, idx, ang, 0);
         o->accel = -(o->speed / 14);
-        func_800149AC(14);
+        task_sleep(14);
         o->accel = 0;
         o->speed = 0;
-        func_800149AC(0x16);
+        task_sleep(0x16);
         o->speed = 0x59F3;
-        func_800149AC(0x11);
+        task_sleep(0x11);
         o->speed = 0;
-        func_8004DD58(o);
-        func_8001C598(o, idx, 0, 0x100, 0xE3, 0);
+        anim_wait_end(o);
+        player_anim_start_add_turn(o, idx, 0, 0x100, 0xE3, 0);
     }
-    func_800149AC(2);
-    func_8002E960(idx);
+    task_sleep(2);
+    player_task_restart(idx);
 }

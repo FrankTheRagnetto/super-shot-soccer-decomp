@@ -20,12 +20,12 @@ extern u16 D_800FB536;
 extern u32 D_800E9780[];
 extern u16 D_800E9750[];
 
-int func_80043634();
-int func_8004392C();
-int func_80043BF0();
-int func_8001A4BC();
+int ai_press_style_hold_depth();
+int ai_press_style_cover_inside();
+int ai_press_style_goal_side();
+int stub_return_zero();
 
-void func_80043504(Obj *arg0, u8 arg1, Obj2 *arg2) {
+void ai_press_ball_carrier(Obj *arg0, u8 arg1, Obj2 *arg2) {
     u8 v;
 
     if (arg1 < 11) {
@@ -37,18 +37,18 @@ void func_80043504(Obj *arg0, u8 arg1, Obj2 *arg2) {
         if (D_800E9780[arg1] <= 0x37B950) {
             switch (arg2->x12) {
             case 0:
-                func_80043634(arg0, arg1, arg2);
+                ai_press_style_hold_depth(arg0, arg1, arg2);
                 break;
             case 1:
-                func_8004392C(arg0, arg1, arg2);
+                ai_press_style_cover_inside(arg0, arg1, arg2);
                 break;
             case 2:
-                func_80043BF0(arg0, arg1, arg2);
+                ai_press_style_goal_side(arg0, arg1, arg2);
                 break;
             }
         } else {
             arg0->x80 = D_800E9750[arg1];
-            if (func_8001A4BC(arg1) == 0) {
+            if (stub_return_zero(arg1) == 0) {
                 arg0->xC9 = 2;
             } else {
                 arg0->xC9 = 1;

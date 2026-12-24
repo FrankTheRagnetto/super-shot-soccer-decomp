@@ -14,16 +14,16 @@ typedef struct {
 
 extern Slot D_800F9598[];
 extern u16 D_800F9594;
-void func_80014510(s32, s32);
-void func_80014B34(void);
+void task_setup(s32, s32);
+void task_yield_to_scheduler(void);
 
-void func_80014644(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
+void task_start_arg3(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     D_800F9598[arg1].a = arg2;
     D_800F9598[arg1].b = arg3;
     D_800F9598[arg1].c = arg4;
-    func_80014510(arg0, arg1);
+    task_setup(arg0, arg1);
     if (arg1 == D_800F9594) {
-        func_80014B34();
+        task_yield_to_scheduler();
     }
 }
 

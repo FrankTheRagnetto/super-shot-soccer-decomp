@@ -3,7 +3,7 @@ typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef u
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern P D_800F7D28[]; extern u32 D_800E9780[];
 extern u32 D_800EC598[][22];
-s32 func_80082DC8(u8 arg0, u32 arg1) {
+s32 keeper_attackers_far(u8 arg0, u32 arg1) {
     u16 i;
     u16 start;
     if (arg0 < 11) {

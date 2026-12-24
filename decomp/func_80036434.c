@@ -23,15 +23,15 @@ extern u8 D_800E9612;
 extern u8 D_800E9613;
 extern s32 D_800F9458;
 
-int func_80075D48();
-void func_8001C3F0();
-void func_800149AC();
-void func_8004DDB0();
-void func_8004DD58();
-void func_8001C704();
-void func_8004E264();
+int fixed_mul();
+void player_anim_start_turned();
+void task_sleep();
+void anim_wait_frame();
+void anim_wait_end();
+void player_anim_start();
+void player_return_to_routine();
 
-void func_80036434(Obj *arg0, u8 arg1) {
+void player_fall_knocked_over_task(Obj *arg0, u8 arg1) {
     u8 kind;
     s32 a, b, c;
 
@@ -70,7 +70,7 @@ void func_80036434(Obj *arg0, u8 arg1) {
     case 5:
         a = 8;
         b = 0x110;
-        arg0->speed = func_80075D48(D_800F9458, 0xC00);
+        arg0->speed = fixed_mul(D_800F9458, 0xC00);
         c = 0;
         break;
     case 6:
@@ -97,27 +97,27 @@ void func_80036434(Obj *arg0, u8 arg1) {
         arg0->speed = 0;
         break;
     }
-    func_8001C3F0(arg0, arg1, a, 0x100, 0xE3, c);
-    func_800149AC(1);
+    player_anim_start_turned(arg0, arg1, a, 0x100, 0xE3, c);
+    task_sleep(1);
     if (kind < 6) {
         arg0->accel = -(arg0->speed / 12);
     } else if (kind < 8) {
-        func_8004DDB0(arg0, 0x1E);
+        anim_wait_frame(arg0, 0x1E);
         arg0->speed = 0;
         arg0->accel = 0;
     }
-    func_8004DD58(arg0);
+    anim_wait_end(arg0);
     if (kind == 8) {
-        func_800149AC(0x3C);
+        task_sleep(0x3C);
     }
     arg0->speed = 0;
     arg0->accel = 0;
-    func_8001C704(arg0, arg1, b, 0x100, 0xE3, 0);
+    player_anim_start(arg0, arg1, b, 0x100, 0xE3, 0);
     if (kind == 5) {
         arg0->unk0A += 0x800;
     }
     arg0->spin = arg0->unk0A;
-    func_8004DD58(arg0);
+    anim_wait_end(arg0);
     arg0->flags &= ~0x2000;
-    func_8004E264(arg0, arg1);
+    player_return_to_routine(arg0, arg1);
 }

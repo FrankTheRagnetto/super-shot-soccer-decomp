@@ -10,10 +10,10 @@ typedef struct {
 extern Light D_800F7CD8;
 
 void GsSetFlatLight_v4(s32, Light *);
-void func_800AC878(s32, s32, s32);
+void GsSetAmbient(s32, s32, s32);
 void GsSetLightMode_v3(s32);
 
-void func_8008B214(s32 arg0) {
+void goal_scene_light_dim_unused(s32 arg0) {
     s32 t;
     s32 a;
     s32 c;
@@ -25,6 +25,6 @@ void func_8008B214(s32 arg0) {
     D_800F7CD8.g = c;
     D_800F7CD8.b = c;
     GsSetFlatLight_v4(0, &D_800F7CD8);
-    func_800AC878(a, a, a);
+    GsSetAmbient(a, a, a);
     GsSetLightMode_v3(0);
 }

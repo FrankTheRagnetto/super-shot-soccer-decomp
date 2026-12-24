@@ -72,10 +72,10 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8004ED28(u16 *arg0) {
+void obj_brake_to_anim_end(u16 *arg0) {
     u32 var_v1;
 
-    var_v1 = func_8001C828();
+    var_v1 = anim_frames_left();
     if (var_v1 == 0) {
         var_v1 = 1;
     }

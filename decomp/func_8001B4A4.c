@@ -9,9 +9,9 @@ extern s8 D_800F955D;
 extern u16 D_800E971C;
 extern u16 D_800E971E;
 extern u8 D_800DBEEC[][7][2];
-int func_8001A468(int, int);
-int func_800794EC(int);
-void func_8001B4A4(void) {
+int squad_find_starter(int, int);
+int player_off_status_get(int);
+void star_players_pick(void) {
     s32 n;
     s32 i;
     s32 k;
@@ -22,9 +22,9 @@ void func_8001B4A4(void) {
             if (D_800DBEEC[k][i][0] != 0x6A) {
               u8 b = D_800DBEEC[k][i][1];
               if (b != 0x16) {
-                n = func_8001A468(0, b);
+                n = squad_find_starter(0, b);
                 if (n < 11) {
-                    if (func_800794EC(n) == 0) {
+                    if (player_off_status_get(n) == 0) {
                         D_800F0E9C = n;
                     }
                 }
@@ -39,10 +39,10 @@ void func_8001B4A4(void) {
             if (D_800DBEEC[k][i][0] != 0x6A) {
               u8 b = D_800DBEEC[k][i][1];
               if (b != 0x16) {
-                n = func_8001A468(1, b);
+                n = squad_find_starter(1, b);
                 if (n < 11) {
                     n += 11;
-                    if (func_800794EC(n) == 0) {
+                    if (player_off_status_get(n) == 0) {
                         D_800F0EE4 = n;
                     }
                 }

@@ -13,9 +13,9 @@ extern Obj D_800F7D28[24];
 extern u8 D_800E9624, D_800F0EE5, D_800F0F42;
 extern u32 D_800E9780[24];
 extern s16 D_800F9560[24];
-s32 func_8004CB38(s32, s32);
+s32 angle_diff(s32, s32);
 
-s32 func_80040A2C(Obj *obj, u8 idx)
+s32 auto_tackle_in_reach(Obj *obj, u8 idx)
 {
     s32 ret = -1;
     u32 d;
@@ -25,7 +25,7 @@ s32 func_80040A2C(Obj *obj, u8 idx)
         if (obj->unkBE == 0) {
             if (D_800F7D28[23].z <= 0x28F5B) {
                 d = D_800E9780[idx];
-                a = (s16)func_8004CB38(D_800F9560[idx], D_800F7D28[D_800F0EE5].spin);
+                a = (s16)angle_diff(D_800F9560[idx], D_800F7D28[D_800F0EE5].spin);
                 if (a >= 0x556) {
                     if (d < 0x67C9) ret = 0;
                 } else if (d < D_800E9780[D_800F0F42]) {
@@ -33,7 +33,7 @@ s32 func_80040A2C(Obj *obj, u8 idx)
                 } else if (a >= 0x201) {
                     if (d < 0x2341) ret = 0;
                 } else {
-                    a = (s16)func_8004CB38(D_800F9560[idx], obj->spin);
+                    a = (s16)angle_diff(D_800F9560[idx], obj->spin);
                     if (a < 0x400) {
                         if (d < 0x1210) ret = 0;
                     }

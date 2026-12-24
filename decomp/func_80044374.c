@@ -10,15 +10,15 @@ extern Player D_800F7D28[];
 extern unsigned char D_800F0F42;
 extern short D_800F9560[];
 extern unsigned int D_800E9780[];
-int func_8004CB38(int, int);
-int func_80044374(int arg0, unsigned char arg1)
+int angle_diff(int, int);
+int tackle_side_or_reach_check_unused(int arg0, unsigned char arg1)
 {
   int ret;
   short s;
   Player *new_var;
   ret = 0;
   new_var = D_800F7D28;
-  s = func_8004CB38((*(new_var + D_800F0F42)).fA, D_800F9560[arg1]);
+  s = angle_diff((*(new_var + D_800F0F42)).fA, D_800F9560[arg1]);
   if (((unsigned) (s - 0xAB)) < 0x6AA)
   {
     ret = 1;

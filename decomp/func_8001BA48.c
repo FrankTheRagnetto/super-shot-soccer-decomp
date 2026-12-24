@@ -17,14 +17,14 @@ extern MATRIX D_800FA4B8[];
 extern DB420 D_800DB420[][10];
 extern u16 D_800FA630[];
 extern u16 D_800FA648[];
-void *func_8001C398(void *);
-void func_80075EBC(MATRIX *, VECTOR *);
+void *model_vertex_table_get(void *);
+void matrix_set_translation(MATRIX *, VECTOR *);
 void RotMatrix_gte(SVECTOR *, MATRIX *);
 int RotMatrixY(s32, MATRIX *);
-u8 func_80074FF8(void);
-void func_8001BBC8(void);
+u8 rand_byte(void);
+void stadium_flags_visibility_reset(void);
 
-void func_8001BA48(void)
+void stadium_flags_init(void)
 {
     SVECTOR sv;
     VECTOR v;
@@ -38,7 +38,7 @@ void func_8001BA48(void)
 top:
     do {
     for (i = 0, e = D_800E98A0; i < 10; e++, i++) {
-        D_800FA600[i] = func_8001C398(e->unk8);
+        D_800FA600[i] = model_vertex_table_get(e->unk8);
     }
     n = 0;
     for (i = 0; i < 10; i++) {
@@ -46,7 +46,7 @@ top:
         v.vx = D_800DB420[n][i].x;
         v.vy = D_800DB420[n][i].y;
         v.vz = D_800DB420[n][i].z;
-        func_80075EBC(m, &v);
+        matrix_set_translation(m, &v);
         sv.vx = D_800DB420[n][i].rx;
         sv.vy = sv.vz = 0;
         RotMatrix_gte(&sv, m);
@@ -55,8 +55,8 @@ top:
     }
     } while (0);
     for (i = 0; i < 10; i++) {
-        D_800FA630[i] = func_80074FF8() << 7;
-        D_800FA648[i] = ((func_80074FF8() >> 2) & 0xFF) + 0x100;
+        D_800FA630[i] = rand_byte() << 7;
+        D_800FA648[i] = ((rand_byte() >> 2) & 0xFF) + 0x100;
     }
-    func_8001BBC8();
+    stadium_flags_visibility_reset();
 }

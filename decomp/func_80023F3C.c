@@ -22,104 +22,104 @@ extern u8 D_800F7CD6;
 extern u16 D_800FB534;
 extern u16 D_800E9614;
 extern u16 D_800E9616;
-void func_800147A8(s32);
-void func_8001D744(void);
-void func_800237AC(u8);
-void func_8002380C(s8);
-void func_80024438(s8);
-int func_80025B5C();
-void func_8002E6C8(s8);
-void func_8002E7C8(void);
-void func_8002E844(void);
-void func_80073B94(u8, s8);
-void func_80073BF4(u8, s8);
-void func_80076CD8(u16);
-void func_8008EE54(void);
-void func_8008EE70(void);
-void func_8008EEA0(void);
-void func_800149AC();
-int func_800242C0();
+void task_kill(s32);
+void players_anim_blend_clear(void);
+void restart_prepare(u8);
+void restart_play_on(s8);
+void shootout_record_kick(s8);
+int penalty_shootout_setup();
+void match_objects_reset(s8);
+void players_start_all_tasks(void);
+void match_kill_object_tasks(void);
+void controlled_set_team0(u8, s8);
+void controlled_set_team1(u8, s8);
+void camera_script_start(u16);
+void crowd_react_calm(void);
+void crowd_react_goal(void);
+void crowd_react_miss(void);
+void task_sleep();
+int shootout_event_next();
 void GsSetLsMatrix_v2();
-int func_80096930();
-int func_80014AE0();
+int fade_out_black_wait();
+int task_exit();
 
-void func_80023F3C(void) {
+void shootout_kick_run(void) {
     s32 r;
     u16 i;
     s8 c;
 
     D_800F7C5C = 0x1F;
     D_800F7C5A = 0x1F;
-    func_800237AC(0);
+    restart_prepare(0);
     D_800ECDC8 = 0;
     D_800FB536 = 8;
-    func_8002E6C8(1);
-    func_8002E7C8();
+    match_objects_reset(1);
+    players_start_all_tasks();
     D_800F0F42 = 0x17;
     D_800FB59A = D_800FB558[D_800FB53C];
     D_800FB59C = D_800FB568[D_800FB53D];
-    func_80076CD8(0x2A);
+    camera_script_start(0x2A);
     if (D_800F0FA7 != 0) {
         D_800E9620 = 0;
         D_800F7C70 = 0;
-        func_80025B5C(1);
-        func_80073B94(D_800FB59A, 0xB);
+        penalty_shootout_setup(1);
+        controlled_set_team0(D_800FB59A, 0xB);
         D_800F0EE5 = D_800FB59A;
-        func_800149AC(1);
-        func_80073BF4(0xB, 5);
+        task_sleep(1);
+        controlled_set_team1(0xB, 5);
     } else {
         D_800E9620 = 1;
         D_800F7C70 = 1;
-        func_80025B5C(0xC);
-        func_80073BF4(D_800FB59C, 0xB);
+        penalty_shootout_setup(0xC);
+        controlled_set_team1(D_800FB59C, 0xB);
         D_800F0EE5 = D_800FB59C;
-        func_800149AC(1);
-        func_80073B94(0, 5);
+        task_sleep(1);
+        controlled_set_team0(0, 5);
     }
-    func_800149AC(2);
-    func_8001D744();
-    func_800149AC(8);
+    task_sleep(2);
+    players_anim_blend_clear();
+    task_sleep(8);
     GsSetLsMatrix_v2(1);
     D_800F7CD6 = 1;
     if (D_800FB534 == 0) {
-        func_800149AC(0x3C);
+        task_sleep(0x3C);
     } else {
-        func_800149AC(0x1E);
+        task_sleep(0x1E);
     }
-    func_8002380C(1);
+    restart_play_on(1);
     do {
-        func_800149AC(1);
-        c = (s8)func_800242C0();
+        task_sleep(1);
+        c = (s8)shootout_event_next();
     } while (c != 3 && c != 4);
-    func_800149AC(2);
+    task_sleep(2);
     do {
-        func_800149AC(1);
+        task_sleep(1);
         r = 0;
-        c = (s8)func_800242C0();
+        c = (s8)shootout_event_next();
         switch ((s8)(c - 8)) {
         case 0:
         case 7:
         case 8:
         case 9:
             r = 1;
-            func_8008EEA0();
+            crowd_react_miss();
             break;
         case 5:
         case 6:
             r = 2;
-            func_8008EE70();
+            crowd_react_goal();
             break;
         case 2:
         case 10:
             r = 3;
-            func_8008EEA0();
+            crowd_react_miss();
             break;
         }
     } while (r <= 0);
     if (r >= 3) {
         r = 1;
         for (i = 0; i < 7; i++) {
-            c = (s8)func_800242C0();
+            c = (s8)shootout_event_next();
             if ((u32)(c - 15) < 3 || c == 8) {
                 r = 1;
                 break;
@@ -128,24 +128,24 @@ void func_80023F3C(void) {
                 r = 2;
                 break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     }
     if (r == 1) {
-        func_80024438(0);
+        shootout_record_kick(0);
     } else {
         if (D_800F0FA7 != 0) {
             D_800E9614++;
         } else {
             D_800E9616++;
         }
-        func_80024438(1);
+        shootout_record_kick(1);
     }
-    func_800149AC(0x2D);
-    func_8008EE54();
-    func_80096930(4);
+    task_sleep(0x2D);
+    crowd_react_calm();
+    fade_out_black_wait(4);
     D_800FB574 = 1;
-    func_800147A8(9);
-    func_8002E844();
-    func_80014AE0();
+    task_kill(9);
+    match_kill_object_tasks();
+    task_exit();
 }

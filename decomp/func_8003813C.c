@@ -24,21 +24,21 @@ typedef struct Obj
   u16 unk6E;
 } Obj;
 extern s16 D_800F9560[];
-int func_8002EA64();
-void func_80038080();
-void func_800380E8();
-int func_8004B598();
-void func_800149AC();
-int func_80036AC0();
-void func_80037850();
-int func_80037BE0();
-int func_8004CB38();
-void func_80037A40();
-int func_8004E038();
-int func_8004CB70();
-void func_8001C3B0();
-void func_800383E0();
-void func_8003813C(Obj *arg0, u8 arg1)
+int player_action_changed();
+void target_near_ball();
+void player_aim_waypoint();
+int angle_from_anchor();
+void task_sleep();
+int move_situation_class();
+void player_turn_anim_start();
+int move_anim_until_class_changes();
+int angle_diff();
+void run_turnaround_long();
+int run_anim_matching_start_frame();
+int angle_sub_signed();
+void obj_anim_change();
+void run_route_leg();
+void player_run_route_loop(Obj *arg0, u8 arg1)
 {
   int dir;
   int r;
@@ -49,19 +49,19 @@ void func_8003813C(Obj *arg0, u8 arg1)
   int n;
   s32 sp18[2];
   n = 0;
-  while (func_8002EA64(arg0) == 0)
+  while (player_action_changed(arg0) == 0)
   {
     if (arg0->unk2 == 0x10)
     {
-      func_80038080(arg0, arg1, n);
+      target_near_ball(arg0, arg1, n);
     }
     else
     {
-      func_800380E8(arg0, arg1, n);
+      player_aim_waypoint(arg0, arg1, n);
     }
-    dir = func_8004B598(arg0);
-    func_800149AC(1);
-    r = func_80036AC0(arg0, arg1, 0x1234322, dir);
+    dir = angle_from_anchor(arg0);
+    task_sleep(1);
+    r = move_situation_class(arg0, arg1, 0x1234322, dir);
     if (r == 0x40)
     {
       arg0->unk2C = arg0->unk54;
@@ -69,8 +69,8 @@ void func_8003813C(Obj *arg0, u8 arg1)
       t = arg0->unk6E & 0xFFFE;
       if ((t == 0x14) || (t == 0))
       {
-        func_80037850(arg0, arg1, dir);
-        if (func_80037BE0(arg0, arg1, 4, 0x40, dir, 0x38) == (-1))
+        player_turn_anim_start(arg0, arg1, dir);
+        if (move_anim_until_class_changes(arg0, arg1, 4, 0x40, dir, 0x38) == (-1))
         {
           return;
         }
@@ -82,17 +82,17 @@ void func_8003813C(Obj *arg0, u8 arg1)
       }
       else
       {
-        if (((u32) func_8004CB38(arg0->unkA, dir)) > 0x600)
+        if (((u32) angle_diff(arg0->unkA, dir)) > 0x600)
         {
-          func_80037A40(arg0, arg1, dir);
+          run_turnaround_long(arg0, arg1, dir);
         }
-        v = func_8004E038(arg0, 0);
+        v = run_anim_matching_start_frame(arg0, 0);
       }
       anim = 0x38;
     }
     else
     {
-      new_var = func_8004CB70(dir, D_800F9560[arg1]) < 0;
+      new_var = angle_sub_signed(dir, D_800F9560[arg1]) < 0;
       anim = 0x3B;
       if (new_var)
       {
@@ -103,8 +103,8 @@ void func_8003813C(Obj *arg0, u8 arg1)
       t = arg0->unk6E & 0xFFFE;
       if ((t == 0x14) || (t == 0))
       {
-        func_80037850(arg0, arg1, dir);
-        if (func_80037BE0(arg0, arg1, 4, r, dir, 0x38) == (-1))
+        player_turn_anim_start(arg0, arg1, dir);
+        if (move_anim_until_class_changes(arg0, arg1, 4, r, dir, 0x38) == (-1))
         {
           return;
         }
@@ -116,16 +116,16 @@ void func_8003813C(Obj *arg0, u8 arg1)
       }
       else
       {
-        if (((u32) func_8004CB38(arg0->unkA, dir)) > 0x600)
+        if (((u32) angle_diff(arg0->unkA, dir)) > 0x600)
         {
-          func_80037A40(arg0, arg1, dir);
+          run_turnaround_long(arg0, arg1, dir);
         }
-        v = func_8004E038(arg0, 0);
+        v = run_anim_matching_start_frame(arg0, 0);
       }
     }
     arg0->unk6 = dir;
-    func_8001C3B0(arg0, arg1, anim, 0x1C5, 0xE3, v);
-    func_800383E0(arg0, arg1, 8, r, dir, 0x200);
+    obj_anim_change(arg0, arg1, anim, 0x1C5, 0xE3, v);
+    run_route_leg(arg0, arg1, 8, r, dir, 0x200);
     n = (n + 1) & 3;
   }
 

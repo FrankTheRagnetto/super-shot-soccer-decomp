@@ -13,14 +13,14 @@ typedef struct Obj {
 extern Obj D_800F7D28[24];
 extern s32 D_800F78D8[];
 extern u16 D_800D1090[][5];
-u8 func_80026070();
-void func_8002EC40(u8, u8 *, u32 *);
-u8 func_80075118(u8);
+u8 player_attack_dir();
+void sort_ids_by_value(u8, u8 *, u32 *);
+u8 rand_below(u8);
 int ratan2_v4();
 int rsin();
 int rcos_v3();
 
-void func_80025DC4(u16 arg0, u16 arg1) {
+void players_gather_at_restart_unused(u16 arg0, u16 arg1) {
     u8 idx[16];
     u32 dist[12];
     u16 i;
@@ -48,8 +48,8 @@ void func_80025DC4(u16 arg0, u16 arg1) {
             idx[k] = i;
         }
     }
-    func_8002EC40(n, idx, dist);
-    if (func_80026070(arg0) == 0) {
+    sort_ids_by_value(n, idx, dist);
+    if (player_attack_dir(arg0) == 0) {
         off = D_800F7D28[23].x + 0x1C00000;
     } else {
         off = D_800F7D28[23].x - 0x1C00000;
@@ -66,14 +66,14 @@ void func_80025DC4(u16 arg0, u16 arg1) {
     }
     switch (arg1) {
     case 4:
-        func_80075118(4);
+        rand_below(4);
     case 3:
-        func_80075118(3);
+        rand_below(3);
         break;
     case 5:
-        func_80075118(5);
-        func_80075118(4);
-        func_80075118(3);
+        rand_below(5);
+        rand_below(4);
+        rand_below(3);
         break;
     }
 }

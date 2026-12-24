@@ -95,14 +95,14 @@ typedef struct
 extern Tbl4B64 D_800D4B64[];
 extern Tbl5CC8 D_800D5CC8[];
 extern Player D_800F7D28[];
-int func_80059E9C();
-int func_800AACD8();
-void func_800AAC88();
-int func_800AABC8();
-int func_800AAC08();
-int func_800A0F88();
-int func_80075D48();
-void func_80062CF4(Obj62CF4 *arg0, u16 arg1, u8 arg2, u8 arg3)
+int fx_sprite_from_def();
+int SetPolyFT4();
+void SetSemiTrans();
+int GetTPage();
+int GetClut();
+int memset();
+int fixed_mul();
+void shotfx_run_streak_init(Obj62CF4 *arg0, u16 arg1, u8 arg2, u8 arg3)
 {
   TexInfo tex;
   s32 i;
@@ -110,12 +110,12 @@ void func_80062CF4(Obj62CF4 *arg0, u16 arg1, u8 arg2, u8 arg3)
   Player *pl;
   d = &D_800D4B64[arg2];
   pl = &D_800F7D28[arg0->unkCA];
-  func_80059E9C(&tex, &D_800D5CC8[d->frame], arg3);
+  fx_sprite_from_def(&tex, &D_800D5CC8[d->frame], arg3);
   arg0->unkC8 = arg1;
   for (i = 0; i < 2; i++)
   {
-    func_800AACD8(&arg0->p[i]);
-    func_800AAC88(&arg0->p[i], 1);
+    SetPolyFT4(&arg0->p[i]);
+    SetSemiTrans(&arg0->p[i], 1);
     arg0->p[i].r0 = (arg0->p[i].g0 = (arg0->p[i].b0 = d->col));
     arg0->p[i].u0 = (arg0->p[i].u1 = tex.u);
     arg0->p[i].u2 = (arg0->p[i].u3 = tex.u);
@@ -123,21 +123,21 @@ void func_80062CF4(Obj62CF4 *arg0, u16 arg1, u8 arg2, u8 arg3)
     arg0->p[i].v1 = (arg0->p[i].v3 = tex.v);
     if (arg3 == 1)
     {
-      arg0->p[i].tpage = func_800AABC8(tex.mode & 3, 1, 0x300, 0x100);
-      arg0->p[i].clut = func_800AAC08(tex.cx, tex.cy);
+      arg0->p[i].tpage = GetTPage(tex.mode & 3, 1, 0x300, 0x100);
+      arg0->p[i].clut = GetClut(tex.cx, tex.cy);
     }
     else
     {
-      arg0->p[i].tpage = func_800AABC8(tex.mode & 3, 1, 0x340, 0x100);
-      arg0->p[i].clut = func_800AAC08(tex.cx, tex.cy);
+      arg0->p[i].tpage = GetTPage(tex.mode & 3, 1, 0x340, 0x100);
+      arg0->p[i].clut = GetClut(tex.cx, tex.cy);
     }
   }
   arg0->a.vx = pl->x >> 12;
   arg0->a.vy = (-pl->z) >> 12;
   arg0->a.vz = pl->y >> 12;
   arg0->b = arg0->a;
-  arg0->b.vy -= func_80075D48(0xFC962, pl->unk64) >> 12;
-  func_800A0F88(&arg0->mat, 0, 0x20);
+  arg0->b.vy -= fixed_mul(0xFC962, pl->unk64) >> 12;
+  memset(&arg0->mat, 0, 0x20);
   for (i = 0; i < 3; i++)
   {
     arg0->mat.m[i][i] = 0x1000;

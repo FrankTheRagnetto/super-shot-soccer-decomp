@@ -4,17 +4,17 @@ typedef int s32; typedef unsigned int u32;
 extern u8 D_800F0F42;
 extern u8 D_800F0EE5;
 extern u16 D_800F9560[];
-void func_8002E960(u8);
-void func_8002EBDC(s32, u8);
-void func_8002EC18(u8);
-void func_80045ADC(u8);
-u16 func_8004CB38(s16, s16);
-void func_8004DD58(void *);
-int func_8001C3F0();
-int func_8001C598();
-void func_800149AC();
-s16 func_8004F280();
-int func_80035A00();
+void player_task_restart(u8);
+void ball_foot_holder_set(s32, u8);
+void tackle_foot_mark_clear_if(u8);
+void special_shot_finish(u8);
+u16 angle_diff(s16, s16);
+void anim_wait_end(void *);
+int player_anim_start_turned();
+int player_anim_start_add_turn();
+void task_sleep();
+s16 intercept_heading_get();
+int slide_tackle_contact_step();
 
 typedef struct {
     u16 flags;  /* 0x00 */
@@ -30,7 +30,7 @@ typedef struct {
     s16 h74;    /* 0x74 */
 } Obj;
 
-void func_8004A680(Obj *p, u8 id)
+void special21_sliding_tackle(Obj *p, u8 id)
 {
     u16 a = 0;
     s32 i;
@@ -39,34 +39,34 @@ void func_8004A680(Obj *p, u8 id)
     s16 d;
     u8 who;
 
-    func_8001C3F0(p, id, 0x38, 0, 0xE3, 0);
+    player_anim_start_turned(p, id, 0x38, 0, 0xE3, 0);
     for (i = 0; i < 15; i++) {
         a += 0x44;
         p->h74 = a;
         p->h6 = D_800F9560[id];
-        func_800149AC(1);
+        task_sleep(1);
     }
     p->w34 = 0xA000;
     p->w2C = 0x60000;
     p->w30 = 0x1E000;
-    ang = func_8004F280(p, D_800F0F42, 0x1E000, 0xA000, 0x60000, 0x1B4E8, 0x14);
+    ang = intercept_heading_get(p, D_800F0F42, 0x1E000, 0xA000, 0x60000, 0x1B4E8, 0x14);
     p->h4 = p->h6 = ang;
     p->flags |= 0x4000;
-    func_8001C3F0(p, id, 0xE0, 0x100, 0xE3, 0);
-    func_8002EBDC(id, 1);
+    player_anim_start_turned(p, id, 0xE0, 0x100, 0xE3, 0);
+    ball_foot_holder_set(id, 1);
     who = D_800F0EE5;
     done = 0;
     for (i = 0; i < 15; i++) {
-        func_800149AC(1);
+        task_sleep(1);
         if (done == 0) {
             if (D_800F0F42 < 0x17) {
-                ang = func_8004F280(p, D_800F0F42, p->w30, 0, 0x60000, 0x1B4E8, 0x14);
-                d = func_8004CB38(ang, p->h6);
+                ang = intercept_heading_get(p, D_800F0F42, p->w30, 0, 0x60000, 0x1B4E8, 0x14);
+                d = angle_diff(ang, p->h6);
             }
             if (d < 0x400) {
                 p->h4 = p->h6 = ang;
             }
-            done = func_80035A00(p, id, 0xE0, 0, who);
+            done = slide_tackle_contact_step(p, id, 0xE0, 0, who);
         }
         if (i == 10) {
             p->h74 = 0x60;
@@ -75,17 +75,17 @@ void func_8004A680(Obj *p, u8 id)
     p->w34 = -(p->w30 / 7);
     while (p->b73 < 0xF) {
         if (p->w30 > 0x2000 && done == 0) {
-            done = func_80035A00(p, id, 0xE0, 0, who);
+            done = slide_tackle_contact_step(p, id, 0xE0, 0, who);
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     p->w34 = 0;
     p->w30 = 0;
     p->h74 = 0x100;
-    func_8002EC18(id);
+    tackle_foot_mark_clear_if(id);
     p->flags &= 0xBFFF;
-    func_80045ADC(id);
-    func_8004DD58(p);
-    func_8001C598(p, id, 0, 0x100, 0xE3, 0);
-    func_8002E960(id);
+    special_shot_finish(id);
+    anim_wait_end(p);
+    player_anim_start_add_turn(p, id, 0, 0x100, 0xE3, 0);
+    player_task_restart(id);
 }

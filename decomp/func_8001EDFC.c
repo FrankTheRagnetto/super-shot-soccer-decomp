@@ -62,19 +62,19 @@ extern s16 D_800FB50C;
 extern VECTOR D_800FB510;
 extern VECTOR D_800FB520;
 extern MATRIX D_800FBE18;
-int func_80075EBC();
-int func_80075F1C();
-int func_80075DB8();
-void func_80075E38();
-int func_80075ED8();
+int matrix_set_translation();
+int matrix_compose_gte();
+int matrix_position_get();
+void point_project_to_screen();
+int gte_set_matrix();
 int RotMatrixYXZ_gte();
 int RotMatrixZYX_gte();
-void func_8001C0D0();
-void func_8001EC38();
-s32 *func_8001FCAC();
+void model_draw_all();
+void model_draw_prims();
+s32 *body_part_draw();
 #define SP(n) ((void *)(0x1F800000 + (n)))
 
-void func_8001EDFC(Obj *arg0, u8 arg1, Model *arg2, Model *arg3)
+void player_model_draw(Obj *arg0, u8 arg1, Model *arg2, Model *arg3)
 {
   VECTOR v;
   u8 *pkt;
@@ -88,27 +88,27 @@ void func_8001EDFC(Obj *arg0, u8 arg1, Model *arg2, Model *arg3)
   v.vy = 0;
   v.vz = arg0->y >> 12;
   pkt = D_800ECE78[D_800E9628];
-  func_80075EBC(&D_800D0C18, &v);
+  matrix_set_translation(&D_800D0C18, &v);
   v.vx = arg0->x >> 12;
   v.vz = arg0->y >> 12;
   v.vy = -arg0->z >> 12;
-  func_80075EBC(SP(0), &v);
+  matrix_set_translation(SP(0), &v);
   D_800FB4D0 = D_800FB128[arg1];
-  func_80075EBC(SP(0x20), &D_800DB2E4[0]);
-  func_80075EBC(SP(0x40), &D_800DB2E4[2]);
-  func_80075EBC(SP(0x60), &D_800DB2E4[3]);
-  func_80075EBC(SP(0xC0), &D_800DB2E4[6]);
-  func_80075EBC(SP(0x120), &D_800FB128[arg1]);
-  func_80075EBC(SP(0x140), &D_800DB2E4[10]);
-  func_80075EBC(SP(0x160), &D_800DB2E4[11]);
-  func_80075EBC(SP(0x180), &D_800DB2E4[12]);
-  func_80075EBC(SP(0x1A0), &D_800DB2E4[13]);
-  func_80075EBC(SP(0x1C0), &D_800DB2E4[14]);
-  func_80075EBC(SP(0x1E0), &D_800DB2E4[15]);
-  func_80075EBC(SP(0x80), &D_800DB2E4[4]);
-  func_80075EBC(SP(0xA0), &D_800DB2E4[5]);
-  func_80075EBC(SP(0xE0), &D_800DB2E4[7]);
-  func_80075EBC(SP(0x100), &D_800DB2E4[8]);
+  matrix_set_translation(SP(0x20), &D_800DB2E4[0]);
+  matrix_set_translation(SP(0x40), &D_800DB2E4[2]);
+  matrix_set_translation(SP(0x60), &D_800DB2E4[3]);
+  matrix_set_translation(SP(0xC0), &D_800DB2E4[6]);
+  matrix_set_translation(SP(0x120), &D_800FB128[arg1]);
+  matrix_set_translation(SP(0x140), &D_800DB2E4[10]);
+  matrix_set_translation(SP(0x160), &D_800DB2E4[11]);
+  matrix_set_translation(SP(0x180), &D_800DB2E4[12]);
+  matrix_set_translation(SP(0x1A0), &D_800DB2E4[13]);
+  matrix_set_translation(SP(0x1C0), &D_800DB2E4[14]);
+  matrix_set_translation(SP(0x1E0), &D_800DB2E4[15]);
+  matrix_set_translation(SP(0x80), &D_800DB2E4[4]);
+  matrix_set_translation(SP(0xA0), &D_800DB2E4[5]);
+  matrix_set_translation(SP(0xE0), &D_800DB2E4[7]);
+  matrix_set_translation(SP(0x100), &D_800DB2E4[8]);
   RotMatrixYXZ_gte(&arg0->rot, SP(0));
   r = D_800FA660[arg1];
   RotMatrixZYX_gte(r++, SP(0x20));
@@ -127,27 +127,27 @@ void func_8001EDFC(Obj *arg0, u8 arg1, Model *arg2, Model *arg3)
   RotMatrixZYX_gte(r++, SP(0x1C0));
   RotMatrixZYX_gte(r, SP(0x1E0));
   RotMatrixYXZ_gte(&arg0->rot2, &D_800D0CB8);
-  func_80075F1C(&D_800FBE18, &D_800D0C18, SP(0x200));
-  func_80075F1C(&D_800FBE18, SP(0x0), SP(0x0));
-  func_80075F1C(SP(0x0), &D_800D0CF8[arg1], SP(0x0));
-  func_80075F1C(SP(0x0), SP(0x120), SP(0x320));
-  func_80075F1C(SP(0x320), SP(0x20), SP(0x220));
-  func_80075F1C(SP(0x220), SP(0x40), SP(0x240));
-  func_80075F1C(SP(0x240), &D_800D0CB8, SP(0x240));
-  func_80075F1C(SP(0x220), SP(0x60), SP(0x260));
-  func_80075F1C(SP(0x260), SP(0x80), SP(0x280));
-  func_80075F1C(SP(0x280), SP(0xA0), SP(0x2A0));
-  func_80075F1C(SP(0x220), SP(0xC0), SP(0x2C0));
-  func_80075F1C(SP(0x2C0), SP(0xE0), SP(0x2E0));
-  func_80075F1C(SP(0x2E0), SP(0x100), SP(0x300));
-  func_80075F1C(SP(0x320), SP(0x140), SP(0x340));
-  func_80075F1C(SP(0x340), SP(0x160), SP(0x360));
-  func_80075F1C(SP(0x360), SP(0x180), SP(0x380));
-  func_80075F1C(SP(0x320), SP(0x1A0), SP(0x3A0));
-  func_80075F1C(SP(0x3A0), SP(0x1C0), SP(0x3C0));
-  func_80075F1C(SP(0x3C0), SP(0x1E0), SP(0x3E0));
-  func_80075DB8(SP(0x220), &D_800FB4C0);
-  func_80075E38(&D_800FB4C0, D_800ECD38[arg1], D_800F0FA8);
+  matrix_compose_gte(&D_800FBE18, &D_800D0C18, SP(0x200));
+  matrix_compose_gte(&D_800FBE18, SP(0x0), SP(0x0));
+  matrix_compose_gte(SP(0x0), &D_800D0CF8[arg1], SP(0x0));
+  matrix_compose_gte(SP(0x0), SP(0x120), SP(0x320));
+  matrix_compose_gte(SP(0x320), SP(0x20), SP(0x220));
+  matrix_compose_gte(SP(0x220), SP(0x40), SP(0x240));
+  matrix_compose_gte(SP(0x240), &D_800D0CB8, SP(0x240));
+  matrix_compose_gte(SP(0x220), SP(0x60), SP(0x260));
+  matrix_compose_gte(SP(0x260), SP(0x80), SP(0x280));
+  matrix_compose_gte(SP(0x280), SP(0xA0), SP(0x2A0));
+  matrix_compose_gte(SP(0x220), SP(0xC0), SP(0x2C0));
+  matrix_compose_gte(SP(0x2C0), SP(0xE0), SP(0x2E0));
+  matrix_compose_gte(SP(0x2E0), SP(0x100), SP(0x300));
+  matrix_compose_gte(SP(0x320), SP(0x140), SP(0x340));
+  matrix_compose_gte(SP(0x340), SP(0x160), SP(0x360));
+  matrix_compose_gte(SP(0x360), SP(0x180), SP(0x380));
+  matrix_compose_gte(SP(0x320), SP(0x1A0), SP(0x3A0));
+  matrix_compose_gte(SP(0x3A0), SP(0x1C0), SP(0x3C0));
+  matrix_compose_gte(SP(0x3C0), SP(0x1E0), SP(0x3E0));
+  matrix_position_get(SP(0x220), &D_800FB4C0);
+  point_project_to_screen(&D_800FB4C0, D_800ECD38[arg1], D_800F0FA8);
   if (D_800F7851 == 0)
   {
     q = &D_800FB298[arg1];
@@ -162,105 +162,105 @@ void func_8001EDFC(Obj *arg0, u8 arg1, Model *arg2, Model *arg3)
     p += 2;
     *p = q->pad >> 12;
   }
-  func_80075ED8(SP(0x200));
-  func_8001C0D0(pkt, D_800E9628, arg3->base, 0xB);
+  gte_set_matrix(SP(0x200));
+  model_draw_all(pkt, D_800E9628, arg3->base, 0xB);
   if (!(arg0->flags & 0x400))
   {
     arg2++;
     list = arg2->list;
     base = arg2->base;
-    func_80075ED8(SP(0x220));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x260));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x280));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x2A0));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x2C0));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x2E0));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x300));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x320));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x340));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x360));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x380));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x3A0));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x3C0));
-    list = func_8001FCAC(arg2++, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x3E0));
-    func_8001FCAC(arg2, pkt, D_800E9628, list, base);
-    func_80075ED8(SP(0x240));
+    gte_set_matrix(SP(0x220));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x260));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x280));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x2A0));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x2C0));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x2E0));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x300));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x320));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x340));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x360));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x380));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x3A0));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x3C0));
+    list = body_part_draw(arg2++, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x3E0));
+    body_part_draw(arg2, pkt, D_800E9628, list, base);
+    gte_set_matrix(SP(0x240));
     arg2 = &D_800E9990[arg1];
-    func_8001FCAC(arg2, pkt, D_800E9628, arg2->list, arg2->base);
+    body_part_draw(arg2, pkt, D_800E9628, arg2->list, arg2->base);
   }
   if (arg1 == D_800E974C)
   {
-    func_80075F1C(SP(0), &D_800D1068, SP(0x40));
-    func_80075DB8(SP(0x40), &D_800FB4C0);
-    func_80075E38(&D_800FB4C0, &D_800FB4FC, D_800F0FA8);
+    matrix_compose_gte(SP(0), &D_800D1068, SP(0x40));
+    matrix_position_get(SP(0x40), &D_800FB4C0);
+    point_project_to_screen(&D_800FB4C0, &D_800FB4FC, D_800F0FA8);
   }
   if (arg1 == D_800F0E9C)
   {
-    func_80075F1C(SP(0), &D_800D1068, SP(0x40));
-    func_80075DB8(SP(0x40), &D_800FB4C0);
-    func_80075E38(&D_800FB4C0, &D_800FB4E0, D_800F0FA8);
+    matrix_compose_gte(SP(0), &D_800D1068, SP(0x40));
+    matrix_position_get(SP(0x40), &D_800FB4C0);
+    point_project_to_screen(&D_800FB4C0, &D_800FB4E0, D_800F0FA8);
   }
   if (arg1 == D_800E974D)
   {
-    func_80075F1C(SP(0), &D_800D1068, SP(0x40));
-    func_80075DB8(SP(0x40), &D_800FB4C0);
-    func_80075E38(&D_800FB4C0, &D_800FB504, D_800F0FA8);
+    matrix_compose_gte(SP(0), &D_800D1068, SP(0x40));
+    matrix_position_get(SP(0x40), &D_800FB4C0);
+    point_project_to_screen(&D_800FB4C0, &D_800FB504, D_800F0FA8);
   }
   if (arg1 == D_800F0EE4)
   {
-    func_80075F1C(SP(0), &D_800D1068, SP(0x40));
-    func_80075DB8(SP(0x40), &D_800FB4C0);
-    func_80075E38(&D_800FB4C0, &D_800FB4E8, D_800F0FA8);
+    matrix_compose_gte(SP(0), &D_800D1068, SP(0x40));
+    matrix_position_get(SP(0x40), &D_800FB4C0);
+    point_project_to_screen(&D_800FB4C0, &D_800FB4E8, D_800F0FA8);
   }
   if (arg1 == 0x16)
   {
     if (D_800FA5F8 > 0)
     {
-      func_80075EBC(SP(0x240), &D_800D0C00);
+      matrix_set_translation(SP(0x240), &D_800D0C00);
       RotMatrixZYX_gte(&D_800D0C10, SP(0x240));
-      func_80075F1C(SP(0x2A0), SP(0x240), SP(0x2A0));
-      func_80075ED8(SP(0x2A0));
+      matrix_compose_gte(SP(0x2A0), SP(0x240), SP(0x2A0));
+      gte_set_matrix(SP(0x2A0));
       if (D_800FA5F8 == 1)
-        func_8001EC38(&D_800E9870, pkt, D_800E9628, 0xB);
+        model_draw_prims(&D_800E9870, pkt, D_800E9628, 0xB);
       else
-        func_8001EC38(&D_800E9888, pkt, D_800E9628, 0xB);
+        model_draw_prims(&D_800E9888, pkt, D_800E9628, 0xB);
     }
   }
   if (arg1 == D_800F0F41)
   {
-    func_80075EBC(SP(0), &v);
+    matrix_set_translation(SP(0), &v);
     RotMatrixYXZ_gte(&arg0->rot, SP(0));
-    func_80075F1C(SP(0x0), &D_800D0CF8[arg1], SP(0x0));
-    func_80075F1C(SP(0x0), SP(0x120), SP(0x320));
-    func_80075F1C(SP(0x320), SP(0x20), SP(0x220));
+    matrix_compose_gte(SP(0x0), &D_800D0CF8[arg1], SP(0x0));
+    matrix_compose_gte(SP(0x0), SP(0x120), SP(0x320));
+    matrix_compose_gte(SP(0x320), SP(0x20), SP(0x220));
     if (D_800F0F40 < 2)
     {
-      func_80075F1C(SP(0x220), SP(0x60), SP(0x260));
-      func_80075F1C(SP(0x260), SP(0x80), SP(0x280));
-      func_80075F1C(SP(0x280), SP(0xA0), SP(0x2A0));
-      func_80075F1C(SP(0x2A0), &D_800D0C58, SP(0x120));
+      matrix_compose_gte(SP(0x220), SP(0x60), SP(0x260));
+      matrix_compose_gte(SP(0x260), SP(0x80), SP(0x280));
+      matrix_compose_gte(SP(0x280), SP(0xA0), SP(0x2A0));
+      matrix_compose_gte(SP(0x2A0), &D_800D0C58, SP(0x120));
     }
     else
     {
-      func_80075F1C(SP(0x220), SP(0xC0), SP(0x2C0));
-      func_80075F1C(SP(0x2C0), SP(0xE0), SP(0x2E0));
-      func_80075F1C(SP(0x2E0), SP(0x100), SP(0x300));
-      func_80075F1C(SP(0x300), &D_800D0C38, SP(0x120));
+      matrix_compose_gte(SP(0x220), SP(0xC0), SP(0x2C0));
+      matrix_compose_gte(SP(0x2C0), SP(0xE0), SP(0x2E0));
+      matrix_compose_gte(SP(0x2E0), SP(0x100), SP(0x300));
+      matrix_compose_gte(SP(0x300), &D_800D0C38, SP(0x120));
     }
-    func_80075DB8(SP(0x120), &D_800FB510);
+    matrix_position_get(SP(0x120), &D_800FB510);
     if (!(D_800F0F40 & 1))
     {
       D_800F7D28[23].x = D_800FB510.vx;
@@ -270,26 +270,26 @@ void func_8001EDFC(Obj *arg0, u8 arg1, Model *arg2, Model *arg3)
   }
   if (arg1 == D_800F0FAD)
   {
-    func_80075EBC(SP(0), &v);
+    matrix_set_translation(SP(0), &v);
     RotMatrixYXZ_gte(&arg0->rot, SP(0));
-    func_80075F1C(SP(0x0), &D_800D0CF8[arg1], SP(0x0));
-    func_80075F1C(&D_800D1048, SP(0x0), SP(0x20));
-    func_80075F1C(SP(0x20), SP(0x120), SP(0x320));
+    matrix_compose_gte(SP(0x0), &D_800D0CF8[arg1], SP(0x0));
+    matrix_compose_gte(&D_800D1048, SP(0x0), SP(0x20));
+    matrix_compose_gte(SP(0x20), SP(0x120), SP(0x320));
     if (D_800F0FAC < 2)
     {
-      func_80075F1C(SP(0x320), SP(0x140), SP(0x340));
-      func_80075F1C(SP(0x340), SP(0x160), SP(0x360));
-      func_80075F1C(SP(0x360), SP(0x180), SP(0x380));
-      func_80075F1C(SP(0x380), &D_800D0C98, SP(0x0));
+      matrix_compose_gte(SP(0x320), SP(0x140), SP(0x340));
+      matrix_compose_gte(SP(0x340), SP(0x160), SP(0x360));
+      matrix_compose_gte(SP(0x360), SP(0x180), SP(0x380));
+      matrix_compose_gte(SP(0x380), &D_800D0C98, SP(0x0));
     }
     else
     {
-      func_80075F1C(SP(0x320), SP(0x1A0), SP(0x3A0));
-      func_80075F1C(SP(0x3A0), SP(0x1C0), SP(0x3C0));
-      func_80075F1C(SP(0x3C0), SP(0x1E0), SP(0x3E0));
-      func_80075F1C(SP(0x3E0), &D_800D0C78, SP(0x0));
+      matrix_compose_gte(SP(0x320), SP(0x1A0), SP(0x3A0));
+      matrix_compose_gte(SP(0x3A0), SP(0x1C0), SP(0x3C0));
+      matrix_compose_gte(SP(0x3C0), SP(0x1E0), SP(0x3E0));
+      matrix_compose_gte(SP(0x3E0), &D_800D0C78, SP(0x0));
     }
-    func_80075DB8(SP(0x0), &D_800FB520);
+    matrix_position_get(SP(0x0), &D_800FB520);
     if (!(D_800F0FAC & 1))
     {
       D_800F7D28[23].x = D_800FB520.vx;

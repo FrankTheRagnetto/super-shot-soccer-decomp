@@ -74,16 +74,16 @@ extern M2C_UNK D_800A0A34;
 extern M2C_UNK D_800A0A46;
 
 
-void func_80091C54(u16 arg0) {
+void options_label_extra_time(u16 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0 & 0xFFFF;
     switch (temp_a0) {                              /* irregular */
     case 0:
-        func_80094164(6, &D_800A0A34);
+        script_channel_start(6, &D_800A0A34);
         return;
     case 1:
-        func_80094164(6, &D_800A0A46);
+        script_channel_start(6, &D_800A0A46);
         return;
     }
 }

@@ -15,7 +15,7 @@ extern Ent800F7D28 D_800F7D28[];
 extern u8 D_8010285C;
 extern u8 D_8010285D;
 
-void func_800213DC(s32 arg) {
+void pass_receiver_lock(s32 arg) {
     u8 arg0 = arg;
 
     if (arg0 < 11) {

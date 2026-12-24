@@ -17,13 +17,13 @@ typedef struct {
 
 extern u16 D_801165B2;
 
-void func_80075464(s32, u16, s16, s16, u8, s32, u8, u8, u8);
+void text_draw_packed(s32, u16, s16, s16, u8, s32, u8, u8, u8);
 
-void func_800961FC(Obj *o, s32 arg1, u8 arg2) {
+void sprite_draw_text(Obj *o, s32 arg1, u8 arg2) {
     VECTOR c;
 
     c.vx = o->col.vx >> 12;
     c.vy = o->col.vy >> 12;
     c.vz = o->col.vz >> 12;
-    func_80075464(arg1, o->unk2 << D_801165B2, o->x >> 12, o->y >> 12, arg2, o->unkC0, c.vx, c.vy, c.vz);
+    text_draw_packed(arg1, o->unk2 << D_801165B2, o->x >> 12, o->y >> 12, arg2, o->unkC0, c.vx, c.vy, c.vz);
 }

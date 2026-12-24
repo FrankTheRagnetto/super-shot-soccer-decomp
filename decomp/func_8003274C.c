@@ -19,33 +19,33 @@ typedef struct {
     char pad60[0x80 - 0x60];
     s16 unk80;
 } Obj;
-s32 func_8004CB70();
-s32 func_8004CA70();
-void func_800340E8();
-void func_8001C3F0();
-void func_8004DDB0();
-void func_8004DD58();
-void func_80030324();
-void func_800306B0();
+s32 angle_sub_signed();
+s32 angle_midpoint();
+void player_steer_to_ball_trail();
+void player_anim_start_turned();
+void anim_wait_frame();
+void anim_wait_end();
+void dribble_push_ball_ahead();
+void dribble_follow_through();
 
-void func_8003274C(Obj *arg0, u8 arg1) {
+void dash_dribble_turn_start(Obj *arg0, u8 arg1) {
     s16 temp_s1;
     s16 temp_s5;
     s32 temp_s2;
 
     temp_s1 = arg0->unk80;
     temp_s5 = arg0->unkA;
-    temp_s2 = func_8004CB70(arg0->unk6, temp_s1) > 0;
-    func_8001C3F0(arg0, arg1, 0x62, 0x180, 0xE3, temp_s2);
-    func_800340E8(arg0, arg1, 6, 0, 0x1B4E8);
-    func_8004DDB0(arg0, 6);
+    temp_s2 = angle_sub_signed(arg0->unk6, temp_s1) > 0;
+    player_anim_start_turned(arg0, arg1, 0x62, 0x180, 0xE3, temp_s2);
+    player_steer_to_ball_trail(arg0, arg1, 6, 0, 0x1B4E8);
+    anim_wait_frame(arg0, 6);
     arg0->unk4 = arg0->unk6 = temp_s1;
     arg0->unk30 = arg0->unk44 >> 1;
     arg0->unk34 = arg0->unk48;
     arg0->unk2C = arg0->unk5C;
-    func_80030324(arg0, arg1, temp_s1, 0xE, 0x1CCC, 0x369D0);
-    func_8004DD58(arg0);
-    func_8001C3F0(arg0, arg1, 0x38, 0x180, 0xE3, temp_s2 + 8);
+    dribble_push_ball_ahead(arg0, arg1, temp_s1, 0xE, 0x1CCC, 0x369D0);
+    anim_wait_end(arg0);
+    player_anim_start_turned(arg0, arg1, 0x38, 0x180, 0xE3, temp_s2 + 8);
     arg0->unk4 = arg0->unk6 = temp_s1;
-    func_800306B0(arg0, arg1, 2, temp_s1, (s16)func_8004CA70(temp_s1, temp_s5), 8, 8);
+    dribble_follow_through(arg0, arg1, 2, temp_s1, (s16)angle_midpoint(temp_s1, temp_s5), 8, 8);
 }

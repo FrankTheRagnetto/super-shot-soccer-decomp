@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern M2C_UNK D_801029C0;
 
 
-u8 *func_80079BAC(u8 arg0, u8 arg1) {
+u8 *team_player_name_get(u8 arg0, u8 arg1) {
     return ((arg1 & 0xFF) << 5) + *((__typeof__(D_801029C0) *)((char *)(__typeof__(D_801029C0) *)((char *)&D_801029C0 + ((arg0 & 0xFF) * 4)))) + 0x16;
 }

@@ -10,7 +10,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
-s32 func_80029A84(s32 arg0, s32 arg1)
+s32 pitch_clamp_y(s32 arg0, s32 arg1)
 {
   int new_var;
   s32 var_a0;

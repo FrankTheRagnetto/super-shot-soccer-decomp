@@ -1,14 +1,14 @@
 /* match_resume_tasks - Unfreezes the match after a pause. */
 typedef int s32; typedef unsigned char u8;
 extern u8 D_800F7852;
-void func_80014728(s32);
-void func_8002E8E4(void);
-void func_80015AA4(void) {
+void task_resume(s32);
+void match_resume_object_tasks(void);
+void match_resume_tasks(void) {
     D_800F7852 = 0;
-    func_80014728(2);
-    func_80014728(3);
-    func_80014728(0xC);
-    func_80014728(0xD);
-    func_80014728(4);
-    func_8002E8E4();
+    task_resume(2);
+    task_resume(3);
+    task_resume(0xC);
+    task_resume(0xD);
+    task_resume(4);
+    match_resume_object_tasks();
 }

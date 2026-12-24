@@ -69,35 +69,35 @@ typedef struct {
 extern SprDef D_800D4280[];
 extern SpriteFrame D_800D5CC8[];
 
-void func_80059E9C();
-void func_800AAC88();
-u16 func_800AABC8();
-u16 func_800AAC08();
+void fx_sprite_from_def();
+void SetSemiTrans();
+u16 GetTPage();
+u16 GetClut();
 
-void func_8005BBFC(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
+void shotfx_ground_ring_init(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
     GsSPRITE spr;
     s32 i;
     s32 j;
     SprDef *d;
 
     d = (SprDef *)(arg2 * 16 + (u8 *)D_800D4280);
-    func_80059E9C(&spr, &D_800D5CC8[d->frame], arg3);
+    fx_sprite_from_def(&spr, &D_800D5CC8[d->frame], arg3);
     for (i = 0; i < 2; i++) {
 
         for (j = 0; j < 16; j++) {
             ((P_TAG *)&arg0->poly[i][j])->len = (u8)9, ((P_TAG *)&arg0->poly[i][j])->code = (u8)0x2C;
-            func_800AAC88(&arg0->poly[i][j], 1);
+            SetSemiTrans(&arg0->poly[i][j], 1);
             arg0->poly[i][j].r0 = arg0->poly[i][j].g0 = arg0->poly[i][j].b0 = 0x80;
             arg0->poly[i][j].u0 = arg0->poly[i][j].u1 = spr.u;
             arg0->poly[i][j].u2 = arg0->poly[i][j].u3 = spr.u + spr.w - 1;
             arg0->poly[i][j].v0 = arg0->poly[i][j].v2 = spr.v;
             arg0->poly[i][j].v1 = arg0->poly[i][j].v3 = spr.v + spr.h - 1;
             if (arg3 == 1) {
-                arg0->poly[i][j].tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
-                arg0->poly[i][j].clut = func_800AAC08(spr.cx, spr.cy);
+                arg0->poly[i][j].tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
+                arg0->poly[i][j].clut = GetClut(spr.cx, spr.cy);
             } else {
-                arg0->poly[i][j].tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
-                arg0->poly[i][j].clut = func_800AAC08(spr.cx, spr.cy);
+                arg0->poly[i][j].tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
+                arg0->poly[i][j].clut = GetClut(spr.cx, spr.cy);
             }
         }
     }

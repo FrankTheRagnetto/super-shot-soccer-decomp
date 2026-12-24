@@ -31,19 +31,19 @@ extern Obj D_800F7D28[];
 extern Anim D_800D28D8[];
 extern s16 D_800F9560[];
 
-u8 func_8002FB58();
-u32 func_8004B600();
-int func_8004CB38();
-void func_8001C3F0();
-void func_8003426C();
-void func_800149AC();
-u8 func_8001C7B4();
-void func_8004BB44();
-void func_8004BD78();
-void func_8004DD58();
-void func_8001C598();
+u8 kick_anim_class();
+u32 obj_dist2_to_point();
+int angle_diff();
+void player_anim_start_turned();
+void kick_line_up_with_ball();
+void task_sleep();
+u8 anim_length();
+void player_pass_if_owner();
+void player_kick_ball();
+void anim_wait_end();
+void player_anim_start_add_turn();
 
-void func_8002EED0(Obj *arg0, u8 arg1, u16 arg2, s16 arg3) {
+void player_pass_kick_move(Obj *arg0, u8 arg1, u16 arg2, s16 arg3) {
     s32 mode;
     s32 val;
     u8 fl;
@@ -61,10 +61,10 @@ void func_8002EED0(Obj *arg0, u8 arg1, u16 arg2, s16 arg3) {
     u8 v;
 
     fl = arg0->unkBF;
-    k = func_8002FB58(arg0, arg1, arg3);
+    k = kick_anim_class(arg0, arg1, arg3);
     dir = k & 0x80;
     k &= 0xF;
-    dist = func_8004B600(arg0, D_800F7D28[arg2].x, D_800F7D28[arg2].y);
+    dist = obj_dist2_to_point(arg0, D_800F7D28[arg2].x, D_800F7D28[arg2].y);
     if (arg2 >= 0x17 || dist > 0x1C6E39) {
         k += 12;
     }
@@ -87,8 +87,8 @@ void func_8002EED0(Obj *arg0, u8 arg1, u16 arg2, s16 arg3) {
     if (pose == 0xF2 || pose == 0x134) {
         ang = arg0->fA;
     }
-    func_8001C3F0(arg0, arg1, pose2, 0x100, (s16)func_8004CB38(ang, arg0->fA) / n, (u8)(f7 << 1));
-    func_8003426C(arg0, arg1, n, arg3, (s16)(ang + dx), val, 0);
+    player_anim_start_turned(arg0, arg1, pose2, 0x100, (s16)angle_diff(ang, arg0->fA) / n, (u8)(f7 << 1));
+    kick_line_up_with_ball(arg0, arg1, n, arg3, (s16)(ang + dx), val, 0);
     mode = 1;
     arg0->f6 = ang;
     arg0->f24 = 0;
@@ -96,7 +96,7 @@ void func_8002EED0(Obj *arg0, u8 arg1, u16 arg2, s16 arg3) {
     arg0->fC1 = n;
     if (arg0->flags & 4) {
         for (i = 0; i < n; i++) {
-            func_800149AC(1);
+            task_sleep(1);
             arg0->fC1--;
         }
     } else {
@@ -104,28 +104,28 @@ void func_8002EED0(Obj *arg0, u8 arg1, u16 arg2, s16 arg3) {
             mode = 2;
         }
         for (i = 0; i < n; i++) {
-            func_800149AC(1);
+            task_sleep(1);
             arg0->fC1--;
         }
     }
-    v = func_8001C7B4(pose2);
+    v = anim_length(pose2);
     if (pose != 0xF2 && pose != 0x134 && arg0->f30 > 0xA000) {
         v = (v >> 2) + 1;
         arg0->f30 = 0xA000;
     }
     arg0->f34 = -arg0->f30 / v;
     if (arg2 < 0x17) {
-        func_8004BB44(arg0, arg1, mode, (u8)arg2);
+        player_pass_if_owner(arg0, arg1, mode, (u8)arg2);
     } else {
-        func_8004BD78(arg0, arg1, arg3, 0);
+        player_kick_ball(arg0, arg1, arg3, 0);
     }
     if (pose == 0xF2 || pose == 0x134) {
         arg0->f4 = arg0->fA;
     }
     if (mode != 2) {
-        func_8004DD58(arg0);
+        anim_wait_end(arg0);
         arg0->f6 = D_800F9560[arg1];
-        func_8001C598(arg0, arg1, 0, 0x100, 0xE3, 0);
-        func_800149AC(1);
+        player_anim_start_add_turn(arg0, arg1, 0, 0x100, 0xE3, 0);
+        task_sleep(1);
     }
 }

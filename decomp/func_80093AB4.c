@@ -14,7 +14,7 @@ extern u8 D_800F7C70;
 extern u16 D_800F7D28;
 extern u8 D_8010C77B;
 extern u8 D_8010C77C;
-u8 func_80093AB4(s32 arg0, s32 arg1)
+u8 scene_actor_activate(s32 arg0, s32 arg1)
 {
   int new_var;
   u16 *new_var2;

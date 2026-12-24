@@ -16,7 +16,7 @@ extern s32 D_801028A8;
 extern s32 D_80102994;
 extern s32 D_80102998;
 
-void func_80078AC0(void) {
+void camera_angles_from_eye(void) {
     s32 dx;
     s32 ax;
     s32 ay;

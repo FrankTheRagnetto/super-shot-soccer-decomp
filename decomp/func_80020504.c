@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 typedef struct { u8 pad[8]; s32 *base; s32 *offs; } S;
 
-s32 func_80020504(S *arg0, s32 arg1) {
+s32 shirt_number_poly_find(S *arg0, s32 arg1) {
     s32 *q;
     s32 *p;
     s32 *base;

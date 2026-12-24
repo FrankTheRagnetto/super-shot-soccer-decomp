@@ -18,16 +18,16 @@ extern u8 D_800ECE78[];
 extern MATRIX D_800FBE18;
 extern Ball D_800F9428;
 
-int func_80075EBC();
+int matrix_set_translation();
 int RotMatrixYXZ_gte();
-int func_800A0F88();
-int func_80075F1C();
-int func_80075ED8();
-int func_8001C0D0();
-int func_8005982C();
-int func_800598AC();
+int memset();
+int matrix_compose_gte();
+int gte_set_matrix();
+int model_draw_all();
+int fx_timer_tick();
+int special_fx_is_frozen();
 
-s32 func_8005D878(Thing *p, u8 arg1, u8 arg2) {
+s32 shotfx_ball_model_draw(Thing *p, u8 arg1, u8 arg2) {
     u16 d;
     Ent10 *e;
     Ball *b;
@@ -55,12 +55,12 @@ s32 func_8005D878(Thing *p, u8 arg1, u8 arg2) {
     } else if (p->cnt == e->start) {
         d = 0;
     } else {
-        func_8005982C(&p->cnt, arg2);
+        fx_timer_tick(&p->cnt, arg2);
         return 0;
     }
     p->r.vx = 0;
     p->r.vy = b->unk0A;
-    if (func_800598AC(arg2) == 0) {
+    if (special_fx_is_frozen(arg2) == 0) {
         if (e->mode == 0) {
             p->r.vz = d * e->mul;
         } else if (e->mode == 1) {
@@ -70,10 +70,10 @@ s32 func_8005D878(Thing *p, u8 arg1, u8 arg2) {
         }
         p->r.vz = p->r.vz % 0x1000;
     }
-    func_800A0F88(p->m0, 0, 0x20);
+    memset(p->m0, 0, 0x20);
     pa = &m1;
-    func_800A0F88(pa, 0, 0x20);
-    func_800A0F88(&m2, 0, 0x20);
+    memset(pa, 0, 0x20);
+    memset(&m2, 0, 0x20);
     for (i = 0; i < 3; i++) {
         pa->m[i][i] = 0x1000;
         m2.m[i][i] = 0x1000;
@@ -82,17 +82,17 @@ s32 func_8005D878(Thing *p, u8 arg1, u8 arg2) {
     v.vx = 0;
     v.vy = 0;
     v.vz = e->z;
-    func_80075EBC(&m2, &v);
+    matrix_set_translation(&m2, &v);
     v.vx = b->x >> 12;
     v.vy = (-b->z >> 12) - 15;
     v.vz = b->y >> 12;
-    func_80075EBC(p->m0, &v);
+    matrix_set_translation(p->m0, &v);
     RotMatrixYXZ_gte(&p->r, p->m0);
-    func_80075F1C(&D_800FBE18, p->m0, p->m0);
-    func_80075F1C(p->m0, &m1, p->m0);
-    func_80075F1C(p->m0, &m2, p->m0);
-    func_80075ED8(p->m0);
-    func_8001C0D0(buf, D_800E9628, t->c, 0xB);
-    func_8005982C(&p->cnt, arg2);
+    matrix_compose_gte(&D_800FBE18, p->m0, p->m0);
+    matrix_compose_gte(p->m0, &m1, p->m0);
+    matrix_compose_gte(p->m0, &m2, p->m0);
+    gte_set_matrix(p->m0);
+    model_draw_all(buf, D_800E9628, t->c, 0xB);
+    fx_timer_tick(&p->cnt, arg2);
     return 0;
 }

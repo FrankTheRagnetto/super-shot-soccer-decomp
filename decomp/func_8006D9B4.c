@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8006D9B4(void *arg0) {
+void shotfx_goal_fx_start(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x210) = 0;
 }

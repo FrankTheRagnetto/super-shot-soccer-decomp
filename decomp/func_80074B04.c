@@ -4,6 +4,6 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-void func_80074B04(s32 arg0) {
-    func_80074890(func_80014C04(arg0 & 0xFFFF), 0, 0, 0, 0);
+void tim_load(s32 arg0) {
+    tim_upload_offset(archive_load_temp(arg0 & 0xFFFF), 0, 0, 0, 0);
 }

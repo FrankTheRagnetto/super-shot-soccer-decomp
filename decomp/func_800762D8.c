@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern s16 D_80102964;
 
 
-void func_800762D8(s16 arg0) {
+void camera_shake_start(s16 arg0) {
     D_80102964 = arg0;
 }

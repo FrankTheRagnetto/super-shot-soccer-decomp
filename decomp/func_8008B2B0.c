@@ -21,7 +21,7 @@ extern SVECTOR D_80103458[18];
 
 void GsInitCoordinate2_v3(GsCOORDINATE2 *, GsCOORDINATE2 *);
 
-void func_8008B2B0(void)
+void goal_scene_coords_init(void)
 {
     s16 i;
 

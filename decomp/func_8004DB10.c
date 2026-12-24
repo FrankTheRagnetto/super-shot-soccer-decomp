@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800F0FA7;
 
 
-s8 func_8004DB10(u16 *arg0, u8 arg1, s32 arg2) {
+s8 player_side_of_x(u16 *arg0, u8 arg1, s32 arg2) {
     s8 var_v1;
 
     var_v1 = (s8) D_800F0FA7;

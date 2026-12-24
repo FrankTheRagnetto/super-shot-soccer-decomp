@@ -73,14 +73,14 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800F77AD;
 
 
-void func_80015C94(s32 arg0, s32 arg1) {
-    func_80074B04(0x192);
-    func_8008CFA8(1, 1);
+void tournament_round_screen(s32 arg0, s32 arg1) {
+    tim_load(0x192);
+    music_request_play(1, 1);
     D_800F77AD = 2;
     if (arg1 < 3) {
-        func_80015F2C(arg0);
+        cup_group_screen(arg0);
     } else {
-        func_8001620C(arg0);
+        cup_bracket_screen(arg0);
     }
-    func_800941A0();
+    script_stop();
 }

@@ -74,7 +74,7 @@ extern M2C_UNK D_800E9780;
 extern s32 D_800F9448;
 
 
-s32 func_80050024(u16 *arg0, u8 arg1) {
+s32 ball_at_player_feet(u16 *arg0, u8 arg1) {
     if ((M2C_FIELD(arg0, u8 *, 0xBE) != 0) || ((D_800F9448 <= 0x28F5B) && ((u32) *((__typeof__(D_800E9780) *)((char *)(__typeof__(D_800E9780) *)((char *)&D_800E9780 + ((arg1 & 0xFF) * 4)))) < 0xB64U))) {
         return 1;
     }

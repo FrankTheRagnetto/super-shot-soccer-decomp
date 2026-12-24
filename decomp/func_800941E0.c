@@ -5,7 +5,7 @@ typedef int s32;
 
 extern u8 D_8010C7B8;
 
-void func_800941E0(s32 arg0) {
+void sprite_all_fade_out(s32 arg0) {
     u8 *var_a1;
     s32 mask;
     s32 var_a3;

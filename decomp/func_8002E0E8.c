@@ -21,9 +21,9 @@ typedef struct {
 
 int rsin();
 int rcos_v3();
-int func_80075D48();
+int fixed_mul();
 
-Vec func_8002E0E8(Obj *arg1, u16 arg2) {
+Vec obj_predict_position(Obj *arg1, u16 arg2) {
     Vec v;
     s32 h;
     s32 d;
@@ -53,8 +53,8 @@ Vec func_8002E0E8(Obj *arg1, u16 arg2) {
         } else if (next < 0) {
             break;
         }
-        v.x -= func_80075D48(sn, h);
-        v.y -= func_80075D48(cs, h);
+        v.x -= fixed_mul(sn, h);
+        v.y -= fixed_mul(cs, h);
         h = next;
     }
     return v;

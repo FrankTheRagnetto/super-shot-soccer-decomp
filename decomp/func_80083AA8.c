@@ -29,22 +29,22 @@ extern Obj D_800F7D28[];
 extern u16 D_800F9560[];
 extern u32 D_800E9780[];
 
-void func_8001C3B0();
-u8 func_80026070();
-int func_80045F4C();
-u32 func_8004B55C();
-int func_80079248();
-int func_800792C4();
-int func_80079340();
-int func_80083830();
-void func_80086544();
-int func_80085478();
-int func_80082E90();
-void func_80083E10();
-void func_800149AC();
-void func_80046084();
+void obj_anim_change();
+u8 player_attack_dir();
+int special_shot_catchable_phase();
+u32 obj_dist2_to_target();
+int keeper_run_speed_get();
+int keeper_dive_reach_get();
+int player_jump_reach_get();
+int keeper_ball_meet_point_set();
+void keeper_knocked_back();
+int keeper_run_to_spot_facing_ball();
+int keeper_save_move_pick();
+void keeper_save_run();
+void task_sleep();
+void special_shot_on_touch();
 
-void func_80083AA8(Obj *arg0, u8 arg1, u8 arg2, u8 arg3) {
+void keeper_go_and_save(Obj *arg0, u8 arg1, u8 arg2, u8 arg3) {
     VECTOR v;
     u8 b30;
     u8 b31;
@@ -65,30 +65,30 @@ void func_80083AA8(Obj *arg0, u8 arg1, u8 arg2, u8 arg3) {
     Obj *objs;
     Obj *base;
 
-    r40 = func_80079340(arg1);
-    r44 = func_800792C4(arg1);
-    res = func_80083830(arg0, arg1, arg2, arg3);
-    r3C = func_80079248(arg1);
+    r40 = player_jump_reach_get(arg1);
+    r44 = keeper_dive_reach_get(arg1);
+    res = keeper_ball_meet_point_set(arg0, arg1, arg2, arg3);
+    r3C = keeper_run_speed_get(arg1);
     b30 = 0;
     old = D_800FB596;
-    if (func_8004B55C(arg0) > 0x1210) {
+    if (obj_dist2_to_target(arg0) > 0x1210) {
         res2 = -1;
     }
     while (1) {
         if (res == -1) {
-            res = func_80083830(arg0, arg1, arg2, arg3);
+            res = keeper_ball_meet_point_set(arg0, arg1, arg2, arg3);
             if (res == 0 || res2 == 0) {
                 b30 = 0;
                 res2 = -1;
             }
         }
         if (res2 == -1) {
-            res2 = func_80085478(arg0, arg1, 0x1B4, &b30, r3C);
+            res2 = keeper_run_to_spot_facing_ball(arg0, arg1, 0x1B4, &b30, r3C);
             if (res2 == 0 && (u8)(arg2 - 4) < 2) {
                 arg2 = 6;
             }
         }
-        c = func_80082E90(arg0, arg1, &b31, &i34, r40, r44);
+        c = keeper_save_move_pick(arg0, arg1, &b31, &i34, r40, r44);
         if (c < 0x63) {
             break;
         }
@@ -105,7 +105,7 @@ void func_80083AA8(Obj *arg0, u8 arg1, u8 arg2, u8 arg3) {
         base = D_800F7D28;
         h = base[23].heading;
         t = h & 0xFFF;
-        if (func_80026070(arg1) == 0) {
+        if (player_attack_dir(arg1) == 0) {
             if (t < 0x800 && base[23].x <= 0x12147A8) {
                 return;
             }
@@ -114,19 +114,19 @@ void func_80083AA8(Obj *arg0, u8 arg1, u8 arg2, u8 arg3) {
                 return;
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    if (func_80045F4C(arg1) == -1) {
+    if (special_shot_catchable_phase(arg1) == -1) {
         v.vx = D_800F7918[i34].x;
         v.vy = D_800F7918[i34].y;
         v.vz = D_800F7918[i34].z;
-        func_80083E10(arg0, arg1, c, b31, i34, &v, 1);
+        keeper_save_run(arg0, arg1, c, b31, i34, &v, 1);
         return;
     }
     arg0->unk6 = D_800F9560[arg1];
     arg0->unk34 = 0;
     arg0->unk30 = 0;
-    func_8001C3B0(arg0, arg1, 0xE, 0x100, 0xE3, 0);
+    obj_anim_change(arg0, arg1, 0xE, 0x100, 0xE3, 0);
     i = 0;
     tab = D_800E9780;
     dist = tab + arg1;
@@ -134,18 +134,18 @@ void func_80083AA8(Obj *arg0, u8 arg1, u8 arg2, u8 arg3) {
     objs = D_800F7D28;
     goto test;
 wait:
-    func_800149AC(1);
+    task_sleep(1);
     i++;
 test:
     if (i >= 0x78) {
         return;
     }
-    if (func_80045F4C(arg1) == neg) {
+    if (special_shot_catchable_phase(arg1) == neg) {
         return;
     }
     if (*dist >= 0x2E69 || objs[23].z > 0xDA73F) {
         goto wait;
     }
-    func_80046084(arg1);
-    func_80086544(arg0, arg1);
+    special_shot_on_touch(arg1);
+    keeper_knocked_back(arg0, arg1);
 }

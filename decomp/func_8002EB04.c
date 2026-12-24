@@ -8,7 +8,7 @@ typedef struct { u8 pad[0x1718]; Vec3 v; } Big;
 extern Big D_800F7D28;
 extern Vec4 D_800F7918[];
 
-void func_8002EB04(void) {
+void ball_trail_reset(void) {
     u16 i;
 
     for (i = 0; i < 48; i++) {

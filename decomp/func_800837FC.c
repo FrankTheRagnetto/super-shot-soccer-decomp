@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 typedef struct { u8 pad[0x8C]; s32 a; s32 b; } S;
 
-void func_800837FC(S *arg0, s32 arg1, s32 arg2) {
+void keeper_target_set_clamped(S *arg0, s32 arg1, s32 arg2) {
     if (arg1 > 0x01C00000) {
         arg1 = 0x01C00000;
     } else if (arg1 < -0x01C00000) {

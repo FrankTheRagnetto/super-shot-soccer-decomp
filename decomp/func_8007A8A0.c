@@ -4,20 +4,20 @@ typedef int s32; typedef unsigned int u32;
 extern u8 D_800F9428[];
 extern s32 D_801029C8[];
 extern s32 D_80079C8C;
-void func_800921EC(s32, u8);
-void func_8007CA80(void);
-void func_8007A478(u8, s32, s32);
-s32 func_8004B834(u8 *, u8);
-s32 func_8004B908(u8 *, u8);
+void match_stats_count_shot(s32, u8);
+void ball_kick_reset(void);
+void ball_set_kicker(u8, s32, s32);
+s32 angle_from_attacked_goal(u8 *, u8);
+s32 dist2_to_attacked_goal(u8 *, u8);
 s32 SquareRoot0_v3(s32);
-s32 func_80075D64(s32, s32);
-s32 func_80075D48(s32, s32);
+s32 fixed_div(s32, s32);
+s32 fixed_mul(s32, s32);
 s32 rsin(s32);
 s32 rcos_v3(s32);
-void func_8002DB80(void);
-void func_80014550(s32 *, s32);
+void ball_path_refresh(void);
+void task_start(s32 *, s32);
 
-void func_8007A8A0(s32 arg0, s16 arg1)
+void special_shot_curve(s32 arg0, s16 arg1)
 {
     s32 a;
     u32 r;
@@ -27,25 +27,25 @@ void func_8007A8A0(s32 arg0, s16 arg1)
     u8 id;
 
     id = arg0;
-    func_800921EC(8, id);
-    func_8007CA80();
-    func_8007A478(id, 0, 2);
-    a = func_8004B834(D_800F9428, id);
-    r = SquareRoot0_v3(func_8004B908(D_800F9428, id)) << 12;
+    match_stats_count_shot(8, id);
+    ball_kick_reset();
+    ball_set_kicker(id, 0, 2);
+    a = angle_from_attacked_goal(D_800F9428, id);
+    r = SquareRoot0_v3(dist2_to_attacked_goal(D_800F9428, id)) << 12;
     if (r > 0x155554F) {
         r = 0x155554F;
     }
     if (r < 0xAAAAA7) {
         r = 0xAAAAA7;
     }
-    sp = func_80075D64(r + 0x1766000, 0x44000);
+    sp = fixed_div(r + 0x1766000, 0x44000);
     p = D_800F9428 - 0x1700;
     *(s32 *)(p + 0x1730) = sp;
-    *(s32 *)(p + 0x1724) = func_80075D48(sp, 0x700);
+    *(s32 *)(p + 0x1724) = fixed_mul(sp, 0x700);
     *(s32 *)(p + 0x1728) = 0x4000;
-    *(s32 *)(p + 0x178C) = *(s32 *)(p + 0x1718) - func_80075D48(rsin(a), r);
-    *(s32 *)(p + 0x1790) = *(s32 *)(p + 0x171C) - func_80075D48(rcos_v3(a), r);
-    d = func_80075D64(func_80075D48(r, 0x1199), sp) >> 12;
+    *(s32 *)(p + 0x178C) = *(s32 *)(p + 0x1718) - fixed_mul(rsin(a), r);
+    *(s32 *)(p + 0x1790) = *(s32 *)(p + 0x171C) - fixed_mul(rcos_v3(a), r);
+    d = fixed_div(fixed_mul(r, 0x1199), sp) >> 12;
     *(s16 *)(p + 0x176C) = d;
     *(s16 *)(p + 0x1704) = (a + arg1 / 2) & 0xFFF;
     if (d == 0) {
@@ -54,6 +54,6 @@ void func_8007A8A0(s32 arg0, s16 arg1)
     *(s16 *)(p + 0x1706) = -(arg1 / d);
     D_801029C8[0] = 0;
     D_801029C8[1] = d;
-    func_8002DB80();
-    func_80014550(&D_80079C8C, 0x27);
+    ball_path_refresh();
+    task_start(&D_80079C8C, 0x27);
 }

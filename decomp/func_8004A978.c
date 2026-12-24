@@ -33,17 +33,17 @@ extern u8 D_800E9612[];
 extern u8 D_800F0EE5;
 extern u8 D_800F0F42;
 extern s16 D_800F9560[];
-u32 func_8004CB70();
-void func_8001C3F0();
-u16 func_8004F280();
-int func_800149AC();
-int func_8004AB98();
-u32 func_8001C828();
-int func_8004DD58();
-int func_8001C598();
-int func_80045ADC();
-int func_8002E960();
-void func_8004A978(Obj *arg0, u8 arg1)
+u32 angle_sub_signed();
+void player_anim_start_turned();
+u16 intercept_heading_get();
+int task_sleep();
+int special_tackle_charge_hit();
+u32 anim_frames_left();
+int anim_wait_end();
+int player_anim_start_add_turn();
+int special_shot_finish();
+int player_task_restart();
+void special22_charge_tackle(Obj *arg0, u8 arg1)
 {
   s32 spd;
   s32 i;
@@ -53,9 +53,9 @@ void func_8004A978(Obj *arg0, u8 arg1)
   u16 w;
   u16 r;
   i = 0;
-  func_8001C3F0(arg0, arg1, 0xE6, 0x40, 0xE3, func_8004CB70(arg0->unk0A, D_800F9560[arg1]) >> 31);
+  player_anim_start_turned(arg0, arg1, 0xE6, 0x40, 0xE3, angle_sub_signed(arg0->unk0A, D_800F9560[arg1]) >> 31);
   spd = 0x50000;
-  v = func_8004F280(arg0, D_800F0F42, 0x50000, 0, spd, 0x369D0, 0xF);
+  v = intercept_heading_get(arg0, D_800F0F42, 0x50000, 0, spd, 0x369D0, 0xF);
   arg0->heading = v;
   arg0->spin = v;
   arg0->speed = spd;
@@ -67,11 +67,11 @@ void func_8004A978(Obj *arg0, u8 arg1)
     w = D_800F9560[arg1];
     arg0->heading = w;
     arg0->spin = w;
-    r = func_8004F280(arg0, D_800F0F42, 0x50000, 0, spd, 0x369D0, 0xF);
+    r = intercept_heading_get(arg0, D_800F0F42, 0x50000, 0, spd, 0x369D0, 0xF);
     arg0->heading = r;
     arg0->spin = r;
-    func_800149AC(1);
-    if (func_8004AB98(arg0, arg1, t) == 1)
+    task_sleep(1);
+    if (special_tackle_charge_hit(arg0, arg1, t) == 1)
     {
       if (arg1 < 11)
       {
@@ -86,16 +86,16 @@ void func_8004A978(Obj *arg0, u8 arg1)
   }
 
   arg0->unk74 = 0x100;
-  n = func_8001C828(arg0);
+  n = anim_frames_left(arg0);
   if (n < 2)
   {
     n = 2;
   }
   arg0->accel = -(arg0->speed / ((s32) n));
-  func_8004DD58(arg0);
+  anim_wait_end(arg0);
   arg0->accel = 0;
   arg0->speed = 0;
-  func_8001C598(arg0, arg1, 0, 0x100, 0xE3, 0);
-  func_80045ADC(arg1);
-  func_8002E960(arg1);
+  player_anim_start_add_turn(arg0, arg1, 0, 0x100, 0xE3, 0);
+  special_shot_finish(arg1);
+  player_task_restart(arg1);
 }

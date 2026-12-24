@@ -75,7 +75,7 @@ extern u16 D_800F0E84;
 extern u16 D_800F0E8C;
 
 
-void func_80028CC0(s32 arg0, s32 arg1) {
+void team_level_scale(s32 arg0, s32 arg1) {
     u16 var_v0;
 
     if ((u32) (arg1 & 0xFF) < 0xBU) {
@@ -83,5 +83,5 @@ void func_80028CC0(s32 arg0, s32 arg1) {
     } else {
         var_v0 = D_800F0E8C;
     }
-    func_80075D48(*((__typeof__(D_800D1C94) *)((char *)(__typeof__(D_800D1C94) *)((char *)&D_800D1C94 + (var_v0 * 4)))), arg0, arg0);
+    fixed_mul(*((__typeof__(D_800D1C94) *)((char *)(__typeof__(D_800D1C94) *)((char *)&D_800D1C94 + (var_v0 * 4)))), arg0, arg0);
 }

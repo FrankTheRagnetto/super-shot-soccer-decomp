@@ -21,14 +21,14 @@ extern GsSPRITE D_800DB990[];
 extern s32 D_800E9628;
 extern GsOT D_800ECDD0[];
 
-void func_800AB668();
+void GsSortFastSprite();
 
 #define SPR ((GsSPRITE *)0x1F800000)
 #define SPR_X (*(s16 *)0x1F800004)
 #define SPR_Y (*(s16 *)0x1F800006)
 #define SPR_CY (*(s16 *)0x1F800012)
 
-void func_8001B62C(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
+void player_marker_sprites_draw(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
     switch (arg3) {
     case 0:
         *SPR = D_800DB990[arg0];
@@ -37,14 +37,14 @@ void func_8001B62C(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
         if (arg0 != 0) {
             SPR_CY = 0x18D;
         }
-        func_800AB668(SPR, &D_800ECDD0[D_800E9628], 4);
+        GsSortFastSprite(SPR, &D_800ECDD0[D_800E9628], 4);
         *SPR = D_800DB990[3];
         SPR_X = arg1 - 8;
         SPR_Y = arg2 - 0xE;
         if (arg0 != 0) {
             SPR_CY = 0x18D;
         }
-        func_800AB668(SPR, &D_800ECDD0[D_800E9628], 4);
+        GsSortFastSprite(SPR, &D_800ECDD0[D_800E9628], 4);
         break;
     case 1:
         *SPR = D_800DB990[2];
@@ -53,7 +53,7 @@ void func_8001B62C(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
         if (arg0 != 0) {
             SPR_CY = 0x18D;
         }
-        func_800AB668(SPR, &D_800ECDD0[D_800E9628], 4);
+        GsSortFastSprite(SPR, &D_800ECDD0[D_800E9628], 4);
         break;
     case 2:
         *SPR = D_800DB990[arg0];
@@ -62,14 +62,14 @@ void func_8001B62C(s32 arg0, s32 arg1, s32 arg2, u8 arg3) {
         if (arg0 != 0) {
             SPR_CY = 0x18D;
         }
-        func_800AB668(SPR, &D_800ECDD0[D_800E9628], 4);
+        GsSortFastSprite(SPR, &D_800ECDD0[D_800E9628], 4);
         *SPR = D_800DB990[2];
         SPR_X = arg1 - 8;
         SPR_Y = arg2 - 0xE;
         if (arg0 != 0) {
             SPR_CY = 0x18D;
         }
-        func_800AB668(SPR, &D_800ECDD0[D_800E9628], 4);
+        GsSortFastSprite(SPR, &D_800ECDD0[D_800E9628], 4);
         break;
     }
 }

@@ -14,21 +14,21 @@ extern s32 D_800FC380[];
 extern Pos D_800FC398[];
 extern s32 D_800FC368[];
 extern u8 D_800D1680[];
-s32 func_800147C0(s32);
-s32 func_8004E218(u32);
-u8 func_80079578(u8);
-u8 func_80026070(short);
-void func_8002EAC8(u16, void *);
-s32 func_8004685C(u8, s32);
-int func_8004B5D0();
-int func_8004B834();
-int func_8004CB38();
-void func_8004CE6C();
-int func_8004F4F8(void *, u8);
-s32 func_80046A20(u8);
-s32 func_80044E50();
+s32 task_is_active(s32);
+s32 player_team_has_restart(u32);
+u8 player_record_index_get(u8);
+u8 player_attack_dir(short);
+void ball_forecast_get(u16, void *);
+s32 ball_in_own_penalty_area(u8, s32);
+int angle_from_point();
+int angle_from_attacked_goal();
+int angle_diff();
+void point_behind_obj();
+int obj_in_attacking_half(void *, u8);
+s32 nearest_teammate_ahead_find(u8);
+s32 ball_low_meeting_frame();
 
-s32 func_8004478C(u8 id, s32 slot, s32 keep) {
+s32 special_shot_available(u8 id, s32 slot, s32 keep) {
     Pos pos;
     s32 ret;
     s32 team;
@@ -55,11 +55,11 @@ s32 func_8004478C(u8 id, s32 slot, s32 keep) {
         task = 11;
     }
     if (D_800F9594 != task) {
-        if (func_800147C0(task) == 1) {
+        if (task_is_active(task) == 1) {
             return 0x6A;
         }
     }
-    st = func_8004E218(id);
+    st = player_team_has_restart(id);
     shot = D_800DBEEC[team][slot][0];
     if (shot == 0x6A) {
         return 0x6A;
@@ -68,11 +68,11 @@ s32 func_8004478C(u8 id, s32 slot, s32 keep) {
     type = shot / 3;
     if (owner != 0x16) {
         if (type != 30 && type != 31) {
-            rec = func_80079578(id);
+            rec = player_record_index_get(id);
         } else if (id < 11) {
-            rec = func_80079578(0);
+            rec = player_record_index_get(0);
         } else {
-            rec = func_80079578(11);
+            rec = player_record_index_get(11);
         }
         if (rec != owner) {
             return 0x6A;
@@ -87,24 +87,24 @@ s32 func_8004478C(u8 id, s32 slot, s32 keep) {
             }
             break;
         case 19:
-            if (st == 0 && D_800F0F42 < 0x17 && func_80046A20(id) != 0x1F) {
+            if (st == 0 && D_800F0F42 < 0x17 && nearest_teammate_ahead_find(id) != 0x1F) {
                 ret = shot;
             }
             break;
         case 3:
-            if (st == 0 && D_800F0F42 < 0x17 && func_8004F4F8(&D_800F7D28[id], id) == -1) {
+            if (st == 0 && D_800F0F42 < 0x17 && obj_in_attacking_half(&D_800F7D28[id], id) == -1) {
                 ret = shot;
             }
             break;
         case 5:
             if (D_800F0F42 == 0x17) {
                 o = &D_800F7D28[id];
-                h = func_8004B834(o, id);
-                if ((s16)func_8004CB38(h, o->spin) < 0x31C) {
-                    n = func_80044E50(o, id);
+                h = angle_from_attacked_goal(o, id);
+                if ((s16)angle_diff(h, o->spin) < 0x31C) {
+                    n = ball_low_meeting_frame(o, id);
                     if (n > 0) {
-                        func_8002EAC8(n, &pos);
-                        if ((s16)func_8004CB38(h, func_8004B5D0(o, pos.x, pos.y)) < 0x200) {
+                        ball_forecast_get(n, &pos);
+                        if ((s16)angle_diff(h, angle_from_point(o, pos.x, pos.y)) < 0x200) {
                             ret = shot;
                             if (keep == 1) {
                                 D_800FC380[side] = n;
@@ -118,14 +118,14 @@ s32 func_8004478C(u8 id, s32 slot, s32 keep) {
             }
             break;
         case 8:
-            if (st == 0 && D_800F0F42 < 0x17 && func_8004F4F8(&D_800F7D28[id], id) == 0) {
+            if (st == 0 && D_800F0F42 < 0x17 && obj_in_attacking_half(&D_800F7D28[id], id) == 0) {
                 ret = shot;
             }
             break;
         case 14:
             if (st == 0 && D_800F0F42 < 0x17) {
                 o = &D_800F7D28[id];
-                func_8004CE6C(o, id, 0xC44441, o->spin, &pos);
+                point_behind_obj(o, id, 0xC44441, o->spin, &pos);
                 if (pos.y > -0x1222000 && pos.y < 0x1222000 && pos.x > -0x1C00000 && pos.x < 0x1C00000) {
                     ret = shot;
                 }
@@ -148,7 +148,7 @@ s32 func_8004478C(u8 id, s32 slot, s32 keep) {
             break;
         case 24: case 25:
             if (st == -1) {
-                if (func_80026070(id) == 0) {
+                if (player_attack_dir(id) == 0) {
                     if (D_800F9440 <= 0x12147A8) {
                         ret = shot;
                     }
@@ -187,7 +187,7 @@ s32 func_8004478C(u8 id, s32 slot, s32 keep) {
             }
             break;
         case 30:
-            if (st == -1 && D_800F0F42 < 0x17 && func_8004685C(id, 0x222221) == 0) {
+            if (st == -1 && D_800F0F42 < 0x17 && ball_in_own_penalty_area(id, 0x222221) == 0) {
                 ret = shot;
             }
             break;

@@ -8,73 +8,73 @@ typedef struct Obj {
     u8  action;
 } Obj;
 
-void func_8003BD78(); void func_8003943C(); void func_80036DFC(); void func_80080E08();
-void func_800815F8(); void func_80038AEC(); void func_80038F78(); void func_8002ED04();
-void func_80039620(); void func_80039D38(); void func_8003AA1C(); void func_8003A228();
-void func_8007FCCC(); void func_80080684(); void func_8003813C(); void func_8003B9F4();
-void func_80039128(); void func_800149AC();
+void player_take_restart_position(); void kickoff_take(); void player_free_play_move(); void keeper_position_behaviour();
+void keeper_penalty_behaviour(); void pass_receiver_wait_and_meet(); void player_meet_incoming_ball(); void controlled_player_move_loop();
+void throwin_take(); void corner_take(); void penalty_take(); void freekick_take();
+void keeper_with_ball_behaviour(); void keeper_goal_kick_behaviour(); void player_run_route_loop(); void freekick_wall_player();
+void one_two_return_pass_wait(); void task_sleep();
 
-void func_8002E3B0(Obj *obj, u8 idx) {
+void player_behaviour_loop(Obj *obj, u8 idx) {
     for (;;) {
         obj->unk02 = obj->action;
         obj->flags &= 0xBFFF;
         switch (obj->unk02) {
         case 0:
-            func_8003BD78(obj, idx);
+            player_take_restart_position(obj, idx);
             break;
         case 1:
-            func_8003943C(obj, idx);
+            kickoff_take(obj, idx);
             break;
         case 2:
         case 3:
-            func_80036DFC(obj, idx);
+            player_free_play_move(obj, idx);
             break;
         case 4:
-            func_80080E08(obj, idx);
+            keeper_position_behaviour(obj, idx);
             break;
         case 5:
-            func_800815F8(obj, idx);
+            keeper_penalty_behaviour(obj, idx);
             break;
         case 6:
-            func_80038AEC(obj, idx);
+            pass_receiver_wait_and_meet(obj, idx);
             break;
         case 7:
-            func_80038F78(obj, idx);
+            player_meet_incoming_ball(obj, idx);
             break;
         case 8:
-            func_8002ED04(obj, idx);
+            controlled_player_move_loop(obj, idx);
             break;
         case 9:
-            func_80039620(obj, idx);
+            throwin_take(obj, idx);
             break;
         case 10:
-            func_80039D38(obj, idx);
+            corner_take(obj, idx);
             break;
         case 11:
-            func_8003AA1C(obj, idx);
+            penalty_take(obj, idx);
             break;
         case 12:
         case 13:
-            func_8003A228(obj, idx);
+            freekick_take(obj, idx);
             break;
         case 14:
-            func_8007FCCC(obj, idx);
+            keeper_with_ball_behaviour(obj, idx);
             break;
         case 15:
-            func_80080684(obj, idx);
+            keeper_goal_kick_behaviour(obj, idx);
             break;
         case 16:
         case 17:
-            func_8003813C(obj, idx);
+            player_run_route_loop(obj, idx);
             break;
         case 18:
-            func_8003B9F4(obj, idx);
+            freekick_wall_player(obj, idx);
             break;
         case 25:
-            func_80039128(obj, idx);
+            one_two_return_pass_wait(obj, idx);
             break;
         default:
-            func_800149AC(1);
+            task_sleep(1);
             break;
         }
     }

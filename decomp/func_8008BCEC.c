@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { u32 f; u8 pad[0x10]; } S;
 extern S D_80102CB8[];
 
-void func_8008BCEC(s32 arg0) {
+void goal_scene_pieces_show(s32 arg0) {
     S *p = D_80102CB8;
     s32 i;
     for (i = 0; i < 16; i++, p++) {

@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern u16 D_800F9598;
-void func_80014728(s32 arg0)
+void task_resume(s32 arg0)
 {
   int new_var;
   u16 *temp_a0;

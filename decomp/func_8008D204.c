@@ -8,10 +8,10 @@ extern int D_80104790;
 extern int D_80106FC0;
 extern u8 D_8010715C;
 int CdPosToInt(CdlLOC *);
-void func_800A4C48(int, CdlLOC *);
-void func_8008D3B8(int, CdlLOC *, int);
+void CdIntToPos(int, CdlLOC *);
+void cd_command_retry(int, CdlLOC *, int);
 
-void func_8008D204(u8 arg0, u8 *arg1) {
+void cd_music_loop_check(u8 arg0, u8 *arg1) {
     CdlLOC loc;
     int pos;
     u8 sec;
@@ -28,17 +28,17 @@ void func_8008D204(u8 arg0, u8 *arg1) {
                 }
                 if (D_80104790 < pos || pos < D_80106FC0 - 300) {
                     if (D_80104784 == 1) {
-                        func_800A4C48(D_80106FC0, &loc);
-                        func_8008D3B8(3, &loc, 0);
+                        CdIntToPos(D_80106FC0, &loc);
+                        cd_command_retry(3, &loc, 0);
                         D_8010477C = 0;
                     } else {
-                        func_8008D3B8(9, 0, 0);
+                        cd_command_retry(9, 0, 0);
                     }
                 }
             }
         }
     } else {
-        func_800A4C48(D_80106FC0, &loc);
-        func_8008D3B8(3, &loc, 0);
+        CdIntToPos(D_80106FC0, &loc);
+        cd_command_retry(3, &loc, 0);
     }
 }

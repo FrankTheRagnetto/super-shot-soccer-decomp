@@ -74,7 +74,7 @@ extern u8 D_800F0FAC;
 extern u8 D_800F0FAD;
 
 
-void func_8002EC18(u8 arg0) {
+void tackle_foot_mark_clear_if(u8 arg0) {
     if (D_800F0FAD == (arg0 & 0xFF)) {
         D_800F0FAD = 0xFF;
         D_800F0FAC = 0;

@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { s16 a; s16 b; s32 c; s32 d; } S;
 extern S D_8010C428[];
 
-void func_8008DB14(void) {
+void ambient_slots_clear(void) {
     s32 i;
     for (i = 0; i < 8; i++) {
         D_8010C428[i].a = 0xFF;

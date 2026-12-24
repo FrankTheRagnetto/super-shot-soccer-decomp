@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u32 D_800F9528;
 
 
-void func_80015460(void) {
-    D_800F9528 = func_80014B9C(0xF3);
+void load_anim_bank(void) {
+    D_800F9528 = archive_load_keep(0xF3);
 }

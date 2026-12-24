@@ -54,15 +54,15 @@ typedef struct {
 extern Ent D_800D4CCC[];
 extern SpriteFrame D_800D5CC8[];
 extern Obj D_800F7D28[];
-int func_80059E9C();
-int func_800AAC88();
-int func_800AABC8();
-int func_800AAC08();
-int func_800A0F88();
+int fx_sprite_from_def();
+int SetSemiTrans();
+int GetTPage();
+int GetClut();
+int memset();
 int rcos_v3();
 int rsin();
 
-void func_80064D1C(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
+void shotfx_circling_wall_init(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
     GsSPRITE sp;
     s32 i, k;
     s32 a;
@@ -71,29 +71,29 @@ void func_80064D1C(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
 
     e = &D_800D4CCC[arg2];
     o = &D_800F7D28[arg0->x472];
-    func_80059E9C(&sp, &D_800D5CC8[e->frame], arg3);
+    fx_sprite_from_def(&sp, &D_800D5CC8[e->frame], arg3);
     for (i = 0; i < 2; i++) {
         for (k = 0; k < 10; k++) {
             setPolyFT4(&arg0->p[i][k]);
-            func_800AAC88(&arg0->p[i][k], 1);
+            SetSemiTrans(&arg0->p[i][k], 1);
             arg0->p[i][k].r0 = arg0->p[i][k].g0 = arg0->p[i][k].b0 = 0x80;
             arg0->p[i][k].u0 = arg0->p[i][k].u2 = sp.u;
             arg0->p[i][k].u1 = arg0->p[i][k].u3 = sp.u + sp.w - 1;
             arg0->p[i][k].v0 = arg0->p[i][k].v1 = sp.v;
             arg0->p[i][k].v2 = arg0->p[i][k].v3 = sp.v + sp.h - 1;
             if (arg3 == 1) {
-                arg0->p[i][k].tpage = func_800AABC8((sp.attribute >> 24) & 3, 1, 0x300, 0x100);
-                arg0->p[i][k].clut = func_800AAC08(sp.cx, sp.cy);
+                arg0->p[i][k].tpage = GetTPage((sp.attribute >> 24) & 3, 1, 0x300, 0x100);
+                arg0->p[i][k].clut = GetClut(sp.cx, sp.cy);
             } else {
-                arg0->p[i][k].tpage = func_800AABC8((sp.attribute >> 24) & 3, 1, 0x340, 0x100);
-                arg0->p[i][k].clut = func_800AAC08(sp.cx, sp.cy);
+                arg0->p[i][k].tpage = GetTPage((sp.attribute >> 24) & 3, 1, 0x340, 0x100);
+                arg0->p[i][k].clut = GetClut(sp.cx, sp.cy);
             }
         }
     }
     arg0->x46E = arg1;
     arg0->x470 = 0;
     arg0->x471 = 0;
-    func_800A0F88(&arg0->m, 0, 0x20);
+    memset(&arg0->m, 0, 0x20);
     for (i = 0; i < 3; i++) {
         arg0->m.m[i][i] = 0x1000;
     }

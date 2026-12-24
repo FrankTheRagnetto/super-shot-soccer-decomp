@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 *D_801028D4;
 
 
-void func_80078D30(void) {
-    func_800751E0(D_801028D4);
+void cam_script_read_short(void) {
+    read_be16(D_801028D4);
     D_801028D4 += 2;
 }

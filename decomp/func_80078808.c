@@ -12,12 +12,12 @@ extern S3 D_80102944;
 extern S3 D_801029B8;
 extern S_VIEW D_800F7C98;
 
-s32 func_8004CAC8();
+s32 angle_blend_shortest();
 s32 rsin();
 s32 rcos_v3();
-s32 func_80075D48();
+s32 fixed_mul();
 
-void func_80078808(s32 arg0, s32 arg1) {
+void camera_smooth_apply(s32 arg0, s32 arg1) {
     s32 a0;
     s32 v0;
     s32 s0;
@@ -34,9 +34,9 @@ void func_80078808(s32 arg0, s32 arg1) {
     D_80102958.y = (D_80102958.y * a0 + D_801028B0.y * v0) >> 4;
     D_80102958.z = (D_80102958.z * a0 + D_801028B0.z * v0) >> 4;
 
-    D_80102944.x = func_8004CAC8(D_80102944.x, D_801029B8.x, s0);
-    D_80102944.y = func_8004CAC8(D_80102944.y, D_801029B8.y, s0);
-    D_80102944.z = func_8004CAC8(D_80102944.z, D_801029B8.z, s0);
+    D_80102944.x = angle_blend_shortest(D_80102944.x, D_801029B8.x, s0);
+    D_80102944.y = angle_blend_shortest(D_80102944.y, D_801029B8.y, s0);
+    D_80102944.z = angle_blend_shortest(D_80102944.z, D_801029B8.z, s0);
 
     D_800F7C98.x = D_80102958.x >> 0xC;
     D_800F7C98.y = D_80102958.y >> 0xC;
@@ -44,8 +44,8 @@ void func_80078808(s32 arg0, s32 arg1) {
 
     s4 = rsin(D_80102944.x);
     s5 = rcos_v3(D_80102944.x);
-    s3 = func_80075D48(rsin(D_80102944.y), s4);
-    v0_2 = func_80075D48(rcos_v3(D_80102944.y), s4);
+    s3 = fixed_mul(rsin(D_80102944.y), s4);
+    v0_2 = fixed_mul(rcos_v3(D_80102944.y), s4);
 
     D_800F7C98.y2 = D_800F7C98.y - s5;
     D_800F7C98.x2 = D_800F7C98.x - s3;

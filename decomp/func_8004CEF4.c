@@ -77,18 +77,18 @@ extern u8  D_800D1E54[];
 extern u8  D_800D1E6C[];
 extern u8  D_800D1E84[];
 
-extern s32 func_80046804();
-extern s32 func_80074FF8();
-extern s32 func_8004CB38();
-void func_8002E9EC();
+extern s32 special_shot_family_get();
+extern s32 rand_byte();
+extern s32 angle_diff();
+void match_event_push();
 
-s32 func_8004CEF4(Obj *arg0, u8 arg1, u16 arg2) {
+s32 tackle_foul_roll(Obj *arg0, u8 arg1, u16 arg2) {
     s32 ret = 0;
     u8 *t;
     u32 r;
     u32 k;
 
-    if ((u16)(func_80046804(arg1) - 0x15) < 2) {
+    if ((u16)(special_shot_family_get(arg1) - 0x15) < 2) {
         goto end;
     }
     if (D_800FB585 != 1) {
@@ -114,17 +114,17 @@ s32 func_8004CEF4(Obj *arg0, u8 arg1, u16 arg2) {
         t = D_800D1E84;
         break;
     }
-    r = func_80074FF8();
-    k = func_8004CB38(arg0->spin, (s16)(D_800F7D28[arg2].spin + 0x800)) & 0x7FF;
+    r = rand_byte();
+    k = angle_diff(arg0->spin, (s16)(D_800F7D28[arg2].spin + 0x800)) & 0x7FF;
     k >>= 8;
     t += k * 3;
     if (r < t[0]) {
         ret = 1;
         D_800F7D10 = 1;
-        func_8002E9EC(0xB, arg1, (u8)arg2);
+        match_event_push(0xB, arg1, (u8)arg2);
         D_800F9548.x = D_800F7D28[arg2].x;
         D_800F9548.y = D_800F7D28[arg2].y;
-        r = func_80074FF8();
+        r = rand_byte();
         if (r < t[1]) {
             D_800F7D10 = 2;
         } else {

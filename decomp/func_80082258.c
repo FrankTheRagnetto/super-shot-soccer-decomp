@@ -4,14 +4,14 @@ typedef struct { u16 flags; u8 pad2[0x7E]; s16 unk80; u8 pad82[0x7E]; } Player;
 extern Player D_800F7D28[];
 extern u8 D_80102BA8;
 extern u8 D_80102BA9;
-int func_8004B7E8(Player *);
-int func_8003C128(Player *, u8, int, u8 *, int);
-void func_800149AC(int);
-void func_800804BC(Player *, int);
-void func_8004DB44(Player *, u8);
-void func_80014AE0(void);
+int pad_direction_or_facing(Player *);
+int pad_read_set_piece_command(Player *, u8, int, u8 *, int);
+void task_sleep(int);
+void kick_power_hold_frame(Player *, int);
+void wait_players_settle(Player *, u8);
+void task_exit(void);
 
-void func_80082258(u8 arg0) {
+void keeper_hold_choose_kick_task(u8 arg0) {
     Player *p = &D_800F7D28[arg0];
     int found = 0;
     u16 i;
@@ -19,29 +19,29 @@ void func_80082258(u8 arg0) {
     u8 sp18;
     if (p->flags & 4) {
         for (i = 0; i < 0xB4; i++) {
-            int v = func_8004B7E8(p);
+            int v = pad_direction_or_facing(p);
             p->unk80 = v;
-            r = func_8003C128(p, arg0, 3, &sp18, v);
+            r = pad_read_set_piece_command(p, arg0, 3, &sp18, v);
             if (r != 0) {
                 found = 1;
                 D_80102BA8 = r;
                 D_80102BA9 = sp18;
                 break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
         if (found == 1) {
             i = 0;
             do {
-                func_800804BC(p, r);
+                kick_power_hold_frame(p, r);
                 i++;
             } while (i < 0x10);
             goto end;
         }
     } else {
-        func_8004DB44(p, arg0);
+        wait_players_settle(p, arg0);
     }
     D_80102BA8 = 3;
 end:
-    func_80014AE0();
+    task_exit();
 }

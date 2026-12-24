@@ -35,25 +35,25 @@ typedef struct Obj {
 
 extern Ent D_800D53D0[];
 
-int func_80075118();
-u32 func_80074FF8();
-u32 func_80075088();
+int rand_below();
+u32 rand_byte();
+u32 rand16();
 
-void func_800709E4(Obj *o, s16 *pos, u8 idx)
+void fx_debris_spawn_b(Obj *o, s16 *pos, u8 idx)
 {
     Ent *e = &D_800D53D0[idx];
 
     o->unk65 = 1;
     o->unk60 = 0;
     o->unk62 = 0;
-    o->unk54 = (func_80075118((u8)(e->unk10 * 2)) - e->unk10) << 12;
-    o->unk5C = (func_80075118((u8)(e->unk11 * 2)) - e->unk11) << 12;
-    o->unk58 = -((func_80074FF8() % e->unk12 + e->unk13) << 12);
-    o->unk4C = func_80075088() % e->unk0E;
-    o->unk4E = func_80075088() % e->unk0E;
-    o->unk50 = func_80075088() % e->unk0E;
+    o->unk54 = (rand_below((u8)(e->unk10 * 2)) - e->unk10) << 12;
+    o->unk5C = (rand_below((u8)(e->unk11 * 2)) - e->unk11) << 12;
+    o->unk58 = -((rand_byte() % e->unk12 + e->unk13) << 12);
+    o->unk4C = rand16() % e->unk0E;
+    o->unk4E = rand16() % e->unk0E;
+    o->unk50 = rand16() % e->unk0E;
     o->unk40 = pos[0];
     o->unk44 = pos[1];
     o->unk48 = pos[2];
-    o->unk64 = func_80074FF8() % 3;
+    o->unk64 = rand_byte() % 3;
 }

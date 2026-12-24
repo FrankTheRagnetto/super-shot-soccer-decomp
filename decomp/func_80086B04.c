@@ -10,9 +10,9 @@ extern u16 D_800E977C;
 extern u16 D_800F0FAE;
 extern u8 D_800F0E96;
 extern u16 D_800F1012;
-void func_800446E0(void);
+void special_gauge_fill(void);
 
-s32 func_80086B04(void) {
+s32 match_clock_tick(void) {
     s32 lim;
 
     if (D_800FC1DE == 0 && D_800ECDF8 == 1) {
@@ -24,9 +24,9 @@ s32 func_80086B04(void) {
                 D_800F0FAE = (D_800F0FAE + 0x100) & 0xFF00;
             }
         }
-        func_800446E0();
+        special_gauge_fill();
         if (D_800F0FAE >= 0x2800) {
-            func_800446E0();
+            special_gauge_fill();
         }
     }
     if (D_800F0E96 < 2) {

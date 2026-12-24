@@ -72,8 +72,8 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80086BEC(void) {
-    func_80087AB0();
-    func_8008895C();
-    func_800889C8();
+void match_hud_reset(void) {
+    special_gauge_bars_init();
+    caption_clear();
+    sub_notice_clear();
 }

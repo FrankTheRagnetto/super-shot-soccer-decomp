@@ -9,9 +9,9 @@ typedef struct {
 } Board;
 
 extern char D_80010040[];
-void func_800A0FB8(char *);
+void printf(char *);
 
-s32 func_800183B8(Board *arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 group_set_result(Board *arg0, s32 arg1, s32 arg2, s32 arg3) {
     switch (arg3) {
     case 0:
         arg0->grid[arg1][arg2] = 3;
@@ -26,7 +26,7 @@ s32 func_800183B8(Board *arg0, s32 arg1, s32 arg2, s32 arg3) {
         arg0->grid[arg2][arg1] = 1;
         break;
     default:
-        func_800A0FB8(D_80010040);
+        printf(D_80010040);
         break;
     }
     return 0;

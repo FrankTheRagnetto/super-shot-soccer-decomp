@@ -7,11 +7,11 @@ extern u32 D_800E9780[];
 extern s16 D_800F9560[];
 extern u8 D_8010285C;
 extern u8 D_8010285D;
-int func_800734D4();
-int func_8004CB38();
+int player_selectable();
+int angle_diff();
 int SquareRoot0_v3();
 
-u8 func_80074420(u8 self, s16 ang, u16 start) {
+u8 pass_target_scan(u8 self, s16 ang, u16 start) {
     u16 i;
     u32 v;
     u32 r;
@@ -23,11 +23,11 @@ u8 func_80074420(u8 self, s16 ang, u16 start) {
 
     for (i = start; i < start + 10; i++) {
         if (i != self) {
-            if (func_800734D4(&D_800F7D28[i]) == 0) {
+            if (player_selectable(&D_800F7D28[i]) == 0) {
                 p = &D_800E9780[i];
                 if (*p < hi) {
                     if (*p > lo) {
-                        v = func_8004CB38(ang, D_800F9560[i]);
+                        v = angle_diff(ang, D_800F9560[i]);
                         if (v > 0x600) {
                             r = SquareRoot0_v3(*p) / (s32)(v * 10 - 0x3B00);
                             if (r < best) {
@@ -43,14 +43,14 @@ u8 func_80074420(u8 self, s16 ang, u16 start) {
     return sel;
 }
 
-void func_80074590(u8 n) {
+void pass_receiver_lock_team0_unused(u8 n) {
     Player *p = &D_800F7D28[n];
     D_8010285C = n;
     p->state = 6;
     p->flags &= 0xFFF8;
 }
 
-void func_800745C4(u8 n) {
+void pass_receiver_lock_team1_unused(u8 n) {
     Player *p = &D_800F7D28[n];
     D_8010285D = n;
     p->state = 6;

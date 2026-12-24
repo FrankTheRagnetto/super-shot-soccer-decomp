@@ -12,20 +12,20 @@ extern u8 D_800FC3E8;
 extern u8 D_800FC3E9;
 extern u8 D_80102842;
 extern u8 D_80102843;
-int func_800149AC();
-int func_8005147C();
-int func_80055EB8();
-int func_8005982C();
-int func_8005994C();
-int func_8005A464();
-int func_8005D2B0();
-int func_80070B90();
-int func_80070B9C();
-int func_80071CBC();
-int func_80071F1C();
-int func_800A0F88();
+int task_sleep();
+int special_fx_end();
+int special_fx_19_setup();
+int fx_timer_tick();
+int special_fx_frame_set();
+int special_fx_19_sound();
+int shotfx_ball_ribbon_draw();
+int fx_shooter_piece_start();
+int fx_shooter_rising_model_draw();
+int fx_sound_script_step();
+int fx_sounds_stop_mask();
+int memset();
 
-void func_80055F7C(s32 arg0, u16 arg1, u8 arg2, u8 arg3) {
+void special_fx_19_run(s32 arg0, u16 arg1, u8 arg2, u8 arg3) {
     S4 s;
     s16 t;
     u8 *p;
@@ -38,13 +38,13 @@ void func_80055F7C(s32 arg0, u16 arg1, u8 arg2, u8 arg3) {
     t = 0;
     if (D_800F9594 == 10) {
         p = D_800FC420;
-        func_800A0F88(p, 0, 0xB50);
+        memset(p, 0, 0xB50);
         *(p + 0xB4E) = 1;
         q = &D_800FC3E8;
         q2 = &D_80102842;
     } else if (D_800F9594 == 11) {
         p = D_800FF630;
-        func_800A0F88(p, 0, 0xB50);
+        memset(p, 0, 0xB50);
         *(p + 0xB4E) = 2;
         q = &D_800FC3E9;
         q2 = &D_80102843;
@@ -52,27 +52,27 @@ void func_80055F7C(s32 arg0, u16 arg1, u8 arg2, u8 arg3) {
         *(p + 0xB4E) = 100;
         q = 0;
     }
-    func_80055EB8(p, &s, arg1, *(p + 0xB4E));
+    special_fx_19_setup(p, &s, arg1, *(p + 0xB4E));
     while (1) {
         if (s.flags & 1) {
-            if (func_8005D2B0(p, s.a, *(p + 0xB4E))) {
+            if (shotfx_ball_ribbon_draw(p, s.a, *(p + 0xB4E))) {
                 s.flags &= 0xFFFE;
             }
         }
-        r = func_80071CBC(arg0, u, &t, *(u16 *)(p + 0xB4C), *(p + 0xB4E));
+        r = fx_sound_script_step(arg0, u, &t, *(u16 *)(p + 0xB4C), *(p + 0xB4E));
         if (q != 0 && *q != 0) {
-            func_80070B90(p + 0xB3C, s.b, *q2);
-            func_8005A464(arg3, *(p + 0xB4E));
+            fx_shooter_piece_start(p + 0xB3C, s.b, *q2);
+            special_fx_19_sound(arg3, *(p + 0xB4E));
             *q = 0;
         }
-        func_80070B9C(p + 0xB3C, s.b, *(p + 0xB4E));
+        fx_shooter_rising_model_draw(p + 0xB3C, s.b, *(p + 0xB4E));
         if (s.flags == 0 && (r & 1)) {
             break;
         }
-        func_8005994C(*(u16 *)(p + 0xB4C), *(p + 0xB4E));
-        func_800149AC(1);
-        func_8005982C(p + 0xB4C, *(p + 0xB4E));
+        special_fx_frame_set(*(u16 *)(p + 0xB4C), *(p + 0xB4E));
+        task_sleep(1);
+        fx_timer_tick(p + 0xB4C, *(p + 0xB4E));
     }
-    func_80071F1C(u, *(p + 0xB4E));
-    func_8005147C(*(p + 0xB4E));
+    fx_sounds_stop_mask(u, *(p + 0xB4E));
+    special_fx_end(*(p + 0xB4E));
 }

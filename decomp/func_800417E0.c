@@ -9,17 +9,17 @@ typedef struct Obj {
     s32 z;
 } Obj;
 
-u8 func_80026070(short);
-int func_8004CA70();
-u16 func_8004CB38(s16, s16);
-s32 func_8004EC00(u8, s16, s16, u32);
+u8 player_attack_dir(short);
+int angle_midpoint();
+u16 angle_diff(s16, s16);
+s32 opponents_block_direction(u8, s16, s16, u32);
 
 extern u8 D_800F9530[];
 extern u32 D_800E9780[];
 extern u16 D_800F9560[];
 extern u16 D_800D1670[];
 
-s16 func_800417E0(Obj *p, u8 id, s16 ang) {
+s16 ai_dribble_direction(Obj *p, u8 id, s16 ang) {
     u8 flag;
     u16 f;
     u16 i;
@@ -28,7 +28,7 @@ s16 func_800417E0(Obj *p, u8 id, s16 ang) {
     s32 t;
     s32 k;
 
-    flag = func_80026070(id);
+    flag = player_attack_dir(id);
     if (flag == 0) {
         ang = -ang;
     }
@@ -51,7 +51,7 @@ s16 func_800417E0(Obj *p, u8 id, s16 ang) {
         best = 0x1F;
         for (i = start; i < start + 10; i++) {
             if (D_800F9530[i] == 1 && D_800E9780[i] < 0x718E4
-                && (s16)func_8004CB38(ang, D_800F9560[i]) >= 0x38F) {
+                && (s16)angle_diff(ang, D_800F9560[i]) >= 0x38F) {
                 best = i;
             }
         }
@@ -67,14 +67,14 @@ s16 func_800417E0(Obj *p, u8 id, s16 ang) {
                 if (ang < 0x471) {
                     ang = 0x471;
                 }
-                if (func_8004EC00(id, ang, 0x155, 0x28D71) == 0) {
+                if (opponents_block_direction(id, ang, 0x155, 0x28D71) == 0) {
                     ang = ang + 0x200;
                 }
             } else {
                 if (ang > 0xC71) {
                     ang = 0xC71;
                 }
-                if (func_8004EC00(id, ang, 0x155, 0x28D71) == 0) {
+                if (opponents_block_direction(id, ang, 0x155, 0x28D71) == 0) {
                     ang = ang - 0x200;
                 }
             }
@@ -84,14 +84,14 @@ s16 func_800417E0(Obj *p, u8 id, s16 ang) {
                 if (ang > 0x471) {
                     ang = 0x471;
                 }
-                if (func_8004EC00(id, ang, 0x155, 0x28D71) == 0) {
+                if (opponents_block_direction(id, ang, 0x155, 0x28D71) == 0) {
                     ang = ang - 0x200;
                 }
             } else {
                 if (ang < 0xC71) {
                     ang = 0xC71;
                 }
-                if (func_8004EC00(id, ang, 0x155, 0x28D71) == 0) {
+                if (opponents_block_direction(id, ang, 0x155, 0x28D71) == 0) {
                     ang = ang + 0x200;
                 }
             }
@@ -103,8 +103,8 @@ s16 func_800417E0(Obj *p, u8 id, s16 ang) {
                 } else {
                     ang = 0x78E;
                 }
-                if (func_8004EC00(id, ang, 0x155, 0x28D71) == 0) {
-                    ang = func_8004CA70(ang, 0x400);
+                if (opponents_block_direction(id, ang, 0x155, 0x28D71) == 0) {
+                    ang = angle_midpoint(ang, 0x400);
                 }
             }
             break;
@@ -115,15 +115,15 @@ s16 func_800417E0(Obj *p, u8 id, s16 ang) {
                 } else {
                     ang = 0x871;
                 }
-                if (func_8004EC00(id, ang, 0x155, 0x28D71) == 0) {
-                    ang = func_8004CA70(ang, 0xC00);
+                if (opponents_block_direction(id, ang, 0x155, 0x28D71) == 0) {
+                    ang = angle_midpoint(ang, 0xC00);
                 }
             }
             break;
         case 5:
             if (ang < 0x400 || ang > 0x800) {
                 ang = 0x400;
-                if (func_8004EC00(id, ang, 0x155, 0x28D71) == 0) {
+                if (opponents_block_direction(id, ang, 0x155, 0x28D71) == 0) {
                     ang = 0x800;
                 }
             }
@@ -131,20 +131,20 @@ s16 func_800417E0(Obj *p, u8 id, s16 ang) {
         case 9:
             if (ang < 0x800 || ang > 0xC00) {
                 ang = 0xC00;
-                if (func_8004EC00(id, ang, 0x155, 0x28D71) == 0) {
+                if (opponents_block_direction(id, ang, 0x155, 0x28D71) == 0) {
                     ang = 0x800;
                 }
             }
             break;
         case 6:
             if (ang > 0x400) {
-                ang = func_8004EC00(id, 0x400, 0x155, 0x28D71) ? 0x400 : 0;
+                ang = opponents_block_direction(id, 0x400, 0x155, 0x28D71) ? 0x400 : 0;
             }
             break;
         case 10:
             if (ang < 0xC00) {
                 ang = 0xC00;
-                if (func_8004EC00(id, ang, 0x155, 0x28D71) == 0) {
+                if (opponents_block_direction(id, ang, 0x155, 0x28D71) == 0) {
                     ang = 0;
                 }
             }

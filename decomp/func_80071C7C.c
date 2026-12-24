@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 s32 D_80011134();
-u8 *func_80071C7C(unsigned int arg0)
+u8 *sprite_anim_get(unsigned int arg0)
 {
   return ((arg0 & 0xFFFF) * 0x14) + D_80011134;
 }

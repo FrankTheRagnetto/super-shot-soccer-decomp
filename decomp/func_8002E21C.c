@@ -16,9 +16,9 @@ typedef struct {
 
 s32 rsin(s32);
 s32 rcos_v3(s32);
-s32 func_80075D48(s32, s32);
+s32 fixed_mul(s32, s32);
 
-Vec2 func_8002E21C(Ang *arg1, u16 n, s32 pos, s32 step, s32 max, Vec2 v) {
+Vec2 predict_position_from(Ang *arg1, u16 n, s32 pos, s32 step, s32 max, Vec2 v) {
     s32 s;
     s32 c;
     s32 next;
@@ -40,8 +40,8 @@ Vec2 func_8002E21C(Ang *arg1, u16 n, s32 pos, s32 step, s32 max, Vec2 v) {
         } else if (next < 0) {
             break;
         }
-        v.x -= func_80075D48(s, pos);
-        v.y -= func_80075D48(c, pos);
+        v.x -= fixed_mul(s, pos);
+        v.y -= fixed_mul(c, pos);
         pos = next;
     }
     return v;

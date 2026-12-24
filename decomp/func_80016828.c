@@ -3,12 +3,12 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"
 
-void func_80096474(s32, s32, s32 *);
-void func_80096438(s32, s32, s32 *);
-void func_80016A44(void);
-void func_800149AC(s32);
+void sprite_vec_get(s32, s32, s32 *);
+void sprite_vec_set(s32, s32, s32 *);
+void bracket_blink_player(void);
+void task_sleep(s32);
 
-void func_80016828(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
+void bracket_markers_close_in(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
     s32 sp10[2];
     s32 n;
     s32 i;
@@ -18,16 +18,16 @@ void func_80016828(s32 arg0, s32 arg1, s8 *arg2, s32 arg3) {
     for (i = 0; i < n; i++) {
         for (j = 0; j < arg1; j++) {
             if (arg2[j] > 0) {
-                func_80096474(arg2[j], 0, sp10);
+                sprite_vec_get(arg2[j], 0, sp10);
                 if (j & arg3) {
                     sp10[0] -= 0x2000;
                 } else {
                     sp10[0] += 0x2000;
                 }
-                func_80096438(arg2[j], 0, sp10);
+                sprite_vec_set(arg2[j], 0, sp10);
             }
         }
-        func_80016A44();
-        func_800149AC(1);
+        bracket_blink_player();
+        task_sleep(1);
     }
 }

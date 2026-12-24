@@ -18,22 +18,22 @@ typedef struct {
 extern Obj D_800F7D28[24];
 extern s32 D_800D146C[];
 
-int func_8007CAEC();
-int func_80075D48(int, int);
-int func_80075D9C(int, int);
+int special_shot_on_bounce();
+int fixed_mul(int, int);
+int div_or_zero(int, int);
 int rsin(int);
 int rcos_v3(int);
 
 #define B D_800F7D28[23]
 
-void func_8002DEA0(void) {
+void ball_bounce_ground(void) {
     int m;
     int t;
     int k;
 
     if (B.vz < -0x3000) {
-        if (func_8007CAEC() == 0) {
-            B.vz = -func_80075D48(B.vz, 0x947);
+        if (special_shot_on_bounce() == 0) {
+            B.vz = -fixed_mul(B.vz, 0x947);
             if (B.vz < 0x3000) {
                 B.vz = 0;
             }
@@ -46,27 +46,27 @@ void func_8002DEA0(void) {
                 k = 0xC00;
             }
         }
-        B.speed = func_80075D48(B.speed, k);
+        B.speed = fixed_mul(B.speed, k);
         if (B.unk6C != 0) {
             return;
         }
-        B.unk6C = func_80075D9C(B.vz, B.gravity) << 1;
+        B.unk6C = div_or_zero(B.vz, B.gravity) << 1;
         if (B.accel == 0) {
             m = B.speed * B.unk6C;
         } else {
-            t = func_80075D9C(B.speed, B.accel);
+            t = div_or_zero(B.speed, B.accel);
             if (t < B.unk6C) {
                 int s = B.speed; m = (B.accel + s) * t;
             } else {
                 int s = B.speed; m = (B.accel + s) * B.unk6C;
             }
         }
-        B.unk8C = B.x - func_80075D48(rsin(B.heading), m);
-        B.unk90 = B.y - func_80075D48(rcos_v3(B.heading), m);
+        B.unk8C = B.x - fixed_mul(rsin(B.heading), m);
+        B.unk90 = B.y - fixed_mul(rcos_v3(B.heading), m);
     } else {
         B.vz = 0;
         if (B.accel == 0) {
-            B.speed = func_80075D48(B.speed, 0xF85);
+            B.speed = fixed_mul(B.speed, 0xF85);
         }
         B.unk8C = B.x;
         B.unk90 = B.y;

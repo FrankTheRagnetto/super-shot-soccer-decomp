@@ -76,22 +76,22 @@ extern M2C_UNK D_800A09B0;
 extern M2C_UNK D_800A09C8;
 
 
-void func_80091AF8(u16 arg0) {
+void options_label_match_length(u16 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0 & 0xFFFF;
     switch (temp_a0) {                              /* irregular */
     case 0:
-        func_80094164(3, &D_800A0982);
+        script_channel_start(3, &D_800A0982);
         return;
     case 1:
-        func_80094164(3, &D_800A0998);
+        script_channel_start(3, &D_800A0998);
         return;
     case 2:
-        func_80094164(3, &D_800A09B0);
+        script_channel_start(3, &D_800A09B0);
         return;
     case 3:
-        func_80094164(3, &D_800A09C8);
+        script_channel_start(3, &D_800A09C8);
         return;
     }
 }

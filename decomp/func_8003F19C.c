@@ -9,8 +9,8 @@ extern u16 D_800F0FB0[2];
 extern u16 D_800F7D0C[];
 extern u16 D_800F7910[];
 extern u16 D_800F77C4[];
-u32 func_8004478C();
-u8 func_8003F19C(u16 arg0, u16 arg1)
+u32 special_shot_available();
+u8 pad_read_loose_ball_command(u16 arg0, u16 arg1)
 {
   u8 ret;
   long new_var2;
@@ -23,17 +23,17 @@ u8 func_8003F19C(u16 arg0, u16 arg1)
     k = 0x6A;
     if (D_800F0FB0[arg1] & 0x10)
     {
-      k = func_8004478C((u8) arg0, 3, 1);
+      k = special_shot_available((u8) arg0, 3, 1);
     }
     else
       if (D_800F0FB0[arg1] & 0x80)
     {
-      k = func_8004478C((u8) arg0, 4, 1);
+      k = special_shot_available((u8) arg0, 4, 1);
     }
     else
       if (D_800F0FB0[arg1] & 0x40)
     {
-      k = func_8004478C((u8) arg0, 5, 1);
+      k = special_shot_available((u8) arg0, 5, 1);
     }
     if (k == 0x6A)
     {

@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 extern s32 D_800D08F0;
 extern s32 D_800D08EC;
 extern u8 D_800FA130[][17];
-void func_80018A4C(s32 n, s32 *src) {
+void knockout_init(s32 n, s32 *src) {
     s32 i;
     D_800D08F0 = 0;
     D_800D08EC = n;

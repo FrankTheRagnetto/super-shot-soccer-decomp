@@ -5,9 +5,9 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 extern u8 D_800FC374;
 extern u8 D_800FC377;
-u8 func_80046804(u8 arg0) {
+u8 special_shot_family_get(u8 arg0) {
     return (arg0 < 11) ? D_800FC374 : D_800FC377;
 }
-u8 func_80046830(u8 arg0) {
+u8 special_shot_family_get_opponent(u8 arg0) {
     return (arg0 < 11) ? D_800FC377 : D_800FC374;
 }

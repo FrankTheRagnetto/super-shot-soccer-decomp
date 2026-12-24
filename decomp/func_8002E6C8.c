@@ -33,12 +33,12 @@ typedef struct {
 
 extern Obj D_800F7D28[];
 
-void func_8001C890(Obj *);
-void func_80079BD8(void);
-void func_8002E56C(void);
-void func_8002EB60(void);
+void anim_reset(Obj *);
+void ball_object_reset(void);
+void players_load_abilities(void);
+void ball_hand_holder_clear(void);
 
-void func_8002E6C8(s8 arg0) {
+void match_objects_reset(s8 arg0) {
     Obj *p;
     u8 i;
 
@@ -66,12 +66,12 @@ void func_8002E6C8(s8 arg0) {
         p->fC7 = 8;
         p->fC9 = 0;
         if (arg0 == 1 && i < 23) {
-            func_8001C890(p);
+            anim_reset(p);
         }
         p++;
     }
     D_800F7D28[23].f0 = 0x8000;
-    func_80079BD8();
-    func_8002E56C();
-    func_8002EB60();
+    ball_object_reset();
+    players_load_abilities();
+    ball_hand_holder_clear();
 }

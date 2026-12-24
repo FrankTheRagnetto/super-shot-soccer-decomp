@@ -72,10 +72,10 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8005147C(s32 arg0) {
+void special_fx_end(s32 arg0) {
     s32 temp_s0;
 
     temp_s0 = arg0 & 0xFF;
-    func_80071FA0(temp_s0);
-    func_8005994C(0xFFFF, temp_s0);
+    special_shot_sfx_stop_team(temp_s0);
+    special_fx_frame_set(0xFFFF, temp_s0);
 }

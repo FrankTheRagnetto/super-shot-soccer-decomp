@@ -9,12 +9,12 @@ typedef struct { u8 a[3]; u8 b[4]; } E7;
 extern E7 D_800FA288[];
 extern B8 D_800FA338[][20];
 extern B8 D_800FA1B8[20];
-u8 func_800197B4(s32, u8);
-s32 func_80019B30(s32, s32);
-s32 func_80019B80(s32, s32);
-void func_80019BE0(s32, u8, u8);
+u8 lineup_slot_player(s32, u8);
+s32 lineup_is_outfield_starter(s32, s32);
+s32 lineup_find_player(s32, s32);
+void substitution_record(s32, u8, u8);
 
-void func_80019C8C(s32 arg0) {
+void lineup_changes_apply(s32 arg0) {
     s32 buf[24];
     s32 k;
     s32 i;
@@ -29,27 +29,27 @@ void func_80019C8C(s32 arg0) {
         if (y == 1) {
             cnt = 0;
             if (D_800FA258[arg0].c[0] != 0) {
-                buf[12] = func_800197B4(arg0, func_80019B80(arg0, 0));
-                buf[0] = func_800197B4(arg0, func_80019B80(arg0, 0x13));
-                func_80019BE0(arg0, buf[0], buf[12]);
+                buf[12] = lineup_slot_player(arg0, lineup_find_player(arg0, 0));
+                buf[0] = lineup_slot_player(arg0, lineup_find_player(arg0, 0x13));
+                substitution_record(arg0, buf[0], buf[12]);
                 cnt = 1;
             }
             k = 0;
             for (i = 1; i < 11; i++) {
-                if (func_80019B30(arg0, i) == -1) {
-                    buf[12 + k++] = func_800197B4(arg0, func_80019B80(arg0, i));
+                if (lineup_is_outfield_starter(arg0, i) == -1) {
+                    buf[12 + k++] = lineup_slot_player(arg0, lineup_find_player(arg0, i));
                 }
             }
             n = 0;
             for (i = 11; i < 19; i++) {
-                if (func_80019B30(arg0, i) == 0) {
-                    buf[n++] = func_800197B4(arg0, func_80019B80(arg0, i));
+                if (lineup_is_outfield_starter(arg0, i) == 0) {
+                    buf[n++] = lineup_slot_player(arg0, lineup_find_player(arg0, i));
                 }
             }
             cnt += n;
             if (n > 0) {
                 for (i = 0; i < n; i++) {
-                    func_80019BE0(arg0, buf[i], buf[i + 12]);
+                    substitution_record(arg0, buf[i], buf[i + 12]);
                 }
             }
             D_800FA288[arg0].b[0] += cnt;

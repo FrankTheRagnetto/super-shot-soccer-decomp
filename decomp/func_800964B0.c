@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { u8 a; u8 pad[0xC3]; u8 b; u8 pad2[3]; } S;
 extern S D_8010C7B8[];
 
-void func_800964B0(s32 arg0) {
+void sprite_hide(s32 arg0) {
     S *base = D_8010C7B8;
     S *p;
     u8 t;

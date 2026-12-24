@@ -10,8 +10,8 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
-int func_80026070();
-s32 func_80082428(u16 *arg0, u8 arg1)
+int player_attack_dir();
+s32 keeper_box_margin(u16 *arg0, u8 arg1)
 {
   s32 temp_v1;
   s32 temp_v1_2;
@@ -28,7 +28,7 @@ s32 func_80082428(u16 *arg0, u8 arg1)
     }
     var_s0 = temp_v1_2;
   }
-  if (func_80026070(arg1 & 0xFF) == 0)
+  if (player_attack_dir(arg1 & 0xFF) == 0)
   {
     var_v1 = (*((s32 *) (((char *) arg0) + 0x18))) + 0xFEDEB857;
   }

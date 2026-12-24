@@ -2,15 +2,15 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 
-void func_80075890(u8 n, char *buf);
-void func_80075244(s16 x, s16 y, char *buf);
+void num_to_2digits(u8 n, char *buf);
+void text_draw_plain(s16 x, s16 y, char *buf);
 
 extern u8 D_800F0E96;
 extern u8 D_800E9614;
 extern u8 D_800E9616;
 extern u8 D_8010C598[2][5];
 
-void func_800897D8(void) {
+void result_goals_by_period_draw(void) {
     char buf[3];
     s32 i;
     s32 j;
@@ -29,7 +29,7 @@ void func_800897D8(void) {
         y = -0x50;
         for (j = 0; j < 5; j++) {
             if (j < n) {
-                func_80075890(D_8010C598[i][j], buf);
+                num_to_2digits(D_8010C598[i][j], buf);
             } else {
                 buf[1] = 0x2D;
                 buf[0] = 0x2D;
@@ -38,7 +38,7 @@ void func_800897D8(void) {
             if (i == 0) {
                 x = -0x1B;
             }
-            func_80075244(x, y, buf);
+            text_draw_plain(x, y, buf);
             y += 0xC;
         }
     }

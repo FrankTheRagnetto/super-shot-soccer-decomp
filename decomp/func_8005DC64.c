@@ -65,22 +65,22 @@ extern u8 D_800ECE78[][0x2000];
 extern Obj D_800F7D28[];
 extern MATRIX D_800FBE18;
 
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-Anim *func_80071C5C(int);
-int func_80075D48();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+Anim *fx_anim_record_get(int);
+int fixed_mul();
 int SquareRoot12_v3();
 int ratan2_v4();
 int MoveImage_v3();
-int func_800A0F88();
+int memset();
 int RotMatrixYXZ_gte();
-int func_80075EBC();
-int func_80075F1C();
-int func_80075ED8();
+int matrix_set_translation();
+int matrix_compose_gte();
+int gte_set_matrix();
 int DrawSync_v2();
-int func_8001C0D0();
+int model_draw_all();
 
-int func_8005DC64(Wk *w, u8 idx, u8 side) {
+int shotfx_launch_model_draw(Wk *w, u8 idx, u8 side) {
     VECTOR v;
     DVECTOR off;
     Ent *e;
@@ -94,7 +94,7 @@ int func_8005DC64(Wk *w, u8 idx, u8 side) {
     s32 r;
 
     e = &D_800D45F4[idx];
-    an = func_80071C5C(e->c);
+    an = fx_anim_record_get(e->c);
     ball = &D_800F7D28[23];
     o = &D_800F7D28[w->id];
     buf = D_800ECE78[D_800E9628];
@@ -111,14 +111,14 @@ int func_8005DC64(Wk *w, u8 idx, u8 side) {
             w->rot.vy = o->unk0A;
             w->rot.vz = 0;
             w->state = s + 1;
-            func_8005982C(&w->cnt, side);
+            fx_timer_tick(&w->cnt, side);
             return 0;
         }
         if ((u8)s == 1) {
             w->dx += ball->x;
             w->dy -= ball->z;
             w->dz += ball->y;
-            r = func_80075D48(w->dx, w->dz);
+            r = fixed_mul(w->dx, w->dz);
             r = SquareRoot12_v3(r);
             r = ratan2_v4(r, w->dy);
             w->rot.vx = 0x400 - r;
@@ -137,7 +137,7 @@ int func_8005DC64(Wk *w, u8 idx, u8 side) {
         w->rot.vy = o->unk0A;
         w->rot.vz = 0;
         w->state = 1;
-        func_8005982C(&w->cnt, side);
+        fx_timer_tick(&w->cnt, side);
             return 0;
     }
     if (side == 1) {
@@ -149,7 +149,7 @@ int func_8005DC64(Wk *w, u8 idx, u8 side) {
         off.vy = 0x100;
         tb = &D_800EC4F8[e->d];
     }
-    if (func_800598AC(side) == 0) {
+    if (special_fx_is_frozen(side) == 0) {
         w->r = an->rects[w->frame];
         w->r.x += off.vx;
         w->r.y += off.vy;
@@ -161,7 +161,7 @@ int func_8005DC64(Wk *w, u8 idx, u8 side) {
             }
         }
     }
-    func_800A0F88(w->m, 0, 0x20);
+    memset(w->m, 0, 0x20);
     for (i = 0; i < 3; i++) {
         w->m->m[i][i] = 0x1000;
     }
@@ -169,11 +169,11 @@ int func_8005DC64(Wk *w, u8 idx, u8 side) {
     v.vy = (-w->pz >> 12) - 15;
     v.vz = w->py >> 12;
     RotMatrixYXZ_gte(&w->rot, w->m);
-    func_80075EBC(w->m, &v);
-    func_80075F1C(&D_800FBE18, w->m, w->m);
-    func_80075ED8(w->m);
+    matrix_set_translation(w->m, &v);
+    matrix_compose_gte(&D_800FBE18, w->m, w->m);
+    gte_set_matrix(w->m);
     DrawSync_v2(0);
-    func_8001C0D0(buf, D_800E9628, tb->v, 0xB);
-    func_8005982C(&w->cnt, side);
+    model_draw_all(buf, D_800E9628, tb->v, 0xB);
+    fx_timer_tick(&w->cnt, side);
     return 0;
 }

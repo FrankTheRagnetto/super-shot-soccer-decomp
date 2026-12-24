@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 extern s8 D_800FC3E8;
 extern s8 D_800FC3E9;
 
-void func_80055EB8(void *arg0, void *arg1, u16 arg2, s32 arg3) {
+void special_fx_19_setup(void *arg0, void *arg1, u16 arg2, s32 arg3) {
     s32 temp_s1;
 
     temp_s1 = arg3 & 0xFF;
@@ -21,6 +21,6 @@ void func_80055EB8(void *arg0, void *arg1, u16 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0xB3C) = 0x1F800040;
     M2C_FIELD(arg0, s32 *, 0xB40) = 0x1F800060;
     M2C_FIELD(arg0, s32 *, 0xB44) = 0x1F800080;
-    func_8005D090(arg0, M2C_FIELD(arg0, u16 *, 0xB4C), M2C_FIELD(arg1, u8 *, 2), temp_s1);
-    func_80070B84(arg0 + 0xB3C, M2C_FIELD(arg0, u16 *, 0xB4C), M2C_FIELD(arg1, u8 *, 3), temp_s1);
+    shotfx_ball_ribbon_init(arg0, M2C_FIELD(arg0, u16 *, 0xB4C), M2C_FIELD(arg1, u8 *, 2), temp_s1);
+    fx_shooter_piece_off(arg0 + 0xB3C, M2C_FIELD(arg0, u16 *, 0xB4C), M2C_FIELD(arg1, u8 *, 3), temp_s1);
 }

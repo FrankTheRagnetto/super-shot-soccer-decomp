@@ -2,10 +2,10 @@
 typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { u8 a; u8 pad; u16 b; s32 c; s32 d; } E;
 extern u8 D_80104788; extern E D_80107190[];
-void func_800149AC(int);
-void func_8008C6CC(u16 arg0, s32 arg1, s32 arg2) {
+void task_sleep(int);
+void cd_load_queue_push_file(u16 arg0, s32 arg1, s32 arg2) {
     while (D_80104788 >= 0xF) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     D_80107190[D_80104788].b = arg0;
     D_80107190[D_80104788].a = 0;

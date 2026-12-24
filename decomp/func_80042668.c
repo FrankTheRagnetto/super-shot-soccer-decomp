@@ -8,14 +8,14 @@ typedef struct ArgB { s16 heading; u8 pad2; u8 kind; } ArgB;
 extern s16 D_800F9560[24];
 extern u32 D_800E9780[24];
 extern u8 D_800E9658;
-u8 func_8004E86C(Obj *, u8);
-u8 func_80026070(s32);
-u16 func_8004CB38(s16, s16);
-u8 func_80074FF8(void);
-s16 func_8004B888(Obj *, u8);
-u8 func_8004407C(u8, u16);
-int func_8004CA70(s16, s16);
-s32 func_80042668(Obj *obj, u8 idx, ArgA *a, ArgB *b) {
+u8 opponent_nearest_ball_any(Obj *, u8);
+u8 player_attack_dir(s32);
+u16 angle_diff(s16, s16);
+u8 rand_byte(void);
+s16 angle_from_own_goal(Obj *, u8);
+u8 percent_scale_u8(u8, u16);
+int angle_midpoint(s16, s16);
+s32 ai_clearance_choose(Obj *obj, u8 idx, ArgA *a, ArgB *b) {
     u8 limit;
     s32 n;
     s32 ang;
@@ -24,25 +24,25 @@ s32 func_80042668(Obj *obj, u8 idx, ArgA *a, ArgB *b) {
     s16 dir;
     s16 d;
     limit = a->limit;
-    n = func_8004E86C(obj, idx);
-    if (func_80026070(idx)) {
+    n = opponent_nearest_ball_any(obj, idx);
+    if (player_attack_dir(idx)) {
         ang = a->angle & 0xFFF;
     } else {
         ang = -a->angle & 0xFFF;
     }
-    d = func_8004CB38(ang, D_800F9560[n]);
+    d = angle_diff(ang, D_800F9560[n]);
     dmax = 0xA3C29;
     if (d > 0x600) {
         dmax = 0x1C6E39;
     }
     if (D_800E9780[n] < dmax) {
-        rnd = func_80074FF8();
-        dir = func_8004B888(obj, idx);
-        d = func_8004CB38(dir, D_800F9560[n]);
+        rnd = rand_byte();
+        dir = angle_from_own_goal(obj, idx);
+        d = angle_diff(dir, D_800F9560[n]);
         dir += 0x800;
         if (d < 0x600) {
-            if (rnd < func_8004407C(limit, 200)) {
-                s32 h = (s16)func_8004CA70(dir, (obj->y > 0) << 11);
+            if (rnd < percent_scale_u8(limit, 200)) {
+                s32 h = (s16)angle_midpoint(dir, (obj->y > 0) << 11);
                 obj->unk80 = h;
                 b->heading = h;
                 b->kind = (D_800E9658 & 7) + 2;

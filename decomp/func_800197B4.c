@@ -7,7 +7,7 @@ typedef struct { u8 b; u8 pad[7]; } Entry;             /* 0x8 */
 extern Row D_800FA258[];
 extern Entry D_800FA338[][20];                         /* 0xA0 per row */
 
-u8 func_800197B4(s32 i, u8 j) {
+u8 lineup_slot_player(s32 i, u8 j) {
     u8 k = D_800FA258[i].slot[j];
     return D_800FA338[i][k].b;
 }

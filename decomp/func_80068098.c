@@ -27,12 +27,12 @@ typedef struct {
     u8 xD52;
 } W;
 extern Ent D_800D5008[];
-void func_800AACD8();
-void func_800AAC88();
-void func_800A0F88();
-u32 func_80075088();
+void SetPolyFT4();
+void SetSemiTrans();
+void memset();
+u32 rand16();
 
-void func_80068098(W *w, u16 arg1, u8 arg2) {
+void fx27_beams_init(W *w, u16 arg1, u8 arg2) {
     Ent *e;
     Obj *o;
     s16 *b;
@@ -52,8 +52,8 @@ void func_80068098(W *w, u16 arg1, u8 arg2) {
     for (; i < 2; i++) {
             for (j = 0; j < 8; j++) {
                 for (k = 0; k < 5; k++) {
-                    func_800AACD8(&w->p[i][j][k]);
-                    func_800AAC88(&w->p[i][j][k], 1);
+                    SetPolyFT4(&w->p[i][j][k]);
+                    SetSemiTrans(&w->p[i][j][k], 1);
                     w->p[i][j][k].r0 = e->r;
                     w->p[i][j][k].g0 = e->g;
                     w->p[i][j][k].b0 = e->b;
@@ -64,13 +64,13 @@ void func_80068098(W *w, u16 arg1, u8 arg2) {
     w->xCDA = o->x >> 12;
     w->xCDC = -e->x8 >> 12;
     w->xCDE = o->y >> 12;
-    func_800A0F88(m, 0, 0x20);
+    memset(m, 0, 0x20);
     for (i = 0; i < 3; i++) {
         m->m[i][i] = 0x1000;
     }
     for (i = 0; i < 8; i++) {
-        a[i] = func_80075088() & 0xFFF;
-        b[i] = func_80075088() % 300 - 150;
+        a[i] = rand16() & 0xFFF;
+        b[i] = rand16() % 300 - 150;
     }
 
 }

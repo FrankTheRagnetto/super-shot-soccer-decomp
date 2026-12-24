@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_800255DC(void) {
-    func_800270F0(0, 0x2E);
-    func_80027284();
+void keeper_hold_shape(void) {
+    formation_zone_set(0, 0x2E);
+    team_positions_update();
 }

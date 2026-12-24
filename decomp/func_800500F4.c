@@ -32,28 +32,28 @@ extern Shot D_800D172C[];
 extern Shot D_800D18BC[];
 extern Shot D_800D1A4C[];
 
-s16 func_8004B598(Obj *);
-s16 func_8004CB70(s16, s16);
-u16 func_8004CB38(s16, s16);
+s16 angle_from_anchor(Obj *);
+s16 angle_sub_signed(s16, s16);
+u16 angle_diff(s16, s16);
 s32 rsin(s32);
 s32 rcos_v3(s32);
-s32 func_80075D48(s32, s32);
-s32 func_80038660(Obj *);
-void func_8001C3F0(Obj *, u8, s32, s32, s32, s32);
-void func_8001C598(Obj *, u8, s32, s32, s32, s32);
-void func_8004D734(Obj *, Vec3 *, u8);
-void func_8004D648(Obj *, Vec3 *, u8);
-u8 func_8004E038(Obj *, s8);
-s32 func_80050080(Obj *, s32, u8, u16);
-void func_80050B10(Obj *, u8, u8, u8, s32, s16, s16);
-void func_80051094(Obj *, s32, u8, u8);
-void func_80051128(u8, s32, s32);
-void func_8004B9B0(Obj *, u8, u8);
-void func_8004CC2C(u8);
-void func_80030324(Obj *, u8, s16, u16, s32, s32);
-void func_800149AC(s32);
+s32 fixed_mul(s32, s32);
+s32 player_in_run_anim(Obj *);
+void player_anim_start_turned(Obj *, u8, s32, s32, s32, s32);
+void player_anim_start_add_turn(Obj *, u8, s32, s32, s32, s32);
+void move_to_point_in_frames(Obj *, Vec3 *, u8);
+void obj_jump_to_point_in_frames(Obj *, Vec3 *, u8);
+u8 run_anim_matching_start_frame(Obj *, s8);
+s32 ball_wait_while_touching(Obj *, s32, u8, u16);
+void ball_trap_touch_and_follow(Obj *, u8, u8, u8, s32, s16, s16);
+void obj_brake_and_wait(Obj *, s32, u8, u8);
+void ball_push_down_if_owner(u8, s32, s32);
+void player_gain_ball(Obj *, u8, u8);
+void ball_stop_if_owner(u8);
+void dribble_push_ball_ahead(Obj *, u8, s16, u16, s32, s32);
+void task_sleep(s32);
 
-void func_800500F4(Obj *arg0, u8 arg1)
+void ball_trap_move_run(Obj *arg0, u8 arg1)
 {
     Vec3 d;
     Vec3 pos;
@@ -80,7 +80,7 @@ void func_800500F4(Obj *arg0, u8 arg1)
     n = arg0->fC1;
     idx = arg0->fC0;
     mode = arg0->fC2;
-    ang = func_8004B598(arg0);
+    ang = angle_from_anchor(arg0);
     base = arg0->f82;
     cur = D_800F7C71;
     switch (mode) {
@@ -89,7 +89,7 @@ void func_800500F4(Obj *arg0, u8 arg1)
         anim = e->anim;
         off = e->fC;
         heading = (D_800F9560[arg1] - e->f10) & 0xFFF;
-        if (func_8004CB70(arg0->fA, ang) > 0) {
+        if (angle_sub_signed(arg0->fA, ang) > 0) {
             anim ^= 1;
             off = -off;
             heading = (D_800F9560[arg1] + e->f10) & 0xFFF;
@@ -100,7 +100,7 @@ void func_800500F4(Obj *arg0, u8 arg1)
         anim = e->anim;
         off = e->fC;
         heading = (base - e->f10) & 0xFFF;
-        if (func_8004CB70(arg0->fA, base) > 0) {
+        if (angle_sub_signed(arg0->fA, base) > 0) {
             anim ^= 1;
             off = -off;
             heading = (base + e->f10) & 0xFFF;
@@ -116,12 +116,12 @@ void func_800500F4(Obj *arg0, u8 arg1)
     from = arg0->fA;
     len = e->f8;
     arg0->f6 = heading;
-    t = func_8004CB38(heading, from);
+    t = angle_diff(heading, from);
     step = t / n;
     a = heading + off;
-    d.x = func_80075D48(rsin(a), len);
-    d.y = func_80075D48(rcos_v3(a), len);
-    d.z = func_80075D48(e->f4, arg0->f64);
+    d.x = fixed_mul(rsin(a), len);
+    d.y = fixed_mul(rcos_v3(a), len);
+    d.z = fixed_mul(e->f4, arg0->f64);
     pos.x = arg0->f8C + d.x;
     pos.y = arg0->f90 + d.y;
     pos.z = arg0->f94 - d.z;
@@ -129,41 +129,41 @@ void func_800500F4(Obj *arg0, u8 arg1)
         pos.z = 0;
     }
     if (anim == 0xCC || anim == 0x34) {
-        if (func_80038660(arg0) == -1) {
-            func_8001C3F0(arg0, arg1, 0x34, 0x180, step, 0);
+        if (player_in_run_anim(arg0) == -1) {
+            player_anim_start_turned(arg0, arg1, 0x34, 0x180, step, 0);
         }
-        func_8004D734(arg0, &pos, n);
+        move_to_point_in_frames(arg0, &pos, n);
     } else {
         if (anim == 0xCE) {
-            ex = func_8004E038(arg0, 0);
+            ex = run_anim_matching_start_frame(arg0, 0);
             spd = 0x100;
         } else {
             ex = 0;
             spd = (e->b0 << 8) / n;
         }
-        func_8001C3F0(arg0, arg1, anim, spd, step, ex);
-        arg0->f30 = func_80075D48(arg0->f30, 0xC00);
+        player_anim_start_turned(arg0, arg1, anim, spd, step, ex);
+        arg0->f30 = fixed_mul(arg0->f30, 0xC00);
         arg0->f34 = -(arg0->f30 / 15);
         if (e->b2 != 0) {
-            if (func_80050080(arg0, arg1, cur, e->b2) == 0) {
+            if (ball_wait_while_touching(arg0, arg1, cur, e->b2) == 0) {
                 n -= e->b2;
                 if (n < 2) {
                     n = 2;
                 }
-                func_8004D648(arg0, &pos, n);
+                obj_jump_to_point_in_frames(arg0, &pos, n);
             }
         } else {
-            func_8004D734(arg0, &pos, n);
+            move_to_point_in_frames(arg0, &pos, n);
         }
     }
     if (anim == 0xCC) {
-        r = func_80050080(arg0, arg1, cur, n - 2);
+        r = ball_wait_while_touching(arg0, arg1, cur, n - 2);
         if (r == 0) {
-            func_8001C3F0(arg0, arg1, 0xCC, 0x100, step, 0);
-            r = func_80050080(arg0, arg1, cur, 2);
+            player_anim_start_turned(arg0, arg1, 0xCC, 0x100, step, 0);
+            r = ball_wait_while_touching(arg0, arg1, cur, 2);
         }
     } else {
-        r = func_80050080(arg0, arg1, cur, n);
+        r = ball_wait_while_touching(arg0, arg1, cur, n);
     }
     dx = (D_800F7D28[23].x + d.x - arg0->x) >> 12;
     dy = (D_800F7D28[23].y + d.y - arg0->y) >> 12;
@@ -175,17 +175,17 @@ void func_800500F4(Obj *arg0, u8 arg1)
         switch (anim & 0xFFFE) {
         case 0x34:
             if (arg1 != 0 && arg1 != 0xB) {
-                func_8004B9B0(arg0, 5, arg1);
+                player_gain_ball(arg0, 5, arg1);
             }
-            func_80030324(arg0, arg1, arg0->fA, 4, 0x1CCC, 0x1B4E8);
-            func_80051128(arg1, 0, 0x555553);
+            dribble_push_ball_ahead(arg0, arg1, arg0->fA, 4, 0x1CCC, 0x1B4E8);
+            ball_push_down_if_owner(arg1, 0, 0x555553);
             break;
         case 0xC0:
         case 0xC2:
             if (arg1 != 0 && arg1 != 0xB) {
-                func_8004B9B0(arg0, 5, arg1);
+                player_gain_ball(arg0, 5, arg1);
             }
-            func_8004CC2C(arg1);
+            ball_stop_if_owner(arg1);
             t = arg0->fA;
             if (arg0->f6E & 1) {
                 t -= 0x400;
@@ -196,66 +196,66 @@ void func_800500F4(Obj *arg0, u8 arg1)
             if ((anim & 0xFFFE) == 0xC2) {
                 arg0->f30 = 0xBF25;
                 arg0->f34 = -0x17E4;
-                func_800149AC(8);
+                task_sleep(8);
             } else {
                 arg0->f30 = 0xA77B;
                 arg0->f34 = -0x37D3;
-                func_800149AC(3);
+                task_sleep(3);
             }
             break;
         case 0xB2:
-            func_80050B10(arg0, arg1, 8, 1, 0x369D0, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 8, 1, 0x369D0, base, 0xE3);
             break;
         case 0xB4:
-            func_80050B10(arg0, arg1, 0xC, 1, 0x1B4E8, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 0xC, 1, 0x1B4E8, base, 0xE3);
             break;
         case 0xB6:
-            func_80050B10(arg0, arg1, 0xF, 1, 0x369D0, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 0xF, 1, 0x369D0, base, 0xE3);
             break;
         case 0xB8:
-            func_80050B10(arg0, arg1, 6, 1, 0x369D0, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 6, 1, 0x369D0, base, 0xE3);
             break;
         case 0xBA:
-            func_80050B10(arg0, arg1, 8, 1, 0x369D0, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 8, 1, 0x369D0, base, 0xE3);
             break;
         case 0xBC:
-            func_80050B10(arg0, arg1, 4, 1, 0x369D0, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 4, 1, 0x369D0, base, 0xE3);
             break;
         case 0xBE:
-            func_80050B10(arg0, arg1, 8, 1, 0x369D0, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 8, 1, 0x369D0, base, 0xE3);
             break;
         case 0xCC:
-            func_80050B10(arg0, arg1, 2, 0, 0x88888, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 2, 0, 0x88888, base, 0xE3);
             break;
         case 0xCE:
-            func_80050B10(arg0, arg1, 8, 0, 0x88888, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 8, 0, 0x88888, base, 0xE3);
             break;
         case 0xD0:
-            func_80050B10(arg0, arg1, 4, 0, 0x369D0, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 4, 0, 0x369D0, base, 0xE3);
             break;
         case 0xD4:
-            func_80050B10(arg0, arg1, 6, 0, 0x369D0, base, 0xE3);
+            ball_trap_touch_and_follow(arg0, arg1, 6, 0, 0x369D0, base, 0xE3);
             break;
         case 0xC4:
-            func_80050B10(arg0, arg1, 0xA, 1, 0x6D3A0, base, 0x400);
+            ball_trap_touch_and_follow(arg0, arg1, 0xA, 1, 0x6D3A0, base, 0x400);
             break;
         case 0xC6:
         case 0xC8:
-            func_80050B10(arg0, arg1, 7, 1, 0x6D3A0, base, 0x400);
+            ball_trap_touch_and_follow(arg0, arg1, 7, 1, 0x6D3A0, base, 0x400);
             break;
         case 0xCA:
             if (arg1 != 0 && arg1 != 0xB) {
-                func_8004B9B0(arg0, 5, arg1);
+                player_gain_ball(arg0, 5, arg1);
             }
-            func_80030324(arg0, arg1, base, 7, 0x1CCC, 0x1B4E8);
-            func_80051128(arg1, 0, 0x555553);
-            func_800149AC(7);
-            func_8001C598(arg0, arg1, 0x30, 0x100, 0xE3, 0);
+            dribble_push_ball_ahead(arg0, arg1, base, 7, 0x1CCC, 0x1B4E8);
+            ball_push_down_if_owner(arg1, 0, 0x555553);
+            task_sleep(7);
+            player_anim_start_add_turn(arg0, arg1, 0x30, 0x100, 0xE3, 0);
             arg0->f6 = base;
             arg0->f30 = arg0->f44;
             arg0->f2C = arg0->f4C;
             arg0->f34 = arg0->f48;
-            func_800149AC(1);
+            task_sleep(1);
             arg0->fA = base;
             break;
         }
@@ -273,58 +273,58 @@ void func_800500F4(Obj *arg0, u8 arg1)
             if ((anim & 0xFFFE) == 0xC2) {
                 arg0->f30 = 0xBF25;
                 arg0->f34 = -0x17E4;
-                func_800149AC(8);
+                task_sleep(8);
             } else {
                 arg0->f30 = 0xA77B;
                 arg0->f34 = -0x37D3;
-                func_800149AC(3);
+                task_sleep(3);
             }
             break;
         case 0x34:
-            func_80051094(arg0, arg1, 4, 0);
+            obj_brake_and_wait(arg0, arg1, 4, 0);
             break;
         case 0xB2:
-            func_80051094(arg0, arg1, 8, 1);
+            obj_brake_and_wait(arg0, arg1, 8, 1);
             break;
         case 0xB4:
-            func_80051094(arg0, arg1, 0xC, 1);
+            obj_brake_and_wait(arg0, arg1, 0xC, 1);
             break;
         case 0xB6:
-            func_80051094(arg0, arg1, 0xF, 1);
+            obj_brake_and_wait(arg0, arg1, 0xF, 1);
             break;
         case 0xB8:
-            func_80051094(arg0, arg1, 6, 1);
+            obj_brake_and_wait(arg0, arg1, 6, 1);
             break;
         case 0xBA:
-            func_80051094(arg0, arg1, 8, 1);
+            obj_brake_and_wait(arg0, arg1, 8, 1);
             break;
         case 0xBC:
-            func_80051094(arg0, arg1, 4, 1);
+            obj_brake_and_wait(arg0, arg1, 4, 1);
             break;
         case 0xBE:
-            func_80051094(arg0, arg1, 8, 1);
+            obj_brake_and_wait(arg0, arg1, 8, 1);
             break;
         case 0xCC:
-            func_80051094(arg0, arg1, 2, 0);
+            obj_brake_and_wait(arg0, arg1, 2, 0);
             break;
         case 0xCE:
-            func_80051094(arg0, arg1, 8, 0);
+            obj_brake_and_wait(arg0, arg1, 8, 0);
             break;
         case 0xD0:
-            func_80051094(arg0, arg1, 4, 0);
+            obj_brake_and_wait(arg0, arg1, 4, 0);
             break;
         case 0xD4:
-            func_80051094(arg0, arg1, 6, 0);
+            obj_brake_and_wait(arg0, arg1, 6, 0);
             break;
         case 0xC4:
-            func_80051094(arg0, arg1, 0xA, 1);
+            obj_brake_and_wait(arg0, arg1, 0xA, 1);
             break;
         case 0xC6:
         case 0xC8:
-            func_80051094(arg0, arg1, 7, 1);
+            obj_brake_and_wait(arg0, arg1, 7, 1);
             break;
         case 0xCA:
-            func_80051094(arg0, arg1, 7, 1);
+            obj_brake_and_wait(arg0, arg1, 7, 1);
             break;
         }
     }

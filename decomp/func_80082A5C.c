@@ -7,7 +7,7 @@ typedef struct { u8 pad[0x1718]; s32 x; s32 z; u8 pad2[0x10]; s32 unk1730; } W;
 typedef struct { u8 pad[0x8C]; s32 x; s32 z; } Obj;
 extern W D_800F7D28;
 s32 SquareRoot0_v3(s32);
-s32 func_80082A5C(Obj *arg0) {
+s32 ball_frames_to_point(Obj *arg0) {
     s32 d = D_800F7D28.unk1730;
     s32 dx, dz;
     if (d <= 0) {

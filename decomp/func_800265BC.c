@@ -13,15 +13,15 @@ typedef struct {
 extern Obj D_800F7D28[];
 extern u8 D_800F0F42;
 extern s32 D_800F7C1C;
-s32 func_80026070(u8);
+s32 player_attack_dir(u8);
 
-void func_800265BC(u8 arg0) {
+void offside_line_compute(u8 arg0) {
     Obj *p;
     u16 i;
 
     D_800F7C1C = D_800F7D28[D_800F0F42].y;
     p = &D_800F7D28[arg0];
-    if (func_80026070(arg0) == 0) {
+    if (player_attack_dir(arg0) == 0) {
         for (i = arg0; i < arg0 + 10; p++, i++) {
             if (p->flags & 0x8000) {
                 if (D_800F7C1C < p->y) {

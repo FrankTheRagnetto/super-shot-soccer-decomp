@@ -4,7 +4,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-void func_800514D0(void) {
-    func_8001A6C8();
-    func_80014AE0();
+void special_fx_task_end(void) {
+    stadium_draw_on();
+    task_exit();
 }

@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 typedef struct { u16 flags; u8 unk2; u8 unk3; u8 pad[252]; } E;
 extern E D_800F7D28[];
-void func_80073DAC(u8 arg0) {
+void control_release_team0(u8 arg0) {
     if (arg0 == 0) {
         D_800F7D28[0].unk3 = 4;
     } else {

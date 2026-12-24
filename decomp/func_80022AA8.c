@@ -2,7 +2,7 @@
 typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern u8 D_800E9660[]; extern u8 D_800F77AC; extern P D_800F7D28[];
-void func_80022AA8(void) {
+void throw_in_taker_pick(void) {
     u16 i;
     D_800F77AC = D_800E9660[3];
     for (i = 0; i < 3; i++) {

@@ -11,78 +11,78 @@ extern char D_8009C8CA[];
 extern u16 D_800F0FB0[];
 extern u8 D_800ECDF9;
 
-void func_80074B04();
-void func_80093F7C();
-void func_800149AC();
-void func_8008CFA8();
-void func_80094164();
-int func_8008A2F4();
-void func_8008DFF0();
-int func_8008FE6C();
-int func_8008F5BC();
-int func_8008F768();
-int func_8008F914();
-void func_8009018C();
-void func_800941A0();
+void tim_load();
+void script_start();
+void task_sleep();
+void music_request_play();
+void script_channel_start();
+int menu_cursor_updown();
+void sfx_play();
+int friendly_menu_run();
+int cup_menu_new_or_continue();
+int league_menu_new_or_continue();
+int knockout_menu_new_or_continue();
+void options_menu_run();
+void script_stop();
 
-void func_8008F3B4(void)
+void main_menu_run(void)
 {
     u16 sel;
     int r;
 
-    func_80074B04(0x191);
-    func_80093F7C(D_8009C4F8, 1);
-    func_800149AC(1);
-    func_8008CFA8(1, 1);
-    func_80094164(1, D_8009C6CA);
+    tim_load(0x191);
+    script_start(D_8009C4F8, 1);
+    task_sleep(1);
+    music_request_play(1, 1);
+    script_channel_start(1, D_8009C6CA);
     r = -1;
     sel = 0;
     do {
-        if (func_8008A2F4(0, &sel, 5, 1) == 1) {
+        if (menu_cursor_updown(0, &sel, 5, 1) == 1) {
             switch (sel) {
             case 0:
-                func_80094164(1, D_8009C6CA);
+                script_channel_start(1, D_8009C6CA);
                 break;
             case 1:
-                func_80094164(1, D_8009C74A);
+                script_channel_start(1, D_8009C74A);
                 break;
             case 2:
-                func_80094164(1, D_8009C7CA);
+                script_channel_start(1, D_8009C7CA);
                 break;
             case 3:
-                func_80094164(1, D_8009C84A);
+                script_channel_start(1, D_8009C84A);
                 break;
             case 4:
-                func_80094164(1, D_8009C8CA);
+                script_channel_start(1, D_8009C8CA);
                 break;
             }
-            func_800149AC(4);
+            task_sleep(4);
         }
         if (D_800F0FB0[0] & 0x40) {
-            func_8008DFF0(3);
+            sfx_play(3);
             switch (sel) {
             case 0:
                 D_800ECDF9 = 0;
-                r = func_8008FE6C();
+                r = friendly_menu_run();
                 break;
             case 1:
                 D_800ECDF9 = 1;
-                r = func_8008F5BC();
+                r = cup_menu_new_or_continue();
                 break;
             case 2:
                 D_800ECDF9 = 2;
-                r = func_8008F768();
+                r = league_menu_new_or_continue();
                 break;
             case 3:
                 D_800ECDF9 = 3;
-                r = func_8008F914();
+                r = knockout_menu_new_or_continue();
                 break;
             case 4:
-                func_8009018C();
+                options_menu_run();
                 break;
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     } while (r == -1);
-    func_800941A0();
+    script_stop();
 }

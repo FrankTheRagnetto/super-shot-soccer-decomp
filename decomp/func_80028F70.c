@@ -20,7 +20,7 @@ typedef struct Obj {
 extern Obj D_800F7D28[24];
 extern s32 D_800F7C68[2];
 
-void func_80028F70(u8 action, u8 formation, s8 side, u8 i, s32 dx, s32 dy)
+void player_set_target_offset(u8 action, u8 formation, s8 side, u8 i, s32 dx, s32 dy)
 {
     s32 x;
     s32 y;

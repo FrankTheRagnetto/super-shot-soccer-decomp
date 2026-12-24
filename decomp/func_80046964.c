@@ -4,7 +4,7 @@ typedef struct { s16 x, y, w, h; } RECT;
 extern RECT D_800D16B4[];
 extern s32 D_800FC370;
 void MoveImage_v3(RECT *, s32, s32);
-void func_80046964(void) {
+void special_palette_swap_on(void) {
     if (D_800FC370 == 0) {
         RECT *dst = D_800D16B4;
         RECT *src = dst - 2;

@@ -13,7 +13,7 @@ extern s8 D_800ECDC8;
 extern u32 D_800E9780[];
 extern Ent D_800F7D28[];
 
-s32 func_8004DC8C(s32 arg0, u8 arg1, u16 *arg2) {
+s32 players_settled_check(s32 arg0, u8 arg1, u16 *arg2) {
     u16 i;
 
     if (D_800ECDC8 == 1) {

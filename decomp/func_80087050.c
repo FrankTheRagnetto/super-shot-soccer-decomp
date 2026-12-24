@@ -19,27 +19,27 @@ extern u8 D_800F0E96[];
 extern u16 D_800F0FAE[];
 extern s32 D_800E9628[];
 extern GsOT D_800ECDD0[];
-int func_80075964(int);
-void func_80075A64(s32, s32, s32, s32, s32, s32, s32, u8, u8, u8);
-void func_80086E50(void *, u8);
-void func_800AB668();
+int int_to_bcd(int);
+void draw_box_fill(s32, s32, s32, s32, s32, s32, s32, u8, u8, u8);
+void hud_digit_sprite_set(void *, u8);
+void GsSortFastSprite();
 
 extern s16 D_1F800004, D_1F800006, D_1F800008, D_1F80000A;
 extern u8 D_1F80000E, D_1F80000F;
 #define SPR ((GsSPRITE *)0x1F800000)
 
 static inline void digit(u8 n) {
-    func_80086E50(SPR, n);
+    hud_digit_sprite_set(SPR, n);
 }
 
-void func_80087050(void) {
+void hud_clock_draw(void) {
     u8 buf[8];
     s32 mins;
     s32 secs;
     s32 lim;
     s32 i;
 
-    func_80075A64((s32)&D_800ECDD0[D_800E9628[0]], 4, 0, 0x6E, -100, 0x44, 0xC, 0x50, 0x50, 0x50);
+    draw_box_fill((s32)&D_800ECDD0[D_800E9628[0]], 4, 0, 0x6E, -100, 0x44, 0xC, 0x50, 0x50, 0x50);
     mins = D_800F0FAE[0] >> 8;
     secs = D_800F0FAE[0] & 0xFF;
     if (mins >= 100) {
@@ -50,10 +50,10 @@ void func_80087050(void) {
     D_1F800004 = 0x70;
     lim = D_800F0E96[0] < 2 ? 45 : 15;
     if (mins < lim) {
-        mins = func_80075964(mins);
-        secs = func_80075964(secs);
+        mins = int_to_bcd(mins);
+        secs = int_to_bcd(secs);
         digit(D_800F0E96[0] < 2 ? *(volatile u8 *)D_800F0E96 + 1 : *(volatile u8 *)D_800F0E96 - 1);
-        func_800AB668(SPR, &D_800ECDD0[D_800E9628[0]], 3);
+        GsSortFastSprite(SPR, &D_800ECDD0[D_800E9628[0]], 3);
         D_1F800004 = 0x78;
         switch (D_800F0E96[0]) {
         case 0:
@@ -67,7 +67,7 @@ void func_80087050(void) {
             break;
         }
         D_1F800008 = 0xD;
-        func_800AB668(SPR, &D_800ECDD0[D_800E9628[0]], 3);
+        GsSortFastSprite(SPR, &D_800ECDD0[D_800E9628[0]], 3);
         D_1F800004 = 0x88;
         buf[0] = mins >> 4;
         buf[1] = mins & 0xF;
@@ -75,8 +75,8 @@ void func_80087050(void) {
         buf[3] = secs >> 4;
         buf[4] = secs & 0xF;
         for (i = 0; i < 5; i++) {
-            func_80086E50(SPR, buf[i]);
-            func_800AB668(SPR, &D_800ECDD0[D_800E9628[0]], 3);
+            hud_digit_sprite_set(SPR, buf[i]);
+            GsSortFastSprite(SPR, &D_800ECDD0[D_800E9628[0]], 3);
             D_1F800004 = D_1F800004 + 8;
         }
     } else {
@@ -84,6 +84,6 @@ void func_80087050(void) {
         *(u8 *)0x1F80000F = 0x3C;
         *(s16 *)0x1F80000A = 0xC;
         *(s16 *)0x1F800008 = 0x40;
-        func_800AB668(SPR, &D_800ECDD0[D_800E9628[0]], 3);
+        GsSortFastSprite(SPR, &D_800ECDD0[D_800E9628[0]], 3);
     }
 }

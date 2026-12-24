@@ -12,11 +12,11 @@ typedef float f32;
 typedef double f64;
 extern u8 D_800E971A;
 extern u8 D_8010285D;
-void func_80073E04();
-int func_80073EA4();
-void func_80074698(void)
+void control_release_team1();
+int control_give_team1();
+void control_to_pass_receiver_team1(void)
 {
   u8 new_var;
-  func_80073E04(D_800E971A);
-  func_80073EA4(new_var = D_8010285D);
+  control_release_team1(D_800E971A);
+  control_give_team1(new_var = D_8010285D);
 }

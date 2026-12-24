@@ -27,17 +27,17 @@ extern u8 D_800F0EE5;
 extern u8 D_800F7C71;
 extern u8 D_800E9624;
 
-void func_8004B974();
-void func_8001C3F0();
-void func_8004EF9C();
-void func_8002E9EC();
-void func_80079F84();
-void func_80045C30();
-void func_8004DDB0();
-void func_8004DD58();
-void func_8002E960();
+void player_stop_stand();
+void player_anim_start_turned();
+void ball_touch_record();
+void match_event_push();
+void ball_launch_start();
+void special_shot_interrupt();
+void anim_wait_frame();
+void anim_wait_end();
+void player_task_restart();
 
-void func_8004B000(Obj *obj, u8 idx) {
+void player_stumble_lose_ball(Obj *obj, u8 idx) {
     obj->accel = 0;
     obj->speed = 0;
     obj->flags |= 0x2000;
@@ -45,32 +45,32 @@ void func_8004B000(Obj *obj, u8 idx) {
         D_800F7D28[23].accel = 0;
         D_800F7D28[23].speed = 0;
     }
-    func_8004B974(obj, idx);
-    func_8001C3F0(obj, idx, 0xE4, 0x100, 0xE3, 0);
+    player_stop_stand(obj, idx);
+    player_anim_start_turned(obj, idx, 0xE4, 0x100, 0xE3, 0);
     if (D_800F0F42 == idx) {
         D_800F7C71 = idx;
-        func_8004EF9C(obj, idx, 1, 0);
+        ball_touch_record(obj, idx, 1, 0);
         D_800F0F42 = 0x17;
         D_800F0EE5 = 0x17;
         D_800F7D28[23].gravity = 0x2000;
         D_800E9624 = 1;
-        func_8002E9EC(3, idx, 0);
-        func_80079F84(D_800F7D28[23].heading, 0x14000, 0, 0, D_800F7D28[23].gravity, 0);
-        func_80045C30(idx);
+        match_event_push(3, idx, 0);
+        ball_launch_start(D_800F7D28[23].heading, 0x14000, 0, 0, D_800F7D28[23].gravity, 0);
+        special_shot_interrupt(idx);
         if (idx < 0xB) {
             D_800F7D28[23].unkD0 = 0xC;
         } else {
             D_800F7D28[23].unkD0 = 1;
         }
     }
-    func_8004DDB0(obj, 0xE);
+    anim_wait_frame(obj, 0xE);
     obj->speed = 0x5D9F;
-    func_8004DDB0(obj, 0x2A);
+    anim_wait_frame(obj, 0x2A);
     obj->speed = 0;
-    func_8004DD58(obj);
-    func_8001C3F0(obj, idx, 0x116, 0x100, 0xE3, 0);
-    func_8004DD58(obj);
+    anim_wait_end(obj);
+    player_anim_start_turned(obj, idx, 0x116, 0x100, 0xE3, 0);
+    anim_wait_end(obj);
     obj->flags &= 0xDFFF;
-    func_8004B974(obj, idx);
-    func_8002E960(idx);
+    player_stop_stand(obj, idx);
+    player_task_restart(idx);
 }

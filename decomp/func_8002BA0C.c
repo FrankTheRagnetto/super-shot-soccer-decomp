@@ -9,7 +9,7 @@ extern G D_800F7D28;
 extern V3 D_800FB520;
 extern u8 D_800F0FAD;
 
-s32 func_8002BA0C(u8 arg0) {
+s32 ball_dist2_to_foot(u8 arg0) {
     s32 a, b, c;
     if (arg0 != D_800F0FAD) {
         return 0x1C6E39;

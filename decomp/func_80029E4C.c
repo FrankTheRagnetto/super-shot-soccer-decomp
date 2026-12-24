@@ -25,15 +25,15 @@ extern State D_800FB628;
 extern Obj24 D_800D1110[];
 extern Obj14 D_800ECDD0[];
 extern s32 D_800E9628;
-void func_800AB668(Obj24 *, Obj14 *, s32);
+void GsSortFastSprite(Obj24 *, Obj14 *, s32);
 
-s32 func_80029E4C(void) {
+s32 caption_sprite_draw(void) {
     if (D_800FB628.count < 30) {
         D_800FB628.ptr = (Obj24 *)0x1F800000;
         *(Obj24 *)0x1F800000 = D_800D1110[D_800FB628.idx];
         D_800FB628.ptr->unk4 = -(D_800FB628.ptr->unk8 >> 1);
         D_800FB628.ptr->unk6 = -(D_800FB628.ptr->unkA >> 1);
-        func_800AB668(D_800FB628.ptr, &D_800ECDD0[D_800E9628], 3);
+        GsSortFastSprite(D_800FB628.ptr, &D_800ECDD0[D_800E9628], 3);
         return ++D_800FB628.count < 30;
     }
     return 0;

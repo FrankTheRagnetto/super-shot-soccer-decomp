@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern M2C_UNK D_80102C80;
 
 
-void func_800889C8(void) {
+void sub_notice_clear(void) {
     M2C_FIELD(&D_80102C80, s8 *, 0) = 0;
     M2C_FIELD(&D_80102C80, s8 *, 1) = 0x3C;
 }

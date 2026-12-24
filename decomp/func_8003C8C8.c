@@ -22,14 +22,14 @@ extern u8 D_800FC1E8[];
 typedef struct { u8 pad0[0x30]; int unk30; u8 pad34[0x100 - 0x34]; } Plr;
 extern Plr D_800F7D28[];
 
-int func_80079340();
-int func_8003E308();
-int func_8004CB38();
-int func_8004B7E8();
-int func_80075D48();
-int func_8007C2C4();
+int player_jump_reach_get();
+int ball_forecast_rate_touches();
+int angle_diff();
+int pad_direction_or_facing();
+int fixed_mul();
+int ball_dir_to_lead_point();
 
-int func_8003C8C8(Obj *obj, u8 idx, u8 pl, u8 *out, int arg4) {
+int first_time_pass_move_find(Obj *obj, u8 idx, u8 pl, u8 *out, int arg4) {
     Zone *tbl;
     Zone *e;
     u32 off;
@@ -44,16 +44,16 @@ int func_8003C8C8(Obj *obj, u8 idx, u8 pl, u8 *out, int arg4) {
     int ang;
     int r;
 
-    r = func_80079340(idx);
+    r = player_jump_reach_get(idx);
     if (pl != 0x1F) {
-        ang = func_8007C2C4(pl, func_80075D48(D_800F7D28[pl].unk30, arg4));
+        ang = ball_dir_to_lead_point(pl, fixed_mul(D_800F7D28[pl].unk30, arg4));
     } else {
-        ang = func_8004B7E8(obj);
+        ang = pad_direction_or_facing(obj);
     }
-    if (func_8003E308(obj, idx, ang, r) == 0) {
+    if (ball_forecast_rate_touches(obj, idx, ang, r) == 0) {
         return -1;
     }
-    diff = func_8004CB38(obj->unk0A, ang);
+    diff = angle_diff(obj->unk0A, ang);
     if (diff < 0x200) {
         tbl = D_800D1E9C;
         off = 0;

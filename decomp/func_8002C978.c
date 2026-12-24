@@ -7,7 +7,7 @@ extern u16 D_800FBE5A;
 extern u16 D_800FBE52;
 extern s8 D_800FBE4E;
 extern u16 D_800FBE58;
-void func_8002C978(u8 arg0) {
+void replay_set_start(u8 arg0) {
     if (D_800FBE5A == 0) {
         D_800FBE52 = 0x77;
     } else {

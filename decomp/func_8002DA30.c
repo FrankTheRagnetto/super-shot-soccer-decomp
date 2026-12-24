@@ -24,10 +24,10 @@ typedef struct Obj {
     u8 padE4[0x100 - 0xE4];
 } Obj;
 extern Obj D_800F7D28[24];
-int rsin(int); int rcos_v3(int); int func_80075D48(int, int);
-void func_8002DBE4(void); void func_8002DCEC(void);
+int rsin(int); int rcos_v3(int); int fixed_mul(int, int);
+void ball_move_step(void); void ball_predict_path(void);
 
-void func_8002DA30(void)
+void objects_move_all(void)
 {
     Obj *o;
     s32 i;
@@ -53,8 +53,8 @@ void func_8002DA30(void)
                 sp = 0;
             }
             if (o->speed != 0) {
-                o->x -= func_80075D48(rsin(o->heading), o->speed);
-                o->y -= func_80075D48(rcos_v3(o->heading), o->speed);
+                o->x -= fixed_mul(rsin(o->heading), o->speed);
+                o->y -= fixed_mul(rcos_v3(o->heading), o->speed);
             }
             o->z += o->vz;
             o->vz -= o->gravity;
@@ -65,6 +65,6 @@ void func_8002DA30(void)
             o->speed = sp;
         }
     }
-    func_8002DBE4();
-    func_8002DCEC();
+    ball_move_step();
+    ball_predict_path();
 }

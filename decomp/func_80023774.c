@@ -14,8 +14,8 @@ extern s8 D_800E9665;
 extern u8 D_800ECDF8;
 extern s8 D_800FB585;
 extern u8 D_8010284C;
-void func_800746D0();
-void func_80023774(void)
+void marked_players_release();
+void match_event_listen_stop(void)
 {
   int new_var;
   int new_var2;
@@ -25,6 +25,6 @@ void func_80023774(void)
   D_800FB585 = new_var2;
   new_var = 0;
  { }
-  func_800746D0();
+  marked_players_release();
   D_800E9665 = new_var;
 }

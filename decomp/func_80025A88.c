@@ -18,11 +18,11 @@ typedef struct { s32 x, y; } Vec2;
 extern Big D_800F7D28;
 extern Vec2 D_800F9548;
 
-void func_8002EB04(void);
-void func_800270F0(s32, s32);
-void func_80027284(void);
+void ball_trail_reset(void);
+void formation_zone_set(s32, s32);
+void team_positions_update(void);
 
-void func_80025A88(void) {
+void ball_place_free_kick(void) {
     D_800F7D28.vx = 0;
     D_800F7D28.z = 0;
     D_800F7D28.u1734 = 0;
@@ -30,7 +30,7 @@ void func_80025A88(void) {
     D_800F7D28.vy = 0;
     D_800F7D28.x = D_800F9548.x;
     D_800F7D28.y = D_800F9548.y;
-    func_8002EB04();
-    func_800270F0(0, 0x2C);
-    func_80027284();
+    ball_trail_reset();
+    formation_zone_set(0, 0x2C);
+    team_positions_update();
 }

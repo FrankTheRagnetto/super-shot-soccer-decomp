@@ -10,7 +10,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
-s32 func_80033FC8(u16 *arg0)
+s32 player_run_speed_level(u16 *arg0)
 {
   s32 temp_a0;
   s32 new_var;

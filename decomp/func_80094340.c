@@ -29,17 +29,17 @@ typedef struct
 extern Obj D_8010C7B8[];
 extern Snd D_80116400[];
 extern u16 D_801165B2;
-void func_800942CC(s32 *, s32 *, s32 *, s32 *);
-void func_80095DB0(s32 *, s32 *, s32 *, u8);
-int func_80094870();
-int func_80095E48();
-int func_80095FC8();
-int func_80096074();
-int func_80096150();
-int func_800961FC();
-int func_80096298();
-int func_8009635C();
-int func_80094340(s32 arg0)
+void value_step_wrap(s32 *, s32 *, s32 *, s32 *);
+void value_step_to_target(s32 *, s32 *, s32 *, u8);
+int script_channel_run();
+int sprite_draw_image();
+int sprite_draw_line();
+int sprite_draw_gline();
+int sprite_draw_box();
+int sprite_draw_text();
+int sprite_draw_player_name();
+int sprite_set_clear_color();
+int script_frame_update(s32 arg0)
 {
   u8 flg[2];
   Obj *new_var;
@@ -58,7 +58,7 @@ int func_80094340(s32 arg0)
       {
         if ((--s->timer) == 0)
         {
-          func_80094870(s);
+          script_channel_run(s);
         }
       }
       count++;
@@ -72,8 +72,8 @@ int func_80094340(s32 arg0)
     {
       if (e->flags & 4)
       {
-        func_800942CC(&e->a[0][0][0], &e->a[1][0][0], &e->a[2][0][0], &e->a[0][1][0]);
-        func_800942CC(&e->a[0][0][1], &e->a[1][0][1], &e->a[2][0][1], &e->a[0][1][1]);
+        value_step_wrap(&e->a[0][0][0], &e->a[1][0][0], &e->a[2][0][0], &e->a[0][1][0]);
+        value_step_wrap(&e->a[0][0][1], &e->a[1][0][1], &e->a[2][0][1], &e->a[0][1][1]);
       }
       else
       {
@@ -81,8 +81,8 @@ int func_80094340(s32 arg0)
         flg[1] = (new_var = e)->flags & 2;
         for (j = 0; j < 2; j++)
         {
-          func_80095DB0(&e->a[0][j][0], &e->a[1][j][0], &e->a[2][j][0], flg[j]);
-          func_80095DB0(&e->a[0][j][1], &e->a[1][j][1], &e->a[2][j][1], flg[j]);
+          value_step_to_target(&e->a[0][j][0], &e->a[1][j][0], &e->a[2][j][0], flg[j]);
+          value_step_to_target(&e->a[0][j][1], &e->a[1][j][1], &e->a[2][j][1], flg[j]);
         }
 
       }
@@ -90,13 +90,13 @@ int func_80094340(s32 arg0)
       flg[1] = e->flags & 0x20;
       for (j = 0; j < 2; j++)
       {
-        func_80095DB0(&e->b[0][j][0], &e->b[1][j][0], &e->b[2][j][0], flg[j]);
-        func_80095DB0(&e->b[0][j][1], &e->b[1][j][1], &e->b[2][j][1], flg[j]);
-        func_80095DB0(&e->b[0][j][2], &e->b[1][j][2], &e->b[2][j][2], flg[j]);
+        value_step_to_target(&e->b[0][j][0], &e->b[1][j][0], &e->b[2][j][0], flg[j]);
+        value_step_to_target(&e->b[0][j][1], &e->b[1][j][1], &e->b[2][j][1], flg[j]);
+        value_step_to_target(&e->b[0][j][2], &e->b[1][j][2], &e->b[2][j][2], flg[j]);
       }
 
-      func_80095DB0(&e->c[0][0], &e->c[1][0], &e->c[2][0], e->flags & 0x40);
-      func_80095DB0(&e->c[0][1], &e->c[1][1], &e->c[2][1], e->flags & 0x40);
+      value_step_to_target(&e->c[0][0], &e->c[1][0], &e->c[2][0], e->flags & 0x40);
+      value_step_to_target(&e->c[0][1], &e->c[1][1], &e->c[2][1], e->flags & 0x40);
       e->bc += e->be;
     }
   }
@@ -107,47 +107,47 @@ int func_80094340(s32 arg0)
     switch (e->type)
     {
       case 4:
-        func_80095E48(e, 0, arg0);
+        sprite_draw_image(e, 0, arg0);
         break;
 
       case 5:
-        func_80095E48(e, 1, arg0);
+        sprite_draw_image(e, 1, arg0);
         break;
 
       case 7:
-        func_80095FC8(e, arg0);
+        sprite_draw_line(e, arg0);
         break;
 
       case 8:
-        func_80096074(e, arg0);
+        sprite_draw_gline(e, arg0);
         break;
 
       case 9:
-        func_80096150(e, arg0);
+        sprite_draw_box(e, arg0);
         break;
 
       case 0x31:
-        func_800961FC(e, arg0, 0);
+        sprite_draw_text(e, arg0, 0);
         break;
 
       case 0x32:
-        func_800961FC(e, arg0, 1);
+        sprite_draw_text(e, arg0, 1);
         break;
 
       case 0x33:
-        func_800961FC(e, arg0, 2);
+        sprite_draw_text(e, arg0, 2);
         break;
 
       case 0x34:
-        func_80096298(e, arg0, 0);
+        sprite_draw_player_name(e, arg0, 0);
         break;
 
       case 0x35:
-        func_80096298(e, arg0, 1);
+        sprite_draw_player_name(e, arg0, 1);
         break;
 
       case 0x28:
-        func_8009635C(e);
+        sprite_set_clear_color(e);
         break;
 
     }

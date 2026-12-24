@@ -84,14 +84,14 @@ extern Ent D_800EC480[];
 extern Ent D_800EC4F8[];
 extern MATRIX D_800FBE18;
 
-void func_80075EBC();
+void matrix_set_translation();
 void RotMatrixYXZ_gte();
-int func_80075F1C();
-int func_80075ED8();
-void func_8001C0D0();
-void func_8005982C();
+int matrix_compose_gte();
+int gte_set_matrix();
+void model_draw_all();
+void fx_timer_tick();
 
-s32 func_8006A054(Mdl2 *arg0, u8 arg1, u8 arg2) {
+s32 fx_model_grow_stretch_draw(Mdl2 *arg0, u8 arg1, u8 arg2) {
     Step2 *tab;
     Obj *obj;
     u8 *pkt;
@@ -157,7 +157,7 @@ s32 func_8006A054(Mdl2 *arg0, u8 arg1, u8 arg2) {
         arg0->pos.vz = obj->y >> 12;
         arg0->pos.pad = obj->unk0A;
     } else {
-        func_8005982C(&arg0->count, arg2);
+        fx_timer_tick(&arg0->count, arg2);
         return 0;
     }
     *arg0->m8 = arg0->mat;
@@ -167,7 +167,7 @@ s32 func_8006A054(Mdl2 *arg0, u8 arg1, u8 arg2) {
     v.vx = 0;
     v.vy = 0;
     v.vz = tab->j >> 12;
-    func_80075EBC(arg0->m4, &v);
+    matrix_set_translation(arg0->m4, &v);
     arg0->r10->vx = 0;
     arg0->r10->vy = rot;
     arg0->r10->vz = 0;
@@ -175,16 +175,16 @@ s32 func_8006A054(Mdl2 *arg0, u8 arg1, u8 arg2) {
     arg0->vC->vx = arg0->pos.vx;
     arg0->vC->vy = arg0->pos.vy;
     arg0->vC->vz = arg0->pos.vz;
-    func_80075EBC(arg0->m0, arg0->vC);
+    matrix_set_translation(arg0->m0, arg0->vC);
     arg0->r10->vx = 0;
     arg0->r10->vy = arg0->pos.pad;
     arg0->r10->vz = 0;
     RotMatrixYXZ_gte(arg0->r10, arg0->m0);
-    func_80075F1C(arg0->m4, arg0->m8, arg0->m4);
-    func_80075F1C(arg0->m0, arg0->m4, arg0->m0);
-    func_80075F1C(&D_800FBE18, arg0->m0, arg0->m0);
-    func_80075ED8(arg0->m0);
-    func_8001C0D0(pkt, D_800E9628, ent->p8, 0xB);
-    func_8005982C(&arg0->count, arg2);
+    matrix_compose_gte(arg0->m4, arg0->m8, arg0->m4);
+    matrix_compose_gte(arg0->m0, arg0->m4, arg0->m0);
+    matrix_compose_gte(&D_800FBE18, arg0->m0, arg0->m0);
+    gte_set_matrix(arg0->m0);
+    model_draw_all(pkt, D_800E9628, ent->p8, 0xB);
+    fx_timer_tick(&arg0->count, arg2);
     return 0;
 }

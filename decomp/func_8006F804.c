@@ -58,17 +58,17 @@ extern u32 D_800ECE78[][0x800];
 extern s32 D_800E9628;
 extern s32 D_800F0FA8;
 extern MATRIX D_800FBE18;
-void func_80048A44(void *);
-void func_8005982C(u16 *, u8);
-s32 func_8005A374(void *);
-int func_800A0F88();
+void special_pass_receiver_pos(void *);
+void fx_timer_tick(u16 *, u8);
+s32 screen_quad_visible(void *);
+int memset();
 int RotMatrixYXZ_gte();
-int func_80075EBC();
-int func_80075DB8();
-int func_80075E38();
+int matrix_set_translation();
+int matrix_position_get();
+int point_project_to_screen();
 int CompMatrix();
 
-s32 func_8006F804(Ctx *arg0, u8 arg1, u8 arg2) {
+s32 fx08_quad_gather_draw(Ctx *arg0, u8 arg1, u8 arg2) {
     V3 vel;
     XZ p;
     VECTOR pos;
@@ -88,7 +88,7 @@ s32 func_8006F804(Ctx *arg0, u8 arg1, u8 arg2) {
     tbl = D_80010EF4;
     e = &D_800D5394[arg1];
     ot = D_800ECE78[D_800E9628];
-    func_80048A44(&p);
+    special_pass_receiver_pos(&p);
     arg0->p.y = 0;
     arg0->p.y = 0;
     arg0->p.x = p.x >> 12;
@@ -109,7 +109,7 @@ s32 func_8006F804(Ctx *arg0, u8 arg1, u8 arg2) {
             arg0->vel.z = arg0->vel.z * 6 / 10;
         }
     } else {
-        func_8005982C(&arg0->t, arg2);
+        fx_timer_tick(&arg0->t, arg2);
         return 0;
     }
     for (i = 0; i < 4; i++) {
@@ -119,21 +119,21 @@ s32 func_8006F804(Ctx *arg0, u8 arg1, u8 arg2) {
         pos.vx = arg0->p.x;
         pos.vy = arg0->p.y;
         pos.vz = arg0->p.z;
-        func_800A0F88(arg0->m4, 0, 0x20);
+        memset(arg0->m4, 0, 0x20);
         RotMatrixYXZ_gte(&rot, arg0->m4);
-        func_80075EBC(arg0->m4, &pos);
+        matrix_set_translation(arg0->m4, &pos);
         for (j = 0; j < 4; j++) {
             off.vx = tbl.v[9 + j].x * e->size + arg0->vel.x;
             off.vy = tbl.v[9 + j].y * e->size + arg0->vel.y;
             off.vz = tbl.v[9 + j].z * e->size + arg0->vel.z;
-            func_800A0F88(arg0->m0, 0, 0x20);
-            func_80075EBC(arg0->m0, &off);
+            memset(arg0->m0, 0, 0x20);
+            matrix_set_translation(arg0->m0, &off);
             CompMatrix(arg0->m4, arg0->m0, arg0->m0);
             CompMatrix(&D_800FBE18, arg0->m0, arg0->m0);
-            func_80075DB8(arg0->m0, &sxy);
-            func_80075E38(&sxy, &pts[j], D_800F0FA8);
+            matrix_position_get(arg0->m0, &sxy);
+            point_project_to_screen(&sxy, &pts[j], D_800F0FA8);
         }
-        if (func_8005A374(pts)) {
+        if (screen_quad_visible(pts)) {
             arg0->prim[D_800E9628][i].x0 = pts[0].x;
             arg0->prim[D_800E9628][i].y0 = pts[0].y;
             arg0->prim[D_800E9628][i].x1 = pts[1].x;
@@ -148,6 +148,6 @@ s32 func_8006F804(Ctx *arg0, u8 arg1, u8 arg2) {
             }
         }
     }
-    func_8005982C(&arg0->t, arg2);
+    fx_timer_tick(&arg0->t, arg2);
     return 0;
 }

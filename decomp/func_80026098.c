@@ -9,11 +9,11 @@ extern S7D28 D_800F7D28;
 typedef struct { s32 used; u8 pad[0xFC]; } S7D58;
 extern S7D58 D_800F7D58[];
 
-s32 func_80026070(u16);
+s32 player_attack_dir(u16);
 
-s32 func_80026098(u16 arg0) {
+s32 ball_in_attacked_box(u16 arg0) {
     if ((u32)(D_800F7D28.x + 0xB83C0F) <= 0x170781E) {
-        if (func_80026070(arg0) == 0) {
+        if (player_attack_dir(arg0) == 0) {
             if (D_800F7D28.y < -0x12147A9) {
                 return 1;
             }
@@ -24,7 +24,7 @@ s32 func_80026098(u16 arg0) {
     return 0;
 }
 
-u16 func_80026130(void) {
+u16 players_moving_count(void) {
     u16 n;
     u16 i;
 

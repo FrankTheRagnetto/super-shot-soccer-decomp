@@ -75,7 +75,7 @@ extern s32 D_800F7C40;
 extern s32 D_800F7C44;
 
 
-s32 func_80014154(void) {
+s32 pad_vibration_available(void) {
     s32 var_a2;
     s32 var_a3;
 

@@ -72,12 +72,12 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80022E40(void) {
-    func_80014728(2);
-    func_80014728(0xC);
-    func_80014728(0xD);
-    func_80014728(5);
-    func_80014728(0xE);
-    func_80014728(0xF);
-    func_8002E8E4();
+void match_resume_for_restart(void) {
+    task_resume(2);
+    task_resume(0xC);
+    task_resume(0xD);
+    task_resume(5);
+    task_resume(0xE);
+    task_resume(0xF);
+    match_resume_object_tasks();
 }

@@ -27,7 +27,7 @@ extern Glyph D_800DF628[];
 extern Glyph D_800DFD28[];
 extern Glyph D_800DF9A8[];
 
-void func_800AB668();
+void GsSortFastSprite();
 
 #define SPR ((GsSPRITE *)0x1F800000)
 #define SPR_X (*(s16 *)0x1F800004)
@@ -41,7 +41,7 @@ void func_800AB668();
 #define SPR_G (*(u8 *)0x1F800015)
 #define SPR_B (*(u8 *)0x1F800016)
 
-void func_8007553C(void *ot, u16 pri, s16 x, s16 y, u8 align, s32 width, s32 n, u16 *str, u8 r, u8 g, u8 b) {
+void text_draw_glyphs(void *ot, u16 pri, s16 x, s16 y, u8 align, s32 width, s32 n, u16 *str, u8 r, u8 g, u8 b) {
     s32 c;
     s32 i;
 
@@ -68,7 +68,7 @@ void func_8007553C(void *ot, u16 pri, s16 x, s16 y, u8 align, s32 width, s32 n, 
                 SPR_TPAGE = D_800DF628[c].tpage;
                 SPR_U = D_800DF628[c].u;
                 SPR_V = D_800DF628[c].v;
-                func_800AB668(SPR, ot, pri);
+                GsSortFastSprite(SPR, ot, pri);
             }
             x += D_800DF628[c].adv;
         }
@@ -82,7 +82,7 @@ void func_8007553C(void *ot, u16 pri, s16 x, s16 y, u8 align, s32 width, s32 n, 
                 SPR_TPAGE = D_800DFD28[c].tpage;
                 SPR_U = D_800DFD28[c].u;
                 SPR_V = D_800DFD28[c].v;
-                func_800AB668(SPR, ot, pri);
+                GsSortFastSprite(SPR, ot, pri);
             }
             x += D_800DFD28[c].adv;
         }
@@ -96,7 +96,7 @@ void func_8007553C(void *ot, u16 pri, s16 x, s16 y, u8 align, s32 width, s32 n, 
                 SPR_TPAGE = D_800DF9A8[c].tpage;
                 SPR_U = D_800DF9A8[c].u;
                 SPR_V = D_800DF9A8[c].v;
-                func_800AB668(SPR, ot, pri);
+                GsSortFastSprite(SPR, ot, pri);
             }
             x += D_800DF9A8[c].adv;
         }

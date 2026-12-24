@@ -15,35 +15,35 @@ extern s16 D_800F942C;
 extern s16 D_800F9560[];
 extern u32 D_800E9780[];
 
-s16 func_8004F194();
-int func_8004CB38();
-int func_8001A4BC();
-int func_8004C9E4();
+s16 heading_to_intercept_owner();
+int angle_diff();
+int stub_return_zero();
+int angle_turn_toward();
 
-int func_8003E82C(Obj *obj, u8 idx, s16 ang, u16 pad, s8 force) {
+int human_defend_steer(Obj *obj, u8 idx, s16 ang, u16 pad, s8 force) {
     int ret;
     s16 t;
     s16 d;
 
     ret = 1;
     if (obj->unkD0) {
-        t = func_8004F194(obj, idx);
+        t = heading_to_intercept_owner(obj, idx);
         obj->unk80 = t;
-        d = func_8004CB38(ang, t);
+        d = angle_diff(ang, t);
         if (d < 0x400) {
             obj->unkD0 = 0;
         }
     } else {
         if (force == 1 || (D_800F77C0[pad] & D_800F77BC[pad])) {
-            if (func_8001A4BC(idx) == 0) {
+            if (stub_return_zero(idx) == 0) {
                 ret = 2;
             }
         }
-        d = func_8004CB38(D_800F942C, D_800F9560[idx]);
+        d = angle_diff(D_800F942C, D_800F9560[idx]);
         if (d > 0x400) {
             if (D_800E9780[idx] <= 0xDEA98) {
-                t = func_8004F194(obj, idx);
-                d = func_8004CB38(ang, t);
+                t = heading_to_intercept_owner(obj, idx);
+                d = angle_diff(ang, t);
                 if (D_800E9780[idx] <= 0x48C83) {
                     if (d < 0x238) {
                         ang = t;
@@ -55,10 +55,10 @@ int func_8003E82C(Obj *obj, u8 idx, s16 ang, u16 pad, s8 force) {
                 }
             }
         }
-        if ((u32)func_8004CB38(obj->unk80, ang) >= 0x239) {
+        if ((u32)angle_diff(obj->unk80, ang) >= 0x239) {
             obj->unk80 = ang;
         } else {
-            obj->unk80 = func_8004C9E4(obj->unk80, ang, 0xAA);
+            obj->unk80 = angle_turn_toward(obj->unk80, ang, 0xAA);
         }
     }
     return ret;

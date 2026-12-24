@@ -16,45 +16,45 @@ extern u8 D_8010715C;
 extern S7160 D_80107160;
 extern S7190 D_80107190;
 
-void func_800143C0();
-void func_8008C5D4(void);
-void func_8008C660(void);
-void func_8008CC54(void);
-void func_8008CF20();
-void func_8008D3B8();
-int func_8008C8A8();
-void func_80074890();
-void func_800149AC();
-void func_8008CE64();
-void func_800A4E68();
+void fatal_error();
+void cd_load_queue_pop(void);
+void music_queue_pop(void);
+void cd_mode_data(void);
+void cd_mode_audio();
+void cd_command_retry();
+int archive_read_entry_to();
+void tim_upload_offset();
+void task_sleep();
+void cd_music_track_play();
+void CdReadyCallback();
 
-void func_8008C288(void) {
+void cd_music_task(void) {
     s32 old;
     u8 m;
 
     while (1) {
         if (D_80104788 != 0) {
-            func_8008CC54();
+            cd_mode_data();
             while (D_80104788 != 0) {
                 if (D_80107190.b0 == 0) {
-                    func_8008C8A8(D_80107190.h2, D_80107190.w4, D_80107190.w8);
+                    archive_read_entry_to(D_80107190.h2, D_80107190.w4, D_80107190.w8);
                 } else {
                     old = D_800E9654;
-                    func_8008C8A8(D_80107190.h2, old, D_800E9650);
+                    archive_read_entry_to(D_80107190.h2, old, D_800E9650);
                     if (old != D_800E9654) {
-                        func_800143C0(0x53, 0x13);
+                        fatal_error(0x53, 0x13);
                     }
-                    func_80074890(D_800E9654, 0, 0, 0, 0);
+                    tim_upload_offset(D_800E9654, 0, 0, 0, 0);
                 }
-                func_8008C5D4();
-                func_800149AC(1);
+                cd_load_queue_pop();
+                task_sleep(1);
             }
             continue;
         }
         if (D_8010477E != 0) {
-            func_8008CF20(D_80104FA0);
+            cd_mode_audio(D_80104FA0);
             while (D_80107160.b2 != 0 && D_8010477E != 0) {
-                func_8008C660();
+                music_queue_pop();
             }
             D_8010477C = 0;
             while (D_80104788 == 0) {
@@ -62,50 +62,50 @@ void func_8008C288(void) {
                     m = D_80107160.b2;
                     switch (m) {
                     case 0:
-                        func_8008CF20(D_80104FA0);
-                        func_8008CE64(D_80107160.b1, D_80107160.b0);
-                        func_8008C660();
+                        cd_mode_audio(D_80104FA0);
+                        cd_music_track_play(D_80107160.b1, D_80107160.b0);
+                        music_queue_pop();
                         D_8010477C = 0;
                         D_8010715C = 1;
                         break;
                     case 1:
                     case 3:
                         while (D_8010715C == 1) {
-                            func_800149AC(1);
+                            task_sleep(1);
                         }
                         if (D_8010715C == 2) {
                             if (D_8010477C >= 0xB) {
                                 if (D_80104780 != 9) {
                                     D_80104780 = 9;
-                                    func_8008D3B8(9, 0, 0);
+                                    cd_command_retry(9, 0, 0);
                                 }
-                                func_8008C660();
+                                music_queue_pop();
                                 D_8010715C = 3;
                             }
                         } else if (D_8010477E != 0) {
-                            func_8008C660();
+                            music_queue_pop();
                         }
                         break;
                     case 2:
                         if (D_8010715C == 3) {
                             if (D_80104780 != 3) {
                                 D_80104780 = 3;
-                                func_8008D3B8(3, 0, 0);
+                                cd_command_retry(3, 0, 0);
                             }
                             D_8010715C = 2;
                             D_8010477C = 0;
                         }
-                        func_8008C660();
+                        music_queue_pop();
                         break;
                     }
                 }
                 D_8010477C++;
-                func_800149AC(1);
+                task_sleep(1);
             }
             D_8010477E = 0;
-            func_800A4E68(0);
+            CdReadyCallback(0);
         } else {
-            func_800149AC(1);
+            task_sleep(1);
         }
     }
 }

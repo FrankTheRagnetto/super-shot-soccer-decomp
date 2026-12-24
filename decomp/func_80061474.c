@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80061474(void *arg0, u16 arg1) {
+void shotfx_particles_init(void *arg0, u16 arg1) {
     s32 var_v1;
     s8 *var_v0;
 

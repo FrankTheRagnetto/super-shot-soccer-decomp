@@ -74,7 +74,7 @@ extern u16 D_80102848;
 extern u16 D_8010284A;
 
 
-void func_8007243C(u8 arg0) {
+void control_request_switch_to(u8 arg0) {
     u16 temp_a0;
 
     temp_a0 = arg0 & 0xFF;

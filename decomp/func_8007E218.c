@@ -22,20 +22,20 @@ typedef struct {
 } G;
 
 extern G D_800F7D28;
-s32 func_80075D9C(s32, s32);
-s32 func_80075D48(s32, s32);
+s32 div_or_zero(s32, s32);
+s32 fixed_mul(s32, s32);
 s32 SquareRoot0_v3(s32);
 s32 rsin(s32);
 s32 rcos_v3(s32);
 
-void func_8007E218(void) {
+void ball_landing_point_set(void) {
     s32 var_s0;
     s32 var_s1;
     s32 temp_a0;
     s32 a;
 
     if (D_800F7D28.vz > 0) {
-        var_s1 = func_80075D9C(D_800F7D28.vz, D_800F7D28.g);
+        var_s1 = div_or_zero(D_800F7D28.vz, D_800F7D28.g);
         a = var_s1 * var_s1;
         a += var_s1;
         a >>= 1;
@@ -47,13 +47,13 @@ void func_8007E218(void) {
     }
     var_s0 += D_800F7D28.h;
     if (var_s0 > 0) {
-        var_s1 += SquareRoot0_v3(func_80075D9C(var_s0, D_800F7D28.g) * 2);
+        var_s1 += SquareRoot0_v3(div_or_zero(var_s0, D_800F7D28.g) * 2);
     }
     D_800F7D28.t = var_s1;
     a = (u16)D_800F7D28.t;
     var_s0 = a * D_800F7D28.speed;
-    D_800F7D28.tx = func_80075D48(rsin(D_800F7D28.angle), var_s0);
-    temp_a0 = D_800F7D28.y - func_80075D48(rcos_v3(D_800F7D28.angle), var_s0);
+    D_800F7D28.tx = fixed_mul(rsin(D_800F7D28.angle), var_s0);
+    temp_a0 = D_800F7D28.y - fixed_mul(rcos_v3(D_800F7D28.angle), var_s0);
     D_800F7D28.tx = D_800F7D28.x - D_800F7D28.tx;
     D_800F7D28.ty = temp_a0;
 }

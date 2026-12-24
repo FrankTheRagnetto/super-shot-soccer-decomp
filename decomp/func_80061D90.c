@@ -13,7 +13,7 @@ typedef struct {
 
 extern s32 SquareRoot0_v3(s32);
 
-void func_80061D90(Shape *s)
+void fx_quad_edge_lengths(Shape *s)
 {
     s32 d[4][2];
     s32 pad[2];

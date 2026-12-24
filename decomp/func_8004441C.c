@@ -75,7 +75,7 @@ extern u16 D_800F0E84;
 extern u16 D_800F0E8C;
 
 
-void func_8004441C(void *arg0, s32 arg1) {
+void team_press_delay_reset(void *arg0, s32 arg1) {
     u16 temp_s0;
     u8 temp_a1;
     u8 var_v1;
@@ -87,5 +87,5 @@ void func_8004441C(void *arg0, s32 arg1) {
         var_v1 = D_800F0E8C;
     }
     temp_s0 = *((__typeof__(D_800D1C74) *)((char *)(__typeof__(D_800D1C74) *)((char *)&D_800D1C74 + (var_v1 * 2))));
-    M2C_FIELD(arg0, s8 *, 0x13) = (s8) (func_80075118(0x3CU, temp_a1) + temp_s0);
+    M2C_FIELD(arg0, s8 *, 0x13) = (s8) (rand_below(0x3CU, temp_a1) + temp_s0);
 }

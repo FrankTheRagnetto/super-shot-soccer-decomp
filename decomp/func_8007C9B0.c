@@ -73,7 +73,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8007C9B0(void) {
-    func_80079BD8();
-    func_80014550(&D_80079C6C, 0x27);
+void ball_reset_start_task(void) {
+    ball_object_reset();
+    task_start(&D_80079C6C, 0x27);
 }

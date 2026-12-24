@@ -26,20 +26,20 @@ typedef struct Obj {
 } Obj;
 
 extern Obj D_800F7D28[];
-extern int func_800794EC(u8);
-extern void func_80078F7C(Vec3 *, u8);
-extern void func_80078F10(Vec3 *, u8);
-extern void func_800790A4(Vec3 *, u8);
-extern void func_80079038(Vec3 *, u8);
-extern u8 func_80078D68(u8);
-extern u8 func_80078DFC(u8);
-extern u8 func_80078DD8(u8);
-extern u8 func_80078DB0(u8);
-extern void func_80078E20(Vec2 *, u8);
-extern void func_800208CC(void);
-extern void func_8004B1B4(void);
+extern int player_off_status_get(u8);
+extern void player_speed_get_8f7c(Vec3 *, u8);
+extern void player_dribble_chase_speed_get(Vec3 *, u8);
+extern void player_speed_get(Vec3 *, u8);
+extern void player_ball_speed_get(Vec3 *, u8);
+extern u8 player_face_get(u8);
+extern u8 player_skin_tone_get(u8);
+extern u8 player_head_model_get(u8);
+extern u8 player_left_footed_get(u8);
+extern void player_body_size_get(Vec2 *, u8);
+extern void players_body_scale_set(void);
+extern void team_powerup_reapply(void);
 
-void func_8002E56C(void)
+void players_load_abilities(void)
 {
     Vec3 v;
     Vec2 w;
@@ -49,27 +49,27 @@ void func_8002E56C(void)
     o = D_800F7D28;
     i = 0;
     do {
-        if (func_800794EC(i) == 0) {
+        if (player_off_status_get(i) == 0) {
             o->flags |= 0x8000;
-            func_80078F7C(&v, i);
+            player_speed_get_8f7c(&v, i);
             o->p38.x = v.x;
             o->p38.y = v.y;
             o->p38.z = v.z;
-            func_80078F10(&v, i);
+            player_dribble_chase_speed_get(&v, i);
             o->p44.x = v.x;
             o->p44.y = v.y;
             o->p44.z = v.z;
-            func_800790A4(&v, i);
+            player_speed_get(&v, i);
             o->u50 = v.y;
             o->u54 = v.z;
-            func_80079038(&v, i);
+            player_ball_speed_get(&v, i);
             o->u58 = v.y;
             o->u5C = v.z;
-            o->b69 = func_80078D68(i);
-            o->b68 = func_80078DFC(i);
-            o->b6A = func_80078DD8(i);
-            o->b6B = func_80078DB0(i);
-            func_80078E20(&w, i);
+            o->b69 = player_face_get(i);
+            o->b68 = player_skin_tone_get(i);
+            o->b6A = player_head_model_get(i);
+            o->b6B = player_left_footed_get(i);
+            player_body_size_get(&w, i);
             o->u60 = w.a;
             o->u64 = w.b;
             o->unk2C = o->p38.z;
@@ -80,6 +80,6 @@ void func_8002E56C(void)
         }
         o++;
     } while (++i < 0x16);
-    func_800208CC();
-    func_8004B1B4();
+    players_body_scale_set();
+    team_powerup_reapply();
 }

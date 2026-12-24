@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { u8 a; u8 b; u8 c; } S;
 extern S D_80102CA4[];
 
-void func_800878B4(u8 arg0) {
+void kick_charge_start(u8 arg0) {
     s32 i = arg0 >= 11;
     D_80102CA4[i].a = arg0;
     D_80102CA4[i].c = 15;

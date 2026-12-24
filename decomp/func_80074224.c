@@ -72,9 +72,9 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80074224(void) {
-    func_8002E960(0U);
-    func_8002E960(0xBU);
-    func_8002EBB4(0U);
-    func_8002EBB4(0xBU);
+void keepers_task_restart(void) {
+    player_task_restart(0U);
+    player_task_restart(0xBU);
+    ball_hand_holder_clear_if(0U);
+    ball_hand_holder_clear_if(0xBU);
 }

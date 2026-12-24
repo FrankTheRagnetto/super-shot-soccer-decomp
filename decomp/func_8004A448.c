@@ -12,18 +12,18 @@ typedef struct Obj {
 extern Obj D_800F7D28[];
 extern u16 D_800FB536;
 extern u8 D_800ECDF8;
-int func_80026070();
-int func_80075D48();
+int player_attack_dir();
+int fixed_mul();
 int rsin();
 int rcos_v3();
 int ratan2_v4();
 int SquareRoot0_v3();
-int func_80079F84();
-int func_800149AC();
-int func_80045ADC();
-int func_80014AE0();
+int ball_launch_start();
+int task_sleep();
+int special_shot_finish();
+int task_exit();
 
-void func_8004A448(u8 arg0) {
+void special26_wind(u8 arg0) {
     s32 i;
     s32 v;
     s32 sx;
@@ -40,21 +40,21 @@ void func_8004A448(u8 arg0) {
             if (v > 0x444443) {
                 v = 0x444443;
             }
-            if (func_80026070(arg0) == 0) {
-                v = func_80075D48(v, 0x2B);
+            if (player_attack_dir(arg0) == 0) {
+                v = fixed_mul(v, 0x2B);
             } else {
-                v = func_80075D48(v, -0x22);
+                v = fixed_mul(v, -0x22);
             }
             ang = D_800F7D28[23].heading;
             spd = D_800F7D28[23].speed;
-            sx = func_80075D48(rsin(ang), spd);
-            spd = func_80075D48(rcos_v3(ang), spd);
+            sx = fixed_mul(rsin(ang), spd);
+            spd = fixed_mul(rcos_v3(ang), spd);
             if (sx > 0) {
                 if (v > 0) {
-                    v = func_80075D48(v, 0x600);
+                    v = fixed_mul(v, 0x600);
                 }
             } else if (v < 0) {
-                v = func_80075D48(v, 0x600);
+                v = fixed_mul(v, 0x600);
             }
             if ((u32)(sx + 0xC7FFF) < 0x18FFFF) {
                 sx += v;
@@ -64,10 +64,10 @@ void func_8004A448(u8 arg0) {
             if (spd < 0xA000 && D_800F7D28[23].gravity == 0) {
                 D_800F7D28[23].gravity = 0x1000;
             }
-            func_80079F84(ang, spd, D_800F7D28[23].accel, D_800F7D28[23].vz, D_800F7D28[23].gravity, 0);
+            ball_launch_start(ang, spd, D_800F7D28[23].accel, D_800F7D28[23].vz, D_800F7D28[23].gravity, 0);
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_80045ADC(arg0);
-    func_80014AE0();
+    special_shot_finish(arg0);
+    task_exit();
 }

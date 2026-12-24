@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern M2C_UNK D_800D935C;
 
 
-s32 func_80071C9C(s32 arg0) {
+s32 special_sound_script_get(s32 arg0) {
     return *((__typeof__(D_800D935C) *)((char *)(__typeof__(D_800D935C) *)((char *)&D_800D935C + ((arg0 & 0xFFFF) * 4))));
 }

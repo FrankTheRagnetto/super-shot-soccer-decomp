@@ -17,77 +17,77 @@ extern s16 D_800FB58C;
 extern u8 D_800ECDF8;
 extern u8 D_800F7CD6;
 
-void func_800237AC();
-void func_80023EA8();
-void func_80024814();
-void func_80044F18();
-void func_80024B1C();
-void func_80023ED4();
-void func_80026B18();
-void func_800740FC();
-void func_800259EC();
-void func_8002EB60();
-void func_80073B94();
-void func_80073BF4();
-void func_8002E960();
-void func_80076CD8();
-void func_8008BCCC();
-void func_80088870();
-void func_800149AC();
-void func_8001D744();
+void restart_prepare();
+void ball_pos_save();
+void restart_whistle_and_pause();
+void special_shots_cancel();
+void teams_refresh_for_restart();
+void ball_restore_saved_pos();
+void offside_reset();
+void outfield_restart_positions();
+void ball_place_goal_kick();
+void ball_hand_holder_clear();
+void controlled_set_team0();
+void controlled_set_team1();
+void player_task_restart();
+void camera_script_start();
+void goal_net_reset_wrap();
+void match_event_announce();
+void task_sleep();
+void players_anim_blend_clear();
 void GsSetLsMatrix_v2();
-void func_80074010();
-void func_8002380C();
-void func_800721C4();
-int func_80023ADC();
-void func_8007219C();
-void func_8007436C();
+void players_idle_to_computer();
+void restart_play_on();
+void control_switch_task_team1();
+int match_wait_event_keep_shape();
+void control_switch_task_team0();
+void control_resume_with_keepers();
 
-void func_800228BC(u8 arg0, u16 arg1)
+void restart_goal_kick(u8 arg0, u16 arg1)
 {
-    func_800237AC(0);
-    func_80023EA8(0xFE400000);
+    restart_prepare(0);
+    ball_pos_save(0xFE400000);
     D_800FBE5C = 7;
-    func_80024814(0);
-    func_80044F18(0);
-    func_80024B1C(1);
+    restart_whistle_and_pause(0);
+    special_shots_cancel(0);
+    teams_refresh_for_restart(1);
     D_800FB536 = 3;
     D_800E9620 = arg0;
     D_800F7C70 = arg0;
-    func_80023ED4();
-    func_80026B18();
-    func_800740FC(1);
-    func_800259EC(arg1);
-    func_8002EB60();
+    ball_restore_saved_pos();
+    offside_reset();
+    outfield_restart_positions(1);
+    ball_place_goal_kick(arg1);
+    ball_hand_holder_clear();
     if (arg1 < 11) {
-        func_80073B94(0, 15);
+        controlled_set_team0(0, 15);
     } else {
-        func_80073BF4(11, 15);
+        controlled_set_team1(11, 15);
     }
-    func_8002E960(0);
-    func_8002E960(11);
-    func_80076CD8(0x29);
-    func_8008BCCC();
-    func_80088870(5, arg0);
-    func_800149AC(2);
-    func_8001D744();
+    player_task_restart(0);
+    player_task_restart(11);
+    camera_script_start(0x29);
+    goal_net_reset_wrap();
+    match_event_announce(5, arg0);
+    task_sleep(2);
+    players_anim_blend_clear();
     GsSetLsMatrix_v2(4);
-    func_80074010();
-    func_800149AC(15);
+    players_idle_to_computer();
+    task_sleep(15);
     while (D_800F7D28[arg1].speed > 0) {
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_8002380C(1);
+    restart_play_on(1);
     if (arg1 < 11) {
-        func_800721C4();
-        D_800FB58C = func_80023ADC(7, 5, 0);
-        func_8007219C();
+        control_switch_task_team1();
+        D_800FB58C = match_wait_event_keep_shape(7, 5, 0);
+        control_switch_task_team0();
     } else {
-        func_8007219C();
-        D_800FB58C = func_80023ADC(0x27, 0x25, 0);
-        func_800721C4();
+        control_switch_task_team0();
+        D_800FB58C = match_wait_event_keep_shape(0x27, 0x25, 0);
+        control_switch_task_team1();
     }
-    func_8007436C();
+    control_resume_with_keepers();
     D_800ECDF8 = 1;
     D_800F7CD6 = 1;
     D_800FBE5C = 12;

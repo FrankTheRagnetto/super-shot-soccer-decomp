@@ -24,30 +24,30 @@ typedef struct Obj {
     u8 padE4[0x100 - 0xE4];
 } Obj;
 extern s16 D_800F9560[24];
-s32 func_800308F8(Obj *, u8, s32, s32, s32);
-s32 func_8004CB70(s32, s32);
-void func_800340E8(Obj *, u8, s32, s32, s32);
-void func_8001C3B0(Obj *, u8, s32, s32, s32, s32);
-void func_800149AC(s32);
-void func_80030324(Obj *, u8, s32, s32, s32, s32);
-void func_800306B0(Obj *, u8, s32, s32, s32, s32, s32);
+s32 dribble_catch_up_ball(Obj *, u8, s32, s32, s32);
+s32 angle_sub_signed(s32, s32);
+void player_steer_to_ball_trail(Obj *, u8, s32, s32, s32);
+void obj_anim_change(Obj *, u8, s32, s32, s32, s32);
+void task_sleep(s32);
+void dribble_push_ball_ahead(Obj *, u8, s32, s32, s32, s32);
+void dribble_follow_through(Obj *, u8, s32, s32, s32, s32, s32);
 
-void func_80032610(Obj *obj, u8 i)
+void dash_dribble_start(Obj *obj, u8 i)
 {
     s16 h = obj->unk80;
     s16 a = obj->unk0A;
     s32 dir;
 
-    if (func_800308F8(obj, i, 0x38, 0x1C0, 0x1210) != -1) {
-        dir = func_8004CB70(obj->spin, h) > 0;
+    if (dribble_catch_up_ball(obj, i, 0x38, 0x1C0, 0x1210) != -1) {
+        dir = angle_sub_signed(obj->spin, h) > 0;
         obj->spin = h;
-        func_800340E8(obj, i, 4, 0, 0);
+        player_steer_to_ball_trail(obj, i, 4, 0, 0);
         obj->heading = D_800F9560[i];
-        func_8001C3B0(obj, i, 0x38, 0x1C0, 0xE3, dir);
-        func_800149AC(3);
+        obj_anim_change(obj, i, 0x38, 0x1C0, 0xE3, dir);
+        task_sleep(3);
         obj->accel = obj->unk40[6];
         obj->unk2C = obj->unk40[7];
-        func_80030324(obj, i, h, 0x14, 0x1CCC, 0x369D0);
-        func_800306B0(obj, i, 2, h, a, 0x14, 1);
+        dribble_push_ball_ahead(obj, i, h, 0x14, 0x1CCC, 0x369D0);
+        dribble_follow_through(obj, i, 2, h, a, 0x14, 1);
     }
 }

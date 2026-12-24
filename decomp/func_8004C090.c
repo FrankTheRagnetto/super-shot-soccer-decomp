@@ -7,24 +7,24 @@ extern u8 D_800E9624;
 extern u8 D_800F0EE5;
 extern u8 D_800F0F42;
 extern u8 D_800F7C71;
-void func_8004EF9C(s32, u8, s32, s32);
-void func_8002E9EC(s32, u8, s32);
-s32 func_8007BAB8(s32, u8, s32, s32, s32, s32);
+void ball_touch_record(s32, u8, s32, s32);
+void match_event_push(s32, u8, s32);
+s32 ball_kick_to_point_marked(s32, u8, s32, s32, s32, s32);
 
-s32 func_8004C090(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+s32 player_lob_to_point(s32 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     s32 ret;
     u8 t;
 
     t = D_800F0F42;
     if (t == arg1) {
         D_800F7C71 = t;
-        func_8004EF9C(arg0, t, 1, 0);
+        ball_touch_record(arg0, t, 1, 0);
         D_800F0F42 = 0x17;
         D_800F0EE5 = 0x17;
         D_800E9624 = 4;
-        func_8002E9EC(3, t, 0);
+        match_event_push(3, t, 0);
         if (arg5 == 0) {
-            ret = func_8007BAB8(arg0, t, arg2, arg3, arg4, 0x14);
+            ret = ball_kick_to_point_marked(arg0, t, arg2, arg3, arg4, 0x14);
         }
     }
     return ret;

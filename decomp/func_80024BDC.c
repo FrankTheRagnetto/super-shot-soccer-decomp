@@ -13,9 +13,9 @@ extern u32 D_800E9780[], D_800F0F48[], D_800F0FB8[];
 extern s16 D_800F9560[], D_800E9720[];
 extern u16 D_800E9750[];
 s32 ratan2_v4(s32, s32);
-void func_8002E0E8();
+void obj_predict_position();
 
-void func_80024BDC(void)
+void players_ball_distances_update(void)
 {
     V2 v;
     s32 bx, by, dx, dy, t;
@@ -75,7 +75,7 @@ void func_80024BDC(void)
             D_800F0FB8[i] = dx * dx + dy * dy;
         }
         } else {
-            func_8002E0E8(&v, &D_800F7D28[D_800F0F42], 10);
+            obj_predict_position(&v, &D_800F7D28[D_800F0F42], 10);
             bx = v.x;
             by = v.y;
         for (i = 0; i < 22; i++) {
@@ -86,7 +86,7 @@ void func_80024BDC(void)
             dy >>= 12;
             D_800F0F48[i] = dx * dx + dy * dy;
         }
-            func_8002E0E8(&v, &D_800F7D28[D_800F0F42], 15);
+            obj_predict_position(&v, &D_800F7D28[D_800F0F42], 15);
             bx = v.x;
             by = v.y;
         for (i = 0; i < 22; i++) {

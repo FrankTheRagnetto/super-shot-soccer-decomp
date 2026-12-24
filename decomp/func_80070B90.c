@@ -10,7 +10,7 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
-void func_80070B90(void *arg0, unsigned long long arg2)
+void fx_shooter_piece_start(void *arg0, unsigned long long arg2)
 {
   char *new_var;
   char *new_var2;

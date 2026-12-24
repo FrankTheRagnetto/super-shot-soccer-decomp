@@ -4,20 +4,20 @@ typedef int s32; typedef unsigned int u32;
 typedef struct Obj { u8 pad[0x18]; s32 x; s32 y; u8 pad2[0x100 - 0x20]; } Obj;
 extern s32 D_800F78D8[2];
 extern Obj D_800F7D28[24];
-s32 func_80026098(u16);
-s32 func_80026070(u16);
+s32 ball_in_attacked_box(u16);
+s32 player_attack_dir(u16);
 s32 ratan2_v4(s32, s32);
 s32 rsin(s32);
 s32 rcos_v3(s32);
-void func_8002EB04();
+void ball_trail_reset();
 
-s32 func_80025C7C(u16 arg0)
+s32 foul_spot_set_unused(u16 arg0)
 {
     s32 x;
     s16 a;
 
-    if (func_80026098(arg0) == 1) {
-        if (func_80026070(arg0) == 0) {
+    if (ball_in_attacked_box(arg0) == 1) {
+        if (player_attack_dir(arg0) == 0) {
             x = -0x1592C5A;
         } else {
             x = 0x1592C5A;
@@ -26,10 +26,10 @@ s32 func_80025C7C(u16 arg0)
         D_800F7D28[23].x = x;
         D_800F78D8[1] = 0;
         D_800F7D28[23].y = 0;
-        func_8002EB04();
+        ball_trail_reset();
         return 0;
     }
-    if (func_80026070(arg0) == 0) {
+    if (player_attack_dir(arg0) == 0) {
         a = ratan2_v4(D_800F7D28[23].x + 0x1C00000, D_800F7D28[23].y);
         x = D_800F7D28[23].x + rsin(a) * 0xFFF;
         rcos_v3(a);
@@ -44,7 +44,7 @@ s32 func_80025C7C(u16 arg0)
             x = 0;
         }
     }
-    func_8002EB04();
+    ball_trail_reset();
     D_800F78D8[0] = D_800F7D28[23].x;
     D_800F78D8[1] = D_800F7D28[23].y;
     return 0x80;

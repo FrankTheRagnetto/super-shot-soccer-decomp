@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern s32 D_801165D4;
-void func_80095D10(s32 arg0, void *arg1)
+void sprite_set_frame(s32 arg0, void *arg1)
 {
   u8 temp_v0;
   void *temp_a0;

@@ -34,27 +34,27 @@ typedef struct Obj {
 
 extern s16 D_800F9560[];
 
-u8 func_80074FF8();
-int func_8002EA64();
-int func_800380E8();
-int func_8004B598();
-int func_800824B8();
-u16 func_800818E0();
-int func_8001C3B0();
-void func_8001C3F0();
-u16 func_8004CB38();
-int func_8004CB70();
-int func_80075D48();
-u8 func_8004E038(Obj *, s8);
-int func_80081AD8();
-int func_80081E18();
-int func_80081B70();
-int func_80081F30();
-int func_800820A8();
-int func_80037850();
+u8 rand_byte();
+int player_action_changed();
+int player_aim_waypoint();
+int angle_from_anchor();
+int keeper_watch_and_react();
+u16 keeper_position_move_pick();
+int obj_anim_change();
+void player_anim_start_turned();
+u16 angle_diff();
+int angle_sub_signed();
+int fixed_mul();
+u8 run_anim_matching_start_frame(Obj *, s8);
+int keeper_continue_move();
+int keeper_wait_move_start();
+int keeper_run_with_lean();
+int keeper_turn_around_jog();
+int keeper_turn_around_run();
+int player_turn_anim_start();
 int SquareRoot0_v3();
 
-void func_80080E08(Obj *obj, u8 id) {
+void keeper_position_behaviour(Obj *obj, u8 id) {
     VECTOR unused;
     s32 pos;
     s32 a;
@@ -65,37 +65,37 @@ void func_80080E08(Obj *obj, u8 id) {
     s32 t;
     s32 m;
 
-    obj->unkD3 = func_80074FF8();
-    obj->unkD4 = func_80074FF8();
-    obj->unkD5 = func_80074FF8();
-    while (func_8002EA64(obj) == 0) {
-        pos = func_800380E8(obj, id, 0);
-        h = func_8004B598(obj);
-        if (func_800824B8(obj, id, 1) == 1) {
+    obj->unkD3 = rand_byte();
+    obj->unkD4 = rand_byte();
+    obj->unkD5 = rand_byte();
+    while (player_action_changed(obj) == 0) {
+        pos = player_aim_waypoint(obj, id, 0);
+        h = angle_from_anchor(obj);
+        if (keeper_watch_and_react(obj, id, 1) == 1) {
             return;
         }
-        r = func_800818E0(obj, id, pos, h);
+        r = keeper_position_move_pick(obj, id, pos, h);
         switch (r) {
         case 0:
             obj->spin = D_800F9560[id];
             obj->speed = obj->accel = 0;
-            func_8001C3B0(obj, id, 0x1B4, 0x100, 0xE3, 0);
-            if (func_800824B8(obj, id, 4) == 1) {
+            obj_anim_change(obj, id, 0x1B4, 0x100, 0xE3, 0);
+            if (keeper_watch_and_react(obj, id, 4) == 1) {
                 return;
             }
             break;
         case 1:
             obj->spin = D_800F9560[id];
             obj->speed = obj->accel = 0;
-            func_8001C3B0(obj, id, 0, 0x100, 0xE3, 0);
-            if (func_800824B8(obj, id, 8) == 1) {
+            obj_anim_change(obj, id, 0, 0x100, 0xE3, 0);
+            if (keeper_watch_and_react(obj, id, 8) == 1) {
                 return;
             }
             break;
         case 2:
             h = D_800F9560[id];
-            d = func_8004CB38(obj->unk0A, h);
-            if (func_8004CB70(obj->unk0A, D_800F9560[id]) < 0) {
+            d = angle_diff(obj->unk0A, h);
+            if (angle_sub_signed(obj->unk0A, D_800F9560[id]) < 0) {
                 a = 0;
                 if (d >= 0x38F) {
                     h = (s16)(obj->unk0A + 0x200);
@@ -107,12 +107,12 @@ void func_80080E08(Obj *obj, u8 id) {
                 }
             }
             obj->spin = h;
-            d = func_8004CB38(obj->unk0A, D_800F9560[id]);
+            d = angle_diff(obj->unk0A, D_800F9560[id]);
             obj->speed = obj->accel = 0;
             d = d / 14;
-            func_8001C3F0(obj, id, 0x1DE, 0x100, d, a);
+            player_anim_start_turned(obj, id, 0x1DE, 0x100, d, a);
             while (!(obj->unk70 & 0x80)) {
-                if (func_800824B8(obj, id, 3) == 1) {
+                if (keeper_watch_and_react(obj, id, 3) == 1) {
                     return;
                 }
             }
@@ -122,33 +122,33 @@ void func_80080E08(Obj *obj, u8 id) {
             obj->heading = h;
             obj->speed = 0;
             obj->accel = 0x5000;
-            obj->unk2C = func_80075D48(obj->unk40[0], 0x4CC);
-            func_8001C3B0(obj, id, 0x22, 0x200, 0xE3, func_8004E038(obj, 0));
-            func_80081AD8(obj, id, r);
+            obj->unk2C = fixed_mul(obj->unk40[0], 0x4CC);
+            obj_anim_change(obj, id, 0x22, 0x200, 0xE3, run_anim_matching_start_frame(obj, 0));
+            keeper_continue_move(obj, id, r);
             break;
         case 0x20:
             obj->spin = h;
-            obj->unk2C = func_80075D48(obj->unk40[0], 0x800);
+            obj->unk2C = fixed_mul(obj->unk40[0], 0x800);
             obj->accel = obj->unk3C;
             m = obj->unk6E & 0xFFFE;
             if (m == 0x1B4 || m == 0) {
                 obj->heading = h;
-                func_8001C3F0(obj, id, 0x1FA, 0x100, 0xE3, 0);
-                if (func_80081E18(obj, id, 4, r, h) == -1) {
+                player_anim_start_turned(obj, id, 0x1FA, 0x100, 0xE3, 0);
+                if (keeper_wait_move_start(obj, id, 4, r, h) == -1) {
                     break;
                 }
             }
-            func_8001C3B0(obj, id, 0x30, 0x159, 0xE3, func_8004E038(obj, 0));
-            func_80081B70(obj, id, 8, r, h, 0xE3);
+            obj_anim_change(obj, id, 0x30, 0x159, 0xE3, run_anim_matching_start_frame(obj, 0));
+            keeper_run_with_lean(obj, id, 8, r, h, 0xE3);
             break;
         case 0x28:
             obj->heading = h;
             obj->spin = D_800F9560[id];
             obj->speed = 0;
             obj->accel = 0x5000;
-            obj->unk2C = func_80075D48(obj->unk40[0], 0x800);
-            func_8001C3B0(obj, id, 0x52, 0x133, 0xE3, 0);
-            func_80081AD8(obj, id, r);
+            obj->unk2C = fixed_mul(obj->unk40[0], 0x800);
+            obj_anim_change(obj, id, 0x52, 0x133, 0xE3, 0);
+            keeper_continue_move(obj, id, r);
             break;
         case 0x30:
             obj->unk2C = obj->unk40[0];
@@ -157,22 +157,22 @@ void func_80080E08(Obj *obj, u8 id) {
             if (m == 0x1B4 || m == 0) {
                 obj->heading = h;
                 obj->spin = h;
-                func_8001C3F0(obj, id, 0x1FC, 0x100, 0xE3, 0);
-                if (func_80081E18(obj, id, 4, r, h) == -1) {
+                player_anim_start_turned(obj, id, 0x1FC, 0x100, 0xE3, 0);
+                if (keeper_wait_move_start(obj, id, 4, r, h) == -1) {
                     break;
                 }
-            } else if (func_8004CB38(obj->unk0A, h) > 0x600) {
-                func_80081F30(obj, id, h);
+            } else if (angle_diff(obj->unk0A, h) > 0x600) {
+                keeper_turn_around_jog(obj, id, h);
             }
-            a = func_8004E038(obj, 0);
+            a = run_anim_matching_start_frame(obj, 0);
             obj->spin = h;
-            func_8001C3B0(obj, id, 0x34, 0x180, 0xE3, a);
-            func_80081B70(obj, id, 8, r, h, 0x155);
+            obj_anim_change(obj, id, 0x34, 0x180, 0xE3, a);
+            keeper_run_with_lean(obj, id, 8, r, h, 0x155);
             break;
         case 0x11:
         case 0x21:
         case 0x31:
-            if (func_8004CB70(h, D_800F9560[id]) < 0) {
+            if (angle_sub_signed(h, D_800F9560[id]) < 0) {
                 k = 0x5C;
             } else {
                 k = 0x5D;
@@ -183,9 +183,9 @@ void func_80080E08(Obj *obj, u8 id) {
             obj->accel = obj->unk3C;
             obj->spin = D_800F9560[id];
             obj->heading = h;
-            func_8004E038(obj, k);
-            func_8001C3B0(obj, id, k, 0x180, 0xE3, 0);
-            if (func_800824B8(obj, id, 8) == 1) {
+            run_anim_matching_start_frame(obj, k);
+            obj_anim_change(obj, id, k, 0x180, 0xE3, 0);
+            if (keeper_watch_and_react(obj, id, 8) == 1) {
                 return;
             }
             break;
@@ -194,8 +194,8 @@ void func_80080E08(Obj *obj, u8 id) {
             obj->accel = obj->unk50;
             m = obj->unk6E & 0xFFFE;
             if (m == 0x1B4 || m == 0) {
-                func_80037850(obj, id, h);
-                if (func_80081E18(obj, id, 4, r, h) == -1) {
+                player_turn_anim_start(obj, id, h);
+                if (keeper_wait_move_start(obj, id, 4, r, h) == -1) {
                     break;
                 }
                 if (!(k & 1)) {
@@ -204,17 +204,17 @@ void func_80080E08(Obj *obj, u8 id) {
                     a = 0x2A;
                 }
             } else {
-                if (func_8004CB38(obj->unk0A, h) > 0x600) {
-                    func_800820A8(obj, id, h);
+                if (angle_diff(obj->unk0A, h) > 0x600) {
+                    keeper_turn_around_run(obj, id, h);
                 }
-                a = func_8004E038(obj, 0);
+                a = run_anim_matching_start_frame(obj, 0);
             }
             obj->spin = h;
-            func_8001C3B0(obj, id, 0x38, 0x1C5, 0xE3, a);
-            func_80081B70(obj, id, 8, r, h, 0x1C7);
+            obj_anim_change(obj, id, 0x38, 0x1C5, 0xE3, a);
+            keeper_run_with_lean(obj, id, 8, r, h, 0x1C7);
             break;
         case 0x41:
-            if (func_8004CB70(h, D_800F9560[id]) < 0) {
+            if (angle_sub_signed(h, D_800F9560[id]) < 0) {
                 k = 0x3A;
             } else {
                 k = 0x3B;
@@ -223,8 +223,8 @@ void func_80080E08(Obj *obj, u8 id) {
             obj->accel = obj->unk50;
             m = obj->unk6E & 0xFFFE;
             if (m == 0x1B4 || m == 0) {
-                func_80037850(obj, id, h);
-                if (func_80081E18(obj, id, 4, r, h) == -1) {
+                player_turn_anim_start(obj, id, h);
+                if (keeper_wait_move_start(obj, id, 4, r, h) == -1) {
                     break;
                 }
                 if (!(k & 1)) {
@@ -233,14 +233,14 @@ void func_80080E08(Obj *obj, u8 id) {
                     a = 0x2A;
                 }
             } else {
-                if (func_8004CB38(obj->unk0A, h) > 0x600) {
-                    func_800820A8(obj, id, h);
+                if (angle_diff(obj->unk0A, h) > 0x600) {
+                    keeper_turn_around_run(obj, id, h);
                 }
-                a = func_8004E038(obj, 0);
+                a = run_anim_matching_start_frame(obj, 0);
             }
             obj->spin = h;
-            func_8001C3B0(obj, id, k, 0x1C5, 0xE3, a);
-            func_80081B70(obj, id, 8, r, h, 0x1C7);
+            obj_anim_change(obj, id, k, 0x1C5, 0xE3, a);
+            keeper_run_with_lean(obj, id, 8, r, h, 0x1C7);
             break;
         }
     }

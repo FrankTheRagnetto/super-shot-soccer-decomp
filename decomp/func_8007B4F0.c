@@ -16,28 +16,28 @@ typedef struct Obj {
 
 extern Obj D_800F7D28[24];
 
-void func_8007B694(void);
-int func_8007E340(void);
+void ball_move_frame(void);
+int shot_aftertouch_bend(void);
 
-void func_8007B4F0(void) {
+void ball_straight_then_drop_task(void) {
     u16 n;
     s32 i;
 
     n = D_800F7D28[23].unk6C;
     for (i = 0; i < n; i++) {
-        func_8007B694();
-        func_8007E340();
+        ball_move_frame();
+        shot_aftertouch_bend();
         D_800F7D28[23].unkCC++;
     }
     D_800F7D28[23].spin = 0;
     D_800F7D28[23].gravity = 0x2000;
     while (1) {
-        func_8007B694();
+        ball_move_frame();
         D_800F7D28[23].unkCC++;
     }
 }
 
-void func_8007B578(void) {
+void ball_curve_until_disturbed_task(void) {
     u16 n;
     s32 s;
     s16 h;
@@ -48,8 +48,8 @@ void func_8007B578(void) {
     h = D_800F7D28[23].heading;
     half = D_800F7D28[23].speed / 2;
     while (1) {
-        func_8007B694();
-        func_8007E340();
+        ball_move_frame();
+        shot_aftertouch_bend();
         D_800F7D28[23].unkCC++;
         if (h != D_800F7D28[23].heading || D_800F7D28[23].speed < half) {
             D_800F7D28[23].gravity = 0x1000;
@@ -61,8 +61,8 @@ void func_8007B578(void) {
     }
     s = D_800F7D28[23].unk8C + D_800F7D28[23].unk90;
     while (1) {
-        func_8007B694();
-        func_8007E340();
+        ball_move_frame();
+        shot_aftertouch_bend();
         D_800F7D28[23].unkCC++;
         if (h != D_800F7D28[23].heading || D_800F7D28[23].speed < half) {
             D_800F7D28[23].gravity = 0x1000;

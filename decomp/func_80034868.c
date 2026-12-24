@@ -23,19 +23,19 @@ typedef struct Obj
 extern u32 D_800E9780[];
 extern u8 D_800F0F42;
 extern u8 D_800F0EE5;
-u8 func_8004E1D0();
-int func_80075D48();
+u8 run_cycle_phase();
+int fixed_mul();
 int SquareRoot0_v3();
-int func_8004F280();
-int func_8004CB38();
-void func_8001C3F0();
-void func_8002EBDC();
-void func_800149AC();
-void func_8003576C();
-u32 func_8001C828();
-void func_8002EC18();
-int func_8004B974();
-void func_80034868(Obj *arg0, u8 arg1)
+int intercept_heading_get();
+int angle_diff();
+void player_anim_start_turned();
+void ball_foot_holder_set();
+void task_sleep();
+void lunge_tackle_contact_step();
+u32 anim_frames_left();
+void tackle_foot_mark_clear_if();
+int player_stop_stand();
+void player_lunge_tackle(Obj *arg0, u8 arg1)
 {
   int new_var;
   int far;
@@ -49,8 +49,8 @@ void func_80034868(Obj *arg0, u8 arg1)
   arg0->unk2C = new_var;
   if (((u16) (arg0->unk6E - 0x24)) < 0x4C)
   {
-    far = ((u8) (func_8004E1D0() - 0xD)) >= 0xA;
-    arg0->unk30 = func_80075D48(arg0->unk30, 0x800);
+    far = ((u8) (run_cycle_phase() - 0xD)) >= 0xA;
+    arg0->unk30 = fixed_mul(arg0->unk30, 0x800);
   }
   else
   {
@@ -62,31 +62,31 @@ void func_80034868(Obj *arg0, u8 arg1)
   }
   else
   {
-    v = func_8004F280(arg0, D_800F0F42, arg0->unk30, 0x5800, 0x28000, (SquareRoot0_v3(D_800E9780[D_800F0F42]) << 12) + 0xDA74, 0xF);
-    if (((s16) func_8004CB38(v, arg0->unkA)) > 0x400)
+    v = intercept_heading_get(arg0, D_800F0F42, arg0->unk30, 0x5800, 0x28000, (SquareRoot0_v3(D_800E9780[D_800F0F42]) << 12) + 0xDA74, 0xF);
+    if (((s16) angle_diff(v, arg0->unkA)) > 0x400)
     {
       v = arg0->unkA;
     }
   }
   arg0->unk4 = v;
   arg0->unk6 = v;
-  func_8001C3F0(arg0, arg1, 0xE2, 0x100, 0xE3, far);
+  player_anim_start_turned(arg0, arg1, 0xE2, 0x100, 0xE3, far);
   if (far == 0)
   {
-    func_8002EBDC(arg1, 1);
+    ball_foot_holder_set(arg1, 1);
   }
   else
   {
-    func_8002EBDC(arg1, 3);
+    ball_foot_holder_set(arg1, 3);
   }
   k = D_800F0EE5;
   for (i = 4; i >= 0; i--)
   {
-    func_800149AC(1);
-    func_8003576C(arg0, arg1, k);
+    task_sleep(1);
+    lunge_tackle_contact_step(arg0, arg1, k);
   }
 
-  n = func_8001C828(arg0);
+  n = anim_frames_left(arg0);
   if (n < 2)
   {
     n = 2;
@@ -94,10 +94,10 @@ void func_80034868(Obj *arg0, u8 arg1)
   arg0->unk34 = -(arg0->unk30 / ((s32) n));
   while (!(arg0->unk70 & 0x80))
   {
-    func_800149AC(1);
-    func_8003576C(arg0, arg1, k);
+    task_sleep(1);
+    lunge_tackle_contact_step(arg0, arg1, k);
   }
 
-  func_8002EC18(arg1);
-  func_8004B974(arg0, arg1);
+  tackle_foot_mark_clear_if(arg1);
+  player_stop_stand(arg0, arg1);
 }

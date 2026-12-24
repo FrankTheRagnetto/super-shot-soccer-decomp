@@ -7,14 +7,14 @@ extern u8 D_800F7C70;
 extern s8 D_800F955C;
 extern s8 D_800F955D;
 extern u16 D_800F0FB0[];
-s32 func_800969F4(void);
+s32 fade_visible_check(void);
 
-s32 func_80026490(u8 arg0) {
+s32 skip_button_pressed(u8 arg0) {
     s32 a;
     s32 b;
 
     if (D_800F7C18 == 0) {
-        if (func_800969F4() == 0) {
+        if (fade_visible_check() == 0) {
             switch (D_800E9664) {
             case 0:
                 b = 0;

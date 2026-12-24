@@ -27,7 +27,7 @@ extern Obj D_800F7D28[24];
 extern u16 D_800F0E94;
 extern s8 D_800FB609;
 
-s32 func_80029B94(s32 x, s32 y)
+s32 formation_zone_update_fwd(s32 x, s32 y)
 {
     s32 zone;
     Obj *o;

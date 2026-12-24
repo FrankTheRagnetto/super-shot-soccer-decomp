@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80086E50(void *arg0, u8 arg1) {
+void hud_digit_sprite_set(void *arg0, u8 arg1) {
     M2C_FIELD(arg0, s8 *, 0xE) = (s8) (arg1 * 8);
     M2C_FIELD(arg0, s8 *, 0xF) = 0;
     M2C_FIELD(arg0, s16 *, 0xA) = 0xC;

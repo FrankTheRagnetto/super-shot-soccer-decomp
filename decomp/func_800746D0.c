@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_800746D0(void) {
-    func_800746F8();
-    func_800747C4();
+void marked_players_release(void) {
+    marked_player_release_team0();
+    marked_player_release_team1();
 }

@@ -9,9 +9,9 @@ extern u8 D_800FA288[];
 extern u8 D_800FA298[];
 extern u8 D_8010C538[];
 extern s32 D_8010C558[];
-void func_80014348();
+void player_team_set_from_home();
 
-s32 func_8001A5B8(u8 *arg0) {
+s32 save_data_unpack(u8 *arg0) {
     s32 i;
     s32 ret;
     u8 *dst;
@@ -39,6 +39,6 @@ s32 func_8001A5B8(u8 *arg0) {
             D_8010C558[i] = *arg0++;
         }
     }
-    func_80014348();
+    player_team_set_from_home();
     return ret & 0x14;
 }

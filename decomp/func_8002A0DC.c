@@ -35,7 +35,7 @@ void GsSortSprite_v3();
 #define SPR_SY (*(s16 *)0x1F80001E)
 #define SPR_ROT (*(s32 *)0x1F800020)
 
-void func_8002A0DC(s32 arg0) {
+void goal_scene_score_draw(s32 arg0) {
     s32 i;
     u8 u2, u3;
 

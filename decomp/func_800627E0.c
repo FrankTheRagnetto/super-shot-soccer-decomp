@@ -8,13 +8,13 @@ typedef struct {
     u16 unk34;
 } Obj;
 
-void func_800A0F88(void *, s32, s32);
+void memset(void *, s32, s32);
 
-void func_800627E0(Obj *obj, u16 arg1) {
+void fx_piece_reset_0x34(Obj *obj, u16 arg1) {
     s32 i;
 
     obj->unk34 = arg1;
-    func_800A0F88(&obj->mat, 0, sizeof(MATRIX));
+    memset(&obj->mat, 0, sizeof(MATRIX));
     for (i = 0; i < 3; i++) {
         obj->mat.m[i][i] = 0x1000;
     }

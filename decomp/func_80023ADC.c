@@ -10,10 +10,10 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
-int func_800149AC();
-int func_80023A10();
-int func_80027284();
-void func_80023ADC(s32 arg0, s32 arg1, s32 arg2)
+int task_sleep();
+int match_event_wait_any();
+int team_positions_update();
+void match_wait_event_keep_shape(s32 arg0, s32 arg1, s32 arg2)
 {
   int new_var2;
   int new_var3;
@@ -22,11 +22,11 @@ void func_80023ADC(s32 arg0, s32 arg1, s32 arg2)
   new_var3 = arg1 & 0xFFFF;
   new_var = arg2 & 0xFFFF;
   loop_1:
-  func_80027284();
+  team_positions_update();
 
-  if (func_80023A10(new_var2, new_var3, new_var) == 0)
+  if (match_event_wait_any(new_var2, new_var3, new_var) == 0)
   {
-    func_800149AC(1);
+    task_sleep(1);
     goto loop_1;
   }
 }

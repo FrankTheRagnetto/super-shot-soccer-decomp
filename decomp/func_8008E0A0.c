@@ -18,11 +18,11 @@ typedef struct {
 } Tri6;
 
 extern Tri6 D_800DDB3C[];
-void func_800C5244(s32, s32);
+void SsVoKeyOff(s32, s32);
 
-void func_8008E098(void) {
+void sfx_empty_stub(void) {
 }
 
-void func_8008E0A0(s32 arg0) {
-    func_800C5244(D_800DDB3C[arg0].a, D_800DDB3C[arg0].b);
+void sfx_key_off_unused(s32 arg0) {
+    SsVoKeyOff(D_800DDB3C[arg0].a, D_800DDB3C[arg0].b);
 }

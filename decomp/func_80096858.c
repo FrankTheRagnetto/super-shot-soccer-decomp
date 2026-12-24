@@ -76,7 +76,7 @@ extern s32 D_801165D0;
 extern s32 D_801165DC;
 
 
-void func_80096858(void) {
+void fade_set_black(void) {
     D_801165DC = 0xFF000;
     D_801165D0 = 0xFF000;
     D_801165B8 = 0x60000000;

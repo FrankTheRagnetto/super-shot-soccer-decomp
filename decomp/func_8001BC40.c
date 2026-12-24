@@ -20,16 +20,16 @@ extern MATRIX D_800FB4C0;
 extern s32 D_800F0FA8;
 extern u8 D_800ECE78[][0x2000];
 
-void func_80075EBC();
-int func_80075F1C();
+void matrix_set_translation();
+int matrix_compose_gte();
 void RotMatrixZYX_gte();
-void func_80075ED8();
-void func_80075DB8();
-void func_80075E38();
-void func_8001C0D0();
-void func_8001BE50();
+void gte_set_matrix();
+void matrix_position_get();
+void point_project_to_screen();
+void model_draw_all();
+void flag_cloth_wave();
 
-void func_8001BC40(s32 arg0) {
+void stadium_flags_draw(s32 arg0) {
     SV8 out;
     SV rot;
     s32 v[3];
@@ -42,24 +42,24 @@ void func_8001BC40(s32 arg0) {
         v[2] = 0;
         v[1] = 0;
         v[0] = 0;
-        func_80075EBC((MATRIX *)0x1F800020, v);
+        matrix_set_translation((MATRIX *)0x1F800020, v);
         e = D_800E98A0;
         for (i = 0; i < 10; e++, i++) {
             if (D_800FA4A8[i] == 1) {
-                func_80075F1C(&D_800FBE18, &D_800FA4B8[i], (MATRIX *)0x1F800000);
+                matrix_compose_gte(&D_800FBE18, &D_800FA4B8[i], (MATRIX *)0x1F800000);
                 a = D_800FA630[i];
                 hi = a >> 8;
                 rot.vx = D_800DB4E8[hi].vx;
                 rot.vy = D_800DB4E8[hi].vy;
                 rot.vz = D_800DB4E8[hi].vz;
                 RotMatrixZYX_gte(&rot, (MATRIX *)0x1F800020);
-                func_80075F1C((MATRIX *)0x1F800000, (MATRIX *)0x1F800020, (MATRIX *)0x1F800040);
-                func_80075ED8((MATRIX *)0x1F800040);
-                func_80075DB8((MATRIX *)0x1F800040, &D_800FB4C0);
-                func_80075E38(&D_800FB4C0, &out, D_800F0FA8);
+                matrix_compose_gte((MATRIX *)0x1F800000, (MATRIX *)0x1F800020, (MATRIX *)0x1F800040);
+                gte_set_matrix((MATRIX *)0x1F800040);
+                matrix_position_get((MATRIX *)0x1F800040, &D_800FB4C0);
+                point_project_to_screen(&D_800FB4C0, &out, D_800F0FA8);
                 if (out.vz >= 0x1556) {
-                    func_8001C0D0(D_800ECE78[arg0], arg0, e->unk8, 0xB);
-                    func_8001BE50(i, hi);
+                    model_draw_all(D_800ECE78[arg0], arg0, e->unk8, 0xB);
+                    flag_cloth_wave(i, hi);
                     a = a + D_800FA648[i];
                     if (D_800DB98C <= a) {
                         a = a - D_800DB98C;

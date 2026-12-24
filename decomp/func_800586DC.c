@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 extern s8 D_80102840;
 extern s8 D_80102841;
 
-void func_800586DC(void *arg0, void *arg1, u16 arg2, s32 arg3) {
+void special_fx_31_setup(void *arg0, void *arg1, u16 arg2, s32 arg3) {
     s32 temp_s5;
 
     temp_s5 = arg3 & 0xFF;
@@ -32,7 +32,7 @@ void func_800586DC(void *arg0, void *arg1, u16 arg2, s32 arg3) {
     M2C_FIELD(arg0, s32 *, 0x5B8) = 0x1F800154;
     M2C_FIELD(arg0, s32 *, 0x5BC) = 0x1F800164;
     M2C_FIELD(arg0, s32 *, 0x5AC) = 0x1F800170;
-    func_8005FBCC(arg0, M2C_FIELD(arg0, u16 *, 0x7C0), M2C_FIELD(arg1, u8 *, 2), temp_s5);
-    func_80065B14(arg0 + 0x10, M2C_FIELD(arg0, u16 *, 0x7C0), M2C_FIELD(arg1, u8 *, 3), temp_s5);
-    func_8006D8C4(arg0 + 0x5AC, M2C_FIELD(arg0, u16 *, 0x7C0), M2C_FIELD(arg1, u8 *, 4), temp_s5);
+    shotfx_rising_model_init(arg0, M2C_FIELD(arg0, u16 *, 0x7C0), M2C_FIELD(arg1, u8 *, 2), temp_s5);
+    shotfx_ring_aura_init(arg0 + 0x10, M2C_FIELD(arg0, u16 *, 0x7C0), M2C_FIELD(arg1, u8 *, 3), temp_s5);
+    shotfx_goal_fx_init(arg0 + 0x5AC, M2C_FIELD(arg0, u16 *, 0x7C0), M2C_FIELD(arg1, u8 *, 4), temp_s5);
 }

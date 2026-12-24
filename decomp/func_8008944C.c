@@ -2,9 +2,9 @@
 typedef int s32; typedef signed char s8; typedef unsigned char u8;
 typedef struct { s32 w[6]; } B24;
 extern u8 D_801034E9;
-void func_80089484(s32 arg0);
-void func_80014590(void (*)(s32), s32, s32);
-void func_8008944C(s32 arg0) {
+void prematch_setup_task(s32 arg0);
+void task_start_arg1(void (*)(s32), s32, s32);
+void prematch_setup_start(s32 arg0) {
     D_801034E9 = 1;
-    func_80014590(func_80089484, 7, arg0);
+    task_start_arg1(prematch_setup_task, 7, arg0);
 }

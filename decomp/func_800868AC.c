@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern u8 D_800E9620;
-s32 func_800868AC(u8 arg0)
+s32 keeper_restart_role(u8 arg0)
 {
   if (D_800E9620 == 2)
   {

@@ -9,57 +9,57 @@ extern char D_8009D00E[];
 extern char D_8009D05A[];
 extern char D_8009D0AE[];
 
-int func_80090250();
-int func_80014348();
-void func_80018C9C();
-int func_80018CD0();
-void func_8008FAC0();
-void func_80018E90();
-int func_80019000();
-void func_80018E08();
-int func_80018E50();
-void func_80019244();
-void func_80094164();
-void func_800149AC();
+int team_select_home();
+int player_team_set_from_home();
+void cup_groups_init();
+int next_opponent();
+void tournament_teams_draw();
+void league8_init();
+int league_opponent_on_matchday();
+void knockout_init16();
+int knockout_opponent_call();
+void rosters_init_both();
+void script_channel_start();
+void task_sleep();
 
-s32 func_8008FC18(s32 arg0) {
+s32 tournament_new_start(s32 arg0) {
     s32 ret;
     s32 t;
 
-    ret = func_80090250();
+    ret = team_select_home();
     if (ret == 0) {
         D_800F9550 = 0;
-        t = func_80014348();
+        t = player_team_set_from_home();
         switch (arg0) {
         case 1:
-            func_80018C9C(t);
-            D_800E971E = func_80018CD0(t, 0);
+            cup_groups_init(t);
+            D_800E971E = next_opponent(t, 0);
             break;
         case 2:
-            func_8008FAC0(8);
-            func_80018E90(t, D_8010C558);
-            D_800E971E = func_80019000(t, 0);
+            tournament_teams_draw(8);
+            league8_init(t, D_8010C558);
+            D_800E971E = league_opponent_on_matchday(t, 0);
             break;
         case 3:
-            func_8008FAC0(0x10);
-            func_80018E08(t, D_8010C558);
-            D_800E971E = func_80018E50(t, 0);
+            tournament_teams_draw(0x10);
+            knockout_init16(t, D_8010C558);
+            D_800E971E = knockout_opponent_call(t, 0);
             break;
         }
-        func_80019244();
+        rosters_init_both();
         return ret;
     }
     switch (arg0) {
     case 1:
-        func_80094164(0, D_8009D00E);
+        script_channel_start(0, D_8009D00E);
         break;
     case 2:
-        func_80094164(0, D_8009D05A);
+        script_channel_start(0, D_8009D05A);
         break;
     case 3:
-        func_80094164(0, D_8009D0AE);
+        script_channel_start(0, D_8009D0AE);
         break;
     }
-    func_800149AC(1);
+    task_sleep(1);
     return ret;
 }

@@ -9,9 +9,9 @@ extern S D_80102CA4[];
 extern u8 D_800F0FA7;
 extern s32 D_800E9628;
 extern Obj14 D_800ECDD0[];
-void func_80075A64(Obj14 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void draw_box_fill(Obj14 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-void func_80087984(s32 arg0) {
+void hud_shot_power_bar_draw(s32 arg0) {
     s32 x2;
     s32 x;
     s32 w;
@@ -26,7 +26,7 @@ void func_80087984(s32 arg0) {
             x2 = -0x9A;
             x = -0x99;
         }
-        func_80075A64(&D_800ECDD0[D_800E9628], 2, 4, x, 0x3E, w, 6, 0x80, 0x80, 0xFF);
-        func_80075A64(&D_800ECDD0[D_800E9628], 3, 4, x2, 0x3D, 0x42, 8, 0, 0, 0);
+        draw_box_fill(&D_800ECDD0[D_800E9628], 2, 4, x, 0x3E, w, 6, 0x80, 0x80, 0xFF);
+        draw_box_fill(&D_800ECDD0[D_800E9628], 3, 4, x2, 0x3D, 0x42, 8, 0, 0, 0);
     }
 }

@@ -81,11 +81,11 @@ extern TrailPoint D_800F7918[48];
 extern Obj D_80102A60;
 extern s8 D_801029E0;
 extern u8 D_800DC364[];
-int func_8007F9F4();
-int func_8007ED78();
-int func_80026178();
-int func_8007E98C();
-void func_8007E750(void)
+int ball_in_net_step();
+int object_flight_step();
+int point_goal_area_code();
+int ball_zone_change_react();
+void ball_step_with_goal(void)
 {
   u8 s[5];
   s32 x[6];
@@ -95,7 +95,7 @@ void func_8007E750(void)
   u8 i;
   if (D_801029E0 != 0)
   {
-    func_8007F9F4();
+    ball_in_net_step();
     return;
   }
   D_80102A60.heading = D_800F7D28[23].heading;
@@ -122,16 +122,16 @@ void func_8007E750(void)
   x[3] = (x[2] + x[4]) >> 1;
   y[3] = (y[2] + y[4]) >> 1;
   z[3] = (z[2] + z[4]) >> 1;
-  func_8007ED78(&D_80102A60);
+  object_flight_step(&D_80102A60);
   for (i = 0; i < 5; i++)
   {
-    s[i] = func_80026178(x[i], y[i], z[i]);
+    s[i] = point_goal_area_code(x[i], y[i], z[i]);
   }
 
   for (i = 0; i < 4; i++)
   {
     new_var = &D_800DC364[(u8) (s[i] + (s[i + 1] * 13))];
-    if (func_8007E98C(*new_var, x[i], y[i], z[i], (s8) i) != 0)
+    if (ball_zone_change_react(*new_var, x[i], y[i], z[i], (s8) i) != 0)
     {
       break;
     }

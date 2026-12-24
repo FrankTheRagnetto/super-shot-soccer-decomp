@@ -13,8 +13,8 @@ typedef double f64;
 extern s32 D_8007E5C4;
 extern u16 D_800F7D28;
 extern s8 D_801029E0;
-int func_80014550();
-void func_8007EFA8(void)
+int task_start();
+void ball_enter_net(void)
 {
   char *new_var;
   *((s8 *) (((char *) (&D_801029E0)) + 0)) = 1;
@@ -29,5 +29,5 @@ void func_8007EFA8(void)
   {
     *((s32 *) (((char *) (&D_800F7D28)) + 0x1724)) = 0xA000;
   }
-  func_80014550(&D_8007E5C4, 0x27);
+  task_start(&D_8007E5C4, 0x27);
 }

@@ -17,16 +17,16 @@ typedef struct
 extern G D_800F7D28;
 extern s32 D_801029C8[];
 void D_80079C8C();
-void func_8007CA80(void);
-void func_8007E218(void);
-volatile unsigned int func_8002DB80(void);
-void func_80014550(void (*)(), s32);
-void func_80079F84(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+void ball_kick_reset(void);
+void ball_landing_point_set(void);
+volatile unsigned int ball_path_refresh(void);
+void task_start(void (*)(), s32);
+void ball_launch_start(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
   G *g;
   if (1 == arg5)
   {
-    func_8007CA80();
+    ball_kick_reset();
   }
   g = &D_800F7D28;
   g->a = arg0;
@@ -35,9 +35,9 @@ void func_80079F84(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
   g->c = arg3;
   g->d = arg4;
   g->b = 0;
-  func_8007E218();
-  func_8002DB80();
+  ball_landing_point_set();
+  ball_path_refresh();
   D_801029C8[0] = 0;
   D_801029C8[1] = 0;
-  func_80014550(D_80079C8C, 0x27);
+  task_start(D_80079C8C, 0x27);
 }

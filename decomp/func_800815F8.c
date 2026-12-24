@@ -6,12 +6,12 @@ extern u8 D_800F0E96;
 extern u8 D_800F0EE5;
 extern u32 D_800E9780[];
 extern u16 D_800F77BC[];
-s32 func_8002EA64();
-s16 func_8004B7AC(s32);
-u8 func_80074FF8(void);
-void func_800149AC();
-int func_8001C3F0();
-int func_800825FC();
+s32 player_action_changed();
+s16 pad_direction_world(s32);
+u8 rand_byte(void);
+void task_sleep();
+int player_anim_start_turned();
+int keeper_penalty_dive();
 
 typedef struct {
     u16 flags;  /* 0x00 */
@@ -32,7 +32,7 @@ typedef struct {
     s32 w90;    /* 0x90 */
 } Obj;
 
-void func_800815F8(Obj *p, u8 id)
+void keeper_penalty_behaviour(Obj *p, u8 id)
 {
     u8 who;
     s32 pad;
@@ -41,7 +41,7 @@ void func_800815F8(Obj *p, u8 id)
     u8 rnd;
     u8 r;
 
-    func_800149AC(1);
+    task_sleep(1);
     p->w34 = 0;
     p->w30 = 0;
     if (D_800F0E96 >= 4) {
@@ -59,9 +59,9 @@ void func_800815F8(Obj *p, u8 id)
         if (p->w18 > 0) v = 0x400;
         p->h6 = p->hA = v;
     }
-    func_8001C3F0(p, id, 0x1B4, 0x100, 0xE3, 0);
+    player_anim_start_turned(p, id, 0x1B4, 0x100, 0xE3, 0);
     while (D_800ECDC8 != 1) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     who = D_800F0EE5;
     if (p->flags & 4) {
@@ -70,15 +70,15 @@ void func_800815F8(Obj *p, u8 id)
         mode = 0;
         while (D_800E9780[D_800F0EE5] > 0xA290) {
             if (D_800F77BC[pad] & 0xF000) {
-                p->h80 = func_8004B7AC(pad);
+                p->h80 = pad_direction_world(pad);
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     } else {
         while (D_800E9780[D_800F0EE5] > 0x4840) {
-            func_800149AC(1);
+            task_sleep(1);
         }
-        rnd = func_80074FF8();
+        rnd = rand_byte();
         r = rnd >= 0x55;
         if (rnd >= 0xA9) r++;
         mode = 1;
@@ -94,8 +94,8 @@ void func_800815F8(Obj *p, u8 id)
             break;
         }
     }
-    func_800825FC(p, id, who, mode);
-    while (func_8002EA64(p) == 0) {
-        func_800149AC(1);
+    keeper_penalty_dive(p, id, who, mode);
+    while (player_action_changed(p) == 0) {
+        task_sleep(1);
     }
 }

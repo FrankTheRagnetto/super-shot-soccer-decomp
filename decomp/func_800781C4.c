@@ -4,7 +4,7 @@ typedef int s32; typedef unsigned int u32;
 
 extern u8 D_801028D3;
 
-void func_800781C4(s32 *pos, s32 *vel, s32 *acc, s32 *target, u8 mask) {
+void cam_axis_step(s32 *pos, s32 *vel, s32 *acc, s32 *target, u8 mask) {
     s32 old;
     s32 new;
 

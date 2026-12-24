@@ -6,9 +6,9 @@ typedef struct {
     int pad[9];
     unsigned short h48;
 } S;
-void func_8005FBCC(S *, unsigned short, unsigned char, unsigned char);
-void func_800627E0(void *, unsigned short, unsigned char, unsigned char);
-void func_80056B80(S *arg0, unsigned char *arg1, unsigned short arg2, unsigned char arg3) {
+void shotfx_rising_model_init(S *, unsigned short, unsigned char, unsigned char);
+void fx_piece_reset_0x34(void *, unsigned short, unsigned char, unsigned char);
+void special_fx_23_setup(S *arg0, unsigned char *arg1, unsigned short arg2, unsigned char arg3) {
     arg0->h48 = arg2;
     arg0->p0 = (void *)0x1F800000;
     arg0->p1 = (void *)0x1F800020;
@@ -18,6 +18,6 @@ void func_80056B80(S *arg0, unsigned char *arg1, unsigned short arg2, unsigned c
     arg0->p6 = (void *)0x1F8000A0;
     arg0->p7 = (void *)0x1F8000C0;
     arg0->p8 = (void *)0x1F8000D0;
-    func_8005FBCC(arg0, arg0->h48, arg1[2], arg3);
-    func_800627E0(&arg0->p4, arg0->h48, arg1[3], arg3);
+    shotfx_rising_model_init(arg0, arg0->h48, arg1[2], arg3);
+    fx_piece_reset_0x34(&arg0->p4, arg0->h48, arg1[3], arg3);
 }

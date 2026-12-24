@@ -6,11 +6,11 @@ extern u8 D_800D3850[][12];
 extern u16 D_800F0E94;
 extern u32 D_800E9780[];
 
-u32 func_8004478C(u8, s32, s32);
-u32 func_8004407C(u32, s32);
-u32 func_80074FF8(void);
+u32 special_shot_available(u8, s32, s32);
+u32 percent_scale_u8(u32, s32);
+u32 rand_byte(void);
 
-u32 func_800415E0(void *obj, u8 p, s32 mode)
+u32 ai_offball_special_try(void *obj, u8 p, s32 mode)
 {
     s32 i;
     u32 r;
@@ -18,7 +18,7 @@ u32 func_800415E0(void *obj, u8 p, s32 mode)
     u32 v;
 
     for (i = 0; i < 3; i++) {
-        r = func_8004478C(p, i + 3, 1);
+        r = special_shot_available(p, i + 3, 1);
         k = r / 3;
         if (r == 0x6A || k < 0x15 || k > 0x20) {
             continue;
@@ -35,28 +35,28 @@ u32 func_800415E0(void *obj, u8 p, s32 mode)
         case 0x1B:
             if (mode == 0) {
                 if (D_800E9780[p] > 0x718E3) {
-                    v = func_8004407C(v, 10);
+                    v = percent_scale_u8(v, 10);
                 } else {
-                    v = func_8004407C(v, 0x96);
+                    v = percent_scale_u8(v, 0x96);
                 }
             }
             break;
         case 0x17:
             if (mode == 0) {
                 if (D_800E9780[p] > 0x12320F) {
-                    v = func_8004407C(v, 10);
+                    v = percent_scale_u8(v, 10);
                 } else {
-                    v = func_8004407C(v, 0x96);
+                    v = percent_scale_u8(v, 0x96);
                 }
             }
             break;
         case 0x1C:
             if (mode == 0) {
                 if (D_800E9780[p] <= 0x12320) {
-                    v = func_8004407C(v, 10);
+                    v = percent_scale_u8(v, 10);
                 }
                 if (D_800E9780[p] > 0x170290) {
-                    v = func_8004407C(v, 0x96);
+                    v = percent_scale_u8(v, 0x96);
                 }
             }
             break;
@@ -70,7 +70,7 @@ u32 func_800415E0(void *obj, u8 p, s32 mode)
         case 0x20:
             break;
         }
-        if (v != 0 && func_80074FF8() < v) {
+        if (v != 0 && rand_byte() < v) {
             return r;
         }
     }

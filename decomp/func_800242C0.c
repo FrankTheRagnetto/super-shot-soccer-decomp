@@ -9,7 +9,7 @@ extern T D_800F7CB8[];
 extern u16 D_800FB586;
 extern u16 D_800FB588;
 #define NOW (*(volatile u16 *)&D_800F1070)
-s32 func_800242C0(void) {
+s32 shootout_event_next(void) {
     s32 j, r;
     if (D_800F1070 < D_800F77A8) {
         j = NOW;

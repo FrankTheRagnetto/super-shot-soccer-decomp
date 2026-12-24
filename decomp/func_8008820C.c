@@ -20,16 +20,16 @@ extern s32 D_800FC368[];
 extern u8 D_800F0FA7;
 extern s32 D_800E9628;
 extern POLY_G4 D_80102BE8[][2];
-int func_80075D48();
+int fixed_mul();
 #define P (&D_80102BE8[arg1][D_800E9628])
 
-void func_8008820C(Ctx *arg0, s32 arg1) {
+void hud_special_gauge_bar_draw(Ctx *arg0, s32 arg1) {
     s32 h;
     s32 v;
     u8 r, g, b;
     s32 x;
 
-    h = func_80075D48(D_800FC368[arg1], 0xBD7) >> 12;
+    h = fixed_mul(D_800FC368[arg1], 0xBD7) >> 12;
     if (h > 0) {
         v = D_800FC368[arg1] >> 12;
         r = v * 26 / 100 - 32;

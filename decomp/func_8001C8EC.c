@@ -19,11 +19,11 @@ typedef struct Obj {
 } Obj;
 
 extern s8 D_8010C7B4;
-s16 func_8004CA70(s16, s16);
-u16 func_8004CB38(s16, s16);
-s16 func_8004CB70(s16, s16);
-int func_80075D48();
-int func_8001C3F0();
+s16 angle_midpoint(s16, s16);
+u16 angle_diff(s16, s16);
+s16 angle_sub_signed(s16, s16);
+int fixed_mul();
+int player_anim_start_turned();
 int ratan2_v4();
 
 extern Obj D_800F7D28[24];
@@ -33,7 +33,7 @@ extern s16 D_800F9560[24];
 extern u8 D_800FA490[];
 extern s8 D_800D3404[];
 
-void func_8001C8EC(void) {
+void players_anim_update(void) {
     Obj *p;
     u16 i;
     s32 s;
@@ -42,7 +42,7 @@ void func_8001C8EC(void) {
     s16 r;
     s16 a;
 
-    s = func_80075D48(D_800F7D28[23].z - 0xE147A, 0xCCC) >> 12;
+    s = fixed_mul(D_800F7D28[23].z - 0xE147A, 0xCCC) >> 12;
     if (s > 0) {
         sq = s * s;
     } else {
@@ -60,7 +60,7 @@ void func_8001C8EC(void) {
                 } else {
                     p->unk72.b.hi = p->unk71 - 1;
                     if (p->unk7A == 1) {
-                        func_8001C3F0(p, (u8)i, p->unk7C, 0x100, 0xE3, p->unk7B);
+                        player_anim_start_turned(p, (u8)i, p->unk7C, 0x100, 0xE3, p->unk7B);
                     } else {
                         p->unk70 = f | 0x80;
                     }
@@ -72,29 +72,29 @@ void func_8001C8EC(void) {
             }
         }
         r = p->unk7E;
-        a = func_8004CB38(p->unk0A, p->spin);
+        a = angle_diff(p->unk0A, p->spin);
         if (a < r) {
             p->unk0A = p->spin;
-        } else if (func_8004CB70(p->unk0A, p->spin) < 0) {
+        } else if (angle_sub_signed(p->unk0A, p->spin) < 0) {
             p->unk0A = r + p->unk0A;
         } else {
             p->unk0A = p->unk0A - r;
         }
         if (D_800FA490[i] != 3 && D_800F0F42 != i && D_8010C7B4 == 0 && D_800D3404[p->unk6E >> 1] == 1) {
-            r = func_8004CB38(p->unk0A, D_800F9560[i]);
+            r = angle_diff(p->unk0A, D_800F9560[i]);
             a = ratan2_v4(-sq, D_800E9780[i]);
             if (a > 0x155) a = 0x155;
             if (a < -0x200) a = -0x200;
-            p->unk10 = func_8004CA70(p->unk10, a);
+            p->unk10 = angle_midpoint(p->unk10, a);
             if (r > 0x38E) r = 0x38E;
-            if (func_8004CB70(p->unk0A, D_800F9560[i]) < 0) {
-                p->unk12 = func_8004CA70(p->unk12, r);
+            if (angle_sub_signed(p->unk0A, D_800F9560[i]) < 0) {
+                p->unk12 = angle_midpoint(p->unk12, r);
             } else {
-                p->unk12 = func_8004CA70(p->unk12, -r);
+                p->unk12 = angle_midpoint(p->unk12, -r);
             }
         } else {
-            p->unk12 = func_8004CA70(p->unk12, 0);
-            p->unk10 = func_8004CA70(p->unk10, 0);
+            p->unk12 = angle_midpoint(p->unk12, 0);
+            p->unk10 = angle_midpoint(p->unk10, 0);
         }
         a = p->unk0C & 0xFFF;
         if (!(p->unk0C & 0x8000)) {

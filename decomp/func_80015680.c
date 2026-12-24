@@ -20,122 +20,122 @@ extern s32 D_800ECE40;
 extern s8 D_801034E9;
 extern s32 D_8002090C;
 
-void func_80013300();
-void func_80013324();
-void func_80014550();
-int func_800147C0();
-void func_80014C94(void);
-void func_800151FC(void);
-void func_80015248(void);
-void func_800159D0(void);
-void func_80015C94();
-void func_800171E4(void);
-void func_8001A34C(void);
-void func_8002B6C4(void);
-void func_8002E6C8();
-void func_80076CD8();
-void func_8008944C();
-void func_8008A988(void);
-void func_8008D95C(void);
-void func_8008EAA8(void);
-void func_8008ED60(void);
-void func_80091D5C();
-void func_800941A0(void);
-void func_80096638();
-void func_80096710();
-void func_80096760();
-void func_80096858(void);
-void func_8009688C(void);
-void func_80013700();
-void func_80091238();
-void func_80016C94();
-void func_80016F74();
-void func_800149AC();
-void func_80013864();
-void func_8001B4A4();
-void func_80096930();
+void set_clear_color();
+void screen_mode_set();
+void task_start();
+int task_is_active();
+void load_both_team_data_call(void);
+void camera_init_projection(void);
+void world_coord_init(void);
+void match_kill_tasks(void);
+void tournament_round_screen();
+void team_skill_levels_set(void);
+void match_teams_reset(void);
+void sky_ground_colors_init(void);
+void match_objects_reset();
+void camera_script_start();
+void prematch_setup_start();
+void goal_scene_init(void);
+void team_sound_banks_free(void);
+void match_options_apply(void);
+void goal_net_setup(void);
+void match_kits_choose();
+void script_stop(void);
+void fade_set_layer();
+void fade_in_black();
+void fade_out_black();
+void fade_set_black(void);
+void fade_clear(void);
+void frame_buffers_reset();
+void options_screen_run();
+void league_table_screen();
+void knockout_bracket_screen();
+void task_sleep();
+void pad_buttons_default_set();
+void star_players_pick();
+void fade_out_black_wait();
 
-void func_80015680(s32 arg0) {
-    func_80013700();
-    func_8009688C();
+void match_session_run(s32 arg0) {
+    frame_buffers_reset();
+    fade_clear();
     D_800F0FA6 = 0;
     if (arg0 == 1) {
-        func_80091238(1);
+        options_screen_run(1);
     }
     switch (D_800ECDF9) {
     case 1:
-        func_80015C94(1, D_800F9550);
+        tournament_round_screen(1, D_800F9550);
         break;
     case 2:
-        func_80016C94(1);
+        league_table_screen(1);
         break;
     case 3:
-        func_80016F74(1);
+        knockout_bracket_screen(1);
         break;
     }
-    func_800149AC(2);
+    task_sleep(2);
     if (D_800F0FA6 > 0) {
         return;
     }
-    func_800941A0();
-    func_80091D5C(0);
-    func_80096760(1);
-    func_80013324(2);
+    script_stop();
+    match_kits_choose(0);
+    fade_out_black(1);
+    screen_mode_set(2);
     D_800F77AD = 0;
-    func_80014C94();
-    func_80013864();
+    load_both_team_data_call();
+    pad_buttons_default_set();
     D_800F955C = D_800D0808[D_800E9664][0];
     D_800F955D = D_800D0808[D_800E9664][1];
-    func_8002E6C8(0);
+    match_objects_reset(0);
     D_800ECE40 = 0;
     D_800F7C34 = 0;
-    func_8008EAA8();
+    match_options_apply();
     D_800EC570 = 0;
     D_801034E9 = 1;
-    func_80014550((u8 *)func_80014C94 + 0x20, 3);
+    task_start((u8 *)load_both_team_data_call + 0x20, 3);
     while (D_800EC570 == 0) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     D_800F7C18 = 0;
     D_800F0E96 = 0;
     D_800F0FA7 = 0;
-    func_800171E4();
-    func_80013300(0, 0, 0);
-    func_80096858();
-    func_80096710(8);
+    team_skill_levels_set();
+    set_clear_color(0, 0, 0);
+    fade_set_black();
+    fade_in_black(8);
     D_800F77AD = 2;
-    func_8001A34C();
+    match_teams_reset();
     D_800DF5E8[0] = 9;
     D_800DF5E8[1] = 9;
-    func_8008944C(0);
+    prematch_setup_start(0);
     while (D_800EC570 < 7) {
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_8002B6C4();
-    func_80096858();
-    func_80096710(0x1E);
-    func_80076CD8(0x49);
-    func_800151FC();
-    func_80015248();
+    sky_ground_colors_init();
+    fade_set_black();
+    fade_in_black(0x1E);
+    camera_script_start(0x49);
+    camera_init_projection();
+    world_coord_init();
     D_800F77AD = 5;
-    func_80096638(7);
+    fade_set_layer(7);
     while (D_800EC570 < 9 || D_801034E9 == 1) {
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_80096638(0);
-    func_8002E6C8(1);
-    func_8008ED60();
-    func_8008A988();
-    func_8001B4A4();
-    func_80014550(&D_8002090C, 2);
+    fade_set_layer(0);
+    match_objects_reset(1);
+    goal_net_setup();
+    goal_scene_init();
+    star_players_pick();
+    task_start(&D_8002090C, 2);
     D_800F77AD = 4;
-    while (D_800F0FA6 == 0 && func_800147C0(2) == 1) {
-        func_800149AC(1);
+    while (D_800F0FA6 == 0 && task_is_active(2) == 1) {
+        task_sleep(1);
     }
-    func_80096930(8);
-    func_800159D0();
-    func_800941A0();
+    fade_out_black_wait(8);
+    match_kill_tasks();
+    script_stop();
     D_800F77AD = 0;
-    func_8008D95C();
-    func_800149AC(2);
+    team_sound_banks_free();
+    task_sleep(2);
 }

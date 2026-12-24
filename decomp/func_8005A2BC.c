@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_8005A2BC(u16 *arg0) {
+s32 screen_tri_visible(u16 *arg0) {
     if ((((u32) ((M2C_FIELD(arg0, u16 *, 0) + 0xC0) & 0xFFFF) >= 0x181U) || ((u32) ((M2C_FIELD(arg0, u16 *, 2) + 0x78) & 0xFFFF) >= 0xF1U)) && (((u32) ((M2C_FIELD(arg0, u16 *, 6) + 0xC0) & 0xFFFF) >= 0x181U) || ((u32) ((M2C_FIELD(arg0, u16 *, 8) + 0x78) & 0xFFFF) >= 0xF1U)) && (((u32) ((M2C_FIELD(arg0, u16 *, 0xC) + 0xC0) & 0xFFFF) >= 0x181U) || ((u32) ((M2C_FIELD(arg0, u16 *, 0xE) + 0x78) & 0xFFFF) >= 0xF1U))) {
         return 0;
     }

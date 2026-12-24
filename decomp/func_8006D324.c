@@ -52,19 +52,19 @@ extern Obj D_800F7D28[];
 extern u8 D_800D5CC8[][0x14];
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_80059E9C();
-u8 func_80074FF8(void);
-void func_8006D79C();
-void func_800A0F88();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void fx_sprite_from_def();
+u8 rand_byte(void);
+void fx28_falling_bit_spawn();
+void memset();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
 
-s32 func_8006D324(W *w, u8 id, u8 arg2)
+s32 fx28_falling_bits_draw(W *w, u8 id, u8 arg2)
 {
     GsSPRITE spr;
     GsSPRITE spr2;
@@ -82,17 +82,17 @@ s32 func_8006D324(W *w, u8 id, u8 arg2)
 
     e = &D_800D52B8[id];
     o = &D_800F7D28[w->obj];
-    func_80059E9C(&spr, D_800D5FFC, arg2);
+    fx_sprite_from_def(&spr, D_800D5FFC, arg2);
     if (w->timer < e->start + e->len) {
         if (w->timer < e->start) {
-            func_8005982C(&w->timer, arg2);
+            fx_timer_tick(&w->timer, arg2);
             return 0;
         }
         p.y = -150;
         p.x = o->x >> 12;
         p.z = o->y >> 12;
-        if (func_800598AC(arg2) == 0) {
-            n = func_80074FF8() & 1;
+        if (special_fx_is_frozen(arg2) == 0) {
+            n = rand_byte() & 1;
             if (w->timer == e->start && n == 0) {
                 n = 1;
             }
@@ -100,7 +100,7 @@ s32 func_8006D324(W *w, u8 id, u8 arg2)
                 if (w->count + 1 < 30) {
                     for (j = 0; j < 30; j++) {
                         if (w->p[j].alive == 0) {
-                            func_8006D79C(&w->p[j], &p, id);
+                            fx28_falling_bit_spawn(&w->p[j], &p, id);
                             w->count++;
                             break;
                         }
@@ -113,7 +113,7 @@ s32 func_8006D324(W *w, u8 id, u8 arg2)
     }
     *w->m2 = D_800FBE18;
     w->done = 0;
-    if (func_800598AC(arg2) == 0) {
+    if (special_fx_is_frozen(arg2) == 0) {
         w->done = 1;
     }
     for (i = 0, q = w->p; i < 30; i++, q++) {
@@ -125,13 +125,13 @@ s32 func_8006D324(W *w, u8 id, u8 arg2)
                 w->v->vy = 0;
             }
             w->v->vz = q->z;
-            func_800A0F88(w->m, 0, 0x20);
-            func_80075EBC(w->m, w->v);
-            func_80075F1C(w->m2, w->m, w->m);
-            func_80075DB8(w->m, &out);
-            func_80075E38(&out, &s, D_800F0FA8);
+            memset(w->m, 0, 0x20);
+            matrix_set_translation(w->m, w->v);
+            matrix_compose_gte(w->m2, w->m, w->m);
+            matrix_position_get(w->m, &out);
+            point_project_to_screen(&out, &s, D_800F0FA8);
             if ((s.z >> 5) > 0) {
-                func_80059E9C(w->spr, D_800D5CC8[e->frame], arg2);
+                fx_sprite_from_def(w->spr, D_800D5CC8[e->frame], arg2);
                 w->spr->x = s.x;
                 w->spr->y = s.y;
                 w->spr->scalex = w->spr->scaley = 0x32000 / (s.z >> 5);
@@ -139,7 +139,7 @@ s32 func_8006D324(W *w, u8 id, u8 arg2)
                 w->spr->r = w->spr->g = w->spr->b = q->alpha;
                 GsSortSprite_v3(w->spr, &D_800ECE48[D_800E9628], s.z >> 5);
             }
-            if (func_800598AC(arg2) == 0) {
+            if (special_fx_is_frozen(arg2) == 0) {
                 q->a += q->b;
                 if (q->a < 0) {
                     q->c = e->acc;
@@ -154,12 +154,12 @@ s32 func_8006D324(W *w, u8 id, u8 arg2)
                     w->count--;
                 }
             }
-            func_8005982C(&q->timer, arg2);
+            fx_timer_tick(&q->timer, arg2);
         }
     }
     if (w->done) {
         return 1;
     }
-    func_8005982C(&w->timer, arg2);
+    fx_timer_tick(&w->timer, arg2);
     return 0;
 }

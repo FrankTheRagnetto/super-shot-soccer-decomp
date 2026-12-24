@@ -10,9 +10,9 @@ typedef long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
-int func_800758D8();
-int func_80075964();
-void func_80075890(u8 arg0, s8 *arg1)
+int bcd_byte_to_ascii();
+int int_to_bcd();
+void num_to_2digits(u8 arg0, s8 *arg1)
 {
   u32 new_var4;
   s32 var_a0;
@@ -21,7 +21,7 @@ void func_80075890(u8 arg0, s8 *arg1)
   char new_var2;
   u32 temp_a0;
   unsigned char new_var;
-  temp_a0 = func_80075964(arg0 & 0xFF) & 0xFFFF;
+  temp_a0 = int_to_bcd(arg0 & 0xFF) & 0xFFFF;
   new_var5 = (new_var4 = temp_a0);
   new_var3 = temp_a0;
   var_a0 = new_var3;
@@ -31,5 +31,5 @@ void func_80075890(u8 arg0, s8 *arg1)
     new_var2 = (var_a0 = 0x99 & ((unsigned long) 0xFF));
   }
   new_var = var_a0;
-  func_800758D8(new_var, arg1);
+  bcd_byte_to_ascii(new_var, arg1);
 }

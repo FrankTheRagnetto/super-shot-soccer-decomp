@@ -21,31 +21,31 @@ typedef struct {
     s16 x80;
 } Obj;
 
-int func_800308F8();
-int func_8001C3F0();
-int func_80030324();
-int func_800306B0();
+int dribble_catch_up_ball();
+int player_anim_start_turned();
+int dribble_push_ball_ahead();
+int dribble_follow_through();
 
-void func_800321F4(Obj *arg0, u8 arg1, u16 arg2) {
+void dribble_sprint_touch(Obj *arg0, u8 arg1, u16 arg2) {
     s16 s1;
     s16 s5;
     s32 s3;
 
     s1 = arg0->x80;
     s5 = arg0->xA;
-    if (func_800308F8(arg0, arg1, 0x28, 0x180, 0x1210) != -1) {
+    if (dribble_catch_up_ball(arg0, arg1, 0x28, 0x180, 0x1210) != -1) {
         arg0->x6 = s1;
         arg0->x4 = s1;
         arg0->x34 = arg0->x48;
         arg0->x2C = arg0->x4C;
         if ((arg0->x6E & 0xFFFE) != 0x28) {
-            func_8001C3F0(arg0, arg1, 0x28, 0x180, 0xE3, 0);
+            player_anim_start_turned(arg0, arg1, 0x28, 0x180, 0xE3, 0);
         }
         s3 = 7;
         if (arg2 >= 3) {
             s3 = 0xE;
         }
-        func_80030324(arg0, arg1, s1, s3, 0x1CCC, 0x369D0);
-        func_800306B0(arg0, arg1, 1, s1, s5, s3, 1);
+        dribble_push_ball_ahead(arg0, arg1, s1, s3, 0x1CCC, 0x369D0);
+        dribble_follow_through(arg0, arg1, 1, s1, s5, s3, 1);
     }
 }

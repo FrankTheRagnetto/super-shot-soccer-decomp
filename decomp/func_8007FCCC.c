@@ -39,34 +39,34 @@ extern u8 D_800F0F42;
 extern u16 D_800E9658;
 extern u32 D_800EC598[][22];
 
-void func_80014590();
-void func_800149AC(s32);
-void func_8001AC70(s32);
-void func_8001C3F0();
-u8 func_80026070(s16);
-void func_8002E9EC(u8, u8, u8);
-s32 func_8002EA64(Obj *);
-void func_8002EB78(u8, u8);
-void func_8002EBB4(u8);
-void func_80045078(Obj *, u8, u8);
-s16 func_8004B5D0(Obj *, s32, s32);
-void func_8004B974(Obj *, u8);
-void func_8004BCA0(Obj *, u8, u8, s32, s32);
-void func_8004BD78(Obj *, u8, s16, u16);
-void func_8004BF44(Obj *, u8, s16, u16);
-void func_8004C26C(Obj *, u8, s16, u16);
-void func_8004DD58(Obj *);
-void func_8004DDB0(Obj *, u8);
-u8 func_80074FF8(void);
-u8 func_80075118(u8);
-s32 func_80075D48(s32, s32);
-void func_80079F84(s16, s32, s32, s32, s32, s32);
-void func_8007BA2C(Obj *, u8);
-s16 func_8007C5A4(u8, s32);
-u8 func_8008059C(Obj *, u8, u16);
-void func_8008EE80(void);
+void task_start_arg1();
+void task_sleep(s32);
+void ball_scale_set(s32);
+void player_anim_start_turned();
+u8 player_attack_dir(s16);
+void match_event_push(u8, u8, u8);
+s32 player_action_changed(Obj *);
+void ball_hand_holder_set(u8, u8);
+void ball_hand_holder_clear_if(u8);
+void special_onball_start(Obj *, u8, u8);
+s16 angle_from_point(Obj *, s32, s32);
+void player_stop_stand(Obj *, u8);
+void player_pass_at_restart(Obj *, u8, u8, s32, s32);
+void player_kick_ball(Obj *, u8, s16, u16);
+void player_kick_charged(Obj *, u8, s16, u16);
+void player_shoot(Obj *, u8, s16, u16);
+void anim_wait_end(Obj *);
+void anim_wait_frame(Obj *, u8);
+u8 rand_byte(void);
+u8 rand_below(u8);
+s32 fixed_mul(s32, s32);
+void ball_launch_start(s16, s32, s32, s32, s32, s32);
+void pass_heading_or_cross(Obj *, u8);
+s16 ball_dir_to_lead_point_b(u8, s32);
+u8 keeper_wait_anim_or_kick_choice(Obj *, u8, u16);
+void crowd_react_hush(void);
 
-void func_8007FCCC(Obj *obj, u8 id) {
+void keeper_with_ball_behaviour(Obj *obj, u8 id) {
     u8 r;
     u8 flag;
     u16 t;
@@ -78,7 +78,7 @@ void func_8007FCCC(Obj *obj, u8 id) {
 
     D_80102BA8 = 0;
     obj->unkC0 = 0;
-    func_80014590(D_80082258, 9, id);
+    task_start_arg1(D_80082258, 9, id);
     r = 0;
     flag = 0;
     if (D_800F7D28[23].x > 0) {
@@ -90,7 +90,7 @@ void func_8007FCCC(Obj *obj, u8 id) {
             flag = 1;
         }
     }
-    func_8002EB78(id, 0);
+    ball_hand_holder_set(id, 0);
     D_800F0F42 = D_800F0EE5 = id;
     obj->heading = ang;
     obj->spin = ang;
@@ -99,11 +99,11 @@ void func_8007FCCC(Obj *obj, u8 id) {
         obj->unk2C = 0x6000;
         obj->speed = 0;
         obj->accel = 0x800;
-        func_8001C3F0(obj, id, 0x1A, 0x14C, 0xE3, 0);
-        r = func_8008059C(obj, id, 0x39);
+        player_anim_start_turned(obj, id, 0x1A, 0x14C, 0xE3, 0);
+        r = keeper_wait_anim_or_kick_choice(obj, id, 0x39);
         if (r == 0) {
             obj->accel = -(obj->speed / 5);
-            r = func_8008059C(obj, id, 5);
+            r = keeper_wait_anim_or_kick_choice(obj, id, 5);
         }
     }
     t = D_800E9658;
@@ -111,29 +111,29 @@ void func_8007FCCC(Obj *obj, u8 id) {
     D_800F0F42 = id;
     obj->speed = 0;
     while (r == 0) {
-        if (func_80074FF8() < 0xCC) {
+        if (rand_byte() < 0xCC) {
             D_800F0EE5 = id;
             D_800F0F42 = id;
-            func_8001C3F0(obj, id, 0x16A, 0x100, 0xE3, 0);
-            r = func_8008059C(obj, id, 0x10);
+            player_anim_start_turned(obj, id, 0x16A, 0x100, 0xE3, 0);
+            r = keeper_wait_anim_or_kick_choice(obj, id, 0x10);
             if (r != 0) {
                 break;
             }
-            func_8002EBB4(id);
+            ball_hand_holder_clear_if(id);
             D_800F7D28[23].unk28 = 0x1333;
             D_800F7D28[23].unk24 = 0xFFFDF000;
-            func_800149AC(0xE);
-            func_8002EB78(id, 0);
+            task_sleep(0xE);
+            ball_hand_holder_set(id, 0);
             D_800F0EE5 = id;
             D_800F0F42 = id;
-            r = func_8008059C(obj, id, 0);
+            r = keeper_wait_anim_or_kick_choice(obj, id, 0);
             if (r != 0) {
                 break;
             }
         }
-        if (func_80074FF8() < 0xCC) {
-            func_8001C3F0(obj, id, 0x16F, 0x100, 0xE3, 0);
-            r = func_8008059C(obj, id, 0);
+        if (rand_byte() < 0xCC) {
+            player_anim_start_turned(obj, id, 0x16F, 0x100, 0xE3, 0);
+            r = keeper_wait_anim_or_kick_choice(obj, id, 0);
             if (r != 0) {
                 break;
             }
@@ -141,47 +141,47 @@ void func_8007FCCC(Obj *obj, u8 id) {
         if ((u16)(D_800E9658 - t) > 0x12C) {
             r = 3;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     if (!(obj->flags & 4)) {
-        obj->unkC0 = func_80075118(10) + 10;
+        obj->unkC0 = rand_below(10) + 10;
     }
     flag = obj->unk6B;
     switch (r) {
     case 1:
         k = D_80102BA9;
-        obj->spin = func_8007C5A4(k, func_80075D48(D_800F7D28[k].speed, 0x800));
+        obj->spin = ball_dir_to_lead_point_b(k, fixed_mul(D_800F7D28[k].speed, 0x800));
         if (D_800EC598[id][k] <= 0x2C6F8E3) {
-            func_8001C3F0(obj, id, 0x164, 0x100, 0xE3, 0);
-            func_8004DDB0(obj, 0x16);
+            player_anim_start_turned(obj, id, 0x164, 0x100, 0xE3, 0);
+            anim_wait_frame(obj, 0x16);
         } else {
-            func_8001C3F0(obj, id, 0x162, 0x100, 0xE3, 0);
-            func_8004DDB0(obj, 0x1E);
+            player_anim_start_turned(obj, id, 0x162, 0x100, 0xE3, 0);
+            anim_wait_frame(obj, 0x1E);
         }
-        func_8002EBB4(id);
-        func_8004BCA0(obj, id, k, 3, 0);
+        ball_hand_holder_clear_if(id);
+        player_pass_at_restart(obj, id, k, 3, 0);
         break;
     case 2:
-        func_8001C3F0(obj, id, 0x162, 0x100, 0xE3, 0);
-        func_8004DDB0(obj, 0x1E);
-        func_8002EBB4(id);
+        player_anim_start_turned(obj, id, 0x162, 0x100, 0xE3, 0);
+        anim_wait_frame(obj, 0x1E);
+        ball_hand_holder_clear_if(id);
         D_800F0F42 = id;
-        func_8004BD78(obj, id, obj->spin & 0xFFF, 2);
+        player_kick_ball(obj, id, obj->spin & 0xFFF, 2);
         break;
     case 3:
     case 4:
         if (flag == 0) {
-            func_8002EB78(id, 2);
+            ball_hand_holder_set(id, 2);
         } else {
-            func_8002EB78(id, 0);
+            ball_hand_holder_set(id, 0);
         }
-        func_8007BA2C(obj, id);
-        ang = func_8004B5D0(obj, 0, 0) & 0xFFF;
+        pass_heading_or_cross(obj, id);
+        ang = angle_from_point(obj, 0, 0) & 0xFFF;
         obj->spin = ang;
         obj->unk2C = 0xC000;
         obj->speed = 0;
         obj->accel = 0;
-        if (func_80026070(id) == 0) {
+        if (player_attack_dir(id) == 0) {
             d = obj->x - 0x12147A9;
         } else {
             d = -0x12147A9 - obj->x;
@@ -189,30 +189,30 @@ void func_8007FCCC(Obj *obj, u8 id) {
         if (d <= 0xA3D6F) {
             obj->unk2C = d / 30;
         }
-        func_8001C3F0(obj, id, 0x168, 0x100, 0x38, flag);
-        func_8004DDB0(obj, 0x12);
+        player_anim_start_turned(obj, id, 0x168, 0x100, 0x38, flag);
+        anim_wait_frame(obj, 0x12);
         obj->accel = 0x1000;
-        func_8004DDB0(obj, 0x20);
-        func_8002EBB4(id);
+        anim_wait_frame(obj, 0x20);
+        ball_hand_holder_clear_if(id);
         D_800F7D28[23].z += (s32)0xFFFF258C;
-        func_80079F84(obj->spin, obj->speed, 0, -0x14CC, 0x1333, 1);
-        func_800149AC(0xF);
+        ball_launch_start(obj->spin, obj->speed, 0, -0x14CC, 0x1333, 1);
+        task_sleep(0xF);
         obj->accel = -obj->speed / 15;
         D_800F0F42 = id;
-        func_8004BF44(obj, id, ang, 2);
-        func_8002E9EC(9, id, 0);
+        player_kick_charged(obj, id, ang, 2);
+        match_event_push(9, id, 0);
         break;
     case 0xD7:
     case 0xD8:
     case 0xD9:
-        func_8008EE80();
-        func_80045078(obj, id, r + 0x80);
-        func_8002EB78(id, 0);
+        crowd_react_hush();
+        special_onball_start(obj, id, r + 0x80);
+        ball_hand_holder_set(id, 0);
         obj->accel = 0;
         obj->speed = 0;
-        func_8001C3F0(obj, id, 0x58, 0x66, 0x38, 0);
-        func_8004DDB0(obj, 0xC);
-        func_8002EBB4(id);
+        player_anim_start_turned(obj, id, 0x58, 0x66, 0x38, 0);
+        anim_wait_frame(obj, 0xC);
+        ball_hand_holder_clear_if(id);
         D_800F7D28[23].unk24 = 0;
         D_800F7D28[23].unk28 = 0;
         D_800F7D28[23].accel = 0;
@@ -223,30 +223,30 @@ void func_8007FCCC(Obj *obj, u8 id) {
         while (obj->unk73 < 0x26) {
             D_800F7D28[23].unk08 -= i;
             i += 10;
-            func_800149AC(1);
+            task_sleep(1);
         }
-        func_8004DDB0(obj, 0x26);
+        anim_wait_frame(obj, 0x26);
         obj->unk74 = 0x100;
         while (obj->unk73 < 0x2D) {
             D_800F7D28[23].unk08 -= i;
             i += 10;
-            func_800149AC(1);
+            task_sleep(1);
         }
         D_800F0F42 = id;
-        func_8004C26C(obj, id, 0, 0x1D);
+        player_shoot(obj, id, 0, 0x1D);
         d = 0x1000;
         for (n = 0; n < 4; n++) {
-            func_8001AC70(d);
+            ball_scale_set(d);
             d += 0x2AAA;
-            func_800149AC(1);
+            task_sleep(1);
         }
-        func_800149AC(1);
-        func_8001AC70(0x1000);
+        task_sleep(1);
+        ball_scale_set(0x1000);
         break;
     }
-    func_8004DD58(obj);
-    func_8004B974(obj, id);
-    while (func_8002EA64(obj) != 1) {
-        func_800149AC(1);
+    anim_wait_end(obj);
+    player_stop_stand(obj, id);
+    while (player_action_changed(obj) != 1) {
+        task_sleep(1);
     }
 }

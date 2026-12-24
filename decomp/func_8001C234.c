@@ -2,7 +2,7 @@
 
 typedef void (*PrimFn)();
 extern PrimFn D_800D09A0[];
-void func_8001C234(int arg0, int arg1, int *arg2, int arg3)
+void model_draw_all_alt(int arg0, int arg1, int *arg2, int arg3)
 {
   int *p;
   int *verts;

@@ -19,16 +19,16 @@ typedef struct {
 } Obj;
 
 extern Ent6 D_800D45F4[];
-Item8 *func_80071C5C(u8);
+Item8 *fx_anim_record_get(u8);
 
-void func_8005DB88(Obj *arg0, u16 arg1, u8 arg2, u8 arg3) {
+void fx_sprite_init(Obj *arg0, u16 arg1, u8 arg2, u8 arg3) {
     Pt p;
     Item8 *base;
     Ent6 *e;
 
     e = &D_800D45F4[arg2];
 
-    base = func_80071C5C(e->id);
+    base = fx_anim_record_get(e->id);
     arg0->idx = arg1;
     arg0->b36 = 0;
     if (arg3 == 1) {

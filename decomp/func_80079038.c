@@ -8,9 +8,9 @@ typedef struct { s32 a, b; } T2;
 typedef struct { u8 pad[9]; u8 unk9; } X;
 extern T2 D_800DC1C0;
 extern s32 D_800DC1C8[];
-X *func_80079490(u8);
-T func_80079038(u8 arg1) {
-    X *p = func_80079490(arg1);
+X *player_stats_get(u8);
+T player_ball_speed_get(u8 arg1) {
+    X *p = player_stats_get(arg1);
     T t;
     s32 a = D_800DC1C0.a;
     s32 b = D_800DC1C0.b;

@@ -15,9 +15,9 @@ extern s32 D_800FC388[];
 extern s32 D_80102908[];
 extern s32 D_801028C0[];
 extern s32 D_801029A8[];
-int func_80075D48();
+int fixed_mul();
 
-void func_800785E4(s32 arg0) {
+void camera_look_at_target_set(s32 arg0) {
     VECTOR v;
 
     if (D_801028E5 == 23) {
@@ -54,5 +54,5 @@ void func_800785E4(s32 arg0) {
     }
     D_801028C0[0] = v.vx + D_801029A8[0];
     D_801028C0[2] = v.vy + D_801029A8[1];
-    D_801028C0[1] = func_80075D48(-v.vz, arg0) - D_801029A8[2];
+    D_801028C0[1] = fixed_mul(-v.vz, arg0) - D_801029A8[2];
 }

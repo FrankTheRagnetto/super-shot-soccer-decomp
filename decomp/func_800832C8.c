@@ -4,12 +4,12 @@ typedef int s32; typedef unsigned int u32;
 
 typedef struct { s32 x; s32 z; s32 h; s32 pad; } Pt;
 extern Pt D_800F7918[];
-u8 func_80026070(short);
-int func_80075D48();
+u8 player_attack_dir(short);
+int fixed_mul();
 
 typedef struct { u8 pad[0x18]; s32 x; s32 z; u8 pad2[0x34]; s32 u54; } Obj;
 
-u16 func_800832C8(Obj *arg0, u8 arg1, s32 arg2) {
+u16 keeper_nearest_ball_frame(Obj *arg0, u8 arg1, s32 arg2) {
     u16 best;
     u32 bestd;
     s32 px, pz;
@@ -24,7 +24,7 @@ u16 func_800832C8(Obj *arg0, u8 arg1, s32 arg2) {
     bestd = -1;
     px = arg0->x;
     pz = arg0->z;
-    if (func_80026070(arg1) == 0) {
+    if (player_attack_dir(arg1) == 0) {
         f = D_800F7918[0].x <= 0x1BA06D3;
         for (i = 1; i < 0x30; i++) {
             if (D_800F7918[i].h < arg2) {
@@ -74,7 +74,7 @@ u16 func_800832C8(Obj *arg0, u8 arg1, s32 arg2) {
         }
     }
     if (best >= 0x17) {
-        step = func_80075D48(arg0->u54, 0xB33);
+        step = fixed_mul(arg0->u54, 0xB33);
         dh = step * best;
         for (i = best; i >= 0x17; i--) {
             if (D_800F7918[i].h < arg2) {

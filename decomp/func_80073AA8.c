@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800E974D;
 
 
-void func_80073AA8(void) {
-    D_800E974D = func_80073AD4(0xC);
+void controlled_auto_team1(void) {
+    D_800E974D = player_nearest_ball_selectable(0xC);
 }

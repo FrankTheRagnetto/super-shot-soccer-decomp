@@ -14,19 +14,19 @@ typedef struct Obj {
     u8  pad98[0x100 - 0x98];
 } Obj;
 extern Obj D_800F7D28[24];
-void func_80014550(int, int);
-u8 func_80026070(short);
-void func_8002DB80(void);
-s16 func_8004B5D0(void *, s32, s32);
-s32 func_8004B600(void *, s32, s32);
-s32 func_8004B758(void *, u8);
-void func_8007A478(u8, s8, s8);
-void func_8007CA80(void);
-void func_800921EC(s32, u8);
+void task_start(int, int);
+u8 player_attack_dir(short);
+void ball_path_refresh(void);
+s16 angle_from_point(void *, s32, s32);
+s32 obj_dist2_to_point(void *, s32, s32);
+s32 dist2_between_objects(void *, u8);
+void ball_set_kicker(u8, s8, s8);
+void ball_kick_reset(void);
+void match_stats_count_shot(s32, u8);
 s32 SquareRoot0_v3(s32);
-s32 func_80075D64(s32, s32);
+s32 fixed_div(s32, s32);
 
-void func_8007A490(u8 arg0, s32 arg1) {
+void ball_shot_to_goal_centre(u8 arg0, s32 arg1) {
     u8 *p;
     s32 mode;
     u32 d;
@@ -37,21 +37,21 @@ void func_8007A490(u8 arg0, s32 arg1) {
     s32 t;
     s16 h;
 
-    func_800921EC(8, arg0);
+    match_stats_count_shot(8, arg0);
     mode = 0x01C00000;
-    func_8007CA80();
-    func_8007A478(arg0, 2, 0);
-    if (func_80026070(arg0) == 0) {
+    ball_kick_reset();
+    ball_set_kicker(arg0, 2, 0);
+    if (player_attack_dir(arg0) == 0) {
         mode = 0xFE400000;
     }
-    h = func_8004B5D0(D_800F9428, mode, NULL);
+    h = angle_from_point(D_800F9428, mode, NULL);
     p = D_800F9428 - 0x1700;
     *(s16 *)(p + 0x1704) = h;
     if (*(s32 *)(p + 0x1720) < 0x1000) {
         *(s32 *)(p + 0x1720) = 0x1000;
     }
-    d = func_8004B600(D_800F9428, mode, NULL);
-    r = func_8004B758(D_800F9428, arg0 < 11 ? 11 : 0);
+    d = obj_dist2_to_point(D_800F9428, mode, NULL);
+    r = dist2_between_objects(D_800F9428, arg0 < 11 ? 11 : 0);
     sp = 0x96000;
     switch (arg1) {
     case 0:
@@ -72,12 +72,12 @@ void func_8007A490(u8 arg0, s32 arg1) {
                 k = 0x162FC9;
             }
         }
-        t = func_80075D64(SquareRoot0_v3(a) << 12, 0x96000);
-        D_800F7D28[23].vz = func_80075D64(k, t);
+        t = fixed_div(SquareRoot0_v3(a) << 12, 0x96000);
+        D_800F7D28[23].vz = fixed_div(k, t);
         break;
     case 1:
         *(s32 *)(p + 0x1724) = 0;
-        t = func_80075D64(d, 0x96000);
+        t = fixed_div(d, 0x96000);
         break;
     case 2:
         sp = 0x60000;
@@ -87,8 +87,8 @@ void func_8007A490(u8 arg0, s32 arg1) {
         if (r > 0x7FFFFD) {
             r = 0x7FFFFD;
         }
-        t = func_80075D64(SquareRoot0_v3(r) << 12, 0x60000);
-        *(s32 *)(p + 0x1724) = func_80075D64(0xDA74 - *(s32 *)(p + 0x1720), t);
+        t = fixed_div(SquareRoot0_v3(r) << 12, 0x60000);
+        *(s32 *)(p + 0x1724) = fixed_div(0xDA74 - *(s32 *)(p + 0x1720), t);
         break;
     }
     D_800F7D28[23].speed = sp;
@@ -97,6 +97,6 @@ void func_8007A490(u8 arg0, s32 arg1) {
     D_800F7D28[23].unk90 = 0;
     D_800F7D28[23].unk94 = 0;
     D_800F7D28[23].unk6C = t >> 12;
-    func_8002DB80();
-    func_80014550((int)&D_80079C8C, 0x27);
+    ball_path_refresh();
+    task_start((int)&D_80079C8C, 0x27);
 }

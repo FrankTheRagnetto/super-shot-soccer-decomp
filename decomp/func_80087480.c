@@ -22,14 +22,14 @@ extern GsOT D_800ECDD0[];
 extern u16 D_800E971C;
 extern u16 D_800E971E;
 extern u8 D_80102C98[2][5];
-extern void func_800AB668(GsSPRITE *, GsOT *, u16);
-void func_80075AE8(void *, s32, s32, s32, s32, s32, s32, u8, u8, u8);
-void func_80086F40(s32, s32, s32);
-void func_80087774(s32, s32);
-void func_80087814(s32, s32);
+extern void GsSortFastSprite(GsSPRITE *, GsOT *, u16);
+void draw_line(void *, s32, s32, s32, s32, s32, s32, u8, u8, u8);
+void team_name_label_draw(s32, s32, s32);
+void shootout_mark_scored_draw(s32, s32);
+void shootout_mark_missed_draw(s32, s32);
 
 
-void func_80087480(void)
+void hud_shootout_board_draw(void)
 {
     s32 i;
     s32 j;
@@ -40,34 +40,34 @@ void func_80087480(void)
     *c = D_800DCEB8[11];
     c->x = 0x18;
     c->y = 0x48;
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 4);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 4);
     c->y = 0x58;
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 4);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 4);
     *c = D_800DCEB8[12];
     c->x = 0x38;
     for (i = 0; i < 5; i++) {
         c->y = 0x48;
-        func_800AB668(c, &D_800ECDD0[D_800E9628], 4);
+        GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 4);
         c->y = 0x58;
-        func_800AB668(c, &D_800ECDD0[D_800E9628], 4);
+        GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 4);
         c->x += 0x18;
     }
-    func_80086F40(D_800E971C, 0x18, 0x4A);
-    func_80086F40(D_800E971E, 0x18, 0x5A);
+    team_name_label_draw(D_800E971C, 0x18, 0x4A);
+    team_name_label_draw(D_800E971E, 0x18, 0x5A);
     y = 0x48;
     for (i = 0; i < 2; i++) {
         x = 0x38;
         for (j = 0; j < 5; j++) {
             if (D_80102C98[i][j] != 0) {
                 if (D_80102C98[i][j] == 1) {
-                    func_80087774(x, y);
+                    shootout_mark_scored_draw(x, y);
                 } else {
-                    func_80087814(x, y);
+                    shootout_mark_missed_draw(x, y);
                 }
             }
             x += 0x18;
         }
         y += 0x10;
     }
-    func_80075AE8(&D_800ECDD0[D_800E9628], 2, 4, 0x18, 0x48, 0x18, 0x66, 0xFF, 0xFF, 0xFF);
+    draw_line(&D_800ECDD0[D_800E9628], 2, 4, 0x18, 0x48, 0x18, 0x66, 0xFF, 0xFF, 0xFF);
 }

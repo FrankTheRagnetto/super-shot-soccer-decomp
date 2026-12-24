@@ -23,11 +23,11 @@ extern u16 D_800F1072;
 extern u16 D_800F1016;
 extern u8 D_800F0FA7;
 
-void func_80029B94(s32, s32);
-void func_800270F0(s32, u8);
-void func_80027284(void);
+void formation_zone_update_fwd(s32, s32);
+void formation_zone_set(s32, u8);
+void team_positions_update(void);
 
-void func_80025608(u16 p)
+void ball_place_throw_in(u16 p)
 {
     s32 x;
     s32 y;
@@ -55,7 +55,7 @@ void func_80025608(u16 p)
     D_800F7D28[23].accel = 0;
     D_800F7D28[23].speed = 0;
     D_800F7D28[23].gravity = 0;
-    func_80029B94(x, t);
+    formation_zone_update_fwd(x, t);
     if (D_800F0E94 < 8) {
         n = D_800F0E94;
     }
@@ -78,6 +78,6 @@ void func_80025608(u16 p)
         }
         n = D_800F1072;
     }
-    func_800270F0(1, n);
-    func_80027284();
+    formation_zone_set(1, n);
+    team_positions_update();
 }

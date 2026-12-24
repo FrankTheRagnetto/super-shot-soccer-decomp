@@ -30,17 +30,17 @@ extern Ball D_800F9428;
 extern u8 D_800D5CC8[][0x14];
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_80059E9C();
-void func_800A0F88();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void fx_sprite_from_def();
+void memset();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
 
-s32 func_8005B820(W *w, u8 id, u8 arg2)
+s32 shotfx_ball_trail_draw(W *w, u8 id, u8 arg2)
 {
     GsSPRITE spr;
     Pos v;
@@ -57,13 +57,13 @@ s32 func_8005B820(W *w, u8 id, u8 arg2)
     e = &D_800D4488[id];
     if (w->timer < e->a + e->b) {
         if (w->timer < e->a) {
-            func_8005982C(&w->timer, arg2);
+            fx_timer_tick(&w->timer, arg2);
             return 0;
         }
     } else {
         w->done = 1;
     }
-    if (func_800598AC(arg2) == 0) {
+    if (special_fx_is_frozen(arg2) == 0) {
         if (w->done == 0) {
             if (w->n < 15) {
                 w->max = w->n = w->n + 1;
@@ -84,18 +84,18 @@ s32 func_8005B820(W *w, u8 id, u8 arg2)
         }
     }
     f = D_800D5CC8[e->frame];
-    func_80059E9C(&spr, f, arg2);
-    func_80059E9C(w->spr, f, arg2);
+    fx_sprite_from_def(&spr, f, arg2);
+    fx_sprite_from_def(w->spr, f, arg2);
     w->spr->r = w->spr->g = w->spr->b = 0xFF;
     for (i = 1; i < w->n; i++) {
         v.vx = w->trail[i].vx;
         v.vy = w->trail[i].vy;
         v.vz = w->trail[i].vz;
-        func_800A0F88(w->m, 0, 0x20);
-        func_80075EBC(w->m, &v);
-        func_80075F1C(&D_800FBE18, w->m, w->m);
-        func_80075DB8(w->m, &out);
-        func_80075E38(&out, &s, D_800F0FA8);
+        memset(w->m, 0, 0x20);
+        matrix_set_translation(w->m, &v);
+        matrix_compose_gte(&D_800FBE18, w->m, w->m);
+        matrix_position_get(w->m, &out);
+        point_project_to_screen(&out, &s, D_800F0FA8);
         if (s.z != 0) {
             w->spr->x = s.x;
             w->spr->y = s.y;
@@ -111,6 +111,6 @@ s32 func_8005B820(W *w, u8 id, u8 arg2)
             }
         }
     }
-    func_8005982C(&w->timer, arg2);
+    fx_timer_tick(&w->timer, arg2);
     return 0;
 }

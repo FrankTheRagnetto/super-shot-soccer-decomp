@@ -12,7 +12,7 @@ extern Ent100 D_800F7D28[];
 extern u8 D_800FC374;
 extern Ent6 D_80102850[];
 
-void func_80048A44(Pair8 *arg0) {
+void special_pass_receiver_pos(Pair8 *arg0) {
     s32 i = D_800FC374 != 8;
     u8 j = D_80102850[i].idx;
     arg0->a = D_800F7D28[j].p.a; arg0->b = D_800F7D28[j].p.b;

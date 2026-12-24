@@ -16,36 +16,36 @@ extern int D_800DC438[];
 extern s16 D_800DC4B8[];
 extern int D_800DCD50[];
 extern int D_80079C8C[];
-void func_8008DFF0(int);
-void func_800921EC(int, u8);
-void func_8007CA80(void);
-int func_8007A0D8(Player *, u8);
-int func_80087958(u8);
-int func_80079160(u8);
-void func_8007DFBC(s16);
-void func_8002DB80(void);
-void func_80014550(void *, int);
+void sfx_play(int);
+void match_stats_count_shot(int, u8);
+void ball_kick_reset(void);
+int penalty_aim_get(Player *, u8);
+int shot_power_gauge_get(u8);
+int player_shot_power_get(u8);
+void ball_set_launch_angle(s16);
+void ball_path_refresh(void);
+void task_start(void *, int);
 
-void func_8007BE60(u8 arg0) {
+void ball_shoot_penalty(u8 arg0) {
     u32 idx;
     s32 k;
     s32 a;
     s16 b;
 
-    func_8008DFF0(0xB);
+    sfx_play(0xB);
     if (D_800F0E96[0] < 4) {
-        func_800921EC(8, arg0);
+        match_stats_count_shot(8, arg0);
     }
-    func_8007CA80();
-    D_800F7D28.unk1704 = func_8007A0D8(&D_800F7D28.players[arg0], arg0);
-    idx = (u16)func_80087958(arg0) * 0x33U >> 7;
-    k = func_80079160(arg0);
+    ball_kick_reset();
+    D_800F7D28.unk1704 = penalty_aim_get(&D_800F7D28.players[arg0], arg0);
+    idx = (u16)shot_power_gauge_get(arg0) * 0x33U >> 7;
+    k = player_shot_power_get(arg0);
     a = D_800DC438[idx + 8] * k;
     b = D_800DC4B8[idx + 8] * k;
     a += D_800DC438[idx];
     D_800F7D28.unk1728 = D_800DCD50[0];
     D_800F7D28.unk1730 = a;
-    func_8007DFBC(b + D_800DC4B8[idx]);
-    func_8002DB80();
-    func_80014550(D_80079C8C, 0x27);
+    ball_set_launch_angle(b + D_800DC4B8[idx]);
+    ball_path_refresh();
+    task_start(D_80079C8C, 0x27);
 }

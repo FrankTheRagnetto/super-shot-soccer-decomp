@@ -7,14 +7,14 @@ extern s16 D_800F9328;
 extern s8 D_800FA4A6;
 extern s8 D_8010C7B4;
 
-void func_80092C38(void);
-void func_80014AE0(void);
+void match_scene_script_run(void);
+void task_exit(void);
 
-void func_80092BA0(void) {
+void match_scene_task(void) {
     D_8010C7B4 = 1;
-    func_80092C38();
+    match_scene_script_run();
     D_8010C7B4 = 0;
     D_800FA4A6 = 3;
     D_800F9328 = 0;
-    func_80014AE0();
+    task_exit();
 }

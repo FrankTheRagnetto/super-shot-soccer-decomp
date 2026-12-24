@@ -71,7 +71,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s16 func_8004B598(u16 *arg0) {
+s16 angle_from_anchor(u16 *arg0) {
     s32 temp_a2;
 
     temp_a2 = M2C_FIELD(arg0, s32 *, 0x18);

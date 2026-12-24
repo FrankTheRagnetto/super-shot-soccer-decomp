@@ -20,7 +20,7 @@ typedef union
   } b;
   u32 w;
 } U;
-s16 func_80075210(u8 *arg0)
+s16 read_be16_signed(u8 *arg0)
 {
   U u;
   if (arg0)

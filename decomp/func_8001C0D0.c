@@ -2,7 +2,7 @@
 
 typedef void (*PrimFn)();
 extern PrimFn D_800D0960[];
-void func_8001C0D0(int arg0, int arg1, int *arg2, int arg3)
+void model_draw_all(int arg0, int arg1, int *arg2, int arg3)
 {
   int *p;
   int *verts;

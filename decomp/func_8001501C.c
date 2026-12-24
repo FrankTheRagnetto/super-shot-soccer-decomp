@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8001501C(s32 arg0, s32 arg1) {
-    func_80015354((arg0 + 0xD1) & 0xFFFF, arg1 & 0xFFFF);
+void head_model_load(s32 arg0, s32 arg1) {
+    model_load_slot((arg0 + 0xD1) & 0xFFFF, arg1 & 0xFFFF);
 }

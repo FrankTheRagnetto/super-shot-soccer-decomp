@@ -4,6 +4,6 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-s32 func_80079650(s32 arg0, s32 arg1) {
-    return M2C_FIELD(func_800795C0(arg0 & 0xFF, arg1 & 0xFF), u8 *, 1) & 0xF;
+s32 player_position_get(s32 arg0, s32 arg1) {
+    return M2C_FIELD(lineup_player_stats_get(arg0 & 0xFF, arg1 & 0xFF), u8 *, 1) & 0xF;
 }

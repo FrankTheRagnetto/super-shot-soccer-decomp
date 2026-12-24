@@ -26,10 +26,10 @@ s32 SquareRoot0_v3(s32);
 s16 ratan2_v4(s32, s32);
 s32 rcos_v3(s32);
 s32 rsin(s32);
-s32 func_80075D48();
-void func_8002EAC8();
+s32 fixed_mul();
+void ball_forecast_get();
 
-void func_8004D3C0(Obj *arg0, s32 arg1_, s16 arg2, s32 arg3, s32 arg4) {
+void obj_launch_to_ball_forecast_unused(Obj *arg0, s32 arg1_, s16 arg2, s32 arg3, s32 arg4) {
     TrailPoint sp10;
     s32 arg1;
     s32 dx;
@@ -41,9 +41,9 @@ void func_8004D3C0(Obj *arg0, s32 arg1_, s16 arg2, s32 arg3, s32 arg4) {
 
     arg1 = arg1_ & 0xFF;
     ang = arg2 + *(s16 *)&arg0->unkA;
-    dx = arg0->x - func_80075D48(rsin(ang), arg3);
-    dy = arg0->y - func_80075D48(rcos_v3(ang), arg3);
-    func_8002EAC8(arg1, &sp10);
+    dx = arg0->x - fixed_mul(rsin(ang), arg3);
+    dy = arg0->y - fixed_mul(rcos_v3(ang), arg3);
+    ball_forecast_get(arg1, &sp10);
     h = 0;
     dx -= sp10.x;
     dy -= sp10.y;

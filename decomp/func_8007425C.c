@@ -15,7 +15,7 @@ extern u8 D_800E974D;
 extern s8 D_800F955C;
 extern s8 D_800F955D;
 
-void func_8007425C(void) {
+void control_mark_both(void) {
     if (D_800E974C < 23) {
         D_800F7D28[D_800E974C].unk3 = 8;
         if (D_800F955C != -1) {

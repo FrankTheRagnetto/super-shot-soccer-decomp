@@ -4,8 +4,8 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-extern void func_80033D94(s32, u8, s32, s32, s32, s32, s32);
+extern void run_straight_move(s32, u8, s32, s32, s32, s32, s32);
 
-void func_8003344C(u8 *arg0, u8 arg1) {
-    func_80033D94((s32)arg0, arg1, *(s16 *)(arg0 + 0x80), 0x34, 0x180, 4, 0xFF);
+void sprint_straight(u8 *arg0, u8 arg1) {
+    run_straight_move((s32)arg0, arg1, *(s16 *)(arg0 + 0x80), 0x34, 0x180, 4, 0xFF);
 }

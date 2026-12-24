@@ -75,7 +75,7 @@ extern u16 D_800F77A8;
 extern s8 D_800FB585;
 
 
-void func_80023C10(void) {
+void match_event_listen_start(void) {
     D_800FB585 = 1;
     D_800F77A8 = 0;
     D_800F1070 = 0;

@@ -30,11 +30,11 @@ typedef struct {
 } Work;
 
 extern Ent D_800D5368[];
-u32 func_80075118();
-u32 func_80074FF8();
-u32 func_80075088();
+u32 rand_below();
+u32 rand_byte();
+u32 rand16();
 
-void func_8006F4D4(Work *w, s16 *pos, u8 idx)
+void fx_debris_spawn_a(Work *w, s16 *pos, u8 idx)
 {
     Ent *e;
 
@@ -42,14 +42,14 @@ void func_8006F4D4(Work *w, s16 *pos, u8 idx)
     w->unk65 = 1;
     w->unk60 = 0;
     w->unk62 = 0;
-    w->unk54 = (func_80075118((u8)(e->a * 2)) - e->a) << 12;
-    w->unk5C = (func_80075118((u8)(e->a * 2)) - e->a) << 12;
-    w->unk58 = -((func_80074FF8() % e->b + e->c) << 12);
-    w->r0 = func_80075088() % e->mod;
-    w->r1 = func_80075088() % e->mod;
-    w->r2 = func_80075088() % e->mod;
+    w->unk54 = (rand_below((u8)(e->a * 2)) - e->a) << 12;
+    w->unk5C = (rand_below((u8)(e->a * 2)) - e->a) << 12;
+    w->unk58 = -((rand_byte() % e->b + e->c) << 12);
+    w->r0 = rand16() % e->mod;
+    w->r1 = rand16() % e->mod;
+    w->r2 = rand16() % e->mod;
     w->x = pos[0];
     w->y = pos[1];
     w->z = pos[2];
-    w->unk64 = func_80074FF8() % 3;
+    w->unk64 = rand_byte() % 3;
 }

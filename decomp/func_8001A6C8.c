@@ -74,7 +74,7 @@ extern u8 D_800E977E;
 extern s8 D_800FA628;
 
 
-void func_8001A6C8(void) {
+void stadium_draw_on(void) {
     D_800FA628 = 1;
     D_800E977E = 2;
 }

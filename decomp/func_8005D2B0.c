@@ -32,17 +32,17 @@ extern s32 D_800E9628;
 extern u32 D_800ECE78[][0x800];
 extern s32 D_800F0FA8;
 extern MATRIX D_800FBE18;
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_80059980(SVECTOR *, Scr *, s32);
-s32 func_8005A374(u16 *);
-void func_800A0F88();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void fx_ribbon_edge_points(SVECTOR *, Scr *, s32);
+s32 screen_quad_visible(u16 *);
+void memset();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 
-s32 func_8005D2B0(W *w, u8 id, u8 arg2)
+s32 shotfx_ball_ribbon_draw(W *w, u8 id, u8 arg2)
 {
     VECTOR out;
     s32 v[3];
@@ -62,11 +62,11 @@ s32 func_8005D2B0(W *w, u8 id, u8 arg2)
     if (w->cnt >= e->a + e->len) {
         w->end = 1;
     } else if (w->cnt < e->a) {
-        func_8005982C(&w->cnt, arg2);
+        fx_timer_tick(&w->cnt, arg2);
         return 0;
     }
-    func_8005982C(&w->cnt, arg2);
-    if (func_800598AC(arg2) == 0) {
+    fx_timer_tick(&w->cnt, arg2);
+    if (special_fx_is_frozen(arg2) == 0) {
         if (w->end == 0) {
             if (w->n < e->n - 1) {
                 w->n++;
@@ -89,7 +89,7 @@ s32 func_8005D2B0(W *w, u8 id, u8 arg2)
             w->pts[0][i] = ball->pos[i];
         }
     }
-    func_800A0F88(w->m0, 0, 0x20);
+    memset(w->m0, 0, 0x20);
     for (i = 0; i < 3; i++) {
         w->m0->m[i][i] = 0x1000;
     }
@@ -101,21 +101,21 @@ s32 func_8005D2B0(W *w, u8 id, u8 arg2)
             v[1] = (-w->pts[i][2] >> 12) - 15;
         }
         v[2] = w->pts[i][1] >> 12;
-        func_80075EBC(w->m0, v);
-        func_80075F1C(&D_800FBE18, w->m0, w->m1);
-        func_80075DB8(w->m1, &out);
-        func_80075E38(&out, &w->scr[i], D_800F0FA8);
+        matrix_set_translation(w->m0, v);
+        matrix_compose_gte(&D_800FBE18, w->m0, w->m1);
+        matrix_position_get(w->m1, &out);
+        point_project_to_screen(&out, &w->scr[i], D_800F0FA8);
     }
     for (i = 0; i < w->n - 3; i++) {
         if (w->scr[i].z == 0) {
             continue;
         }
         if (i == 0) {
-            func_80059980(c, &w->scr[0], D_800F0FA8 * 15 / w->scr[0].z);
+            fx_ribbon_edge_points(c, &w->scr[0], D_800F0FA8 * 15 / w->scr[0].z);
             a[0] = c[0];
             a[1] = c[1];
         } else {
-            func_80059980(c, &w->scr[i], D_800F0FA8 * 15 / w->scr[i].z);
+            fx_ribbon_edge_points(c, &w->scr[i], D_800F0FA8 * 15 / w->scr[i].z);
             b[0] = c[0];
             b[1] = c[1];
             q[0].x = a[0].vx;
@@ -130,7 +130,7 @@ s32 func_8005D2B0(W *w, u8 id, u8 arg2)
             q[3].x = b[1].vx;
             q[3].y = b[1].vy;
             q[3].z = b[1].vz;
-            if (func_8005A374((u16 *)q)) {
+            if (screen_quad_visible((u16 *)q)) {
                 w->poly[D_800E9628][i].x0 = a[0].vx;
                 w->poly[D_800E9628][i].y0 = a[0].vy;
                 w->poly[D_800E9628][i].x1 = a[1].vx;

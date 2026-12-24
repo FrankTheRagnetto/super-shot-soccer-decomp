@@ -18,15 +18,15 @@ extern u8 D_800ECE78[];
 extern MATRIX D_800FBE18;
 extern Obj D_800F7D28[];
 
-int func_80075EBC();
+int matrix_set_translation();
 int RotMatrixYXZ_gte();
-int func_800A0F88();
-int func_80075F1C();
-int func_80075ED8();
-int func_8001C0D0();
-int func_8005982C();
+int memset();
+int matrix_compose_gte();
+int gte_set_matrix();
+int model_draw_all();
+int fx_timer_tick();
 
-s32 func_80070B9C(Thing *p, u8 arg1, u8 arg2) {
+s32 fx_shooter_rising_model_draw(Thing *p, u8 arg1, u8 arg2) {
     u8 *buf;
     Ent6 *e;
     Ent18 *t;
@@ -43,7 +43,7 @@ s32 func_80070B9C(Thing *p, u8 arg1, u8 arg2) {
         return 1;
     }
     if (p->cnt < e->start) {
-        func_8005982C(&p->cnt, arg2);
+        fx_timer_tick(&p->cnt, arg2);
         return 0;
     }
     d = p->cnt - e->start;
@@ -52,8 +52,8 @@ s32 func_80070B9C(Thing *p, u8 arg1, u8 arg2) {
     } else {
         t = &D_800EC4F8[e->idx];
     }
-    func_800A0F88(p->m0, 0, 0x20);
-    func_800A0F88(p->m1, 0, 0x20);
+    memset(p->m0, 0, 0x20);
+    memset(p->m1, 0, 0x20);
     for (i = 0; i < 3; i++) {
         p->m0->m[i][i] = 0x1000;
         p->m1->m[i][i] = 0x1000;
@@ -71,16 +71,16 @@ s32 func_80070B9C(Thing *p, u8 arg1, u8 arg2) {
     v.vx = o->x >> 12;
     v.vy = -o->z >> 12;
     v.vz = o->y >> 12;
-    func_80075EBC(p->m0, &v);
+    matrix_set_translation(p->m0, &v);
     r.vx = 0;
     r.vy = (d * 150) % 0x1000;
     r.vy = o->unk0A;
     r.vz = 0;
     RotMatrixYXZ_gte(&r, p->m0);
-    func_80075F1C(&D_800FBE18, p->m0, p->m0);
-    func_80075F1C(p->m0, p->m1, p->m0);
-    func_80075ED8(p->m0);
-    func_8001C0D0(buf, D_800E9628, t->c, 0xB);
-    func_8005982C(&p->cnt, arg2);
+    matrix_compose_gte(&D_800FBE18, p->m0, p->m0);
+    matrix_compose_gte(p->m0, p->m1, p->m0);
+    gte_set_matrix(p->m0);
+    model_draw_all(buf, D_800E9628, t->c, 0xB);
+    fx_timer_tick(&p->cnt, arg2);
     return 0;
 }

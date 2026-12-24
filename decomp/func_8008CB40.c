@@ -74,14 +74,14 @@ extern u32 D_800ECE40;
 extern u16 D_800F9594;
 
 
-void func_8008CB40(s32 arg0) {
+void wait_frames(s32 arg0) {
     u32 temp_s0;
 
     temp_s0 = D_800ECE40 + (arg0 & 0xFF);
     if ((u32) D_800ECE40 < temp_s0) {
         do {
             if ((u16) D_800F9594 < 0x28U) {
-                func_800149AC(1);
+                task_sleep(1);
             } else {
                 VSync_v3(0);
             }

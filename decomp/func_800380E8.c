@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 typedef struct { s32 x, z; } P2;
 typedef struct { u8 pad0[0x18]; s32 x; s32 z; u8 pad20[0x6C]; s32 tx; s32 tz; u8 pad94[4]; P2 pts[1]; } Obj;
-s32 func_800380E8(Obj *arg0, s32 arg1, u16 arg2) {
+s32 player_aim_waypoint(Obj *arg0, s32 arg1, u16 arg2) {
     s32 dx, dz;
     s32 x = arg0->pts[arg2].x;
     s32 z;

@@ -10,9 +10,9 @@ extern u8 D_800D0A4C[][2];
 extern Vtx *D_800FA600[];
 
 int rsin();
-int func_80075D48();
+int fixed_mul();
 
-void func_8001BE50(u16 arg0, u16 arg1) {
+void flag_cloth_wave(u16 arg0, u16 arg1) {
     u16 idx;
     u16 g;
     s16 t0;
@@ -34,7 +34,7 @@ void func_8001BE50(u16 arg0, u16 arg1) {
     len = 13;
     for (i = 0; i < 8; i++) {
         len += step;
-        v = func_80075D48(rsin(angle), len);
+        v = fixed_mul(rsin(angle), len);
         angle -= 0xE3;
         q = D_800FA600[arg0] + D_800D0A4C[i][0];
         q->z = v;

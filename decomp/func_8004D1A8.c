@@ -28,10 +28,10 @@ extern Obj D_800F7D28[24];
 extern s32 D_800F7D44[];
 extern Found D_800FC3C8;
 int ratan2_v4();
-int func_8004CB38();
+int angle_diff();
 int rsin();
 
-s32 func_8004D1A8(Obj *arg0, u8 arg1)
+s32 obstacle_ahead_find_unused(Obj *arg0, u8 arg1)
 {
     u16 i;
     s16 ang;
@@ -54,7 +54,7 @@ s32 func_8004D1A8(Obj *arg0, u8 arg1)
                 do { o = (Obj *)((s32)base - -z); } while (0);
                 z += (u32)D_800F7D44;
                 ang = ratan2_v4(arg0->x - o->x, arg0->y - *(s32 *)z);
-                d = func_8004CB38(ang, arg0->heading);
+                d = angle_diff(ang, arg0->heading);
                 if ((u16)d < 0x400) {
                     if (rsin(d) * *p < 0x4000000) {
                     D_800FC3C8.idx = i;

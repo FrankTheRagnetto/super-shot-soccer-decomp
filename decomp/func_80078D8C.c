@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_80078D8C(u32 arg0) {
-    return M2C_FIELD(func_80079490(arg0 & 0xFF), u8 *, 1) & 0xF;
+s32 player_record_position_get(u32 arg0) {
+    return M2C_FIELD(player_stats_get(arg0 & 0xFF), u8 *, 1) & 0xF;
 }

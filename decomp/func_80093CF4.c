@@ -14,7 +14,7 @@ extern Obj D_800F7D28[24];
 extern u8 D_800F9530[];
 extern u8 D_800E974C, D_800E974D, D_800F0F42;
 
-void func_80093CF4(void)
+void players_reset_for_scene(void)
 {
     u16 i;
 

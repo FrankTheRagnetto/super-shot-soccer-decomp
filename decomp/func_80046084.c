@@ -16,12 +16,12 @@ typedef struct Obj {
 } Obj;
 extern Obj D_800F7D28[24];
 
-int func_80075088();
-int func_8004CD24();
-void func_80045C30();
-int func_80076C5C();
+int rand16();
+int ball_set_lift();
+void special_shot_interrupt();
+int camera_cutscene_end();
 
-s32 func_80046084(u8 arg0) {
+s32 special_shot_on_touch(u8 arg0) {
     s32 ret;
     u8 saved;
     u8 mode;
@@ -39,7 +39,7 @@ s32 func_80046084(u8 arg0) {
                 D_800F7D28[23].kick = 0x6A;
                 D_800F7D28[23].unkD2 = 0;
                 if (D_800F7D28[23].z > 0xDA74) {
-                    func_8004CD24(func_80075088() + 0x28000, 0x2000);
+                    ball_set_lift(rand16() + 0x28000, 0x2000);
                     goto call;
                 }
             } else {
@@ -48,7 +48,7 @@ s32 func_80046084(u8 arg0) {
                 case 0:
                     D_800F7D28[23].kick = 0x6A;
                     if (D_800F7D28[23].gravity == 0) {
-                        func_8004CD24(0, 0x2000);
+                        ball_set_lift(0, 0x2000);
                     }
                     goto end;
                 case 1:
@@ -60,7 +60,7 @@ s32 func_80046084(u8 arg0) {
                     goto end;
                 }
 call:
-                func_80045C30(saved);
+                special_shot_interrupt(saved);
             }
 one:
             ret = 1;
@@ -69,20 +69,20 @@ one:
         case 2:
         case 7:
             if (arg0 == 0x17) {
-                func_8004CD24(D_800F7D28[23].vz, 0x2000);
+                ball_set_lift(D_800F7D28[23].vz, 0x2000);
             }
-            func_80045C30(saved);
+            special_shot_interrupt(saved);
             D_800F7D28[23].kick = 0x6A;
-            func_8004CD24(D_800F7D28[23].vz, 0x2000);
-            func_80076C5C();
+            ball_set_lift(D_800F7D28[23].vz, 0x2000);
+            camera_cutscene_end();
             break;
         case 6:
             if (D_800F7D28[23].unkD2 == 1) {
                 if (arg0 == 0x17) {
                     D_800F7D28[23].unkD2 = 0;
                     D_800F7D28[23].kick = 0x6A;
-                    func_8004CD24(func_80075088() + 0x28000, 0x2000);
-                    ret = ((int (*)())func_80045C30)(saved);
+                    ball_set_lift(rand16() + 0x28000, 0x2000);
+                    ret = ((int (*)())special_shot_interrupt)(saved);
                 }
                 goto one;
             }
@@ -96,17 +96,17 @@ one:
         case 0x14:
         case 0x1B:
             D_800F7D28[23].kick = 0x6A;
-            func_80045C30(saved);
+            special_shot_interrupt(saved);
             break;
         case 0x1A:
         case 0x1C:
-            func_80045C30(arg0);
+            special_shot_interrupt(arg0);
             break;
         case 0x10:
             for (i = 0; i < 22; i++) {
                 D_800F7D28[i].flags &= ~0x400;
             }
-            func_80045C30(arg0);
+            special_shot_interrupt(arg0);
             break;
         }
     }

@@ -13,41 +13,41 @@ typedef double f64;
 extern s8 D_800E9621;
 extern u32 D_800E9654;
 extern u8 D_800F77AD;
-int func_80013300();
-int func_80013950();
-int func_80013D98();
-int func_800143C0();
-int func_800149AC();
-int func_80014B7C();
-void func_80074B04();
-int func_80096710();
-int func_80096760();
-int func_800C09A4();
+int set_clear_color();
+int pad_init();
+int pad_read_all();
+int fatal_error();
+int task_sleep();
+int archive_read_entry();
+void tim_load();
+int fade_in_black();
+int fade_out_black();
+int PadStopCom();
 int func_80123EAC();
-s32 func_800141E8(s16 arg0)
+s32 memcard_overlay_run(s16 arg0)
 {
   int new_var;
   s32 temp_s0;
   if (((u32) D_800E9654) > 0x80122FFFU)
   {
-    func_800143C0(0x53, 0xE);
+    fatal_error(0x53, 0xE);
   }
-  func_80096760(0xF);
+  fade_out_black(0xF);
   D_800E9621 = (s8) arg0;
-  func_80074B04(0x194);
+  tim_load(0x194);
   D_800F77AD = 0;
-  func_800C09A4();
-  func_800149AC(1);
-  func_80014B7C(0x233, 0x80123000U, 0x800000);
+  PadStopCom();
+  task_sleep(1);
+  archive_read_entry(0x233, 0x80123000U, 0x800000);
   temp_s0 = func_80123EAC(arg0);
-  func_800C09A4();
-  func_80013300(0, 0, 0);
-  func_80096710(8);
+  PadStopCom();
+  set_clear_color(0, 0, 0);
+  fade_in_black(8);
   new_var = 1;
-  func_800149AC(2);
-  func_80013950();
-  func_800149AC(new_var);
-  func_80013D98();
-  func_800149AC(new_var);
+  task_sleep(2);
+  pad_init();
+  task_sleep(new_var);
+  pad_read_all();
+  task_sleep(new_var);
   return temp_s0;
 }

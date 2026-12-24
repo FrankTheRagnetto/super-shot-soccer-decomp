@@ -1,17 +1,17 @@
 /* special_fx_27_setup - Prepares the six on-screen pieces of the effect of special-move kind 27, the "Tower" move of France, Nigeria and England ("Eiffel Tower", "Oil Tower", "Big Ben"), for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
-int func_8005FBCC();
-int func_8006791C();
-int func_80068098();
-int func_80068E38();
-int func_8006A004();
-int func_8006B0B4();
+int shotfx_rising_model_init();
+int shotfx_piece_init_at_player();
+int fx27_beams_init();
+int fx27_column_init();
+int fx_piece_reset_0x3C();
+int fx_piece_reset_0x90();
 
 #define W(o) (*(void **)((u8 *)arg0 + (o)))
 #define ID (*(u16 *)((u8 *)arg0 + 0x10E4))
 
-void func_80057640(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
+void special_fx_27_setup(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     ID = arg2;
     W(0x0) = (void *)0x1F800000;
     W(0x4) = (void *)0x1F800010;
@@ -46,10 +46,10 @@ void func_80057640(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     W(0x10D4) = (void *)0x1F80029C;
     W(0x10D8) = (void *)0x1F8002BC;
     W(0x10DC) = (void *)0x1F8002DC;
-    func_8006791C(arg0, ID, arg1[2], arg3);
-    func_80068098(arg0 + 0xCC, ID, arg1[3], arg3);
-    func_80068E38(arg0 + 0xE20, ID, arg1[4], arg3);
-    func_8006A004(arg0 + 0x1000, ID, arg1[5], arg3);
-    func_8006B0B4(arg0 + 0x1040, ID, arg1[6], arg3);
-    func_8005FBCC(arg0 + 0x10D4, ID, arg1[7], arg3);
+    shotfx_piece_init_at_player(arg0, ID, arg1[2], arg3);
+    fx27_beams_init(arg0 + 0xCC, ID, arg1[3], arg3);
+    fx27_column_init(arg0 + 0xE20, ID, arg1[4], arg3);
+    fx_piece_reset_0x3C(arg0 + 0x1000, ID, arg1[5], arg3);
+    fx_piece_reset_0x90(arg0 + 0x1040, ID, arg1[6], arg3);
+    shotfx_rising_model_init(arg0 + 0x10D4, ID, arg1[7], arg3);
 }

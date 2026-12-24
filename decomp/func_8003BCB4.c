@@ -7,9 +7,9 @@ typedef struct { u8 pad[0xBE]; u8 fBE; } ObjBE;
 extern u8 D_800E9624;
 extern s16 D_800F9560[];
 extern u32 D_800E9780[];
-int func_8004CB38(s16, s16);
+int angle_diff(s16, s16);
 
-s32 func_8003BCB4(ObjBE *arg0, u8 arg1, s16 arg2) {
+s32 ball_within_reach(ObjBE *arg0, u8 arg1, s16 arg2) {
     s32 ret;
 
     ret = 0;
@@ -17,7 +17,7 @@ s32 func_8003BCB4(ObjBE *arg0, u8 arg1, s16 arg2) {
         if (arg0->fBE != 0) {
             ret = 1;
         } else {
-            if ((u32)((s16) func_8004CB38(arg2, D_800F9560[arg1]) - 0x201) < 0x3FF) {
+            if ((u32)((s16) angle_diff(arg2, D_800F9560[arg1]) - 0x201) < 0x3FF) {
                 if (D_800E9780[arg1] < 0x57E4) {
                     ret = 1;
                 }

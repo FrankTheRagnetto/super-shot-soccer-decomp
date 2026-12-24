@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32;
 
 extern u8 D_8010C728[][8];
 
-void func_8009211C(s32 arg0, s32 arg1) {
+void match_stats_count(s32 arg0, s32 arg1) {
     switch (arg0) {
     case 2:
         D_8010C728[arg1][6]++;

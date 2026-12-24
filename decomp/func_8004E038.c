@@ -1005,7 +1005,7 @@ typedef struct {
 extern s8 D_800D2BD8[];
 extern s8 D_800D2BF0[];
 
-u8 func_8004E038(Obj8004E038 *arg0, s8 arg1) {
+u8 run_anim_matching_start_frame(Obj8004E038 *arg0, s8 arg1) {
     u32 idx;
     s8 ret;
 

@@ -72,19 +72,19 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80015B0C(u16 arg0) {
+void cursor_set_row(u16 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0 & 0xFFFF;
     switch (temp_a0) {                              /* irregular */
     case 0:
-        func_80096400(9, -0x5C, 0x74);
+        sprite_set_pos(9, -0x5C, 0x74);
         return;
     case 1:
-        func_80096400(9, -0x5C, 0x94);
+        sprite_set_pos(9, -0x5C, 0x94);
         return;
     case 2:
-        func_80096400(9, -0x5C, 0xB4);
+        sprite_set_pos(9, -0x5C, 0xB4);
         return;
     }
 }

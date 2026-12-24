@@ -16,23 +16,23 @@ extern u8 D_800E9624;
 extern u8 D_800FC1E0;
 extern TeamCfg D_80102850[];
 extern Obj D_800F7D28[];
-extern void func_8004EF9C(s32, s32, s32, s32);
-extern void func_8002E9EC(s32, s32, s32);
-extern int func_80046804(s32);
-extern void func_8007C35C(s32, s32);
-extern void func_8007C2E8(s32, s32);
+extern void ball_touch_record(s32, s32, s32, s32);
+extern void match_event_push(s32, s32, s32);
+extern int special_shot_family_get(s32);
+extern void special19_pass_to_player(s32, s32);
+extern void ball_pass_to_player(s32, s32);
 
-void func_8004BB44(s32 arg0, u8 who, u16 kind, u8 obj)
+void player_pass_if_owner(s32 arg0, u8 who, u16 kind, u8 obj)
 {
     s32 t;
     s32 speed;
 
     if (D_800F0F42 == who) {
         D_800F7C71 = who;
-        func_8004EF9C(arg0, who, 0, 0);
+        ball_touch_record(arg0, who, 0, 0);
         D_800F0EE5 = D_800F0F42 = 0x17;
         D_800E9624 = 4;
-        func_8002E9EC((u8)kind, who, obj);
+        match_event_push((u8)kind, who, obj);
         if (kind == 2) {
             D_800FC1E0 = who;
         }
@@ -46,10 +46,10 @@ void func_8004BB44(s32 arg0, u8 who, u16 kind, u8 obj)
         } else {
             speed = D_800F7D28[obj].speed / 10;
         }
-        if (func_80046804(who) == 0x13) {
-            func_8007C35C(who, obj);
+        if (special_shot_family_get(who) == 0x13) {
+            special19_pass_to_player(who, obj);
         } else {
-            func_8007C2E8(obj, speed);
+            ball_pass_to_player(obj, speed);
         }
     }
 }

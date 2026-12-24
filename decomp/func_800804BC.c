@@ -14,9 +14,9 @@ extern u16 D_800F7910[];
 extern u16 D_800F77C4[];
 extern u16 D_800F7D0C[];
 extern u16 D_800F77BC[];
-void func_800149AC(s32);
+void task_sleep(s32);
 
-void func_800804BC(Obj *arg0, u16 arg1) {
+void kick_power_hold_frame(Obj *arg0, u16 arg1) {
     u8 v;
     s32 i;
 
@@ -41,5 +41,5 @@ void func_800804BC(Obj *arg0, u16 arg1) {
             arg0->cnt++;
         }
     }
-    func_800149AC(1);
+    task_sleep(1);
 }

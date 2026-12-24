@@ -41,11 +41,11 @@ typedef struct
   s32 c;
 } Entry12;
 extern u16 D_800FB596;
-s16 func_8004B7AC(s32);
-void func_800149AC();
-int func_80082E90();
-void func_80083E10();
-int func_80075D48();
+s16 pad_direction_world(s32);
+void task_sleep();
+int keeper_save_move_pick();
+void keeper_save_run();
+int fixed_mul();
 int rsin();
 int rcos_v3();
 extern Obj D_800F7D28[24];
@@ -53,7 +53,7 @@ extern u8 D_800F0EE5;
 extern u16 D_800F77BC[];
 extern TrailPoint D_800F7918[48];
 extern Entry12 D_800D3188[];
-void func_800825FC(Obj *arg0, u8 arg1, u8 arg2, s8 arg3)
+void keeper_penalty_dive(Obj *arg0, u8 arg1, u8 arg2, s8 arg3)
 {
   Vec3 *v;
   Vec3 pos;
@@ -72,9 +72,9 @@ void func_800825FC(Obj *arg0, u8 arg1, u8 arg2, s8 arg3)
   {
     if ((arg3 == 0) && (D_800F77BC[pad] & 0xF000))
     {
-      arg0->unk80 = func_8004B7AC(pad);
+      arg0->unk80 = pad_direction_world(pad);
     }
-    func_800149AC(1);
+    task_sleep(1);
   }
 
   a = ((arg0->unk80 + 0x100) >> 9) & 7;
@@ -106,7 +106,7 @@ void func_800825FC(Obj *arg0, u8 arg1, u8 arg2, s8 arg3)
 
   for (i = 0; i < 60; i++)
   {
-    r = func_80082E90(arg0, arg1, &k, &idx, 0x1199, 0x1199);
+    r = keeper_save_move_pick(arg0, arg1, &k, &idx, 0x1199, 0x1199);
     if (r < 0x63)
     {
       if (dir != D_800F7D28[arg2].unk82)
@@ -118,7 +118,7 @@ void func_800825FC(Obj *arg0, u8 arg1, u8 arg2, s8 arg3)
         break;
       }
     }
-    func_800149AC(1);
+    task_sleep(1);
   }
 
   pos.vx = D_800F7918[idx].x;
@@ -194,9 +194,9 @@ void func_800825FC(Obj *arg0, u8 arg1, u8 arg2, s8 arg3)
     }
 
     d = D_800D3188[r].b;
-    pos.vx = arg0->x - func_80075D48(rsin(a), d);
-    pos.vy = func_80075D48(rcos_v3(a), d);
+    pos.vx = arg0->x - fixed_mul(rsin(a), d);
+    pos.vy = fixed_mul(rcos_v3(a), d);
     pos.vy = arg0->y - pos.vy;
   }
-  func_80083E10(arg0, arg1, r, k, idx, &pos, 0);
+  keeper_save_run(arg0, arg1, r, k, idx, &pos, 0);
 }

@@ -25,11 +25,11 @@ extern s32 D_800E9628[];
 extern s16 D_1F800004;
 extern s16 D_1F800006;
 extern GsOT D_800ECDD0[];
-int func_80075964();
-void func_80086E50();
-void func_800AB668();
+int int_to_bcd();
+void hud_digit_sprite_set();
+void GsSortFastSprite();
 
-void func_80086CB8(void)
+void hud_score_draw(void)
 {
     u8 digits[8];
     s32 a;
@@ -46,12 +46,12 @@ void func_80086CB8(void)
     if (a >= 100) {
         a = 0x99;
     } else {
-        a = func_80075964(a);
+        a = int_to_bcd(a);
     }
     if (b >= 100) {
         b = 0x99;
     } else {
-        b = func_80075964(b);
+        b = int_to_bcd(b);
     }
     digits[0] = a >> 4;
     digits[1] = a & 0xF;
@@ -62,8 +62,8 @@ void func_80086CB8(void)
     D_1F800004 = -0x90;
     D_1F800006 = -0x64;
     for (i = 0; i < 5; i++) {
-        func_80086E50((GsSPRITE *)0x1F800000, digits[i]);
-        func_800AB668((GsSPRITE *)0x1F800000, &D_800ECDD0[D_800E9628[0]], 3);
+        hud_digit_sprite_set((GsSPRITE *)0x1F800000, digits[i]);
+        GsSortFastSprite((GsSPRITE *)0x1F800000, &D_800ECDD0[D_800E9628[0]], 3);
         D_1F800004 += 8;
     }
 }

@@ -6,9 +6,9 @@ extern u8 D_8010C77C;
 extern u8 D_8010C7A0[];
 extern s32 D_800E9780[];
 
-void func_8002EC40(u8, u8 *, s32 *);
+void sort_ids_by_value(u8, u8 *, s32 *);
 
-void func_80093EE4(void) {
+void scene_sort_team1_by_ball(void) {
     s32 buf[12];
     u16 n = 0;
     u16 i;
@@ -20,5 +20,5 @@ void func_80093EE4(void) {
             n++;
         }
     }
-    func_8002EC40(n, D_8010C7A0, buf);
+    sort_ids_by_value(n, D_8010C7A0, buf);
 }

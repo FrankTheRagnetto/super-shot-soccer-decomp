@@ -11,7 +11,7 @@ int ratan2_v4();
 int rcos_v3();
 int rsin();
 
-void func_80059CEC(Pt8 *arg0, s16 *arg1, u16 arg2, u16 arg3) {
+void quad_across_segment_end(Pt8 *arg0, s16 *arg1, u16 arg2, u16 arg3) {
     VECTOR v;
     MATRIX m;
     s32 a;

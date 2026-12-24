@@ -18,16 +18,16 @@ extern u8 D_800F0F42;
 extern Obj D_800F7D28[24];
 extern s16 D_800F9560[24];
 
-void func_80048E44(unsigned short *, unsigned char);
-void func_8002E9C0();
-int func_8004CB38();
-void func_80035F08();
-void func_80045C30();
-void func_800149AC();
-void func_80045ADC();
-void func_80014AE0();
+void special_aura_holder_pose(unsigned short *, unsigned char);
+void player_task_start();
+int angle_diff();
+void player_knocked_over_hit();
+void special_shot_interrupt();
+void task_sleep();
+void special_shot_finish();
+void task_exit();
 
-void func_80048EA8(Obj *arg0, u8 arg1)
+void special13_aura_knockdown(Obj *arg0, u8 arg1)
 {
     s32 start;
     s32 t;
@@ -35,7 +35,7 @@ void func_80048EA8(Obj *arg0, u8 arg1)
     s32 k;
     u8 id;
 
-    func_8002E9C0(func_80048E44, arg0, arg1);
+    player_task_start(special_aura_holder_pose, arg0, arg1);
     start = 1;
     if (arg1 < 11) {
         start = 12;
@@ -45,20 +45,20 @@ void func_80048EA8(Obj *arg0, u8 arg1)
             if (D_800E9780[i] <= 0x12320) {
                 Obj *o = &D_800F7D28[i];
                 if (o->unk02 != 0x17 &&
-                    (s16)func_8004CB38(arg0->unk0A, D_800F9560[i]) >= 0x556) {
-                    if ((s16)func_8004CB38(o->spin, D_800F9560[i]) < 0x400) {
+                    (s16)angle_diff(arg0->unk0A, D_800F9560[i]) >= 0x556) {
+                    if ((s16)angle_diff(o->spin, D_800F9560[i]) < 0x400) {
                         k = 6;
                     } else {
                         k = 7;
                     }
                     id = i;
-                    func_80035F08(arg1, id, D_800F9560[i], k, 0, 1);
-                    func_80045C30(id);
+                    player_knocked_over_hit(arg1, id, D_800F9560[i], k, 0, 1);
+                    special_shot_interrupt(id);
                 }
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_80045ADC(arg1);
-    func_80014AE0();
+    special_shot_finish(arg1);
+    task_exit();
 }

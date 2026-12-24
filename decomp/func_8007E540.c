@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { u8 pad[0x1730]; s32 v; } S7D28;
 extern S7D28 D_800F7D28;
 
-void func_8007E540(s32 arg0) {
+void ball_slow_down(s32 arg0) {
     s32 v = (D_800F7D28.v * arg0) >> 8;
     if (v < 0x10000) {
         v = 0x10000;

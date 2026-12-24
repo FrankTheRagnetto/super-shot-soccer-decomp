@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern M2C_UNK D_800E9638;
 
 
-void func_8004ED80(void) {
+void ball_touch_history_reset(void) {
     M2C_FIELD(&D_800E9638, s8 *, 0) = 0x1F;
     M2C_FIELD(&D_800E9638, s8 *, 0xC) = 0x1F;
     M2C_FIELD(&D_800E9638, s8 *, 0xF) = 0x6A;

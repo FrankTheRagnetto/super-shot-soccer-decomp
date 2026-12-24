@@ -12,33 +12,33 @@ extern u8 D_8009FA72[];
 extern u8 D_8009FAE6[];
 extern u8 D_8009FB5A[];
 
-void func_80094164(s32, u8 *);
+void script_channel_start(s32, u8 *);
 
-void func_80015B98(u16 arg0) {
+void cup_group_script_start(u16 arg0) {
     switch (arg0) {
     case 0:
-        func_80094164(1, D_8009F82E);
+        script_channel_start(1, D_8009F82E);
         break;
     case 1:
-        func_80094164(1, D_8009F8A2);
+        script_channel_start(1, D_8009F8A2);
         break;
     case 2:
-        func_80094164(1, D_8009F916);
+        script_channel_start(1, D_8009F916);
         break;
     case 3:
-        func_80094164(1, D_8009F98A);
+        script_channel_start(1, D_8009F98A);
         break;
     case 4:
-        func_80094164(1, D_8009F9FE);
+        script_channel_start(1, D_8009F9FE);
         break;
     case 5:
-        func_80094164(1, D_8009FA72);
+        script_channel_start(1, D_8009FA72);
         break;
     case 6:
-        func_80094164(1, D_8009FAE6);
+        script_channel_start(1, D_8009FAE6);
         break;
     case 7:
-        func_80094164(1, D_8009FB5A);
+        script_channel_start(1, D_8009FB5A);
         break;
     }
 }

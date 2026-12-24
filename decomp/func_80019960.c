@@ -8,9 +8,9 @@ typedef struct { u8 pad0[3]; s8 unk3; u8 pad4[4]; } Player;
 extern Team D_800FA258[];
 extern Player D_800FA338[][20];
 
-int func_8001A0C4(s32);
+int lineup_subs_used_count(s32);
 
-s32 func_80019960(s32 arg0, u8 a, u8 b) {
+s32 lineup_swap_request(s32 arg0, u8 a, u8 b) {
     s32 r = -1;
     u8 t;
     u8 t2;
@@ -27,7 +27,7 @@ s32 func_80019960(s32 arg0, u8 a, u8 b) {
             a = b;
             b = t;
         }
-        if (D_800FA258[arg0].unk1 == 0 || func_8001A0C4(arg0) < 3 || D_800FA258[arg0].slot[b] < 11) {
+        if (D_800FA258[arg0].unk1 == 0 || lineup_subs_used_count(arg0) < 3 || D_800FA258[arg0].slot[b] < 11) {
             do { r = 0; } while (0);
         }
         t = D_800FA258[arg0].slot[a];

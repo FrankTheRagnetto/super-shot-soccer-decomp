@@ -16,7 +16,7 @@ extern u8  D_800DDAA0[][2];
 extern u8  D_800F77B0;
 extern u8  D_800F77B1;
 
-void func_8008A56C(void) {
+void team_attitude_update(void) {
     s32 row;
     s32 d;
 

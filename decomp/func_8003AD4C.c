@@ -27,20 +27,20 @@ extern u32 D_800E9780[];
 extern u8 D_800F0F42;
 extern Kick D_800D28D8[];
 extern Kick D_800D29F8[];
-void func_800149AC();
-void func_8001C3F0();
-void func_8001C598();
-void func_8001C704();
-int func_8001C7B4();
-int func_8004B600();
-void func_8004BCA0();
-void func_8004BD78();
-void func_8004BF44();
-int func_8004CA70();
-int func_8004CB38();
-void func_8004D734();
-void func_8004DD58(void *);
-int func_80075D48();
+void task_sleep();
+void player_anim_start_turned();
+void player_anim_start_add_turn();
+void player_anim_start();
+int anim_length();
+int obj_dist2_to_point();
+void player_pass_at_restart();
+void player_kick_ball();
+void player_kick_charged();
+int angle_midpoint();
+int angle_diff();
+void move_to_point_in_frames();
+void anim_wait_end(void *);
+int fixed_mul();
 int rcos_v3();
 int rsin();
 
@@ -51,13 +51,13 @@ extern u16 D_800F7910[];
 extern u16 D_800F77C4[];
 extern u16 D_800F7D0C[];
 extern u16 D_800F77BC[];
-int func_8004B908();
-void func_8004C174();
-void func_8004C26C();
-void func_800878F0();
-int func_8008EE80();
+int dist2_to_attacked_goal();
+void player_shoot_basic();
+void player_shoot();
+void shot_power_charge_78f0();
+int crowd_react_hush();
 
-void func_8003AD4C(Obj *o, u8 id, s16 dir, u16 mode, u8 target)
+void set_piece_run_up_and_kick(Obj *o, u8 id, s16 dir, u16 mode, u8 target)
 {
     VECTOR pos;
     s16 ang;
@@ -85,11 +85,11 @@ void func_8003AD4C(Obj *o, u8 id, s16 dir, u16 mode, u8 target)
         ang = -D_800F9560[id];
     }
     o->unk4 = o->unk6 = dir;
-    func_8001C704(o, id, 0x128, 0x100, 0x22, (u8)side);
+    player_anim_start(o, id, 0x128, 0x100, 0x22, (u8)side);
     o->unk30 = 0;
     o->unk2C = 0x14000;
     o->unk34 = 0x400;
-    func_800149AC(1);
+    task_sleep(1);
     if (o->flags & 4) {
         k = o->flags & 3;
         switch (mode & 0xF0) {
@@ -116,7 +116,7 @@ void func_8003AD4C(Obj *o, u8 id, s16 dir, u16 mode, u8 target)
     while (D_800E9780[id] >= 0x67CA) {
         ang = D_800F9560[id];
         if (D_800E9780[id] > 0x18124) {
-            t = func_8004CB38(dir, ang) >> 1;
+            t = angle_diff(dir, ang) >> 1;
             if (side == 0) {
                 ang = ang + t;
             } else {
@@ -127,7 +127,7 @@ void func_8003AD4C(Obj *o, u8 id, s16 dir, u16 mode, u8 target)
         if (o->flags & 4) {
             if (held == 1 && (btn & D_800F77BC[k]) > 0) {
                 if ((mode & 0xF0) == 0x40 || (mode & 0xF0) == 0x50) {
-                    func_800878F0(id);
+                    shot_power_charge_78f0(id);
                 }
                 o->unkC0++;
             } else {
@@ -136,16 +136,16 @@ void func_8003AD4C(Obj *o, u8 id, s16 dir, u16 mode, u8 target)
         } else if (cnt != 0) {
             cnt--;
             if ((mode & 0xF0) == 0x40 || (mode & 0xF0) == 0x50) {
-                func_800878F0(id);
+                shot_power_charge_78f0(id);
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     n = 0;
     switch (mode & 0xF0) {
     case 0x10:
     case 0x20:
-        r = func_8004B600(o, D_800F7D28[target].x, D_800F7D28[target].y);
+        r = obj_dist2_to_point(o, D_800F7D28[target].x, D_800F7D28[target].y);
         if (target > 0x16 || r > 0x718E4) {
             n = 12;
         }
@@ -155,7 +155,7 @@ void func_8003AD4C(Obj *o, u8 id, s16 dir, u16 mode, u8 target)
         d = D_800D29F8;
         break;
     case 0x40:
-        func_8004B908(o, id);
+        dist2_to_attacked_goal(o, id);
         d = D_800D2A1C;
         break;
     case 0x50:
@@ -168,8 +168,8 @@ void func_8003AD4C(Obj *o, u8 id, s16 dir, u16 mode, u8 target)
         d = &D_800D2AC4[n];
         break;
     case 0x60:
-        func_8008EE80();
-        func_8004B908(o, id);
+        crowd_react_hush();
+        dist2_to_attacked_goal(o, id);
         d = D_800D2A88;
         break;
     }
@@ -180,41 +180,41 @@ void func_8003AD4C(Obj *o, u8 id, s16 dir, u16 mode, u8 target)
     if (side) {
         ofs = (s16)-ofs;
     }
-    a = (s16)func_8004CA70(dir, o->unkA);
-    b = (s16)func_8004CB38(a, o->unkA) / len;
+    a = (s16)angle_midpoint(dir, o->unkA);
+    b = (s16)angle_diff(a, o->unkA) / len;
     a += ofs;
-    pos.vx = D_800F7D28[23].x + func_80075D48(rsin(a), dist);
-    pos.vy = D_800F7D28[23].y + func_80075D48(rcos_v3(a), dist);
+    pos.vx = D_800F7D28[23].x + fixed_mul(rsin(a), dist);
+    pos.vy = D_800F7D28[23].y + fixed_mul(rcos_v3(a), dist);
     c = ((d->n << 8) + 0x80) / len;
     o->unk34 = -(o->unk30 / 4);
     o->unk6 = dir;
-    func_8001C3F0(o, id, frame, c, b, (u8)side);
-    func_8004D734(o, &pos, len);
-    func_800149AC(len);
-    o->unk34 = -o->unk30 / (u8)(((func_8001C7B4(frame) - len) >> 1) + 1);
+    player_anim_start_turned(o, id, frame, c, b, (u8)side);
+    move_to_point_in_frames(o, &pos, len);
+    task_sleep(len);
+    o->unk34 = -o->unk30 / (u8)(((anim_length(frame) - len) >> 1) + 1);
     D_800F0F42 = id;
     switch (mode & 0xF0) {
     case 0x10:
-        func_8004BCA0(o, id, target, 0, 1);
+        player_pass_at_restart(o, id, target, 0, 1);
         break;
     case 0x20:
-        func_8004BD78(o, id, dir, 0);
+        player_kick_ball(o, id, dir, 0);
         break;
     case 0x30:
-        func_8004BF44(o, id, dir, 4);
+        player_kick_charged(o, id, dir, 4);
         break;
     case 0x40:
-        func_8004C174(o, id, dir, mode & 0xF);
+        player_shoot_basic(o, id, dir, mode & 0xF);
         break;
     case 0x50:
-        func_8004C174(o, id, o->unk80, 1);
+        player_shoot_basic(o, id, o->unk80, 1);
         break;
     case 0x60:
-        func_8004C26C(o, id, dir, 7);
+        player_shoot(o, id, dir, 7);
         break;
     }
-    func_8004DD58(o);
+    anim_wait_end(o);
     o->unk6 = D_800F9560[id];
-    func_8001C598(o, id, 0, 0x100, 0xE3, 0);
-    func_800149AC(4);
+    player_anim_start_add_turn(o, id, 0, 0x100, 0xE3, 0);
+    task_sleep(4);
 }

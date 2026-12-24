@@ -4,62 +4,62 @@ typedef int s32; typedef unsigned int u32;
 extern s8 D_800F7D10;
 extern u8 D_800FB550;
 extern u16 D_800E9658;
-s32 func_8001A130(u8);
-s32 func_8001A288(u8);
-void func_800149AC();
-void func_80014758(s32);
-void func_80014728(s32);
-void func_800926E0();
-void func_8002E844(void);
-void func_8002E56C(void);
+s32 player_yellow_card(u8);
+s32 player_red_card(u8);
+void task_sleep();
+void task_pause(s32);
+void task_resume(s32);
+void match_scene_play_at_spot();
+void match_kill_object_tasks(void);
+void players_load_abilities(void);
 
-void func_800248A8(u8 arg0, u8 arg1) {
+void foul_card_check(u8 arg0, u8 arg1) {
     s32 r;
     u16 k;
 
     D_800FB550 = 0;
     if (D_800F7D10 >= 2) {
         if (D_800F7D10 == 2) {
-            r = func_8001A130(arg0);
+            r = player_yellow_card(arg0);
             if (r > 0) {
                 D_800FB550 = 1;
                 if (r == 1) {
-                    func_800149AC(2);
+                    task_sleep(2);
                     k = (D_800E9658 & 1) + 0xA;
-                    func_80014758(0xA);
-                    func_80014758(0xB);
-                    func_800926E0(k, arg0, arg1, 0x2D);
-                    func_80014728(0xA);
-                    func_80014728(0xB);
-                    func_800149AC(1);
+                    task_pause(0xA);
+                    task_pause(0xB);
+                    match_scene_play_at_spot(k, arg0, arg1, 0x2D);
+                    task_resume(0xA);
+                    task_resume(0xB);
+                    task_sleep(1);
                 } else {
-                    func_800149AC(2);
-                    func_80014758(0xA);
-                    func_80014758(0xB);
+                    task_sleep(2);
+                    task_pause(0xA);
+                    task_pause(0xB);
                     k = 0xE;
-                    func_800926E0(k, arg0, arg1, 0x2D);
-                    func_80014728(0xA);
-                    func_80014728(0xB);
-                    func_800149AC(1);
+                    match_scene_play_at_spot(k, arg0, arg1, 0x2D);
+                    task_resume(0xA);
+                    task_resume(0xB);
+                    task_sleep(1);
                 }
             } else {
-                func_800149AC(2);
+                task_sleep(2);
             }
         } else {
-            if (func_8001A288(arg0) > 0) {
+            if (player_red_card(arg0) > 0) {
                 D_800FB550 = 1;
-                func_800149AC(2);
+                task_sleep(2);
                 k = (D_800E9658 & 1) | 0xC;
-                func_800926E0(k, arg0, arg1, 0x2D);
-                func_800149AC(1);
+                match_scene_play_at_spot(k, arg0, arg1, 0x2D);
+                task_sleep(1);
             } else {
-                func_800149AC(2);
+                task_sleep(2);
             }
         }
-        func_8002E844();
-        func_8002E56C();
+        match_kill_object_tasks();
+        players_load_abilities();
     } else {
-        func_800149AC(2);
+        task_sleep(2);
     }
     D_800F7D10 = 0;
 }

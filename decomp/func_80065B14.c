@@ -86,13 +86,13 @@ typedef struct { u8 pad[0x20]; Elem e[3]; MATRIX m; s16 unk598; u8 unk59A; } Wor
 extern SprDef D_800D4D4C[];
 extern SpriteFrame D_800D5CC8[];
 
-void func_80059E9C();
-void func_800AAC88();
-void func_800A0F88();
-u16 func_800AABC8();
-u16 func_800AAC08();
+void fx_sprite_from_def();
+void SetSemiTrans();
+void memset();
+u16 GetTPage();
+u16 GetClut();
 
-void func_80065B14(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
+void shotfx_ring_aura_init(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
     GsSPRITE spr;
     s32 i;
     s32 j;
@@ -100,23 +100,23 @@ void func_80065B14(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
     SprDef *d = (SprDef *)(arg2 * 28 + (u8 *)D_800D4D4C);
     Elem *e;
 
-    func_80059E9C(&spr, &D_800D5CC8[d->frame], arg3);
+    fx_sprite_from_def(&spr, &D_800D5CC8[d->frame], arg3);
     for (i = 0, e = arg0->e; i < 3; i++, e++) {
         for (j = 0; j < 2; j++) {
             for (k = 0; k < 5; k++) {
                 ((P_TAG *)(&e->poly[j][k]))->len = (u8)7, ((P_TAG *)(&e->poly[j][k]))->code = (u8)0x24;
-                func_800AAC88((&e->poly[j][k]), 1);
+                SetSemiTrans((&e->poly[j][k]), 1);
                 e->poly[j][k].r0 = e->poly[j][k].g0 = e->poly[j][k].b0 = 0;
                 e->poly[j][k].u0 = spr.u;
                 e->poly[j][k].u2 = e->poly[j][k].u1 = spr.u + spr.w - 1;
                 e->poly[j][k].v0 = e->poly[j][k].v1 = spr.v;
                 e->poly[j][k].v2 = spr.v + spr.h - 1;
                 if (arg3 == 1) {
-                    e->poly[j][k].tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
-                    e->poly[j][k].clut = func_800AAC08(spr.cx, spr.cy);
+                    e->poly[j][k].tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
+                    e->poly[j][k].clut = GetClut(spr.cx, spr.cy);
                 } else {
-                    e->poly[j][k].tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
-                    e->poly[j][k].clut = func_800AAC08(spr.cx, spr.cy);
+                    e->poly[j][k].tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
+                    e->poly[j][k].clut = GetClut(spr.cx, spr.cy);
                 }
             }
         }
@@ -126,7 +126,7 @@ void func_80065B14(Work *arg0, u16 arg1, u8 arg2, u8 arg3) {
     arg0->e[0].flag = 1;
     arg0->e[1].flag = 0;
     arg0->e[2].flag = 0;
-    func_800A0F88(&arg0->m, 0, 0x20);
+    memset(&arg0->m, 0, 0x20);
     for (j = 0; j < 3; j++) {
         arg0->m.m[j][j] = 0x1000;
     }

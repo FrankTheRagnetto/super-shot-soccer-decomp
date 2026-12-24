@@ -45,13 +45,13 @@ extern MATRIX D_800FBE18;
 extern s32 D_800F0FA8;
 extern s32 D_800D5950[][3];
 int RotMatrixYXZ_gte();
-s32 func_80075D48(s32, s32);
-void func_80075EBC(MATRIX *, VECTOR *);
-void func_80075F1C(MATRIX *, MATRIX *, MATRIX *);
-void func_80075DB8(MATRIX *, void *);
-void func_80075E38(void *, s16 *, s32);
-s32 func_8005A2BC(s16 *);
-void func_8005982C(void *, u8);
+s32 fixed_mul(s32, s32);
+void matrix_set_translation(MATRIX *, VECTOR *);
+void matrix_compose_gte(MATRIX *, MATRIX *, MATRIX *);
+void matrix_position_get(MATRIX *, void *);
+void point_project_to_screen(void *, s16 *, s32);
+s32 screen_tri_visible(s16 *);
+void fx_timer_tick(void *, u8);
 
 typedef struct { unsigned addr : 24; unsigned len : 8; } P_TAG;
 #define setaddr(p, _addr) (((P_TAG *)(p))->addr = (u32)(_addr))
@@ -60,16 +60,16 @@ typedef struct { unsigned addr : 24; unsigned len : 8; } P_TAG;
 
 #define DRAW(G) \
     for (j = 0; j < 6; j++) { \
-        v.vx = func_80075D48(D_800D5950[j][0], r) >> 12; \
-        v.vy = (func_80075D48(D_800D5950[j][1], r) >> 12) - t->offy; \
-        v.vz = (func_80075D48(D_800D5950[j][2], r) >> 12) + t->offz; \
+        v.vx = fixed_mul(D_800D5950[j][0], r) >> 12; \
+        v.vy = (fixed_mul(D_800D5950[j][1], r) >> 12) - t->offy; \
+        v.vz = (fixed_mul(D_800D5950[j][2], r) >> 12) + t->offz; \
         *p->m0 = p->lm; \
-        func_80075EBC(p->m0, &v); \
-        func_80075F1C(p->m2, p->m0, p->m0); \
-        func_80075F1C(p->m3, p->m0, p->m0); \
-        func_80075F1C(p->m1, p->m0, p->m0); \
-        func_80075DB8(p->m0, p->out); \
-        func_80075E38(p->out, q[j], D_800F0FA8); \
+        matrix_set_translation(p->m0, &v); \
+        matrix_compose_gte(p->m2, p->m0, p->m0); \
+        matrix_compose_gte(p->m3, p->m0, p->m0); \
+        matrix_compose_gte(p->m1, p->m0, p->m0); \
+        matrix_position_get(p->m0, p->out); \
+        point_project_to_screen(p->out, q[j], D_800F0FA8); \
     } \
     for (j = 0; j < 5; j++) { \
         G->poly[D_800E9628][j].x2 = q[0][0]; \
@@ -96,7 +96,7 @@ typedef struct { unsigned addr : 24; unsigned len : 8; } P_TAG;
         q2[1][1] = G->poly[D_800E9628][j].y1; \
         q2[2][0] = G->poly[D_800E9628][j].x2; \
         q2[2][1] = G->poly[D_800E9628][j].y2; \
-        if (func_8005A2BC(q2[0]) != 0) { \
+        if (screen_tri_visible(q2[0]) != 0) { \
             z = z / 3; \
             z = z >> 5; \
             if (z >= 0) { \
@@ -105,7 +105,7 @@ typedef struct { unsigned addr : 24; unsigned len : 8; } P_TAG;
         } \
     }
 
-s32 func_80065D94(Obj *p, u8 idx, u8 mode)
+s32 shotfx_ring_aura_draw(Obj *p, u8 idx, u8 mode)
 {
     VECTOR v;
     s32 r;
@@ -176,7 +176,7 @@ draw:
     v.vy = -pl->z >> 12;
     v.vz = pl->y >> 12;
     *p->m3 = p->lm;
-    func_80075EBC(p->m3, &v);
+    matrix_set_translation(p->m3, &v);
     *p->m1 = D_800FBE18;
     {
     Grp *g;
@@ -203,7 +203,7 @@ draw:
                     }
                 }
                 DRAW(g)
-                func_8005982C(&g->ent, mode);
+                fx_timer_tick(&g->ent, mode);
             }
         }
         break;
@@ -218,6 +218,6 @@ draw:
     }
     }
 end:
-    func_8005982C(&p->cnt, mode);
+    fx_timer_tick(&p->cnt, mode);
     return 0;
 }

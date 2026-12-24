@@ -19,9 +19,9 @@ extern s32 D_800FC3D4;
 extern s32 D_800FC3D8;
 int rsin();
 int rcos_v3();
-int func_80075D48();
-int func_8004B5D0();
-void func_8004F280(Obj *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u16 arg6)
+int fixed_mul();
+int angle_from_point();
+void intercept_heading_get(Obj *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u16 arg6)
 {
   s32 spd;
   s32 sn;
@@ -44,10 +44,10 @@ void func_8004F280(Obj *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
     D_800FC3D8 = D_800F7D28[arg1].unk1C;
     sn = rsin(D_800F7D28[arg1].unk4);
     cs = rcos_v3(D_800F7D28[arg1].unk4);
-    D_800FC3D4 -= func_80075D48(sn, arg5);
-    D_800FC3D8 -= func_80075D48(cs, arg5);
-    sn = func_80075D48(sn, spd);
-    cs = func_80075D48(cs, spd);
+    D_800FC3D4 -= fixed_mul(sn, arg5);
+    D_800FC3D8 -= fixed_mul(cs, arg5);
+    sn = fixed_mul(sn, spd);
+    cs = fixed_mul(cs, spd);
     ox = arg0->unk18;
     oz = arg0->unk1C;
     if (arg3 < 0)
@@ -95,5 +95,5 @@ void func_8004F280(Obj *arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
       i++;
     }
   }
-  func_8004B5D0(arg0, D_800FC3D4, D_800FC3D8);
+  angle_from_point(arg0, D_800FC3D4, D_800FC3D8);
 }

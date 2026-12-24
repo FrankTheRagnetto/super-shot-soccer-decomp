@@ -33,10 +33,10 @@ extern Cmd D_800FB5A8;
 extern u8 D_800FB609;
 extern s32 D_800FC230;
 extern s32 D_800FC250;
-void func_800151D4();
-void func_80026BE4(void *, u8, s8, s8);
+void formation_data_load();
+void team_ai_plan_reset(void *, u8, s8, s8);
 
-void func_80026CF4(void)
+void formation_data_refresh(void)
 {
     u16 i;
     u32 *p;
@@ -47,7 +47,7 @@ void func_80026CF4(void)
 
     if (D_800F7C60 != D_800F77AE) {
         D_800F7C60 = D_800F77AE;
-        func_800151D4(D_800F77AE, D_800FB614);
+        formation_data_load(D_800F77AE, D_800FB614);
         p = (u32 *)D_800FB614;
         for (i = 0; i < 0xA2; i++) {
             *p += (u32)D_800FB614;
@@ -61,12 +61,12 @@ void func_80026CF4(void)
             D_800FB5D8.x0 = 1;
             D_800FB5D8.x1 = 0;
             D_800FB5D8.x4 = D_800FB60C[D_800F1016].a;
-            func_80026BE4(&D_800FC230, 1, 1, 0);
+            team_ai_plan_reset(&D_800FC230, 1, 1, 0);
         } else {
             D_800FB5A8.x0 = 1;
             D_800FB5A8.x1 = 0;
             D_800FB5A8.x4 = D_800FB60C[D_800F1016].b;
-            func_80026BE4(&D_800FC230, 1, 0, 0);
+            team_ai_plan_reset(&D_800FC230, 1, 0, 0);
         }
         D_800E9618 = D_800F7C62 = 0xFF;
     }
@@ -75,7 +75,7 @@ void func_80026CF4(void)
     }
     if (D_800F7C61 != D_800F77AF) {
         D_800F7C61 = D_800F77AF;
-        func_800151D4(D_800F77AF, D_800FB618);
+        formation_data_load(D_800F77AF, D_800FB618);
         p = (u32 *)D_800FB618;
         for (i = 0; i < 0xA2; i++) {
             *p += (u32)D_800FB618;
@@ -89,12 +89,12 @@ void func_80026CF4(void)
             D_800FB5D8.x0 = 1;
             D_800FB5D8.x1 = 0;
             D_800FB5D8.x4 = D_800FB610[D_800F1072].a;
-            func_80026BE4(&D_800FC250, 0xC, 1, 0);
+            team_ai_plan_reset(&D_800FC250, 0xC, 1, 0);
         } else {
             D_800FB5A8.x0 = 1;
             D_800FB5A8.x1 = 0;
             D_800FB5A8.x4 = D_800FB610[D_800F1072].b;
-            func_80026BE4(&D_800FC250, 0xC, 0, 0);
+            team_ai_plan_reset(&D_800FC250, 0xC, 0, 0);
         }
         D_800E9619 = D_800F7C63 = 0xFF;
     }

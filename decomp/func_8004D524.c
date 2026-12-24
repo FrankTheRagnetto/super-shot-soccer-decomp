@@ -6,13 +6,13 @@ typedef struct { s32 x, y, z; } V;
 
 s32 rsin(s32);
 s32 rcos_v3(s32);
-s32 func_80075D48(s32, s32);
-s32 func_80075D9C(s32, s32);
-void func_8002EAC8(u16, V *);
+s32 fixed_mul(s32, s32);
+s32 div_or_zero(s32, s32);
+void ball_forecast_get(u16, V *);
 s32 ratan2_v4(s32, s32);
 s32 SquareRoot0_v3(s32);
 
-void func_8004D524(u8 *arg0, u8 arg1, s16 arg2, s32 arg3) {
+void player_run_to_ball_point(u8 *arg0, u8 arg1, s16 arg2, s32 arg3) {
     V v;
     s16 a;
     s32 x;
@@ -20,15 +20,15 @@ void func_8004D524(u8 *arg0, u8 arg1, s16 arg2, s32 arg3) {
     s32 r;
 
     a = arg2 + *(s16 *)(arg0 + 0xA);
-    x = *(s32 *)(arg0 + 0x18) - func_80075D48(rsin(a), arg3);
-    y = *(s32 *)(arg0 + 0x1C) - func_80075D48(rcos_v3(a), arg3);
-    func_8002EAC8(arg1, &v);
+    x = *(s32 *)(arg0 + 0x18) - fixed_mul(rsin(a), arg3);
+    y = *(s32 *)(arg0 + 0x1C) - fixed_mul(rcos_v3(a), arg3);
+    ball_forecast_get(arg1, &v);
     x -= v.x;
     y -= v.y;
     *(s16 *)(arg0 + 4) = ratan2_v4(x, y);
     x >>= 12;
     y >>= 12;
-    r = func_80075D9C((SquareRoot0_v3(x * x + y * y) << 12) | 0x800, arg1);
+    r = div_or_zero((SquareRoot0_v3(x * x + y * y) << 12) | 0x800, arg1);
     if (r > 0x32000) {
         r = 0x32000;
     }

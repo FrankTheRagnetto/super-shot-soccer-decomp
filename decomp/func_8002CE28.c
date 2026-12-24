@@ -41,10 +41,10 @@ extern u8 D_800FC370;
 extern Vec D_800FC388;
 extern u8 D_80102850[];
 extern u8 D_800FC374[];
-int func_8007FC3C();
-u16 func_80059910();
+int ball_is_in_net();
+u16 special_fx_frame_get();
 
-void func_8002CE28(void) {
+void replay_record_frame(void) {
     s32 f;
     u16 v;
     s32 i;
@@ -83,16 +83,16 @@ void func_8002CE28(void) {
     r->bE = D_800F0F42;
     r->b9 = D_800F0F41;
     r->bB = D_800F0F40;
-    r->bC = func_8007FC3C();
+    r->bC = ball_is_in_net();
     r->b6 = D_800FC370;
     r++;
     r->x = D_800FC388.x;
     r->y = D_800FC388.y;
     r->z = D_800FC388.z;
-    v = func_80059910(1);
+    v = special_fx_frame_get(1);
     r->b6 = v >> 8;
     r->b7 = v;
-    v = func_80059910(2);
+    v = special_fx_frame_get(2);
     r->b8 = v >> 8;
     r->b9 = v;
     r->bA = D_80102850[3];

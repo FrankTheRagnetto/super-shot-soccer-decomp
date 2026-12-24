@@ -55,16 +55,16 @@ extern u8 D_800D41AC[];
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
 
-Pos *func_8002008C(u8);
-void func_80059E9C();
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-u16 func_80075088(void);
+Pos *object_screen_pos_get(u8);
+void fx_sprite_from_def();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+u16 rand16(void);
 s32 rcos_v3();
 s32 rsin();
 void GsSortSprite_v3(GsSPRITE *, GsOT *, u16);
 
-s32 func_8005A638(Fx *arg0, u8 arg1, u8 arg2) {
+s32 shotfx_gather_sprites_draw(Fx *arg0, u8 arg1, u8 arg2) {
     Anim *e;
     Pos *p;
     s32 i;
@@ -74,14 +74,14 @@ s32 func_8005A638(Fx *arg0, u8 arg1, u8 arg2) {
     s32 ret;
 
     e = &D_800D3F9C[arg1];
-    p = func_8002008C(0x17);
-    func_80059E9C(arg0->spr, &D_800D5CC8[e->spr1], arg2);
+    p = object_screen_pos_get(0x17);
+    fx_sprite_from_def(arg0->spr, &D_800D5CC8[e->spr1], arg2);
     if (arg0->time < e->start + e->len) {
         if (arg0->time >= e->start) {
             for (i = 0; i < 16; i++) {
                 if (arg0->on[i] == 0) {
                     arg0->pos[i] = e->h << 12;
-                    arg0->ang[i] = func_80075088();
+                    arg0->ang[i] = rand16();
                     arg0->fade[i] = 0;
                     arg0->on[i] = 1;
                     arg0->cnt[i] = 0;
@@ -89,15 +89,15 @@ s32 func_8005A638(Fx *arg0, u8 arg1, u8 arg2) {
                 }
             }
         } else {
-            func_8005982C(&arg0->time, arg2);
+            fx_timer_tick(&arg0->time, arg2);
             return 0;
         }
     }
-    func_8005982C(&arg0->time, arg2);
+    fx_timer_tick(&arg0->time, arg2);
     if ((arg0->time & 3) >= 2) {
-        func_80059E9C(arg0->spr, &D_800D5CC8[e->spr2], arg2);
+        fx_sprite_from_def(arg0->spr, &D_800D5CC8[e->spr2], arg2);
     } else {
-        func_80059E9C(arg0->spr, &D_800D5CC8[e->spr1], arg2);
+        fx_sprite_from_def(arg0->spr, &D_800D5CC8[e->spr1], arg2);
     }
     if ((s16)p->z == 0) {
         return 0;
@@ -107,7 +107,7 @@ s32 func_8005A638(Fx *arg0, u8 arg1, u8 arg2) {
     for (i = 0; i < 16; i++) {
         if (arg0->on[i] != 0 && arg0->pos[i] != 0) {
             ret = 0;
-            if (func_800598AC(arg2) == 0) {
+            if (special_fx_is_frozen(arg2) == 0) {
                 if (arg0->cnt[i] < e->t0 + e->t1 + e->t2 + e->t3) {
                     if (arg0->cnt[i] >= e->t0 + e->t1 + e->t2) {
                         if (arg0->fade[i] > e->step) {

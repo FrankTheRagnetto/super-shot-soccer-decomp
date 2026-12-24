@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern u16 D_800F7D28;
-void func_800290B8(void *arg0)
+void player_target_follow_ball(void *arg0)
 {
   s32 var_a2;
   int new_var;

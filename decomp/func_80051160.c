@@ -23,12 +23,12 @@ typedef struct Obj {
 
 int rsin();
 int rcos_v3();
-int func_80075D48();
-int func_80075D64();
-int func_8004B5D0();
-int func_8004CB38();
+int fixed_mul();
+int fixed_div();
+int angle_from_point();
+int angle_diff();
 
-u16 func_80051160(Obj *o, s16 ang, s32 k) {
+u16 ball_trap_spots_rate(Obj *o, s16 ang, s32 k) {
     s32 s;
     s32 c;
     s32 x;
@@ -48,13 +48,13 @@ u16 func_80051160(Obj *o, s16 ang, s32 k) {
     s = rsin(ang);
     c = rcos_v3(ang);
     if (k != 0) {
-        x = o->x - func_80075D48(s, 0x28F5C);
-        y = o->y - func_80075D48(c, 0x28F5C);
-        dx = func_80075D48(s, k);
-        dy = func_80075D48(c, k);
+        x = o->x - fixed_mul(s, 0x28F5C);
+        y = o->y - fixed_mul(c, 0x28F5C);
+        dx = fixed_mul(s, k);
+        dy = fixed_mul(c, k);
     } else {
-        x = o->x - func_80075D48(s, 0x28F5C);
-        y = o->y - func_80075D48(c, 0x28F5C);
+        x = o->x - fixed_mul(s, 0x28F5C);
+        y = o->y - fixed_mul(c, 0x28F5C);
         dy = 0;
         dx = 0;
     }
@@ -66,7 +66,7 @@ u16 func_80051160(Obj *o, s16 ang, s32 k) {
         y -= dy;
         b = 99;
         if (i >= 5) {
-            d = func_80075D64(D_800F7918[i].z, w);
+            d = fixed_div(D_800F7918[i].z, w);
             if (d < 0xFC962) {
                 ex = (x - D_800F7918[i].x) >> 12;
                 ey = (y - D_800F7918[i].y) >> 12;
@@ -77,7 +77,7 @@ u16 func_80051160(Obj *o, s16 ang, s32 k) {
                     } else if (dd < 0x2341) {
                         b = 5;
                     } else {
-                        a = func_8004CB38(o->unk0A, func_8004B5D0(o, D_800F7918[i].x, D_800F7918[i].y));
+                        a = angle_diff(o->unk0A, angle_from_point(o, D_800F7918[i].x, D_800F7918[i].y));
                         if (a < 0x1C7) {
                             b = 10;
                         } else if (a >= 0x239 && a < 0x4E3) {

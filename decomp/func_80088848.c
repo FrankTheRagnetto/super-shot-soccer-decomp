@@ -4,8 +4,8 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 extern u8 D_800F7C70;
-void func_80088870(s32, s32);
+void match_event_announce(s32, s32);
 
-void func_80088848(s32 arg0) {
-    func_80088870(arg0, D_800F7C70);
+void match_event_announce_current(s32 arg0) {
+    match_event_announce(arg0, D_800F7C70);
 }

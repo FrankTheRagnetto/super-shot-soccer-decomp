@@ -11,9 +11,9 @@ extern SV D_800FB4F0;
 extern s16 D_800FB50E;
 extern P D_800F7D28[];
 extern Q D_800EA428[];
-void func_80020020(void);
+void shadow_matrix_update(void);
 
-void func_800200FC(void) {
+void shadow_setup_default(void) {
     s32 i;
     Q *q;
     s32 *d;
@@ -23,7 +23,7 @@ void func_800200FC(void) {
         D_800FB4F0.z = 0;
         D_800FB4F0.x = 0;
         D_800FB50E = 0x134;
-        func_80020020();
+        shadow_matrix_update();
         q = D_800EA428; p = D_800F7D28; d = &p->f84;
         for (i = 0; i < 22; i++) {
             *d = q->f8 + 0xB4;

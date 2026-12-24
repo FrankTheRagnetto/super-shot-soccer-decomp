@@ -72,8 +72,8 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8008BC6C(void) {
-    func_8008BCEC(0);
-    func_8008BD3C(0);
-    func_800147A8(9);
+void overlay_objects_stop_b(void) {
+    goal_scene_pieces_show(0);
+    goal_scene_side_pieces_show(0);
+    task_kill(9);
 }

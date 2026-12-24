@@ -10,7 +10,7 @@ extern u16 D_800E971C;
 extern u16 D_800E971E;
 extern Team D_800DBEEC[];
 
-s32 func_80079A94(u8 a, u8 b) {
+s32 lineup_player_has_special(u8 a, u8 b) {
     u8 c;
     u16 t;
     s32 i;

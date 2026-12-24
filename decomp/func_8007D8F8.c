@@ -37,20 +37,20 @@ typedef struct Obj
   u8 padBC[0x100 - 0xBC];
 } Obj;
 extern Obj D_800F7D28[24];
-int func_8004B5D0();
-int func_8004B634();
-int func_80026070();
-int func_8007D194();
-int func_8007D260();
-int func_80075D9C();
-int func_80075D48();
+int angle_from_point();
+int obj_dist_to_point();
+int player_attack_dir();
+int pass_lead_scale_by_dist_angle();
+int lead_distance_by_speed();
+int div_or_zero();
+int fixed_mul();
 int rsin();
 int rcos_v3();
-int func_8004B600();
+int obj_dist2_to_point();
 int SquareRoot0_v3();
-int func_8004CB38();
-int func_8007DD14();
-void func_8007D8F8(u8 arg0, s32 arg1)
+int angle_diff();
+int ball_set_speed_lift_dist();
+void special_pass_12_ball_aim_unused(u8 arg0, s32 arg1)
 {
   s32 a;
   s32 x;
@@ -60,14 +60,14 @@ void func_8007D8F8(u8 arg0, s32 arg1)
   s32 c;
   x = D_800F7D28[arg0].x;
   y = D_800F7D28[arg0].y;
-  h = func_8004B5D0(&D_800F7D28[23], x, y);
+  h = angle_from_point(&D_800F7D28[23], x, y);
   a = 0xC00;
-  r = func_8004B634(&D_800F7D28[23], x, y);
-  if (func_80026070(arg0) == 0)
+  r = obj_dist_to_point(&D_800F7D28[23], x, y);
+  if (player_attack_dir(arg0) == 0)
   {
     a = 0x400;
   }
-  r = func_8007D260(func_8007D194(r, h, a, 1), arg1, 1);
+  r = lead_distance_by_speed(pass_lead_scale_by_dist_angle(r, h, a, 1), arg1, 1);
   c = arg1;
   if (c < 0x20000)
   {
@@ -77,9 +77,9 @@ void func_8007D8F8(u8 arg0, s32 arg1)
   {
     c = 0x2E000;
   }
-  D_800F7D28[23].unk6C = func_80075D9C(r, c);
-  x -= func_80075D48(rsin(a), r);
-  y -= func_80075D48(rcos_v3(a), r);
+  D_800F7D28[23].unk6C = div_or_zero(r, c);
+  x -= fixed_mul(rsin(a), r);
+  y -= fixed_mul(rcos_v3(a), r);
   if (x > (0x1955557 ^ 0))
   {
     x = 0x1955557;
@@ -92,10 +92,10 @@ void func_8007D8F8(u8 arg0, s32 arg1)
   D_800F7D28[23].unk8C = x;
   D_800F7D28[23].unk90 = y;
   D_800F7D28[23].unk94 = 0;
-  D_800F7D28[23].heading = func_8004B5D0(&D_800F7D28[23], x, y);
-  r = func_8004B600(&D_800F7D28[23], x, y);
+  D_800F7D28[23].heading = angle_from_point(&D_800F7D28[23], x, y);
+  r = obj_dist2_to_point(&D_800F7D28[23], x, y);
   D_800F7D28[23].unkB8 = r;
   r = SquareRoot0_v3(r) << 12;
-  D_800F7D28[23].unk6C += ((s16) func_8004CB38(D_800F7D28[arg0].heading, a)) >> 7;
-  func_8007DD14(r);
+  D_800F7D28[23].unk6C += ((s16) angle_diff(D_800F7D28[arg0].heading, a)) >> 7;
+  ball_set_speed_lift_dist(r);
 }

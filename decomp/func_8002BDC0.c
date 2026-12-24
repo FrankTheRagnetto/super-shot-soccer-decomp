@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 extern s8 D_800FBE4E;
 extern s16 D_800FBE5A;
 
-void func_8002BDC0(void) {
+void replay_buffer_reset(void) {
     D_800FBE5A = 0;
     D_800FBE4E = 0;
 }

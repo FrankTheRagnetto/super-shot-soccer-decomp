@@ -13,14 +13,14 @@ extern Pair *D_800FB60C, *D_800FB610;
 extern s32 *D_800FB5A0, *D_800FB5A4, *D_800FB61C, *D_800FB620;
 extern u32 D_800FB614, D_800FB618;
 extern s32 D_800FC230, D_800FC250;
-void func_80026BE4(void *, u8, s8, s8);
-void func_80027BC4();
-void func_80029300();
-void func_8002968C();
-s32 func_80029B94(s32, s32);
-s32 func_80029CE8(s32, s32);
+void team_ai_plan_reset(void *, u8, s8, s8);
+void formation_script_run();
+void formation_targets_set();
+void formation_targets_set_mirrored();
+s32 formation_zone_update_fwd(s32, s32);
+s32 formation_zone_update_rev(s32, s32);
 
-void func_80027524(u8 arg0) {
+void team_positions_update_play(u8 arg0) {
     s32 ok;
 
     if (D_800FB608 != D_800F7C70) {
@@ -52,7 +52,7 @@ void func_80027524(u8 arg0) {
     }
     if (D_800F7C70 == 0) {
         if (D_800F0FA7 == 0) {
-            if (func_80029B94(D_800F7C68[0], D_800F7C68[1]) == 1) {
+            if (formation_zone_update_fwd(D_800F7C68[0], D_800F7C68[1]) == 1) {
                 D_800FB5D8.a = 1;
                 D_800FB5A8.a = 1;
                 D_800FB5A8.b = 0;
@@ -61,15 +61,15 @@ void func_80027524(u8 arg0) {
                 D_800F1072 = 0x27 - D_800F0E94;
                 D_800FB5D8.c = D_800FB60C[D_800F1016].a;
                 D_800FB5A8.c = D_800FB610[D_800F1072].b;
-                func_80026BE4(&D_800FC230, 1, 1, 0);
-                func_80026BE4(&D_800FC250, 12, 0, 0);
+                team_ai_plan_reset(&D_800FC230, 1, 1, 0);
+                team_ai_plan_reset(&D_800FC250, 12, 0, 0);
             }
-            func_80027BC4(&D_800FB5D8, 0, 0, D_800FB614, &D_800FC230);
-            func_80027BC4(&D_800FB5A8, 1, 11, D_800FB618, &D_800FC250);
-            func_80029300(D_800F7C68[0], D_800F7C68[1], *D_800FB5A0, 0);
-            func_8002968C(D_800F7C68[0], D_800F7C68[1], *D_800FB620, 11);
+            formation_script_run(&D_800FB5D8, 0, 0, D_800FB614, &D_800FC230);
+            formation_script_run(&D_800FB5A8, 1, 11, D_800FB618, &D_800FC250);
+            formation_targets_set(D_800F7C68[0], D_800F7C68[1], *D_800FB5A0, 0);
+            formation_targets_set_mirrored(D_800F7C68[0], D_800F7C68[1], *D_800FB620, 11);
         } else {
-            if (func_80029CE8(D_800F7C68[0], D_800F7C68[1]) == 1) {
+            if (formation_zone_update_rev(D_800F7C68[0], D_800F7C68[1]) == 1) {
                 D_800FB5D8.a = 1;
                 D_800FB5A8.a = 1;
                 D_800FB5A8.b = 0;
@@ -78,17 +78,17 @@ void func_80027524(u8 arg0) {
                 D_800F1072 = 0x27 - D_800F0E94;
                 D_800FB5D8.c = D_800FB60C[D_800F1016].a;
                 D_800FB5A8.c = D_800FB610[D_800F1072].b;
-                func_80026BE4(&D_800FC230, 1, 1, 0);
-                func_80026BE4(&D_800FC250, 12, 0, 0);
+                team_ai_plan_reset(&D_800FC230, 1, 1, 0);
+                team_ai_plan_reset(&D_800FC250, 12, 0, 0);
             }
-            func_80027BC4(&D_800FB5D8, 1, 0, D_800FB614, &D_800FC230);
-            func_80027BC4(&D_800FB5A8, 0, 11, D_800FB618, &D_800FC250);
-            func_8002968C(D_800F7C68[0], D_800F7C68[1], *D_800FB5A0, 0);
-            func_80029300(D_800F7C68[0], D_800F7C68[1], *D_800FB620, 11);
+            formation_script_run(&D_800FB5D8, 1, 0, D_800FB614, &D_800FC230);
+            formation_script_run(&D_800FB5A8, 0, 11, D_800FB618, &D_800FC250);
+            formation_targets_set_mirrored(D_800F7C68[0], D_800F7C68[1], *D_800FB5A0, 0);
+            formation_targets_set(D_800F7C68[0], D_800F7C68[1], *D_800FB620, 11);
         }
     } else {
         if (D_800F0FA7 == 0) {
-            if (func_80029CE8(D_800F7C68[0], D_800F7C68[1]) == 1) {
+            if (formation_zone_update_rev(D_800F7C68[0], D_800F7C68[1]) == 1) {
                 D_800FB5D8.a = 1;
                 D_800FB5A8.a = 1;
                 D_800FB5A8.b = 0;
@@ -97,15 +97,15 @@ void func_80027524(u8 arg0) {
                 D_800F1016 = 0x27 - D_800F0E94;
                 D_800FB5D8.c = D_800FB610[D_800F1072].a;
                 D_800FB5A8.c = D_800FB60C[D_800F1016].b;
-                func_80026BE4(&D_800FC250, 12, 1, 0);
-                func_80026BE4(&D_800FC230, 1, 0, 0);
+                team_ai_plan_reset(&D_800FC250, 12, 1, 0);
+                team_ai_plan_reset(&D_800FC230, 1, 0, 0);
             }
-            func_80027BC4(&D_800FB5D8, 1, 11, D_800FB618, &D_800FC250);
-            func_80027BC4(&D_800FB5A8, 0, 0, D_800FB614, &D_800FC230);
-            func_8002968C(D_800F7C68[0], D_800F7C68[1], *D_800FB5A4, 11);
-            func_80029300(D_800F7C68[0], D_800F7C68[1], *D_800FB61C, 0);
+            formation_script_run(&D_800FB5D8, 1, 11, D_800FB618, &D_800FC250);
+            formation_script_run(&D_800FB5A8, 0, 0, D_800FB614, &D_800FC230);
+            formation_targets_set_mirrored(D_800F7C68[0], D_800F7C68[1], *D_800FB5A4, 11);
+            formation_targets_set(D_800F7C68[0], D_800F7C68[1], *D_800FB61C, 0);
         } else {
-            if (func_80029B94(D_800F7C68[0], D_800F7C68[1]) == 1) {
+            if (formation_zone_update_fwd(D_800F7C68[0], D_800F7C68[1]) == 1) {
                 D_800FB5D8.a = 1;
                 D_800FB5A8.a = 1;
                 D_800FB5A8.b = 0;
@@ -114,13 +114,13 @@ void func_80027524(u8 arg0) {
                 D_800F1016 = 0x27 - D_800F0E94;
                 D_800FB5D8.c = D_800FB610[D_800F1072].a;
                 D_800FB5A8.c = D_800FB60C[D_800F1016].b;
-                func_80026BE4(&D_800FC250, 12, 1, 0);
-                func_80026BE4(&D_800FC230, 1, 0, 0);
+                team_ai_plan_reset(&D_800FC250, 12, 1, 0);
+                team_ai_plan_reset(&D_800FC230, 1, 0, 0);
             }
-            func_80027BC4(&D_800FB5D8, 0, 11, D_800FB618, &D_800FC250);
-            func_80027BC4(&D_800FB5A8, 1, 0, D_800FB614, &D_800FC230);
-            func_80029300(D_800F7C68[0], D_800F7C68[1], *D_800FB5A4, 11);
-            func_8002968C(D_800F7C68[0], D_800F7C68[1], *D_800FB61C, 0);
+            formation_script_run(&D_800FB5D8, 0, 11, D_800FB618, &D_800FC250);
+            formation_script_run(&D_800FB5A8, 1, 0, D_800FB614, &D_800FC230);
+            formation_targets_set(D_800F7C68[0], D_800F7C68[1], *D_800FB5A4, 11);
+            formation_targets_set_mirrored(D_800F7C68[0], D_800F7C68[1], *D_800FB61C, 0);
         }
     }
 }

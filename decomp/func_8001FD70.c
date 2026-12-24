@@ -44,14 +44,14 @@ extern u16 D_800FB4E8;
 extern u16 D_800FB4FC;
 extern u16 D_800FB504;
 extern u16 D_800FBE18;
-int func_80075EBC();
-int func_80075F1C();
-int func_80075DB8();
-void func_80075E38();
+int matrix_set_translation();
+int matrix_compose_gte();
+int matrix_position_get();
+void point_project_to_screen();
 int RotMatrixYXZ_gte();
 int RotMatrixZYX_gte();
 int RotMatrix_gte();
-void func_8001FD70(Obj *arg0, u8 arg1)
+void player_screen_pos_update(Obj *arg0, u8 arg1)
 {
   VECTOR v;
   if (1)
@@ -60,39 +60,39 @@ void func_8001FD70(Obj *arg0, u8 arg1)
     v.vy = (-arg0->z) >> 12;
   }
   v.vz = arg0->y >> 12;
-  func_80075EBC((void *) 0x1F800000, &v);
+  matrix_set_translation((void *) 0x1F800000, &v);
   D_800FB4D0 = D_800FB128[arg1];
-  func_80075EBC((void *) 0x1F800020, &D_800FB4D0);
+  matrix_set_translation((void *) 0x1F800020, &D_800FB4D0);
   RotMatrixYXZ_gte(arg0->rot, (void *) 0x1F800000);
   RotMatrixZYX_gte(D_800FA660[arg1], (void *) 0x1F800020);
   RotMatrix_gte(arg0->rot2, &D_800D0CB8);
-  func_80075F1C(&D_800FBE18, (void *) 0x1F800000, (void *) 0x1F800000);
-  func_80075F1C((void *) 0x1F800000, D_800D0CF8[arg1], (void *) 0x1F800000);
-  func_80075F1C((void *) 0x1F800000, (void *) 0x1F800020, (void *) 0x1F800220);
-  func_80075DB8((void *) 0x1F800220, &D_800FB4C0);
-  func_80075E38(&D_800FB4C0, D_800ECD38[arg1], D_800F0FA8);
+  matrix_compose_gte(&D_800FBE18, (void *) 0x1F800000, (void *) 0x1F800000);
+  matrix_compose_gte((void *) 0x1F800000, D_800D0CF8[arg1], (void *) 0x1F800000);
+  matrix_compose_gte((void *) 0x1F800000, (void *) 0x1F800020, (void *) 0x1F800220);
+  matrix_position_get((void *) 0x1F800220, &D_800FB4C0);
+  point_project_to_screen(&D_800FB4C0, D_800ECD38[arg1], D_800F0FA8);
   if (arg1 == D_800E974C)
   {
-    func_80075F1C((void *) 0x1F800000, &D_800D1068, (void *) 0x1F800040);
-    func_80075DB8((void *) 0x1F800040, &D_800FB4C0);
-    func_80075E38(&D_800FB4C0, &D_800FB4FC, D_800F0FA8);
+    matrix_compose_gte((void *) 0x1F800000, &D_800D1068, (void *) 0x1F800040);
+    matrix_position_get((void *) 0x1F800040, &D_800FB4C0);
+    point_project_to_screen(&D_800FB4C0, &D_800FB4FC, D_800F0FA8);
   }
   if (arg1 == D_800F0E9C)
   {
-    func_80075F1C((void *) 0x1F800000, &D_800D1068, (void *) 0x1F800040);
-    func_80075DB8((void *) 0x1F800040, &D_800FB4C0);
-    func_80075E38(&D_800FB4C0, &D_800FB4E0, D_800F0FA8);
+    matrix_compose_gte((void *) 0x1F800000, &D_800D1068, (void *) 0x1F800040);
+    matrix_position_get((void *) 0x1F800040, &D_800FB4C0);
+    point_project_to_screen(&D_800FB4C0, &D_800FB4E0, D_800F0FA8);
   }
   if (arg1 == D_800E974D)
   {
-    func_80075F1C((void *) 0x1F800000, &D_800D1068, (void *) 0x1F800040);
-    func_80075DB8((void *) 0x1F800040, &D_800FB4C0);
-    func_80075E38(&D_800FB4C0, &D_800FB504, D_800F0FA8);
+    matrix_compose_gte((void *) 0x1F800000, &D_800D1068, (void *) 0x1F800040);
+    matrix_position_get((void *) 0x1F800040, &D_800FB4C0);
+    point_project_to_screen(&D_800FB4C0, &D_800FB504, D_800F0FA8);
   }
   if (arg1 == D_800F0EE4)
   {
-    func_80075F1C((void *) 0x1F800000, &D_800D1068, (void *) 0x1F800040);
-    func_80075DB8((void *) 0x1F800040, &D_800FB4C0);
-    func_80075E38(&D_800FB4C0, &D_800FB4E8, D_800F0FA8);
+    matrix_compose_gte((void *) 0x1F800000, &D_800D1068, (void *) 0x1F800040);
+    matrix_position_get((void *) 0x1F800040, &D_800FB4C0);
+    point_project_to_screen(&D_800FB4C0, &D_800FB4E8, D_800F0FA8);
   }
 }

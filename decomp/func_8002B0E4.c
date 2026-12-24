@@ -23,14 +23,14 @@ extern SVECTOR D_801029B8;
 extern Star D_800FB668[];
 extern GsOT D_800ECDD0[];
 extern s32 D_800E9628;
-void func_8002B410(u16, s32);
-u8 func_80074FF8(void);
+void rain_streak_spawn(u16, s32);
+u8 rand_byte(void);
 int rcos_v3();
 int rsin();
-int func_80075D48();
-void func_800AADF8(GsLINE *, GsOT *, u16);
+int fixed_mul();
+void GsSortLine(GsLINE *, GsOT *, u16);
 
-void func_8002B0E4(void) {
+void rain_update_draw(void) {
     s32 x, z, v, d, dx;
     s32 i;
     s32 t, n;
@@ -39,8 +39,8 @@ void func_8002B0E4(void) {
     if (D_800F1014 != 0) {
         x = D_801028B0.vx + D_801028C0.vx;
         z = D_801028B0.vz + D_801028C0.vz;
-        x = func_80075D48(x, rcos_v3(D_801029B8.vy));
-        v = x + func_80075D48(-z, rsin(D_801029B8.vy));
+        x = fixed_mul(x, rcos_v3(D_801029B8.vy));
+        v = x + fixed_mul(-z, rsin(D_801029B8.vy));
         d = v - D_800FB65C;
         D_800FB65C = v;
         D_800FB658 = d;
@@ -48,7 +48,7 @@ void func_8002B0E4(void) {
         if (D_800FBDF8 < D_800FBDFA) {
             if (--D_800FB660 == 0) {
                 D_800FB660 = D_800FBE14;
-                func_8002B410(D_800FBDF8, -0x78000);
+                rain_streak_spawn(D_800FBDF8, -0x78000);
                 D_800FBDF8++;
             }
         }
@@ -80,7 +80,7 @@ void func_8002B0E4(void) {
                 D_800FBE08 += D_800FBDEC;
                 if (D_800FBE08 > 0xC0000) {
                     D_800FBE08 -= 0x180000;
-                    D_800FBDEC = (func_80074FF8() & 0x7F) + 0x50000;
+                    D_800FBDEC = (rand_byte() & 0x7F) + 0x50000;
                 }
             }
             sx = (s16)(D_800FB668[i].x >> 12);
@@ -91,7 +91,7 @@ void func_8002B0E4(void) {
             *(s16 *)0x1F800008 = sx;
             sy += D_800FB668[i].h;
             *(s16 *)0x1F80000A = sy;
-            func_800AADF8((GsLINE *)0x1F800000, &D_800ECDD0[D_800E9628], 7);
+            GsSortLine((GsLINE *)0x1F800000, &D_800ECDD0[D_800E9628], 7);
         }
     }
 }

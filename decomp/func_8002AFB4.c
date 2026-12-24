@@ -24,15 +24,15 @@ extern s32 D_800FBE08;
 extern s32 D_800FBE0C;
 extern s32 D_800FBE10;
 extern u16 D_800FBE14;
-s32 func_80074FF8(void);
+s32 rand_byte(void);
 s32 rsin(s32);
 s32 rcos_v3(s32);
 
-void func_8002AFB4(u8 arg0) {
+void rain_init(u8 arg0) {
     D_800FBDF8 = 0;
     D_800FBDFA = 0x50;
-    D_800FBE08 = func_80074FF8() - 0x80000;
-    D_800FBDEC = (func_80074FF8() & 0x7F) + 0x50000;
+    D_800FBE08 = rand_byte() - 0x80000;
+    D_800FBDEC = (rand_byte() & 0x7F) + 0x50000;
     D_800FB658 = 0;
     D_800FB65C = D_800F7D28[D_800F0F42].unk18;
     if (arg0 == 1) {

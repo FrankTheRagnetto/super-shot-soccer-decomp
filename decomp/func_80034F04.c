@@ -23,24 +23,24 @@ extern u8 D_800F0F42;
 extern u8 D_800F0EE5;
 extern u32 D_800EC598[][22];
 
-int func_8004B708();
-int func_8004CB70();
-int func_8004E038();
-int func_8001C3F0();
-int func_8004B680();
-int func_8004B5D0();
-int func_8004CB38();
-int func_8004B600();
-int func_800149AC();
-int func_80034AAC();
-int func_80035DBC();
-int func_80045C30();
-int func_80075D48();
-int func_80079F84();
-int func_800366AC();
-int func_8004B974();
+int angle_between_objects();
+int angle_sub_signed();
+int run_anim_matching_start_frame();
+int player_anim_start_turned();
+int point_at_angle_from_obj();
+int angle_from_point();
+int angle_diff();
+int obj_dist2_to_point();
+int task_sleep();
+int tackle_duel_roll();
+int player_knocked_down_by_tackle();
+int special_shot_interrupt();
+int fixed_mul();
+int ball_launch_start();
+int tackler_fall_after_miss();
+int player_stop_stand();
 
-void func_80034F04(Obj *o, u8 p) {
+void tackle_from_behind(Obj *o, u8 p) {
     V2 pt;
     u8 t;
     s32 side;
@@ -54,12 +54,12 @@ void func_80034F04(Obj *o, u8 p) {
     s32 sp;
 
     t = D_800F0EE5;
-    side = func_8004CB70(o->spin, func_8004B708(o, D_800F0F42)) < 0;
-    n = func_8004E038(o, side) + side;
+    side = angle_sub_signed(o->spin, angle_between_objects(o, D_800F0F42)) < 0;
+    n = run_anim_matching_start_frame(o, side) + side;
     if ((D_800F7D28[D_800F0F42].unk6E & 0xFFFE) == 0x38 || (D_800F7D28[D_800F0F42].unk6E & 0xFFFE) == 0x2C) {
-        func_8001C3F0(o, p, 0x42, 0x1C0, 0xE3, n);
+        player_anim_start_turned(o, p, 0x42, 0x1C0, 0xE3, n);
     } else {
-        func_8001C3F0(o, p, 0x40, 0x180, 0xE3, n);
+        player_anim_start_turned(o, p, 0x40, 0x180, 0xE3, n);
     }
     o->spin = D_800F7D28[D_800F0F42].spin;
     k = D_800F7D28[D_800F0F42].heading;
@@ -70,11 +70,11 @@ void func_80034F04(Obj *o, u8 p) {
     o->accel = 0;
     o->speed = sp;
     for (i = 0; i < 11 && D_800F0EE5 == t; i++) {
-        func_8004B680(&D_800F7D28[t], (s16)(D_800F7D28[t].spin + 0x800), 0x51EB8, &pt);
-        g = func_8004B5D0(o, pt.x, pt.y);
-        if ((u32)func_8004CB38(g, o->spin) < 0x400) {
+        point_at_angle_from_obj(&D_800F7D28[t], (s16)(D_800F7D28[t].spin + 0x800), 0x51EB8, &pt);
+        g = angle_from_point(o, pt.x, pt.y);
+        if ((u32)angle_diff(g, o->spin) < 0x400) {
             o->heading = g;
-            if ((u32)func_8004B600(o, pt.x, pt.y) >= 0x2DA) {
+            if ((u32)obj_dist2_to_point(o, pt.x, pt.y) >= 0x2DA) {
                 o->accel = m;
             } else {
                 o->accel = 0;
@@ -83,27 +83,27 @@ void func_80034F04(Obj *o, u8 p) {
             o->heading = h;
             o->accel = -m;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     if (i >= 11 && D_800EC598[p][t] < 0xA290) {
-        if (func_80034AAC(p, t, 0x4CC) == 0) {
+        if (tackle_duel_roll(p, t, 0x4CC) == 0) {
             if (side == 0) {
                 g = (s16)(o->spin - 0x155);
             } else {
                 g = (s16)(o->spin + 0x155);
             }
-            func_80035DBC(p, t, g & 0xFFF, 1, 0);
-            func_80045C30(p);
-            func_80079F84(o->heading, func_80075D48(o->speed, 0x1333), 0, 0, 0x1333, 0);
+            player_knocked_down_by_tackle(p, t, g & 0xFFF, 1, 0);
+            special_shot_interrupt(p);
+            ball_launch_start(o->heading, fixed_mul(o->speed, 0x1333), 0, 0, 0x1333, 0);
         } else {
             if (side == 0) {
                 g = (s16)(o->spin + 0xE3);
             } else {
                 g = (s16)(o->spin - 0xE3);
             }
-            func_800366AC(o, p, g);
+            tackler_fall_after_miss(o, p, g);
         }
     } else {
-        func_8004B974(o, p);
+        player_stop_stand(o, p);
     }
 }

@@ -74,16 +74,16 @@ extern M2C_UNK D_800A0A56;
 extern M2C_UNK D_800A0A68;
 
 
-void func_80091CAC(u16 arg0) {
+void options_label_penalties(u16 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0 & 0xFFFF;
     switch (temp_a0) {                              /* irregular */
     case 0:
-        func_80094164(7, &D_800A0A56);
+        script_channel_start(7, &D_800A0A56);
         return;
     case 1:
-        func_80094164(7, &D_800A0A68);
+        script_channel_start(7, &D_800A0A68);
         return;
     }
 }

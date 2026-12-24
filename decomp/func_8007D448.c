@@ -5,11 +5,11 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 typedef struct { s32 a; s32 b; } P;
 extern s32 D_800F9428;
-void func_8007D2D8(P *, u8, s32, s32);
-void func_8004B5D0(s32 *, s32, s32);
+void pass_lead_point(P *, u8, s32, s32);
+void angle_from_point(s32 *, s32, s32);
 
-void func_8007D448(u8 arg0, s32 arg1, s32 arg2) {
+void ball_aim_to_lead_point(u8 arg0, s32 arg1, s32 arg2) {
     P p;
-    func_8007D2D8(&p, arg0, arg1, arg2);
-    func_8004B5D0(&D_800F9428, p.a, p.b);
+    pass_lead_point(&p, arg0, arg1, arg2);
+    angle_from_point(&D_800F9428, p.a, p.b);
 }

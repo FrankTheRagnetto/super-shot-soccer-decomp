@@ -42,12 +42,12 @@ extern Anim2 D_800D4BF4[];
 extern SpriteFrame D_800D5CC8[];
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
-u8 func_80026070(short);
-void func_8005982C(u16 *, u8);
-void func_80059E9C(GsSPRITE *, SpriteFrame *, s32);
+u8 player_attack_dir(short);
+void fx_timer_tick(u16 *, u8);
+void fx_sprite_from_def(GsSPRITE *, SpriteFrame *, s32);
 int GsSortSprite_v3();
 
-s32 func_80064710(Ctl *c, u8 id, u8 arg2) {
+s32 fx32_picture_zoom_draw(Ctl *c, u8 id, u8 arg2) {
     Anim2 *e;
     s32 pad[10];
     DVECTOR pos;
@@ -58,9 +58,9 @@ s32 func_80064710(Ctl *c, u8 id, u8 arg2) {
     s32 side;
 
     e = &D_800D4BF4[id];
-    func_80059E9C(c->spr, &D_800D5CC8[e->frame], arg2);
+    fx_sprite_from_def(c->spr, &D_800D5CC8[e->frame], arg2);
     c->spr->r = c->spr->g = c->spr->b = 0xFF;
-    side = func_80026070(c->side);
+    side = player_attack_dir(c->side);
     off = 0;
     if (side) {
         off = e->off;
@@ -108,6 +108,6 @@ s32 func_80064710(Ctl *c, u8 id, u8 arg2) {
     c->spr->y = pos.vy;
     GsSortSprite_v3(c->spr, &D_800ECE48[D_800E9628], 1);
 end:
-    func_8005982C(&c->t, arg2);
+    fx_timer_tick(&c->t, arg2);
     return 0;
 }

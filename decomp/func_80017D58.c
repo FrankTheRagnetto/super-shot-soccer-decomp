@@ -11,7 +11,7 @@ extern s32 D_800D0838;
 extern s32 D_800D08EC;
 extern s32 D_800D08F0;
 
-s32 func_80017D58(char *start) {
+s32 competition_state_unpack(char *start) {
     char *p = start;
     s32 i;
     s32 j;

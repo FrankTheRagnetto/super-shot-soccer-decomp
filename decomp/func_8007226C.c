@@ -5,22 +5,22 @@ typedef struct { u8 b[0x100]; } Obj;
 extern s8 D_800F955C, D_800F955D;
 extern u8 D_800E974C, D_800E974D;
 extern Obj D_800F7D28[];
-void func_80072460(); void func_80072CF0(); void func_800728B4(); void func_80073078(); void func_800149AC();
-int func_8003E9E4(); int func_800402A4();
+void control_switch_human_team0(); void control_switch_cpu_team0(); void control_switch_human_team1(); void control_switch_cpu_team1(); void task_sleep();
+int human_offball_input(); int ai_offball_control();
 
-void func_8007226C(void) {
+void control_switch_loop_team0(void) {
     while (1) {
-        if (D_800F955C != -1) func_80072460();
-        else func_80072CF0();
+        if (D_800F955C != -1) control_switch_human_team0();
+        else control_switch_cpu_team0();
     }
 }
-void func_800722B4(void) {
+void control_switch_loop_team1(void) {
     while (1) {
-        if (D_800F955D != -1) func_800728B4();
-        else func_80073078();
+        if (D_800F955D != -1) control_switch_human_team1();
+        else control_switch_cpu_team1();
     }
 }
-void func_800722FC(void) {
+void controlled_player_loop_team0(void) {
     s32 n;
     Obj *o;
     while (1) {
@@ -28,15 +28,15 @@ void func_800722FC(void) {
         o = &D_800F7D28[n];
         while (1) {
             if (D_800F955C != -1) {
-                if (func_8003E9E4(o, n, 0, 0) == 1) break;
+                if (human_offball_input(o, n, 0, 0) == 1) break;
             } else {
-                if (func_800402A4(o, n) == 1) break;
+                if (ai_offball_control(o, n) == 1) break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     }
 }
-void func_8007239C(void) {
+void controlled_player_loop_team1(void) {
     s32 n;
     Obj *o;
     while (1) {
@@ -44,11 +44,11 @@ void func_8007239C(void) {
         o = &D_800F7D28[n];
         while (1) {
             if (D_800F955D != -1) {
-                if (func_8003E9E4(o, n, 1, 0) == 1) break;
+                if (human_offball_input(o, n, 1, 0) == 1) break;
             } else {
-                if (func_800402A4(o, n) == 1) break;
+                if (ai_offball_control(o, n) == 1) break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     }
 }

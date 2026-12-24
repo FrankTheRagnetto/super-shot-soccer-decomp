@@ -10,7 +10,7 @@ extern RGB D_800F790A;
 void ClearImage_v3(RECT *, u8, u8, u8);
 void ClearImage2_v3(RECT *, u8, u8, u8);
 void DrawSync_v2(s32);
-void func_80013664(void) {
+void clear_screen_vram(void) {
     RECT r;
     if (D_800F7C74 == 0) {
         r.x = 0;

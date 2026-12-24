@@ -40,17 +40,17 @@ extern MATRIX D_800FBE18;
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
 
-void func_80048A44(void *);
-void func_8005982C(u16 *, u8);
-s32 func_8005A23C(u16 *);
-void func_800A0F88();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
-void func_800AADF8(GsLINE *, GsOT *, u16);
+void special_pass_receiver_pos(void *);
+void fx_timer_tick(u16 *, u8);
+s32 screen_line_visible(u16 *);
+void memset();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
+void GsSortLine(GsLINE *, GsOT *, u16);
 
-s32 func_80060568(W *w, u8 id, u8 arg2) {
+s32 shotfx_pass_target_lines_draw(W *w, u8 id, u8 arg2) {
     Pos tgt;
     Pos2 pos;
     Pos v;
@@ -67,7 +67,7 @@ s32 func_80060568(W *w, u8 id, u8 arg2) {
     pts = D_80010E58;
     o = &D_800F7D28[w->obj];
     e = &D_800D48E8[id];
-    func_80048A44(&pos);
+    special_pass_receiver_pos(&pos);
     w->by = 0;
     px = pos.x >> 12;
     pz = pos.z >> 12;
@@ -102,21 +102,21 @@ s32 func_80060568(W *w, u8 id, u8 arg2) {
         w->cy += w->by;
         w->cz += w->bz;
     } else {
-        func_8005982C(&w->timer, arg2);
+        fx_timer_tick(&w->timer, arg2);
         return 0;
     }
     for (i = 0; i < 5; i++) {
         v.x = w->cx + pts.p[i].x * e->scale;
         v.y = w->cy + pts.p[i].y * e->scale;
         v.z = w->cz + pts.p[i].z * e->scale;
-        func_800A0F88(w->m, 0, 0x20);
-        func_80075EBC(w->m, &v);
-        func_80075F1C(&D_800FBE18, w->m, w->m);
-        func_80075DB8(w->m, &out);
-        func_80075E38(&out, &scr[i], D_800F0FA8);
+        memset(w->m, 0, 0x20);
+        matrix_set_translation(w->m, &v);
+        matrix_compose_gte(&D_800FBE18, w->m, w->m);
+        matrix_position_get(w->m, &out);
+        point_project_to_screen(&out, &scr[i], D_800F0FA8);
     }
     for (i = 0; i < 2; i++) {
-        if (func_8005A23C((u16 *)&scr[i * 2 + 1])) {
+        if (screen_line_visible((u16 *)&scr[i * 2 + 1])) {
             w->ln[i]->x0 = scr[i * 2 + 1].x;
             w->ln[i]->y0 = scr[i * 2 + 1].y;
             w->ln[i]->x1 = scr[i * 2 + 2].x;
@@ -124,10 +124,10 @@ s32 func_80060568(W *w, u8 id, u8 arg2) {
             w->ln[i]->attribute = 0;
             z = (scr[i * 2 + 1].z + scr[i * 2 + 2].z) >> 5;
             if (z >= 0) {
-                func_800AADF8(w->ln[i], &D_800ECE48[D_800E9628], z);
+                GsSortLine(w->ln[i], &D_800ECE48[D_800E9628], z);
             }
         }
     }
-    func_8005982C(&w->timer, arg2);
+    fx_timer_tick(&w->timer, arg2);
     return 0;
 }

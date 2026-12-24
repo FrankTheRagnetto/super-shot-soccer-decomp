@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_800734D4(void *arg0) {
+s32 player_selectable(void *arg0) {
     s32 var_a1;
 
     var_a1 = -1;

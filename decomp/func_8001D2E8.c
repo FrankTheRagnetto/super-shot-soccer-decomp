@@ -18,12 +18,12 @@ extern Vec D_800FB128[];
 extern s32 D_800FB298[][4];
 extern u16 D_800FB4F2;
 extern u8 D_800D0A70[];
-s16 func_8004CA70(s16, s16);
-void func_8001DE8C(Obj *, Key *, u8);
+s16 angle_midpoint(s16, s16);
+void replay_pose_blend_step(Obj *, Key *, u8);
 int rsin();
 int rcos_v3();
 
-void func_8001D2E8(void) {
+void players_pose_build_replay(void) {
     Obj *o;
     s32 i;
     Key *k;
@@ -47,7 +47,7 @@ void func_8001D2E8(void) {
         k = (Key *)(q + 2);
         k += o->unk73 >> 1;
         if (o->unk79 != 0) {
-            func_8001DE8C(o, k, i);
+            replay_pose_blend_step(o, k, i);
             continue;
         }
         base = o->unk0A - D_800FB4F2;
@@ -58,9 +58,9 @@ void func_8001D2E8(void) {
             a1 = base + (k->a << 4);
             a2 = base + (k->b << 4);
             for (j = 0; j < 15; j++, p++) {
-                (*p)[0] = func_8004CA70((*p)[0], k->rot[j][0] << 4);
-                (*p)[1] = func_8004CA70((*p)[1], k->rot[j][1] << 4);
-                (*p)[2] = func_8004CA70((*p)[2], k->rot[j][2] << 4);
+                (*p)[0] = angle_midpoint((*p)[0], k->rot[j][0] << 4);
+                (*p)[1] = angle_midpoint((*p)[1], k->rot[j][1] << 4);
+                (*p)[2] = angle_midpoint((*p)[2], k->rot[j][2] << 4);
             }
             p = D_800FA6A0[i];
             (*p)[0] = k->rot[8][0] << 4;
@@ -72,9 +72,9 @@ void func_8001D2E8(void) {
             a2 = base - (k->b << 4);
             for (j = 0; j < 15; j++, p++) {
                 n = D_800D0A70[j];
-                (*p)[0] = func_8004CA70((*p)[0], k->rot[n][0] << 4);
-                (*p)[1] = func_8004CA70((*p)[1], -(k->rot[n][1] << 4));
-                (*p)[2] = func_8004CA70((*p)[2], -(k->rot[n][2] << 4));
+                (*p)[0] = angle_midpoint((*p)[0], k->rot[n][0] << 4);
+                (*p)[1] = angle_midpoint((*p)[1], -(k->rot[n][1] << 4));
+                (*p)[2] = angle_midpoint((*p)[2], -(k->rot[n][2] << 4));
             }
             p = D_800FA6A0[i];
             (*p)[0] = k->rot[8][0] << 4;

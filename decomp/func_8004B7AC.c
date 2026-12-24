@@ -12,7 +12,7 @@ typedef float f32;
 typedef double f64;
 extern s32 D_800F0E98;
 extern volatile short D_800F958C;
-s16 func_8004B7AC(s32 arg0)
+s16 pad_direction_world(s32 arg0)
 {
   s16 var_a0;
   var_a0 = *((typeof(D_800F0E98) *) ((char *) ((typeof(D_800F0E98) *) (((char *) (&D_800F0E98)) + ((arg0 & 0xFFFF) * 2)))));

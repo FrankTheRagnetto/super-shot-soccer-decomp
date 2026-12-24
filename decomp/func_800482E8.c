@@ -25,14 +25,14 @@ typedef struct Obj {
 } Obj;
 extern u8 D_800F0F42;
 extern u8 D_800F94F9;
-s32 func_8002FC84(Obj *, u8, s32);
-void func_8002E960(u8);
-void func_800459B8(u8, u8);
-void func_8004EF9C(Obj *, u8, s32, s32);
-void func_800149AC(s32);
-void func_8008EE90(void);
+s32 player_reach_ball_for_kick(Obj *, u8, s32);
+void player_task_restart(u8);
+void special_shot_start(u8, u8);
+void ball_touch_record(Obj *, u8, s32, s32);
+void task_sleep(s32);
+void crowd_react_strike(void);
 
-void func_800482E8(Obj *obj, u8 i)
+void special_spin_dribble_start(Obj *obj, u8 i)
 {
     u8 kick = obj->kick;
     s16 spin0;
@@ -42,13 +42,13 @@ void func_800482E8(Obj *obj, u8 i)
     s32 t;
     s32 buf[2];
 
-    if (func_8002FC84(obj, i, 0x2341) == -1) {
+    if (player_reach_ball_for_kick(obj, i, 0x2341) == -1) {
         obj->kick = 0x6A;
-        func_8002E960(i);
+        player_task_restart(i);
         return;
     }
-    func_800459B8(i, kick);
-    func_8004EF9C(obj, i, 0, 3);
+    special_shot_start(i, kick);
+    ball_touch_record(obj, i, 0, 3);
     n = 0;
     step = 0x2D0000;
     spin0 = obj->spin;
@@ -61,15 +61,15 @@ void func_800482E8(Obj *obj, u8 i)
         a += t >> 16;
         obj->unk0A = a;
         obj->spin = a;
-        func_800149AC(1);
+        task_sleep(1);
         n++;
     } while (n < 30);
     if (i == D_800F0F42) {
-        func_8008EE90();
+        crowd_react_strike();
         obj->flags |= 0x400;
         D_800F94F9 = 0x10;
         obj->heading = spin0;
         obj->spin = spin0;
     }
-    func_8002E960(i);
+    player_task_restart(i);
 }

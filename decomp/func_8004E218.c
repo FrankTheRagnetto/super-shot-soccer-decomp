@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800F7C70;
 
 
-s32 func_8004E218(u32 arg0) {
+s32 player_team_has_restart(u32 arg0) {
     s32 var_a1;
 
     var_a1 = -1;

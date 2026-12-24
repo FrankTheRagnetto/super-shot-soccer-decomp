@@ -74,7 +74,7 @@ extern u16 D_800F1070;
 extern u16 D_800F77A8;
 
 
-void func_80023C30(void) {
+void match_event_clear(void) {
     D_800F77A8 = 0;
     D_800F1070 = 0;
 }

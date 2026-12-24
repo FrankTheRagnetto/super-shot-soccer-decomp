@@ -11,7 +11,7 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern u16 D_800F7D28;
-void func_8007E50C(void)
+void ball_bounce_vertical(void)
 {
   s32 new_var3;
   char *new_var2;
@@ -21,5 +21,5 @@ void func_8007E50C(void)
   new_var2 = (char *) new_var;
   new_var3 = *((s32 *) (new_var2 + 0x1724));
   *((s32 *) (((char *) new_var) + 0x1724)) = (s32) (-new_var3);
-  func_80046084(0x17U);
+  special_shot_on_touch(0x17U);
 }

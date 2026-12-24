@@ -25,15 +25,15 @@ extern u8 D_800F7C71;
 extern u8 D_800F0F42;
 extern s16 D_800F9560[24];
 
-void func_8004871C();
-int func_80038784();
-unsigned int func_8004B600();
-int func_800389EC();
-void func_8004E264();
-void func_800149AC();
-int func_8002EA64();
+void ai_first_time_shot_wait();
+int run_to_ball_arrival_spot();
+unsigned int obj_dist2_to_point();
+int take_ball_passing_by();
+void player_return_to_routine();
+void task_sleep();
+int player_action_changed();
 
-void func_80038F78(Obj *obj, u8 idx)
+void player_meet_incoming_ball(Obj *obj, u8 idx)
 {
     s32 pos[2];
     int st;
@@ -44,34 +44,34 @@ void func_80038F78(Obj *obj, u8 idx)
     last = D_800F7C71;
 top:
     if (D_800F7D28[23].kick != 0x6A) {
-        func_8004871C(obj, idx);
+        ai_first_time_shot_wait(obj, idx);
     }
-    st = func_80038784(obj, idx, 2);
+    st = run_to_ball_arrival_spot(obj, idx, 2);
     if (st == 0) {
         pos[0] = obj->x;
         pos[1] = obj->y;
     }
     n = D_800F7D28[23].unk6C + 5;
     for (i = 0; i < n; i++) {
-        if (st == 0 && func_8004B600(obj, pos[0], pos[1]) >= 0xB65) {
+        if (st == 0 && obj_dist2_to_point(obj, pos[0], pos[1]) >= 0xB65) {
             goto top;
         }
-        if (func_800389EC(obj, idx) == 1) {
+        if (take_ball_passing_by(obj, idx) == 1) {
             break;
         }
         if (obj->action == 0x19) {
             break;
         }
         if (D_800F0F42 != 0x17 || last != D_800F7C71) {
-            func_8004E264(obj, idx);
+            player_return_to_routine(obj, idx);
             break;
         }
         if (st == 1) {
             obj->heading = obj->spin = D_800F9560[idx];
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    while (func_8002EA64(obj) != 1) {
-        func_800149AC(1);
+    while (player_action_changed(obj) != 1) {
+        task_sleep(1);
     }
 }

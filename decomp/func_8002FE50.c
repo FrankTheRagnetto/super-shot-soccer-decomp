@@ -11,12 +11,12 @@ typedef void (*PFN)(void *, u8);
 extern PFN D_800D14C4[];
 extern PFN D_800D1504[];
 extern PFN D_800D1514[];
-void func_8001C3B0();
-s32 func_80033FC8(void *);
-s32 func_8003402C(void *, s16, s16);
-u32 func_8004B600(void *, s32, s32);
-u16 func_8004CB38(s16, s16);
-void func_800149AC();
+void obj_anim_change();
+s32 player_run_speed_level(void *);
+s32 angle_gap_band(void *, s16, s16);
+u32 obj_dist2_to_point(void *, s32, s32);
+u16 angle_diff(s16, s16);
+void task_sleep();
 void FntPrint_v5();
 
 typedef struct {
@@ -39,7 +39,7 @@ typedef struct {
     s32 wDC;    /* 0xDC */
 } Obj;
 
-void func_8002FE50(Obj *p, u8 id)
+void controlled_move_without_ball(Obj *p, u8 id)
 {
     s32 s;
     s32 v;
@@ -49,27 +49,27 @@ void func_8002FE50(Obj *p, u8 id)
     while (p->b3 == 8 && D_800F0F42 != id) {
         s = p->bC9;
         if (p->flags & 0x1000) {
-            if (func_8004B600(p, p->wD8, p->wDC) < 0xB64 && D_800F9458 > 0x14000 && D_800E9780[id] > 0x111110) {
+            if (obj_dist2_to_point(p, p->wD8, p->wDC) < 0xB64 && D_800F9458 > 0x14000 && D_800E9780[id] > 0x111110) {
                 s = 4;
             }
         }
         switch (s) {
         case 0:
-            s = func_80033FC8(p);
+            s = player_run_speed_level(p);
             {
                 PFN fn = D_800D1514[s];
                 fn(p, id);
             }
             break;
         case 1:
-            s = func_80033FC8(p);
+            s = player_run_speed_level(p);
             {
-                PFN fn = D_800D14C4[(s << 2) | func_8003402C(p, p->h80, p->hA)];
+                PFN fn = D_800D14C4[(s << 2) | angle_gap_band(p, p->h80, p->hA)];
                 fn(p, id);
             }
             break;
         case 2:
-            s = func_8003402C(p, p->h80, p->hA);
+            s = angle_gap_band(p, p->h80, p->hA);
             {
                 PFN fn = D_800D1504[s];
                 fn(p, id);
@@ -79,17 +79,17 @@ void func_8002FE50(Obj *p, u8 id)
             p->w34 = 0;
             p->w30 = 0;
             p->h6 = D_800F9560[id];
-            v = (s16)func_8004CB38(p->hA, D_800F9560[id]);
+            v = (s16)angle_diff(p->hA, D_800F9560[id]);
             v = v / 8;
-            func_8001C3B0(p, id, 0, 0x100, v, 0);
+            obj_anim_change(p, id, 0, 0x100, v, 0);
             for (j = 0; j < 8 && p->b2 == p->b3; j++) {
-                func_800149AC(1);
+                task_sleep(1);
             }
             break;
         default:
             for (i = 0; i < 0x1E; i++) {
                 FntPrint_v5(D_800F9558, D_800103C8);
-                func_800149AC(1);
+                task_sleep(1);
             }
             break;
         }

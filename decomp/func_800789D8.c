@@ -12,9 +12,9 @@ extern VEC D_801028B0;
 extern VEC D_801028C0;
 s32 rsin(s32);
 s32 rcos_v3(s32);
-s32 func_80075D48(s32, s32);
+s32 fixed_mul(s32, s32);
 
-void func_800789D8(void) {
+void camera_eye_from_angles(void) {
     s32 s1;
     s32 s2;
     s32 s3;
@@ -25,8 +25,8 @@ void func_800789D8(void) {
     s2 = rcos_v3(D_801029B8.vx);
     s3 = rsin(D_801029B8.vy);
     s5 = rcos_v3(D_801029B8.vy);
-    s4 = func_80075D48(s1, D_801028A8);
-    D_801028B0.vy = D_801028C0.vy + func_80075D48(s2, D_801028A8);
-    D_801028B0.vx = D_801028C0.vx + func_80075D48(s3, s4);
-    D_801028B0.vz = D_801028C0.vz + func_80075D48(s5, s4);
+    s4 = fixed_mul(s1, D_801028A8);
+    D_801028B0.vy = D_801028C0.vy + fixed_mul(s2, D_801028A8);
+    D_801028B0.vx = D_801028C0.vx + fixed_mul(s3, s4);
+    D_801028B0.vz = D_801028C0.vz + fixed_mul(s5, s4);
 }

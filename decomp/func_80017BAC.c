@@ -9,7 +9,7 @@ extern s32 D_800D0838;
 extern s32 D_800D08EC;
 extern s32 D_800D08F0;
 
-s32 func_80017BAC(char *arg0) {
+s32 competition_state_pack(char *arg0) {
     char *p = arg0;
     *(A *)p = D_800F9AF0;
     p += sizeof(A);

@@ -20,11 +20,11 @@ extern u8 D_800FC270[];
 extern u32 D_800EC598[][22];
 extern s16 D_800F9560[];
 
-u8 func_80026070();
-u8 func_80043240();
-u8 func_80074FF8();
+u8 player_attack_dir();
+u8 ai_kick_power_by_distance();
+u8 rand_byte();
 
-s32 func_80042818(Obj *arg0, u8 arg1, Arg2 *arg2, Out *arg3) {
+s32 ai_long_ball_choose(Obj *arg0, u8 arg1, Arg2 *arg2, Out *arg3) {
     u16 start;
     Obj *o;
     u16 n;
@@ -46,7 +46,7 @@ s32 func_80042818(Obj *arg0, u8 arg1, Arg2 *arg2, Out *arg3) {
     o = &D_800F7D28[start];
     n = 0;
     lim = arg0->unk18;
-    if (func_80026070(arg1) == 0) {
+    if (player_attack_dir(arg1) == 0) {
         if (lim > 0x144443F) {
             lim += -0x7FFFFD;
         } else {
@@ -77,7 +77,7 @@ s32 func_80042818(Obj *arg0, u8 arg1, Arg2 *arg2, Out *arg3) {
         return -1;
     }
     t = arg2->b4;
-    if (func_80074FF8() < t) {
+    if (rand_byte() < t) {
         best = 0xFF;
         for (j = 0; j < n; j++) {
             cnt = 0;
@@ -95,7 +95,7 @@ s32 func_80042818(Obj *arg0, u8 arg1, Arg2 *arg2, Out *arg3) {
         h = D_800F9560[sel] + 0x800;
         arg0->unk80 = h;
         arg3->angle = h;
-        arg3->b3 = func_80043240(arg0, arg1, D_800E9780[sel]);
+        arg3->b3 = ai_kick_power_by_distance(arg0, arg1, D_800E9780[sel]);
         return 0;
     }
     return -1;

@@ -37,117 +37,117 @@ extern char D_8009E204[];
 extern char D_8009E290[];
 extern char D_8009E322[];
 extern char D_8009E39A[];
-int func_80094164();
+int script_channel_start();
 
-void func_80090B00(u16 arg0) {
+void team_preview_left_show(u16 arg0) {
     switch (arg0) {
     case 0:
-        func_80094164(1, D_8009D122);
+        script_channel_start(1, D_8009D122);
         break;
     case 1:
-        func_80094164(1, D_8009D1B6);
+        script_channel_start(1, D_8009D1B6);
         break;
     case 2:
-        func_80094164(1, D_8009D238);
+        script_channel_start(1, D_8009D238);
         break;
     case 3:
-        func_80094164(1, D_8009D2CC);
+        script_channel_start(1, D_8009D2CC);
         break;
     case 4:
-        func_80094164(1, D_8009D34E);
+        script_channel_start(1, D_8009D34E);
         break;
     case 5:
-        func_80094164(1, D_8009D3E8);
+        script_channel_start(1, D_8009D3E8);
         break;
     case 6:
-        func_80094164(1, D_8009D466);
+        script_channel_start(1, D_8009D466);
         break;
     case 7:
-        func_80094164(1, D_8009D4FA);
+        script_channel_start(1, D_8009D4FA);
         break;
     case 8:
-        func_80094164(1, D_8009D584);
+        script_channel_start(1, D_8009D584);
         break;
     case 9:
-        func_80094164(1, D_8009D604);
+        script_channel_start(1, D_8009D604);
         break;
     case 10:
-        func_80094164(1, D_8009D682);
+        script_channel_start(1, D_8009D682);
         break;
     case 11:
-        func_80094164(1, D_8009D6FA);
+        script_channel_start(1, D_8009D6FA);
         break;
     case 12:
-        func_80094164(1, D_8009D78A);
+        script_channel_start(1, D_8009D78A);
         break;
     case 13:
-        func_80094164(1, D_8009D80E);
+        script_channel_start(1, D_8009D80E);
         break;
     case 14:
-        func_80094164(1, D_8009D892);
+        script_channel_start(1, D_8009D892);
         break;
     case 15:
-        func_80094164(1, D_8009D916);
+        script_channel_start(1, D_8009D916);
         break;
     case 16:
-        func_80094164(1, D_8009D9A6);
+        script_channel_start(1, D_8009D9A6);
         break;
     case 17:
-        func_80094164(1, D_8009DA38);
+        script_channel_start(1, D_8009DA38);
         break;
     case 18:
-        func_80094164(1, D_8009DACA);
+        script_channel_start(1, D_8009DACA);
         break;
     case 19:
-        func_80094164(1, D_8009DB62);
+        script_channel_start(1, D_8009DB62);
         break;
     case 20:
-        func_80094164(1, D_8009DBE0);
+        script_channel_start(1, D_8009DBE0);
         break;
     case 21:
-        func_80094164(1, D_8009DC6A);
+        script_channel_start(1, D_8009DC6A);
         break;
     case 22:
-        func_80094164(1, D_8009DCF0);
+        script_channel_start(1, D_8009DCF0);
         break;
     case 23:
-        func_80094164(1, D_8009DD74);
+        script_channel_start(1, D_8009DD74);
         break;
     case 24:
-        func_80094164(1, D_8009DDEC);
+        script_channel_start(1, D_8009DDEC);
         break;
     case 25:
-        func_80094164(1, D_8009DE6E);
+        script_channel_start(1, D_8009DE6E);
         break;
     case 26:
-        func_80094164(1, D_8009DEEC);
+        script_channel_start(1, D_8009DEEC);
         break;
     case 27:
-        func_80094164(1, D_8009DF6E);
+        script_channel_start(1, D_8009DF6E);
         break;
     case 28:
-        func_80094164(1, D_8009DFF8);
+        script_channel_start(1, D_8009DFF8);
         break;
     case 29:
-        func_80094164(1, D_8009E080);
+        script_channel_start(1, D_8009E080);
         break;
     case 30:
-        func_80094164(1, D_8009E0FC);
+        script_channel_start(1, D_8009E0FC);
         break;
     case 31:
-        func_80094164(1, D_8009E180);
+        script_channel_start(1, D_8009E180);
         break;
     case 32:
-        func_80094164(1, D_8009E204);
+        script_channel_start(1, D_8009E204);
         break;
     case 33:
-        func_80094164(1, D_8009E290);
+        script_channel_start(1, D_8009E290);
         break;
     case 34:
-        func_80094164(1, D_8009E322);
+        script_channel_start(1, D_8009E322);
         break;
     case 35:
-        func_80094164(1, D_8009E39A);
+        script_channel_start(1, D_8009E39A);
         break;
     }
 }

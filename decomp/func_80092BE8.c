@@ -75,12 +75,12 @@ extern s8 D_800FA4A6;
 extern s8 D_8010C7B4;
 
 
-void func_80092BE8(void) {
+void match_scene_stop(void) {
     D_8010C7B4 = 0;
-    func_800147A8(7);
-    func_8002E844();
-    func_800147A8(0xC);
-    func_800147A8(0xD);
+    task_kill(7);
+    match_kill_object_tasks();
+    task_kill(0xC);
+    task_kill(0xD);
     D_800FA4A6 = 3;
     D_800F9328 = 0;
 }

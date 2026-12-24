@@ -13,9 +13,9 @@ typedef struct {
 
 extern u32 D_800E9780[];
 extern s16 D_800F9560[];
-u16 func_8004CB38(s16, s16);
+u16 angle_diff(s16, s16);
 
-u16 func_80036AC0(Obj *o, u8 id, u32 dist, s16 ang) {
+u16 move_situation_class(Obj *o, u8 id, u32 dist, s16 ang) {
     u16 r;
     s32 mode;
     u16 t;
@@ -74,7 +74,7 @@ u16 func_80036AC0(Obj *o, u8 id, u32 dist, s16 ang) {
     case 0:
         t = o->u6E & 0xFFFE;
         if (t == 0x14 || t == 0) {
-            d = func_8004CB38(o->uA, D_800F9560[id]);
+            d = angle_diff(o->uA, D_800F9560[id]);
             if (d > 0x100) {
                 r = 2;
             }
@@ -83,7 +83,7 @@ u16 func_80036AC0(Obj *o, u8 id, u32 dist, s16 ang) {
         }
         break;
     case 0x10:
-        d = func_8004CB38(ang, D_800F9560[id]);
+        d = angle_diff(ang, D_800F9560[id]);
         if (d < 0x700) {
             if (d > 0x200) {
                 r = 0x11;
@@ -93,7 +93,7 @@ u16 func_80036AC0(Obj *o, u8 id, u32 dist, s16 ang) {
         }
         break;
     case 0x20:
-        d = func_8004CB38(ang, D_800F9560[id]);
+        d = angle_diff(ang, D_800F9560[id]);
         if (d < 0x700) {
             if (d > 0x200) {
                 r = 0x21;
@@ -103,13 +103,13 @@ u16 func_80036AC0(Obj *o, u8 id, u32 dist, s16 ang) {
         }
         break;
     case 0x30:
-        d = func_8004CB38(o->uA, D_800F9560[id]);
+        d = angle_diff(o->uA, D_800F9560[id]);
         if (d > 0x200) {
             r = 0x31;
         }
         break;
     case 0x40:
-        d = func_8004CB38(ang, D_800F9560[id]);
+        d = angle_diff(ang, D_800F9560[id]);
         if (d > 0x200) {
             r = 0x41;
         }

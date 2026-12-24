@@ -24,13 +24,13 @@ typedef struct Obj {
 
 int rsin();
 int rcos_v3();
-int func_80075D48();
-int func_80075D64();
-int func_8004B5D0();
-int func_8004CB38();
-int func_8004CB70();
+int fixed_mul();
+int fixed_div();
+int angle_from_point();
+int angle_diff();
+int angle_sub_signed();
 
-u16 func_8003E308(Obj *o, u8 p, s16 ang, s32 k) {
+u16 ball_forecast_rate_touches(Obj *o, u8 p, s16 ang, s32 k) {
     s32 side;
     s32 h;
     u16 cnt;
@@ -49,38 +49,38 @@ u16 func_8003E308(Obj *o, u8 p, s16 ang, s32 k) {
 
     side = 0;
     h = o->unk0A;
-    a = func_8004CB38(h, D_800F9560[p]);
+    a = angle_diff(h, D_800F9560[p]);
     if (a >= 0x200 && a < 0x600) {
-        d = func_8004CB70(h, D_800F9560[p]);
+        d = angle_sub_signed(h, D_800F9560[p]);
         side = 2;
         if (d > 0) {
             side = 1;
         }
     }
-    lim = func_80075D48(0x15C28F, k);
-    x = o->x - func_80075D48(rsin(ang), 0x44444);
+    lim = fixed_mul(0x15C28F, k);
+    x = o->x - fixed_mul(rsin(ang), 0x44444);
     cnt = 0;
-    y = o->y - func_80075D48(rcos_v3(ang), 0x44444);
+    y = o->y - fixed_mul(rcos_v3(ang), 0x44444);
     i = 6;
     do {
         b = 99;
-        d = func_80075D64(D_800F7918[i].z, o->unk64);
+        d = fixed_div(D_800F7918[i].z, o->unk64);
         if (d <= lim) {
             ex = (x - D_800F7918[i].x) >> 12;
             ey = (y - D_800F7918[i].y) >> 12;
             dd = ex * ex + ey * ey;
             if (dd < 0x1C639) {
-                g = func_8004B5D0(o, D_800F7918[i].x, D_800F7918[i].y);
+                g = angle_from_point(o, D_800F7918[i].x, D_800F7918[i].y);
                 sd = side;
                 if (side != 0) {
-                    if (func_8004CB70(h, g) > 0) {
+                    if (angle_sub_signed(h, g) > 0) {
                         sd = 1;
                     } else {
                         sd = 2;
                     }
                 }
                 if (side == sd) {
-                    a = func_8004CB38(ang, g);
+                    a = angle_diff(ang, g);
                     if (dd < 0x70E4) {
                         if (a < 0x400) {
                             b = 0;

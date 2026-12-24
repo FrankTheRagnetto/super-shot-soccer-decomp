@@ -19,9 +19,9 @@ extern u32 D_800F0F48[24];
 extern s16 D_800F9560[24];
 extern s16 D_800E9720[24];
 
-u32 func_8004CB38();
+u32 angle_diff();
 
-s32 func_80085E54(u8 team)
+s32 keeper_ball_clear_of_attackers(u8 team)
 {
     u16 start;
     u16 i;
@@ -36,14 +36,14 @@ s32 func_80085E54(u8 team)
             if (D_800E9780[i] < 0xB64) {
                 return 0;
             }
-            if (func_8004CB38(D_800F7D28[23].heading, D_800F9560[i]) < 0x78E) {
+            if (angle_diff(D_800F7D28[23].heading, D_800F9560[i]) < 0x78E) {
                 if (D_800F0F48[i] <= 0x5C0A3) {
                     return 0;
                 }
                 if (D_800E9780[i] <= 0x378C8) {
                     return 0;
                 }
-                if (func_8004CB38(D_800F9560[i], D_800E9720[i]) > 0x400) {
+                if (angle_diff(D_800F9560[i], D_800E9720[i]) > 0x400) {
                     return 0;
                 }
             }

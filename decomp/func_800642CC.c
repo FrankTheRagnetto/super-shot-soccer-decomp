@@ -26,13 +26,13 @@ extern Fade D_800D4BC4[];
 extern s32 D_800E9628;
 extern u8 D_800ECE78[][0x2000];
 extern u8 D_800D5CC8[][0x14];
-u8 func_80026070(short);
-void func_8005982C(u16 *, u8);
-void func_80059E9C();
+u8 player_attack_dir(short);
+void fx_timer_tick(u16 *, u8);
+void fx_sprite_from_def();
 int rcos_v3();
-int func_80075D48();
+int fixed_mul();
 
-s32 func_800642CC(W *w, u8 id, u8 arg2)
+s32 fx26_scrolling_tiles_draw(W *w, u8 id, u8 arg2)
 {
     u32 *ot;
     DVECTOR pos;
@@ -55,7 +55,7 @@ s32 func_800642CC(W *w, u8 id, u8 arg2)
         }
     } else if (w->x2DC < e->a + e->b) {
         if (w->x2DC < e->a) {
-            func_8005982C(&w->x2DC, arg2);
+            fx_timer_tick(&w->x2DC, arg2);
             return 0;
         }
         if (e->b != 0) {
@@ -63,14 +63,14 @@ s32 func_800642CC(W *w, u8 id, u8 arg2)
         }
     }
     e = &D_800D4BC4[id];
-    func_80059E9C(w->spr, D_800D5CC8[e->frame], arg2);
+    fx_sprite_from_def(w->spr, D_800D5CC8[e->frame], arg2);
     w->spr->r = w->spr->g = w->spr->b = 0xFF;
     w->spr->rotate = 0;
     w->spr->scalex = w->spr->scaley = 0x1000;
-    if (func_80026070(w->x2DE) == 0) {
-        w->x2D4 = w->x2D4 + func_80075D48(e->speed, rcos_v3(D_801029BA));
+    if (player_attack_dir(w->x2DE) == 0) {
+        w->x2D4 = w->x2D4 + fixed_mul(e->speed, rcos_v3(D_801029BA));
     } else {
-        w->x2D4 = w->x2D4 - func_80075D48(e->speed, rcos_v3(D_801029BA));
+        w->x2D4 = w->x2D4 - fixed_mul(e->speed, rcos_v3(D_801029BA));
     }
     a = w->x2D4 = w->x2D4 % 0xC0000;
     b = a + 0x60000;
@@ -102,6 +102,6 @@ s32 func_800642CC(W *w, u8 id, u8 arg2)
         }
         pos.vy += 0x50;
     }
-    func_8005982C(&w->x2DC, arg2);
+    fx_timer_tick(&w->x2DC, arg2);
     return 0;
 }

@@ -6,27 +6,27 @@ extern Obj D_800F7D28[24];
 extern s8 D_800F955C, D_800F955D;
 extern u8 D_800F0E9C, D_800F0EE4, D_800E974C, D_800E974D;
 extern s32 D_800FB4E0[], D_800FB4E8[];
-void func_8001AD58(s32 *, s16 *);
-void func_8001B98C(s32, s32, s32, s32);
+void clamp_screen_point(s32 *, s16 *);
+void marker_sprite_draw(s32, s32, s32, s32);
 
-void func_8001B34C(void)
+void star_markers_draw_unused(void)
 {
     s16 pos[2];
 
     if (D_800F955C != -1 && D_800F0E9C != 0x1F && !(D_800F7D28[D_800E974C].flags & 0x400)) {
-        func_8001AD58(D_800FB4E0, pos);
+        clamp_screen_point(D_800FB4E0, pos);
         if (D_800F0E9C == D_800E974C) {
-            func_8001B98C(0, pos[0], pos[1] - 0x14, 1);
+            marker_sprite_draw(0, pos[0], pos[1] - 0x14, 1);
         } else {
-            func_8001B98C(0, pos[0], pos[1], 0);
+            marker_sprite_draw(0, pos[0], pos[1], 0);
         }
     }
     if (D_800F955D != -1 && D_800F0EE4 != 0x1F && !(D_800F7D28[D_800E974D].flags & 0x400)) {
-        func_8001AD58(D_800FB4E8, pos);
+        clamp_screen_point(D_800FB4E8, pos);
         if (D_800F0EE4 == D_800E974D) {
-            func_8001B98C(1, pos[0], pos[1] - 0x14, 1);
+            marker_sprite_draw(1, pos[0], pos[1] - 0x14, 1);
         } else {
-            func_8001B98C(1, pos[0], pos[1], 0);
+            marker_sprite_draw(1, pos[0], pos[1], 0);
         }
     }
 }

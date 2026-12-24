@@ -29,27 +29,27 @@ struct XF_HDR
   struct EXEC exec;
 };
 extern struct XF_HDR *D_80104778;
-s32 func_8008D5A0(void);
-void func_8008D9D4(void);
+s32 exe_load_from_disc(void);
+void sound_shutdown(void);
 s32 ResetGraph_v5(s32);
-void func_800A667C(void);
+void StopCallback(void);
 s32 EnterCriticalSection(void);
 s32 Exec(struct EXEC *, s32, char **);
-void func_800A4DC8(void);
+void CdFlush(void);
 s32 VSync_v3(s32);
-void func_8008D524(void)
+void exec_program(void)
 {
-  if (func_8008D5A0() == 0)
+  if (exe_load_from_disc() == 0)
   {
-    func_8008D9D4();
+    sound_shutdown();
     ResetGraph_v5(3);
-    func_800A667C();
+    StopCallback();
     D_80104778->exec.s_addr = 0x801F5400;
  do { (&D_80104778->exec)->s_size = 0; } while (0);
     EnterCriticalSection();
  dummy_label_154848: ;
     Exec(&D_80104778->exec, 0, 0);
-    func_800A4DC8();
+    CdFlush();
     VSync_v3(3);
   }
 }

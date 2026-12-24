@@ -3,9 +3,9 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32;
 extern u16 D_800F0E8E;
 extern s32 D_8010C558[];
-s32 func_80075118(u8);
+s32 rand_below(u8);
 
-void func_8008FAC0(s32 arg0)
+void tournament_teams_draw(s32 arg0)
 {
     u8 buf[36];
     s32 i;
@@ -22,7 +22,7 @@ void func_8008FAC0(s32 arg0)
     buf[D_800F0E8E] = 0xFF;
     D_8010C558[0] = D_800F0E8E;
     while (i < arg0) {
-        k = func_80075118(n) + 1;
+        k = rand_below(n) + 1;
         for (j = 0; j < 0x20; j++) {
             if (buf[j] < 0x20) {
                 k--;
@@ -37,7 +37,7 @@ void func_8008FAC0(s32 arg0)
         i = next;
         buf[j] = 0xFF;
     }
-    i = func_80075118(arg0);
+    i = rand_below(arg0);
     D_8010C558[0] = D_8010C558[i];
     D_8010C558[i] = D_800F0E8E;
 }

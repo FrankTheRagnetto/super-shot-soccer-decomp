@@ -15,59 +15,59 @@ extern u16 D_800F77BC[];
 extern u16 D_800F77C0[];
 extern u16 D_800F7C50[];
 
-int func_80046804();
-int func_8004B7AC();
-int func_8004CB38();
-int func_8004C9E4();
-int func_8001A4BC();
-int func_8003F068();
-int func_8003F554();
-int func_8003F688();
-int func_8003F88C();
-int func_80045078();
+int special_shot_family_get();
+int pad_direction_world();
+int angle_diff();
+int angle_turn_toward();
+int stub_return_zero();
+int pad_read_onball_command();
+int human_shoot_button();
+int human_pass_button();
+int shot_power_charge();
+int special_onball_start();
 
-s32 func_8003E630(Obj *arg0, u8 arg1, u8 arg2) {
+s32 human_onball_input(Obj *arg0, u8 arg1, u8 arg2) {
     s32 ret;
     s32 v;
     s16 d;
 
     ret = 0;
-    if (func_80046804(arg1) == 0x13) {
+    if (special_shot_family_get(arg1) == 0x13) {
         return 0;
     }
-    v = func_8004B7AC(arg2);
+    v = pad_direction_world(arg2);
     if (v < 0) {
         arg0->unkC9 = 0;
     } else {
-        d = func_8004CB38(arg0->unk80, v);
+        d = angle_diff(arg0->unk80, v);
         if (arg0->unkC9 == 0 || d >= 0x472) {
             arg0->unk80 = v;
         } else {
-            arg0->unk80 = func_8004C9E4(arg0->unk80, v, 0xE3);
+            arg0->unk80 = angle_turn_toward(arg0->unk80, v, 0xE3);
         }
         arg0->unkC9 = 1;
-        if (func_8001A4BC(arg1) == 0) {
+        if (stub_return_zero(arg1) == 0) {
             if ((D_800F77C0[arg2] & D_800F77BC[arg2]) || (D_800F77BC[arg2] & (D_800F7C50[arg2] | 4)) == D_800F7C50[arg2]) {
                 arg0->unkC9 = 2;
             }
         }
     }
     if (arg0->unk2 == 8 || arg0->unk2 == 0x13) {
-        s32 k = func_8003F068(arg1, arg2);
+        s32 k = pad_read_onball_command(arg1, arg2);
         if (k > 0) {
             ret = 1;
             switch (k) {
             case 1:
-                func_8003F554(arg0, arg1, arg2);
+                human_shoot_button(arg0, arg1, arg2);
                 break;
             case 2:
-                func_8003F688(arg0, arg1, arg2);
+                human_pass_button(arg0, arg1, arg2);
                 break;
             case 3:
-                func_8003F88C(arg0, arg1, arg2);
+                shot_power_charge(arg0, arg1, arg2);
                 break;
             case 0x80 ... 0xFF:
-                func_80045078(arg0, arg1, k & 0x7F);
+                special_onball_start(arg0, arg1, k & 0x7F);
                 break;
             }
         }

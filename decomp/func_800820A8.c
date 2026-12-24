@@ -29,27 +29,27 @@ typedef struct Obj {
     u8  pad80[0x100 - 0x80];
 } Obj;
 
-int func_8004CB70();
-void func_8001C3F0();
-int func_800824B8();
-void func_800149AC();
+int angle_sub_signed();
+void player_anim_start_turned();
+int keeper_watch_and_react();
+void task_sleep();
 
-void func_800820A8(Obj *obj, u8 idx, s16 ang)
+void keeper_turn_around_run(Obj *obj, u8 idx, s16 ang)
 {
     int side;
 
     obj->heading = obj->unk0A;
     obj->accel = -(obj->speed / 10);
-    if (func_8004CB70(obj->unk0A, ang) > 0) {
+    if (angle_sub_signed(obj->unk0A, ang) > 0) {
         side = 0;
         obj->spin = obj->unk0A - 0x400;
     } else {
         side = 1;
         obj->spin = obj->unk0A + 0x400;
     }
-    func_8001C3F0(obj, idx, 0x78, 0x100, 0xAA, side);
+    player_anim_start_turned(obj, idx, 0x78, 0x100, 0xAA, side);
     while (obj->unk73 < 10) {
-        if (func_800824B8(obj, idx, 1) == 1) {
+        if (keeper_watch_and_react(obj, idx, 1) == 1) {
             return;
         }
     }
@@ -59,15 +59,15 @@ void func_800820A8(Obj *obj, u8 idx, s16 ang)
     obj->accel = obj->unk3C;
     obj->unk2C = obj->unk54;
     while (obj->unk73 < 14) {
-        if (func_800824B8(obj, idx, 1) == 1) {
+        if (keeper_watch_and_react(obj, idx, 1) == 1) {
             return;
         }
     }
     obj->unk7E = 0xAA;
     while (!(obj->unk70 & 0x80)) {
-        if (func_800824B8(obj, idx, 1) == 1) {
+        if (keeper_watch_and_react(obj, idx, 1) == 1) {
             return;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
 }

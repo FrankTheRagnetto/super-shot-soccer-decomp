@@ -26,26 +26,26 @@ extern s8 D_800FC1DC;
 extern Trio D_800FC374[2];
 extern void D_800514F8(void);
 
-void func_80014644(void (*)(void), s32, s32, s32, s32);
-void func_800149AC(s32);
-s32 func_80026490(s32);
-s32 func_8002C3E0(u16);
-void func_8002CB98();
-void func_8002CC28(void);
-void func_8002D0D0(Tick);
-void func_80044F18(s32);
-void func_80045DF4(u8, s32);
-void func_80045EA0(u8, s32);
-void func_80046964(void);
-void func_800469C8(void);
-u8 func_80075118(u8);
-void func_80076CD8(u16);
-s32 func_8008BC34(void);
-void func_8008BC3C(void);
-void func_80096710(s32);
-void func_80096930(s32);
+void task_start_arg3(void (*)(void), s32, s32, s32, s32);
+void task_sleep(s32);
+s32 skip_button_pressed(s32);
+s32 replay_wait_or_skip(u16);
+void match_freeze();
+void match_unfreeze(void);
+void replay_frame_show(Tick);
+void special_shots_cancel(s32);
+void replay_special_end_normal(u8, s32);
+void replay_special_end_interrupted(u8, s32);
+void special_palette_swap_on(void);
+void special_palette_restore(void);
+u8 rand_below(u8);
+void camera_script_start(u16);
+s32 stub_8008BC34(void);
+void stub_8008BC3C(void);
+void fade_in_black(s32);
+void fade_out_black_wait(s32);
 
-void func_8002C450(void) {
+void replay_goal_play(void) {
     u8 prev[2];
     s32 round;
     u8 cam;
@@ -55,8 +55,8 @@ void func_8002C450(void) {
 
     D_800FC1DA = 0x100;
     D_800FBE4D = 1;
-    func_8002CB98(1);
-    func_8008BC34();
+    match_freeze(1);
+    stub_8008BC34();
     if (D_800FBE5A == 0) {
         D_800FBE52 = 0x77;
     } else {
@@ -67,26 +67,26 @@ void func_8002C450(void) {
     } else {
         D_800FBE58 = 0;
     }
-    func_80096710(0xF);
+    fade_in_black(0xF);
     D_800FC1DC = 0;
     cam = 0;
     round = 0;
     do {
         prev[0] = prev[1] = 0x6A;
         D_800FBE50.v = D_800FBE58 << 8;
-        func_8002D0D0(D_800FBE50);
-        k = func_80075118(8) + round * 8;
+        replay_frame_show(D_800FBE50);
+        k = rand_below(8) + round * 8;
         if ((D_800FB58E == 5 || D_800FB58E == 9) && k == 2) {
             k = 3;
         }
         if ((D_800FB58E == 3 || D_800FB58E == 8 || D_800FB58E == 1 || D_800FB58E == 4 || D_800FB58E == 6) && k == 7) {
             k = 1;
         }
-        func_80076CD8(k);
-        if (func_8002C3E0(4) == -1) {
+        camera_script_start(k);
+        if (replay_wait_or_skip(4) == -1) {
             break;
         }
-        while (func_80026490(0) != 1) {
+        while (skip_button_pressed(0) != 1) {
             if (D_800E9664 != 0) {
                 switch (D_800E9664) {
                 case 3:
@@ -111,21 +111,21 @@ void func_8002C450(void) {
                     if ((D_800FB58E == 3 || D_800FB58E == 8) && k == 7) {
                         k = 8;
                     }
-                    func_80076CD8(k);
+                    camera_script_start(k);
                 }
             }
-            func_8002D0D0(D_800FBE50);
+            replay_frame_show(D_800FBE50);
             if (prev[0] != D_800FC1C0[0]) {
                 prev[0] = D_800FC1C0[0];
                 if (prev[0] != 0x6A) {
-                    func_80014644(D_800514F8, 0xA, D_800FC1C2[0] & 0x7F, prev[0], D_800FC1BC[0]);
+                    task_start_arg3(D_800514F8, 0xA, D_800FC1C2[0] & 0x7F, prev[0], D_800FC1BC[0]);
                     D_800FC374[0].a = prev[0] / 3;
                     D_800FC374[0].c = prev[0];
                 } else {
                     if (D_800FC1C2[0] >= 0) {
-                        func_80045DF4(D_800FC1C2[0] & 0x7F, D_800FC374[0].c);
+                        replay_special_end_normal(D_800FC1C2[0] & 0x7F, D_800FC374[0].c);
                     } else {
-                        func_80045EA0(D_800FC1C2[0] & 0x7F, D_800FC374[0].c);
+                        replay_special_end_interrupted(D_800FC1C2[0] & 0x7F, D_800FC374[0].c);
                     }
                     D_800FC374[0].a = 0x6A;
                     D_800FC374[0].c = 0x6A;
@@ -134,14 +134,14 @@ void func_8002C450(void) {
             if (prev[1] != D_800FC1C0[1]) {
                 prev[1] = D_800FC1C0[1];
                 if (prev[1] != 0x6A) {
-                    func_80014644(D_800514F8, 0xB, D_800FC1C2[1] & 0x7F, prev[1], D_800FC1BC[1]);
+                    task_start_arg3(D_800514F8, 0xB, D_800FC1C2[1] & 0x7F, prev[1], D_800FC1BC[1]);
                     D_800FC374[1].a = prev[1] / 3;
                     D_800FC374[1].c = prev[1];
                 } else {
                     if (D_800FC1C2[1] >= 0) {
-                        func_80045DF4(D_800FC1C2[1] & 0x7F, D_800FC374[1].c);
+                        replay_special_end_normal(D_800FC1C2[1] & 0x7F, D_800FC374[1].c);
                     } else {
-                        func_80045EA0(D_800FC1C2[1] & 0x7F, D_800FC374[1].c);
+                        replay_special_end_interrupted(D_800FC1C2[1] & 0x7F, D_800FC374[1].c);
                     }
                     D_800FC374[1].a = 0x6A;
                     D_800FC374[1].c = 0x6A;
@@ -150,9 +150,9 @@ void func_8002C450(void) {
             if (cam != D_800FBE4C) {
                 cam = D_800FBE4C;
                 if (cam == 1) {
-                    func_80046964();
+                    special_palette_swap_on();
                 } else {
-                    func_800469C8();
+                    special_palette_restore();
                 }
             }
             D_800FBE50.v += D_800FC1DA;
@@ -162,16 +162,16 @@ void func_8002C450(void) {
             if (D_800FBE50.c.b == D_800FBE52) {
                 break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
-        func_80044F18(1);
-        if (func_8002C3E0(4) == -1) {
+        special_shots_cancel(1);
+        if (replay_wait_or_skip(4) == -1) {
             break;
         }
         round++;
     } while (round < 2);
-    func_80096930(0xF);
-    func_80044F18(1);
-    func_8008BC3C();
-    func_8002CC28();
+    fade_out_black_wait(0xF);
+    special_shots_cancel(1);
+    stub_8008BC3C();
+    match_unfreeze();
 }

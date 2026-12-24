@@ -4,7 +4,7 @@ typedef unsigned short u16; typedef unsigned int u32;
 typedef struct { int x; int z; char pad[0xF8]; } Pl;
 extern Pl D_800F7D40[];
 typedef struct { u16 idx; u32 dist; } Res;
-Res func_8004E7B0(u16 start, int x, int z) {
+Res nearest_of_ten_to_point(u16 start, int x, int z) {
     Res r;
     u16 i;
     int dx, dz;

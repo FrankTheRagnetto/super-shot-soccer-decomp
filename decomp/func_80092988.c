@@ -25,17 +25,17 @@ extern s32 D_800DF2FC[];
 extern u8 D_800F7852;
 extern Obj D_800F7D28[];
 
-void func_80092BA0();
-int func_80024BDC();
-int func_80093E4C();
-int func_80093EE4();
-int func_80014550();
-int func_800149AC();
-int func_80026490();
-int func_80096930();
-int func_80092BE8();
+void match_scene_task();
+int players_ball_distances_update();
+int scene_sort_team0_by_ball();
+int scene_sort_team1_by_ball();
+int task_start();
+int task_sleep();
+int skip_button_pressed();
+int fade_out_black_wait();
+int match_scene_stop();
 
-s32 func_80092988(u16 arg0, u16 arg1, u8 arg2, u8 arg3) {
+s32 match_scene_play(u16 arg0, u16 arg1, u8 arg2, u8 arg3) {
     s32 ret;
     u16 i;
 
@@ -59,30 +59,30 @@ s32 func_80092988(u16 arg0, u16 arg1, u8 arg2, u8 arg3) {
     } else {
         D_800F7D28[23].z = 0;
         D_800F7D28[23].x = 0;
-        func_80024BDC();
-        func_80093E4C();
-        func_80093EE4();
+        players_ball_distances_update();
+        scene_sort_team0_by_ball();
+        scene_sort_team1_by_ball();
     }
     D_8010C7AB = arg2;
     D_8010C7B4 = 1;
     D_8010C778 = 4;
     D_8010C784 = D_800DF2FC[arg0];
-    func_80014550(func_80092BA0, 7);
+    task_start(match_scene_task, 7);
     D_800F7852 = 2;
     if ((u16)(arg0 - 0x1B) >= 2) {
         while (D_8010C7B4 == 1) {
             if (arg1 != 0) {
                 arg1--;
-            } else if (func_80026490(arg3) == 1) {
+            } else if (skip_button_pressed(arg3) == 1) {
                 ret = 1;
                 break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
         if (arg0 != 0x12) {
-            func_80096930(4);
+            fade_out_black_wait(4);
         }
-        func_80092BE8();
+        match_scene_stop();
     }
     return ret;
 }

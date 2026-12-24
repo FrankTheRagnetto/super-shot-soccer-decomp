@@ -14,30 +14,30 @@ typedef struct {
 extern Ent D_8010C428[];
 extern Ent D_8010C300[];
 extern Ent D_8010C390[];
-void func_800C5784(s32, s32, s32, s32);
-void func_80014728(s32);
+void SsUtAutoVol(s32, s32, s32, s32);
+void task_resume(s32);
 
-void func_8008DF10(void) {
+void sound_resume_all(void) {
     s32 i;
     s32 v;
 
     for (i = 0; i < 8; i++) {
         v = (D_8010C428[i].val << 4) >> 16;
         if (D_8010C428[i].id < 0x18) {
-            func_800C5784(D_8010C428[i].id, 0, v, 1);
+            SsUtAutoVol(D_8010C428[i].id, 0, v, 1);
         }
     }
     for (i = 0; i < 12; i++) {
         v = (D_8010C300[i].val << 4) >> 16;
         if (D_8010C300[i].id < 0x18) {
-            func_800C5784(D_8010C300[i].id, 0, v, 1);
+            SsUtAutoVol(D_8010C300[i].id, 0, v, 1);
         }
     }
     for (i = 0; i < 12; i++) {
         v = (D_8010C390[i].val << 4) >> 16;
         if (D_8010C390[i].id < 0x18) {
-            func_800C5784(D_8010C390[i].id, 0, v, 1);
+            SsUtAutoVol(D_8010C390[i].id, 0, v, 1);
         }
     }
-    func_80014728(8);
+    task_resume(8);
 }

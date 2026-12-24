@@ -74,7 +74,7 @@ extern s32 D_800D08F0;
 extern u8 D_800FA130;
 
 
-void *func_80018A10(s32 arg0) {
+void *knockout_round_list(s32 arg0) {
     if ((D_800D08F0 < arg0) || (arg0 < 0)) {
         return NULL;
     }

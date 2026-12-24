@@ -8,7 +8,7 @@ extern u8 D_800F7C5D;
 extern u8 D_800F7C54;
 extern u8 D_800F7C55;
 
-void func_80091D5C(s32 side)
+void match_kits_choose(s32 side)
 {
     if (side == 0) {
         D_800F7C5B = 0;

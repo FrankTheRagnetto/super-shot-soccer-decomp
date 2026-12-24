@@ -10,10 +10,10 @@ typedef struct {
 extern Light D_800F7CD8;
 
 void GsSetFlatLight_v4(s32, Light *);
-void func_800AC878(s32, s32, s32);
+void GsSetAmbient(s32, s32, s32);
 void GsSetLightMode_v3(s32);
 
-void func_8008B1B0(void) {
+void overlay_light_init(void) {
     D_800F7CD8.vx = -100;
     D_800F7CD8.vy = -100;
     D_800F7CD8.vz = -100;
@@ -21,7 +21,7 @@ void func_8008B1B0(void) {
     D_800F7CD8.g = 0xD0;
     D_800F7CD8.b = 0xD0;
     GsSetFlatLight_v4(0, &D_800F7CD8);
-    func_800AC878(0x800, 0x800, 0x800);
+    GsSetAmbient(0x800, 0x800, 0x800);
     GsSetLightMode_v3(0);
 }
 

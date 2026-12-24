@@ -4,7 +4,7 @@ typedef struct { s16 a, b, c; } T6;
 typedef struct { s32 x, y, z; } V;
 typedef struct { char pad[0x18]; V pos; char pad2[0xDC]; } P;
 extern P D_800F7D28[];
-V func_800200AC(u8 arg1) {
+V object_get_pos(u8 arg1) {
     V v;
     v.x = D_800F7D28[arg1].pos.x;
     v.y = D_800F7D28[arg1].pos.y;

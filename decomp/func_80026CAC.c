@@ -76,9 +76,9 @@ extern u32 D_800FB614;
 extern u32 D_800FB618;
 
 
-void func_80026CAC(void) {
-    D_800FB614 = func_800137DC(0x3500U);
-    D_800FB618 = func_800137DC(0x3500U);
+void formation_buffers_alloc(void) {
+    D_800FB614 = heap_alloc(0x3500U);
+    D_800FB618 = heap_alloc(0x3500U);
     D_800F7C60 = 0xFF;
     D_800F7C61 = 0xFF;
 }

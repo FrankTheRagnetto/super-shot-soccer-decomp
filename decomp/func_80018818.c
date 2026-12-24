@@ -8,10 +8,10 @@ typedef struct {
     s32 ids[8];
     u8 tbl[8][8];
 } Tbl;
-Tbl *func_80017F64(void);
+Tbl *group_get(void);
 
-u8 *func_80018818(void) {
-    Tbl *t = func_80017F64();
+u8 *group_result_grid(void) {
+    Tbl *t = group_get();
     if (t == NULL) {
         return NULL;
     }

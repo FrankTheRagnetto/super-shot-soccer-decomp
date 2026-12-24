@@ -25,9 +25,9 @@ typedef struct {
 extern Tbl D_800D3F9C[];
 extern u8 D_800D419C[];
 
-int func_80075088();
+int rand16();
 
-void func_8005A508(Obj *arg0, u16 arg1, u8 arg2) {
+void shotfx_gather_sprites_init(Obj *arg0, u16 arg1, u8 arg2) {
     Tbl *t = &D_800D3F9C[arg2];
     s32 i = 0;
     u8 *p, *pb;
@@ -41,7 +41,7 @@ loop:
         p = pb + i;
         *p = D_800D419C[i];
         arg0->x156[i] = 0;
-        arg0->x104[i] = func_80075088();
+        arg0->x104[i] = rand16();
         arg0->xC4[i] = t->x4;
         v = *p;
         qb = arg0->x84;

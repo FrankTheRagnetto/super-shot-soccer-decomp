@@ -10,7 +10,7 @@ extern Score D_800FB630;
 extern Glyph D_800D1230[];
 extern u8 D_800F0FA7;
 
-void func_80029F64(u8 a, u8 b) {
+void goal_scene_score_setup(u8 a, u8 b) {
     s16 sign;
     s32 i;
     Glyph *g;

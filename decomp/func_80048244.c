@@ -5,11 +5,11 @@ typedef int s32; typedef unsigned int u32;
 extern u8 D_800F0F42;
 extern u8 D_800F7852;
 extern u8 D_800F7D28[];
-void func_800149AC(s32);
-void func_80045ADC(u8);
-void func_80014AE0(void);
+void task_sleep(s32);
+void special_shot_finish(u8);
+void task_exit(void);
 
-void func_80048244(u16 *arg0, u8 arg1) {
+void special_dribble16_timer(u16 *arg0, u8 arg1) {
     s32 i = 0x78;
 
     while (i > 0) {
@@ -19,10 +19,10 @@ void func_80048244(u16 *arg0, u8 arg1) {
         if (D_800F0F42 != arg1) {
             break;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     *arg0 &= 0xFBFF;
     D_800F7D28[0x17D1] = 0x6A;
-    func_80045ADC(arg1);
-    func_80014AE0();
+    special_shot_finish(arg1);
+    task_exit();
 }

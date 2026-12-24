@@ -18,11 +18,11 @@ typedef struct Cue {
     u8 pad9;
 } Cue;
 extern Cue D_800D8324[];
-int func_800143C0();
-int func_8008E434();
-int func_8008E684();
-int func_8008E784();
-u8 func_80071CBC(Ent *arg0, int arg1, u16 *arg2, u16 arg3, u8 arg4)
+int fatal_error();
+int team_sfx_play();
+int team_sfx_fade_to();
+int team_sfx_stop();
+u8 fx_sound_script_step(Ent *arg0, int arg1, u16 *arg2, u16 arg3, u8 arg4)
 {
   u8 ok;
   int side;
@@ -48,12 +48,12 @@ loop:
   {
     if (arg0->idx > 0x116)
     {
-      func_800143C0(0x49, 0xB);
+      fatal_error(0x49, 0xB);
     }
     t = &D_800D8324[arg0->idx];
     if ((t->unk8 == 1) && (t->len == 0))
     {
-      func_800143C0(0x49, 0xC);
+      fatal_error(0x49, 0xC);
     }
     if (arg3 == t->start)
     {
@@ -61,7 +61,7 @@ loop:
       {
         if (!((*arg2 >> i) & 1))
         {
-          func_8008E434(arg0->id, side, 0, t->unk4, t->unk6);
+          team_sfx_play(arg0->id, side, 0, t->unk4, t->unk6);
           *arg2 |= 1 << i;
         }
       }
@@ -69,7 +69,7 @@ loop:
       {
         if (!((*arg2 >> i) & 1))
         {
-          func_8008E434(arg0->id, side, t->unk4, t->unk4, 0);
+          team_sfx_play(arg0->id, side, t->unk4, t->unk4, 0);
           *arg2 |= 1 << i;
         }
       }
@@ -79,11 +79,11 @@ loop:
     {
       if (t->unk7 != 0)
       {
-        func_8008E684(arg0->id, side, 0, t->unk7);
+        team_sfx_fade_to(arg0->id, side, 0, t->unk7);
       }
       else
       {
-        func_8008E784(arg0->id, side);
+        team_sfx_stop(arg0->id, side);
       }
       ok = 0;
     }

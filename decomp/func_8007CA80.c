@@ -11,7 +11,7 @@ typedef struct {
 } S;
 extern V D_801029C8;
 extern S D_800F7D28;
-void func_8007CA80(void) {
+void ball_kick_reset(void) {
     D_801029C8.a = 0;
     D_801029C8.b = 0;
     D_800F7D28.x17D1 = 0x6A;

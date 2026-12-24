@@ -25,33 +25,33 @@ typedef struct Obj {
 } Obj;
 extern Obj D_800F7D28[24];
 extern void D_80079C8C();
-void func_8008DFF0(s32);
-void func_8007CA80(void);
-s32 func_8004B634(Obj *, s32, s32);
-s32 func_8004B5D0(Obj *, s32, s32);
-s32 func_80075D64(s32, s32);
-s32 func_80075D9C(s32, s32);
-void func_8002DB80(void);
-void func_80014550(void *, s32);
+void sfx_play(s32);
+void ball_kick_reset(void);
+s32 obj_dist_to_point(Obj *, s32, s32);
+s32 angle_from_point(Obj *, s32, s32);
+s32 fixed_div(s32, s32);
+s32 div_or_zero(s32, s32);
+void ball_path_refresh(void);
+void task_start(void *, s32);
 
-s32 func_8007BB14(s32 a0, s32 a1, s32 tx, s32 ty, s32 tz, s32 quiet)
+s32 ball_kick_to_point(s32 a0, s32 a1, s32 tx, s32 ty, s32 tz, s32 quiet)
 {
 
     s32 d, t, ang, v;
 
 
     if (quiet != 1) {
-        func_8008DFF0(0xA);
+        sfx_play(0xA);
     }
-    func_8007CA80();
+    ball_kick_reset();
 
     D_800F7D28[23].unk8C = tx;
     D_800F7D28[23].unk90 = ty;
     D_800F7D28[23].unk94 = tz;
-    d = func_8004B634(&D_800F7D28[23], tx, ty);
-    t = func_80075D64(d + 0x640000, 0x4C000);
-    ang = func_8004B5D0(&D_800F7D28[23], tx, ty);
-    v = func_80075D64(d, t);
+    d = obj_dist_to_point(&D_800F7D28[23], tx, ty);
+    t = fixed_div(d + 0x640000, 0x4C000);
+    ang = angle_from_point(&D_800F7D28[23], tx, ty);
+    v = fixed_div(d, t);
 
     D_800F7D28[23].vz = ((v >> 12) / 2) << 13;
     D_800F7D28[23].unk6C = v >> 12;
@@ -60,9 +60,9 @@ s32 func_8007BB14(s32 a0, s32 a1, s32 tx, s32 ty, s32 tz, s32 quiet)
     d = D_800F7D28[23].z - tz;
     D_800F7D28[23].heading = ang;
     if (d != 0) {
-        D_800F7D28[23].vz -= func_80075D9C(d, D_800F7D28[23].unk6C);
+        D_800F7D28[23].vz -= div_or_zero(d, D_800F7D28[23].unk6C);
     }
-    func_8002DB80();
-    func_80014550(D_80079C8C, 0x27);
+    ball_path_refresh();
+    task_start(D_80079C8C, 0x27);
     return ang;
 }

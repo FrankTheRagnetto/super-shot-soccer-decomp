@@ -23,22 +23,22 @@ extern W D_800F7D28;
 extern s16 D_800DCDC8;
 extern s32 D_800DCDCC;
 extern void D_80079C8C();
-void func_8008DFF0(s32);
-void func_8007CA80(void);
-void func_8007DFBC(s16, s32);
-void func_8002DB80(void);
-void func_80014550(void *, s32);
-void func_8007C89C(s16 arg0, s32 arg1)
+void sfx_play(s32);
+void ball_kick_reset(void);
+void ball_set_launch_angle(s16, s32);
+void ball_path_refresh(void);
+void task_start(void *, s32);
+void ball_knock_away(s16 arg0, s32 arg1)
 {
   s32 new_var;
-  func_8008DFF0(9);
-  func_8007CA80();
+  sfx_play(9);
+  ball_kick_reset();
   D_800F7D28.unk1704 = arg0;
   D_800F7D28.unk1730 = arg1;
   new_var = D_800DCDCC;
   D_800F7D28.unk1728 = new_var;
   new_var = D_800DCDC8;
-  func_8007DFBC(new_var, D_800DCDCC);
-  func_8002DB80();
-  func_80014550(D_80079C8C, 0x27);
+  ball_set_launch_angle(new_var, D_800DCDCC);
+  ball_path_refresh();
+  task_start(D_80079C8C, 0x27);
 }

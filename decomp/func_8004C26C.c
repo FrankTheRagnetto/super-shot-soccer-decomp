@@ -7,47 +7,47 @@ extern u8 D_800F0F42;
 extern u8 D_800F0EE5;
 extern u8 D_800F7C71;
 extern u8 D_800E9624;
-extern void func_8004EF9C(s32, u8, s32, s32);
-extern void func_8002E9EC(s32, u8, s32);
-extern void func_8007A490(u8, s32);
-extern void func_8007A748(u8);
-extern void func_8007A8A0(u8, s16);
-extern void func_8007AA78(u8, s16);
-extern void func_8007AC64(u8);
-extern void func_8007AB80(u8);
-extern void func_8008EE90(void);
+extern void ball_touch_record(s32, u8, s32, s32);
+extern void match_event_push(s32, u8, s32);
+extern void ball_shot_to_goal_centre(u8, s32);
+extern void special_shot_f01_lob(u8);
+extern void special_shot_curve(u8, s16);
+extern void special_shot_f07_drive(u8, s16);
+extern void special_shot_f1D_straight(u8);
+extern void special_shot_f06_bounce(u8);
+extern void crowd_react_strike(void);
 
-void func_8004C26C(s32 arg0, u8 player, s16 arg2, u16 kind)
+void player_shoot(s32 arg0, u8 player, s16 arg2, u16 kind)
 {
     if (D_800F0F42 == player || kind == 0x12) {
         D_800F7C71 = player;
-        func_8004EF9C(arg0, player, 2, 0);
+        ball_touch_record(arg0, player, 2, 0);
         D_800F0EE5 = D_800F0F42 = 0x17;
         D_800E9624 = 4;
-        func_8002E9EC(4, player, 0);
+        match_event_push(4, player, 0);
         switch (kind) {
         case 0:
-            func_8007A490(player, 0);
+            ball_shot_to_goal_centre(player, 0);
             break;
         case 1:
-            func_8007A748(player);
+            special_shot_f01_lob(player);
             break;
         case 2:
-            func_8007A8A0(player, arg2);
+            special_shot_curve(player, arg2);
             break;
         case 7:
-            func_8007AA78(player, arg2);
+            special_shot_f07_drive(player, arg2);
             break;
         case 0x1D:
-            func_8007AC64(player);
+            special_shot_f1D_straight(player);
             break;
         case 6:
-            func_8007AB80(player);
+            special_shot_f06_bounce(player);
             break;
         case 0x12:
-            func_8007A8A0(player, arg2);
+            special_shot_curve(player, arg2);
             break;
         }
-        func_8008EE90();
+        crowd_react_strike();
     }
 }

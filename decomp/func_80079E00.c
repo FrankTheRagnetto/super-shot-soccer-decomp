@@ -12,18 +12,18 @@ typedef struct {
     u8 pad4[0x17CC - 0x1798]; s32 f17CC;
 } G;
 extern G D_800F7D28;
-void func_8007CA80(void);
-void func_8007CACC(void);
-void func_8002DB80(void);
-void func_80014550(void *, s32);
-void func_80079BD8();
+void ball_kick_reset(void);
+void ball_drop_reset(void);
+void ball_path_refresh(void);
+void task_start(void *, s32);
+void ball_object_reset();
 
-void func_80079E00(s32 arg0) {
+void ball_start_still(s32 arg0) {
     s32 save = D_800F7D28.f17CC;
-    func_8007CA80();
+    ball_kick_reset();
     D_800F7D28.f17CC = save;
     D_800F7D28.v178C = D_800F7D28.v1718;
-    if (arg0 >= 4) goto L; if (arg0 < 0) goto L; D_800F7D28.f1730 = 0; D_800F7D28.f1728 = 0; D_800F7D28.f1724 = 0; D_800F7D28.f176C = 0; goto E; L: func_8007CACC(); E:;
-    func_8002DB80();
-    func_80014550((u8 *)func_80079BD8 + 0x5C, 0x27);
+    if (arg0 >= 4) goto L; if (arg0 < 0) goto L; D_800F7D28.f1730 = 0; D_800F7D28.f1728 = 0; D_800F7D28.f1724 = 0; D_800F7D28.f176C = 0; goto E; L: ball_drop_reset(); E:;
+    ball_path_refresh();
+    task_start((u8 *)ball_object_reset + 0x5C, 0x27);
 }

@@ -17,16 +17,16 @@ extern s8 D_800FA5F8;
 extern s8 D_800FA628;
 extern u16 D_800FB4F2;
 
-void func_8001BA48(void);
-void func_8002AFB4(s32);
-void func_80020020(void);
-s32 func_8004F690(void);
-void func_80086BEC(void);
+void stadium_flags_init(void);
+void rain_init(s32);
+void shadow_matrix_update(void);
+s32 ball_trap_cooldown_reset(void);
+void match_hud_reset(void);
 
-void func_8001A714(void) {
-    func_8001BA48();
+void match_scene_setup(void) {
+    stadium_flags_init();
     if (D_800F1014 != 0) {
-        func_8002AFB4(D_800F1014);
+        rain_init(D_800F1014);
     }
     D_800FA4A6 = 3;
     D_800FA5F8 = 0;
@@ -35,11 +35,11 @@ void func_8001A714(void) {
     D_800DB3E4.b = D_800DB3F4[D_800E965C].b;
     if (D_800F7851 == 1) {
         D_800FB4F2 = 0x200;
-        func_80020020();
+        shadow_matrix_update();
     }
-    func_8004F690();
+    ball_trap_cooldown_reset();
     D_800FA628 = 1;
-    func_80086BEC();
+    match_hud_reset();
     D_800FA478[2] = 0x1000;
     D_800FA478[1] = 0x1000;
     D_800FA478[0] = 0x1000;

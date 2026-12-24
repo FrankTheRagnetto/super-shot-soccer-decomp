@@ -1,16 +1,16 @@
 /* special_fx_18_setup - Prepares the five on-screen pieces of the effect of special shot kind 18 (the curling shot of Brazil, Japan and Yugoslavia, probably "Canary Shot" / "Samurai Blade" / "Danube Stream") for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
-int func_8005D090();
-int func_8005FBCC();
-int func_80069748();
-int func_8006B9F8();
-int func_80070E9C();
+int shotfx_ball_ribbon_init();
+int shotfx_rising_model_init();
+int fx_ground_disc_init();
+int fx18_wake_init();
+int fx_ground_streak_init();
 
 #define W(o) (*(void **)((u8 *)arg0 + (o)))
 #define ID (*(u16 *)((u8 *)arg0 + 0x2AA4))
 
-void func_80055A2C(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
+void special_fx_18_setup(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     ID = arg2;
     W(0x0) = (void *)0x1F800000;
     W(0x4) = (void *)0x1F800020;
@@ -33,9 +33,9 @@ void func_80055A2C(u8 *arg0, u8 *arg1, u16 arg2, u8 arg3) {
     W(0x150C) = (void *)0x1F8001E0;
     W(0x1510) = (void *)0x1F8001F0;
     W(0x1514) = (void *)0x1F8001F8;
-    func_80069748(arg0, ID, arg1[2], arg3);
-    func_8006B9F8(arg0 + 0x180, ID, arg1[3], arg3);
-    func_8005FBCC(arg0 + 0x9B4, ID, arg1[4], arg3);
-    func_8005D090(arg0 + 0x9C4, ID, arg1[5], arg3);
-    func_80070E9C(arg0 + 0x1500, ID, arg1[6], arg3);
+    fx_ground_disc_init(arg0, ID, arg1[2], arg3);
+    fx18_wake_init(arg0 + 0x180, ID, arg1[3], arg3);
+    shotfx_rising_model_init(arg0 + 0x9B4, ID, arg1[4], arg3);
+    shotfx_ball_ribbon_init(arg0 + 0x9C4, ID, arg1[5], arg3);
+    fx_ground_streak_init(arg0 + 0x1500, ID, arg1[6], arg3);
 }

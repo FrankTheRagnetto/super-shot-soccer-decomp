@@ -80,11 +80,11 @@ extern s16 D_8010C2F2;
 extern s16 D_8010C2F4;
 
 
-void func_8008D8C0(void) {
-    D_8010C2F2 = func_8008E8D8((D_800E971C + 0x147) & 0xFFFF, (D_800E971C + 0x16B) & 0xFFFF, &D_80107250, 0x1000);
+void team_sound_banks_load(void) {
+    D_8010C2F2 = sound_bank_load((D_800E971C + 0x147) & 0xFFFF, (D_800E971C + 0x16B) & 0xFFFF, &D_80107250, 0x1000);
     D_80109250 = 1;
-    D_8010C2F4 = func_8008E8D8((D_800E971E + 0x147) & 0xFFFF, (D_800E971E + 0x16B) & 0xFFFF, &D_80108250, 0x1000);
+    D_8010C2F4 = sound_bank_load((D_800E971E + 0x147) & 0xFFFF, (D_800E971E + 0x16B) & 0xFFFF, &D_80108250, 0x1000);
     D_80109251 = 1;
-    func_8008DB14();
-    func_8008DB48();
+    ambient_slots_clear();
+    sfx_slots_clear();
 }

@@ -20,37 +20,37 @@ extern u8 D_800F0EE5;
 extern u8 D_800F0F42;
 extern u8 D_800F0FA7;
 extern s16 D_801029BA;
-char func_80058B30();
-void func_80045C30();
-void func_8002E9EC();
-void func_8002EB78();
-void func_8001C3F0();
-void func_800149AC();
-void func_80076C5C();
-void func_80076D38();
-void func_8004DD58();
-s32 func_800147C0();
-void func_80045ADC();
-void func_8002E960();
-void func_80049C68(Obj *arg0, s32 arg1_)
+char special31_keeper_catch_signal();
+void special_shot_interrupt();
+void match_event_push();
+void ball_hand_holder_set();
+void player_anim_start_turned();
+void task_sleep();
+void camera_cutscene_end();
+void camera_special_scene_start();
+void anim_wait_end();
+s32 task_is_active();
+void special_shot_finish();
+void player_task_restart();
+void special31_keeper_catch(Obj *arg0, s32 arg1_)
 {
   u8 arg1;
   s32 var_s1;
   s32 temp_s2;
   s32 slot;
   arg1 = arg1_;
-  func_80058B30(arg1);
+  special31_keeper_catch_signal(arg1);
   if (D_800F7D28[23].kick != 0x6A)
   {
-    func_80045C30(D_800F7D28[23].unkD0);
+    special_shot_interrupt(D_800F7D28[23].unkD0);
   }
   D_800F0EE5 = arg1;
   D_800F0F42 = arg1;
-  func_8002E9EC(8, arg1, 0);
-  func_8002EB78(arg1, 0);
-  func_8001C3F0(arg0, arg1, 0x54, 0x100, 0xE3, 0);
+  match_event_push(8, arg1, 0);
+  ball_hand_holder_set(arg1, 0);
+  player_anim_start_turned(arg0, arg1, 0x54, 0x100, 0xE3, 0);
   arg0->z = 0;
-  func_800149AC(3);
+  task_sleep(3);
   temp_s2 = arg1 < 0xB;
   var_s1 = 0x84;
   if (temp_s2)
@@ -65,21 +65,21 @@ void func_80049C68(Obj *arg0, s32 arg1_)
   {
     var_s1 = 0x85;
   }
-  func_80076C5C();
-  func_80076D38(var_s1, arg1);
-  func_8004DD58(arg0);
-  func_800149AC(8);
+  camera_cutscene_end();
+  camera_special_scene_start(var_s1, arg1);
+  anim_wait_end(arg0);
+  task_sleep(8);
   D_801029BA = 0;
   slot = 0xB;
   if (temp_s2)
   {
     slot = 0xA;
   }
-  while (func_800147C0(slot) != 0)
+  while (task_is_active(slot) != 0)
   {
-    func_800149AC(1);
+    task_sleep(1);
   }
 
-  func_80045ADC(arg1);
-  func_8002E960(arg1);
+  special_shot_finish(arg1);
+  player_task_restart(arg1);
 }

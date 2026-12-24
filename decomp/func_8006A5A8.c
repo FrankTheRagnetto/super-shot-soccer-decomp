@@ -60,16 +60,16 @@ extern u8 D_800ECE78[][0x2000];
 extern Obj D_800F9428;
 extern MATRIX D_800FBE18;
 
-void func_8005982C(u16 *, u8);
-void func_80075EBC();
-void func_80075F1C();
-void func_80075ED8();
-void func_8001C0D0();
+void fx_timer_tick(u16 *, u8);
+void matrix_set_translation();
+void matrix_compose_gte();
+void gte_set_matrix();
+void model_draw_all();
 int SquareRoot0_v3();
 int ratan2_v4();
 void RotMatrixYXZ_gte();
 
-s32 func_8006A5A8(Ent *e, u8 arg1, u8 arg2) {
+s32 fx_model_on_ball_unused(Ent *e, u8 arg1, u8 arg2) {
     Obj *b;
     Anim *a;
     u8 *pkt;
@@ -90,7 +90,7 @@ s32 func_8006A5A8(Ent *e, u8 arg1, u8 arg2) {
         return 1;
     }
     if (e->counter < a->start) {
-        func_8005982C(&e->counter, arg2);
+        fx_timer_tick(&e->counter, arg2);
         return 0;
     }
     {
@@ -103,12 +103,12 @@ s32 func_8006A5A8(Ent *e, u8 arg1, u8 arg2) {
         e->v->vy = 0;
         e->v->vz = a->unk8;
         *e->m0 = e->mat;
-        func_80075EBC(e->m0, e->v);
+        matrix_set_translation(e->m0, e->v);
         e->v->vx = e->x;
         e->v->vy = 0;
         e->v->vz = e->z;
         *e->m2 = e->mat;
-        func_80075EBC(e->m2, e->v);
+        matrix_set_translation(e->m2, e->v);
         v.vx = (b->x >> 12) - e->x;
         v.vy = (-b->z >> 12) - e->y;
         v.vz = (b->y >> 12) - e->z;
@@ -121,15 +121,15 @@ s32 func_8006A5A8(Ent *e, u8 arg1, u8 arg2) {
         e->rot->vy = b->unk0A;
         e->rot->vz = 0;
         RotMatrixYXZ_gte(e->rot, e->m2);
-        func_80075F1C(e->m3, e->m0, e->m0);
-        func_80075F1C(e->m2, e->m0, e->m0);
-        func_80075F1C(e->m1, e->m0, e->m0);
-        func_80075ED8(e->m0);
-        func_8001C0D0(pkt, D_800E9628, q->unk8, 0xB);
+        matrix_compose_gte(e->m3, e->m0, e->m0);
+        matrix_compose_gte(e->m2, e->m0, e->m0);
+        matrix_compose_gte(e->m1, e->m0, e->m0);
+        gte_set_matrix(e->m0);
+        model_draw_all(pkt, D_800E9628, q->unk8, 0xB);
         e->x = b->x >> 12;
         e->y = -b->z >> 12;
         e->z = b->y >> 12;
     }
-    func_8005982C(&e->counter, arg2);
+    fx_timer_tick(&e->counter, arg2);
     return 0;
 }

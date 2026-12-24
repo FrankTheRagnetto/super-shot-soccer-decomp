@@ -10,9 +10,9 @@ extern s32 D_800E9628;
 extern Obj14 D_800ECDD0[];
 extern s32 D_800F7C74;
 
-void func_8007553C(Obj14 *, s32, s32, s32, s32, s32, s32, u16 *, s32, s32, s32);
+void text_draw_glyphs(Obj14 *, s32, s32, s32, s32, s32, s32, u16 *, s32, s32, s32);
 
-void func_80075280(s16 arg0, s16 arg1, u8 *arg2, u8 arg3, u8 arg4, u8 arg5) {
+void text_draw(s16 arg0, s16 arg1, u8 *arg2, u8 arg3, u8 arg4, u8 arg5) {
     u16 *p;
     s32 n;
     u16 hi;
@@ -36,6 +36,6 @@ void func_80075280(s16 arg0, s16 arg1, u8 *arg2, u8 arg3, u8 arg4, u8 arg5) {
         } while (c != 0);
     }
     if (n > 0) {
-        func_8007553C(&D_800ECDD0[D_800E9628], 1, arg0, arg1, 0, 0, n, (u16 *)0x1F800300, arg3, arg4, arg5);
+        text_draw_glyphs(&D_800ECDD0[D_800E9628], 1, arg0, arg1, 0, 0, n, (u16 *)0x1F800300, arg3, arg4, arg5);
     }
 }

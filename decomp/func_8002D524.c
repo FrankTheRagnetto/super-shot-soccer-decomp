@@ -8,10 +8,10 @@ typedef union { s16 v; struct { u8 a; u8 b; } c; } S;
 extern S D_800FBE50;
 extern u16 D_800FBE58;
 
-void func_8002D0D0(S);
-s32 func_8002D524(void);
+void replay_frame_show(S);
+s32 replay_step_back(void);
 
-s32 func_8002D524(void) {
+s32 replay_step_back(void) {
     if (D_800FBE50.c.b != D_800FBE58) {
         D_800FBE50.c.b--;
         if (D_800FBE50.c.b >= 0x79) {
@@ -22,7 +22,7 @@ s32 func_8002D524(void) {
     return -1;
 }
 
-void func_8002D56C(void) {
-    func_8002D0D0(D_800FBE50);
+void replay_show_current_again(void) {
+    replay_frame_show(D_800FBE50);
 }
 

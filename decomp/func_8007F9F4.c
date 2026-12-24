@@ -11,25 +11,25 @@ typedef struct { u8 unk00; u8 state; u8 pad02[0x70 - 0x02]; s32 timer; } St;
 extern Obj D_800F7D28[];
 extern St D_801029E0;
 #define ABS(x) ((x) < 0 ? -(x) : (x))
-void func_8007F988();
-void func_8007F300();
-int func_80075D9C();
-void func_8007F96C();
+void ball_keep_inside_net();
+void goal_net_bend();
+int div_or_zero();
+void ball_mirror_heading_back();
 int SquareRoot0_v3();
-void func_8007EF40();
+void goal_net_reset();
 
-void func_8007F9F4(void) {
+void ball_in_net_step(void) {
     s32 t;
 
-    func_8007F988();
+    ball_keep_inside_net();
     if (D_800F7D28[23].x < 0) {
-        func_8007F300(D_800F7D28[23].x - 0x369D0, D_800F7D28[23].y, D_800F7D28[23].z + 0xF);
+        goal_net_bend(D_800F7D28[23].x - 0x369D0, D_800F7D28[23].y, D_800F7D28[23].z + 0xF);
     } else {
-        func_8007F300(D_800F7D28[23].x + 0x369D0, D_800F7D28[23].y, D_800F7D28[23].z + 0xF);
+        goal_net_bend(D_800F7D28[23].x + 0x369D0, D_800F7D28[23].y, D_800F7D28[23].z + 0xF);
     }
     switch (D_801029E0.state) {
     case 0:
-        D_800F7D28[23].accel = -func_80075D9C(D_800F7D28[23].speed, 3);
+        D_800F7D28[23].accel = -div_or_zero(D_800F7D28[23].speed, 3);
         D_800F7D28[23].vz = 0;
         D_800F7D28[23].gravity = 0x1000;
         D_801029E0.state++;
@@ -40,13 +40,13 @@ void func_8007F9F4(void) {
         }
         break;
     case 2:
-        func_8007F96C();
+        ball_mirror_heading_back();
         t = (ABS(D_800F7D28[23].x) - 0x1CF5C21) >> 1;
         if (t < 0) {
             t = 0;
         }
         D_800F7D28[23].accel = 0x1000;
-        D_801029E0.timer = SquareRoot0_v3(func_80075D9C(t, 0x1000) << 1);
+        D_801029E0.timer = SquareRoot0_v3(div_or_zero(t, 0x1000) << 1);
         if (D_801029E0.timer == 0) {
             D_801029E0.timer = 1;
         }
@@ -70,7 +70,7 @@ void func_8007F9F4(void) {
         break;
     case 6:
         D_800F7D28[23].accel = 0;
-        func_8007EF40();
+        goal_net_reset();
         break;
     }
     if (ABS(D_800F7D28[23].x) > 0x1E8F5BA) {

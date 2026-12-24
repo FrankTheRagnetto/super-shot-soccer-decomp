@@ -12,22 +12,22 @@ typedef struct Voice
 extern Voice D_8010C300[12];
 extern Voice D_8010C390[12];
 extern Voice D_8010C428[8];
-extern void func_80014758(int);
-extern int func_800C5784(int, s16, int, int);
-extern int func_800C5B80(int);
-void func_8008DDA0(void)
+extern void task_pause(int);
+extern int SsUtAutoVol(int, s16, int, int);
+extern int SsUtKeyOff(int);
+void sound_pause_all(void)
 {
   Voice *p;
   int i;
   s16 v;
-  func_80014758(8);
+  task_pause(8);
   p = D_8010C428;
   for (i = 0; i < 8; i++, p++)
   {
     v = p->vol >> 12;
     if (p->voice < 0x18)
     {
-      func_800C5784(p->voice, v, 0, 1);
+      SsUtAutoVol(p->voice, v, 0, 1);
     }
   }
 
@@ -36,9 +36,9 @@ void func_8008DDA0(void)
     v = D_8010C300[i].vol >> 12;
     if (D_8010C300[i].voice < 0x18)
     {
-      if (func_800C5784(D_8010C300[i].voice, v, 0, 1))
+      if (SsUtAutoVol(D_8010C300[i].voice, v, 0, 1))
       {
-        func_800C5B80(D_8010C300[i].voice);
+        SsUtKeyOff(D_8010C300[i].voice);
         D_8010C300[i].voice = 0xFF;
         D_8010C300[i].unk2 = 0;
         D_8010C300[i].unk8 = 0;
@@ -52,9 +52,9 @@ void func_8008DDA0(void)
     v = D_8010C390[i].vol >> 12;
     if (D_8010C390[i].voice < 0x18)
     {
-      if (func_800C5784(D_8010C390[i].voice, v, 0, 1))
+      if (SsUtAutoVol(D_8010C390[i].voice, v, 0, 1))
       {
-        func_800C5B80(D_8010C390[i].voice);
+        SsUtKeyOff(D_8010C390[i].voice);
         D_8010C390[i].voice = 0xFF;
         D_8010C390[i].unk2 = 0;
         D_8010C390[i].unk8 = 0;

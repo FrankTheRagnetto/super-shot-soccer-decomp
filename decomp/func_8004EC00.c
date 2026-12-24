@@ -5,13 +5,13 @@ typedef int s32; typedef unsigned int u32;
 
 typedef struct { u16 flags; u8 pad[0xFE]; } Obj;
 
-s32 func_8004CB38(s16, s16);
+s32 angle_diff(s16, s16);
 
 extern Obj D_800F7D28[];
 extern u32 D_800E9780[];
 extern s16 D_800F9560[];
 
-s32 func_8004EC00(u8 arg0, s16 arg1, s16 arg2, u32 arg3) {
+s32 opponents_block_direction(u8 arg0, s16 arg1, s16 arg2, u32 arg3) {
     u16 i;
     u16 start;
     s16 lim;
@@ -23,7 +23,7 @@ s32 func_8004EC00(u8 arg0, s16 arg1, s16 arg2, u32 arg3) {
     }
     for (i = start; i < start + 10; i++) {
         if (!(D_800F7D28[i].flags & 0x2000) && D_800E9780[i] < arg3) {
-            if (lim < (s16)func_8004CB38(arg1, D_800F9560[i])) {
+            if (lim < (s16)angle_diff(arg1, D_800F9560[i])) {
                 return 0;
             }
         }

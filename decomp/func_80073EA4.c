@@ -73,11 +73,11 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_800E974D;
 
 
-void func_80073EA4(u8 arg0) {
+void control_give_team1(u8 arg0) {
     u8 temp_s1;
 
     temp_s1 = arg0 & 0xFF;
-    func_80073E04(D_800E974D);
+    control_release_team1(D_800E974D);
     D_800E974D = temp_s1;
-    func_80073CE8(temp_s1);
+    control_mark_team1(temp_s1);
 }

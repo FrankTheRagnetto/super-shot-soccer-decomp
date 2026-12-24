@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u32 D_80102CB0;
 
 
-void func_800155DC(void) {
-    D_80102CB0 = func_80014B9C(0x193);
-    func_8008B4C0();
+void effect_model_193_load(void) {
+    D_80102CB0 = archive_load_keep(0x193);
+    overlay_model_link();
 }

@@ -31,32 +31,32 @@ typedef struct Obj {
     u8  pad82[0x100 - 0x82];
 } Obj;
 
-extern s32 func_800308F8(Obj *, u8, s32, s32, s32);
-extern u8 func_8004E1D0(Obj *);
-extern void func_80030324(Obj *, u8, s16, u8, s32, s32);
-extern s32 func_8004CA70(s16, s16);
-extern void func_800306B0(Obj *, u8, s32, s16, s16, u8, s32);
+extern s32 dribble_catch_up_ball(Obj *, u8, s32, s32, s32);
+extern u8 run_cycle_phase(Obj *);
+extern void dribble_push_ball_ahead(Obj *, u8, s16, u8, s32, s32);
+extern s32 angle_midpoint(s16, s16);
+extern void dribble_follow_through(Obj *, u8, s32, s16, s16, u8, s32);
 
-void func_800328B0(Obj *obj, u8 arg1)
+void dash_dribble_stride(Obj *obj, u8 arg1)
 {
     s16 dir;
     s16 h;
     u8 v;
 
     dir = obj->unk80;
-    if (func_800308F8(obj, arg1, 0x38, 0x1C0, 0x19A1) != -1) {
+    if (dribble_catch_up_ball(obj, arg1, 0x38, 0x1C0, 0x19A1) != -1) {
         h = obj->unk0A;
         obj->spin = dir;
         obj->heading = dir;
         obj->accel = obj->unk40[6];
         obj->unk2C = obj->unk40[7];
-        v = func_8004E1D0(obj);
+        v = run_cycle_phase(obj);
         if (v >= 0xC) {
             v -= 0xC;
         }
         v = 0x2E - v;
         v = v * 0x46 / 100;
-        func_80030324(obj, arg1, dir, v, 0x1000, 0x369D0);
-        func_800306B0(obj, arg1, 2, dir, (s16)func_8004CA70(dir, h), v, 4);
+        dribble_push_ball_ahead(obj, arg1, dir, v, 0x1000, 0x369D0);
+        dribble_follow_through(obj, arg1, 2, dir, (s16)angle_midpoint(dir, h), v, 4);
     }
 }

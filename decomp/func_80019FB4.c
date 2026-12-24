@@ -10,7 +10,7 @@ typedef struct Ent {
 
 extern Ent D_800FA258[];
 
-void func_80019FB4(s32 arg0, u8 arg1) {
+void lineup_undo_pending_move(s32 arg0, u8 arg1) {
     s32 i;
     s32 j;
     u8 tmp;

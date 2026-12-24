@@ -20,21 +20,21 @@ extern u8 D_800ECE78[];
 extern MATRIX D_800FBE18;
 extern Obj D_800F9428;
 
-void func_80075EBC();
+void matrix_set_translation();
 void RotMatrixYXZ_gte();
-void func_800A0F88();
-void func_80075F1C();
-void func_80075ED8();
-void func_8001C0D0();
-void func_8005982C();
-int func_800598AC();
-Anim *func_80071C5C();
+void memset();
+void matrix_compose_gte();
+void gte_set_matrix();
+void model_draw_all();
+void fx_timer_tick();
+int special_fx_is_frozen();
+Anim *fx_anim_record_get();
 int MoveImage_v3();
 void DrawSync_v2();
 int SquareRoot0_v3();
 int ratan2_v4();
 
-s32 func_8005B458(Thing *p, u8 arg1, u8 arg2) {
+s32 shotfx_ball_follow_model_draw(Thing *p, u8 arg1, u8 arg2) {
     Ent14 *e;
     u8 *buf;
     Ent18 *t;
@@ -49,7 +49,7 @@ s32 func_8005B458(Thing *p, u8 arg1, u8 arg2) {
     Obj *o;
 
     e = &D_800D4600[arg1];
-    a = func_80071C5C(e->anim);
+    a = fx_anim_record_get(e->anim);
     o = &D_800F9428;
     if (arg2 == 1) {
         pos.x = 0x300;
@@ -66,15 +66,15 @@ s32 func_8005B458(Thing *p, u8 arg1, u8 arg2) {
         return 1;
     }
     if (p->cnt < e->start) {
-        func_8005982C(&p->cnt, arg2);
+        fx_timer_tick(&p->cnt, arg2);
         p->prev.vx = o->x >> 12;
         p->prev.vy = -o->z >> 12;
         p->prev.vz = o->y >> 12;
         return 0;
     }
     {
-        func_8005982C(&p->cnt, arg2);
-        if (func_800598AC(arg2) == 0) {
+        fx_timer_tick(&p->cnt, arg2);
+        if (special_fx_is_frozen(arg2) == 0) {
             p->rect = a->fr[p->frame];
             p->rect.x += pos.x;
             p->rect.y += pos.y;
@@ -93,14 +93,14 @@ s32 func_8005B458(Thing *p, u8 arg1, u8 arg2) {
         d.vy = p->cur.vy - p->prev.vy;
         p->cur.vz = o->y >> 12;
         d.vz = p->cur.vz - p->prev.vz;
-        func_800A0F88(p->m0, 0, 0x20);
+        memset(p->m0, 0, 0x20);
         p->m0->m[0][0] = e->a;
         p->m0->m[1][1] = e->b;
         p->m0->m[2][2] = e->c;
         v.vx = p->prev.vx;
         v.vy = p->prev.vy;
         v.vz = p->prev.vz;
-        func_80075EBC(p->m1, &v);
+        matrix_set_translation(p->m1, &v);
         n = d.vx * d.vx + d.vz * d.vz;
         if (n != 0) {
             p->r.vx = ratan2_v4(d.vy, SquareRoot0_v3(n));
@@ -109,11 +109,11 @@ s32 func_8005B458(Thing *p, u8 arg1, u8 arg2) {
         p->r.vz = 0;
         p->prev = p->cur;
         RotMatrixYXZ_gte(&p->r, p->m1);
-        func_80075F1C(p->m1, p->m0, p->m1);
-        func_80075F1C(&D_800FBE18, p->m1, p->m1);
-        func_80075ED8(p->m1);
+        matrix_compose_gte(p->m1, p->m0, p->m1);
+        matrix_compose_gte(&D_800FBE18, p->m1, p->m1);
+        gte_set_matrix(p->m1);
         DrawSync_v2(0);
-        func_8001C0D0(buf, D_800E9628, t->c, 0xB);
+        model_draw_all(buf, D_800E9628, t->c, 0xB);
     }
     return 0;
 }

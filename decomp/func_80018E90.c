@@ -1,10 +1,10 @@
 /* league8_init - Sets up a single 8-team league, putting the player's team at a random place if it is not already in the list. */
 extern unsigned char D_800D08AC[8][8];
-extern void func_80018900(int, int);
-extern int func_80017F64(int);
-extern int func_800A0F98(void);
+extern void groups_init(int, int);
+extern int group_get(int);
+extern int rand(void);
 
-void func_80018E90(int arg0, int *arg1)
+void league8_init(int arg0, int *arg1)
 {
     int found;
     int *dst;
@@ -13,8 +13,8 @@ void func_80018E90(int arg0, int *arg1)
     int r;
 
     found = 0;
-    func_80018900(1, 8);
-    r = func_80017F64(0);
+    groups_init(1, 8);
+    r = group_get(0);
     if (r == 0) return;
     dst = (int *)(r + 4);
     if (arg1 != 0) {
@@ -32,7 +32,7 @@ void func_80018E90(int arg0, int *arg1)
         }
     }
     if (!found) {
-        r = func_800A0F98() % 8;
+        r = rand() % 8;
         if (r < 0) r = -r;
         *(int *)((char *)dst + (r << 2)) = arg0;
         arg1[r] = arg0;

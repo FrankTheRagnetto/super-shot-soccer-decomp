@@ -5,7 +5,7 @@ extern u8 D_800FA4A8[10];
 extern u8 D_801028D2;
 extern u8 D_800F7853;
 
-void func_8001BBC8(void) {
+void stadium_flags_visibility_reset(void) {
     s32 i;
 
     for (i = 0; i < 10; i++) {

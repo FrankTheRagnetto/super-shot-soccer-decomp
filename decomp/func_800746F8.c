@@ -14,7 +14,7 @@ extern u8 D_800E974C;
 extern u16 D_800F7D28;
 extern u8 D_800F955C;
 extern u8 D_8010285C;
-void func_800746F8(void)
+void marked_player_release_team0(void)
 {
   u16 *temp_v0;
   u8 temp_v1;

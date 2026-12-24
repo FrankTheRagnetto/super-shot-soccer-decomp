@@ -15,8 +15,8 @@ typedef struct {
 } GsCOORDINATE2;
 
 void GsMapModelingData_v3(u32 *p);
-void func_800143C0(s32 a, s32 b);
-void func_800ADB68(u32 *tmd, GsDOBJ2 *obj, u32 n);
+void fatal_error(s32 a, s32 b);
+void GsLinkObject5(u32 *tmd, GsDOBJ2 *obj, u32 n);
 u32 *GsPresetObject_v5(GsDOBJ2 *obj, u32 *base);
 
 extern u32 *D_80102CB0;
@@ -25,7 +25,7 @@ extern GsDOBJ2 D_80102CB8[];
 extern GsCOORDINATE2 D_80102EB8[];
 extern u32 D_801034F0[];
 
-void func_8008B4C0(void) {
+void overlay_model_link(void) {
     u32 *p;
     u32 i;
     GsDOBJ2 *obj;
@@ -39,11 +39,11 @@ void func_8008B4C0(void) {
     D_80102E20 = p[0];
     p++;
     if (D_80102E20 != 0x12) {
-        func_800143C0(0x4B, 0x190);
+        fatal_error(0x4B, 0x190);
         D_80102E20 = 0;
     }
     for (i = 0; i < D_80102E20; i++) {
-        func_800ADB68(p, &D_80102CB8[i], i);
+        GsLinkObject5(p, &D_80102CB8[i], i);
     }
     base = D_801034F0;
     obj = D_80102CB8;

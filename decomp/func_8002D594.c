@@ -11,17 +11,17 @@ extern u8 D_800FC1D8;
 extern u16 D_800F77BC[];
 extern u16 D_800F0FA0[];
 
-void func_8002D0D0(S);
-s32 func_8002D4DC(void);
-s32 func_8002D524(void);
+void replay_frame_show(S);
+s32 replay_step_forward(void);
+s32 replay_step_back(void);
 
-void func_8002D56C(void) {
-    func_8002D0D0(D_800FBE50);
+void replay_show_current_again(void) {
+    replay_frame_show(D_800FBE50);
 }
 
-s32 func_8002D524(void);
+s32 replay_step_back(void);
 
-void func_8002D594(void) {
+void replay_scrub_input(void) {
     u16 v;
 
     D_800FBE4D = 0;
@@ -32,11 +32,11 @@ void func_8002D594(void) {
     }
     if (v & 0x2000) {
         D_800FBE4D = 1;
-        func_8002D4DC();
+        replay_step_forward();
     }
     if (v & 0x8000) {
         D_800FBE4D = -1;
-        func_8002D524();
+        replay_step_back();
     }
-    func_8002D0D0(D_800FBE50);
+    replay_frame_show(D_800FBE50);
 }

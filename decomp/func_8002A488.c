@@ -27,7 +27,7 @@ extern G D_800FB648;
 extern u8 D_8010C774;
 extern u8 D_8010C768[];
 extern T D_800D1398[];
-void func_8002A488(void)
+void goal_scene_info_setup(void)
 {
   T *new_var;
   if (D_8010C774 != 0)

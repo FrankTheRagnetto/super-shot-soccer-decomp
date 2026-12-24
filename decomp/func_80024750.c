@@ -2,12 +2,12 @@
 typedef int s32; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned char u8;
 extern u16 D_800FB58C;
 extern u8 D_800F7C70;
-u16 func_80023C44(void);
-void func_800149AC(s32);
-s32 func_80024750(u16 arg0, s8 arg1) {
+u16 match_event_next(void);
+void task_sleep(s32);
+s32 keeper_hold_watch(u16 arg0, s8 arg1) {
     u16 i;
     for (i = 0; i < arg0; i++) {
-        u16 v = func_80023C44();
+        u16 v = match_event_next();
         u32 k = v & 0x1F;
         if (k == 0x14) {
             D_800FB58C = v;
@@ -21,7 +21,7 @@ s32 func_80024750(u16 arg0, s8 arg1) {
             }
             return 1;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     return 0;
 }

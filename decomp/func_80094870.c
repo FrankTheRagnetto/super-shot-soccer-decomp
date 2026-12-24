@@ -43,23 +43,23 @@ extern Spr D_8010C7B8[];
 extern s32 D_801163F8[];
 extern u32 D_801165D4;
 extern u8 D_801165D9;
-void func_800143C0();
-void func_8008DFF0(s32);
-void func_80094164(u8, s32);
-void func_800942A8(s32);
-void func_800947E8(V3 *, u16 *);
-void func_80094820(u16 *, V2 *);
-s32 func_80095CC4(u16, s32);
-void func_80095D10(u16, Spr *);
-void func_80095E04(Spr *, u8);
-void func_80096390(Spr *, s32);
-s32 func_80075D48(s32, s32);
+void fatal_error();
+void sfx_play(s32);
+void script_channel_start(u8, s32);
+void script_channel_stop(s32);
+void color_to_vector(V3 *, u16 *);
+void script_pen_pos_take(u16 *, V2 *);
+s32 score_digit_get(u16, s32);
+void sprite_set_frame(u16, Spr *);
+void script_cmd_unused_flag(Spr *, u8);
+void sprite_obj_clear(Spr *, s32);
+s32 fixed_mul(s32, s32);
 s32 ratan2_v4(s32, s32);
 s32 rsin(s32);
 s32 rcos_v3(s32);
 #define S12() (*(s16 *)pc++ << 12)
 
-void func_80094870(Script *s)
+void script_channel_run(Script *s)
 {
   V3 c;
   Spr *o;
@@ -120,11 +120,11 @@ void func_80094870(Script *s)
       }
       break;
     case 4:
-      func_80096390(o, 0);
+      sprite_obj_clear(o, 0);
       o->type = op;
       dx = (*pc & 0xFF00) << 16; o->attr = dx | 0x8000040;
       o->unk02 = (u8)*pc++;
-      func_80094820(pc, &o->pos[0]);
+      script_pen_pos_take(pc, &o->pos[0]);
       pc += 2;
       o->w = S12();
       o->h = S12();
@@ -136,17 +136,17 @@ void func_80094870(Script *s)
       break;
     case 6:
       if (D_801165D4 == 0)
-      func_800143C0(0x53, 0x14);
-      func_80096390(o, 0);
+      fatal_error(0x53, 0x14);
+      sprite_obj_clear(o, 0);
       o->type = 4;
       o->unk02 = (u8)*pc++;
-      func_80094820(pc, &o->pos[0]);
+      script_pen_pos_take(pc, &o->pos[0]);
       pc += 2;
-      func_80095D10(*pc++, o);
+      sprite_set_frame(*pc++, o);
       break;
     case 7:
     case 8:
-      func_80096390(o, 0);
+      sprite_obj_clear(o, 0);
       o->type = op;
       o->attr = 0;
       o->unk02 = (u8)*pc++;
@@ -154,31 +154,31 @@ void func_80094870(Script *s)
       o->pos[0].y = S12();
       o->pos[1].x = S12();
       o->pos[1].y = S12();
-      func_800947E8(&o->col[0], pc);
+      color_to_vector(&o->col[0], pc);
       pc += 2;
       if (op == 8)
       {
-      func_800947E8(&o->col[1], pc);
+      color_to_vector(&o->col[1], pc);
       pc += 2;
       }
       break;
     case 9:
-      func_80096390(o, 0);
+      sprite_obj_clear(o, 0);
       o->type = op;
       o->attr = 0;
       o->unk02 = *pc++;
-      func_80094820(pc, &o->pos[0]);
+      script_pen_pos_take(pc, &o->pos[0]);
       pc += 2;
       o->pos[1].x = S12();
       o->pos[1].y = S12();
-      func_800947E8(&o->col[0], pc);
+      color_to_vector(&o->col[0], pc);
       pc += 2;
       break;
     case 10:
     case 14:
       k = op != 10;
       o->attr &= ~0x40;
-      func_800947E8(&o->col[k], pc);
+      color_to_vector(&o->col[k], pc);
       pc += 2;
       o->flags &= 0xEF;
       o->dcol[k].vx = o->dcol[k].vy = o->dcol[k].vz = 0;
@@ -186,7 +186,7 @@ void func_80094870(Script *s)
     case 11:
     case 15:
       k = op != 11;
-      func_800947E8(&c, pc);
+      color_to_vector(&c, pc);
       pc++;
       n = *pc++ >> 8;
       for (i = 0; i < n - id + 1; i++, o++)
@@ -201,7 +201,7 @@ void func_80094870(Script *s)
     case 12:
     case 16:
       k = op != 12;
-      func_800947E8(&c, pc);
+      color_to_vector(&c, pc);
       pc++;
       d = *pc++ >> 8;
       o->attr &= ~0x40;
@@ -216,7 +216,7 @@ void func_80094870(Script *s)
     case 13:
       k = op != 13;
       n = *pc++;
-      func_800947E8(&c, pc);
+      color_to_vector(&c, pc);
       pc++;
       d = *pc++ >> 8;
       for (i = 0; i < n - id + 1; o++, i++)
@@ -394,8 +394,8 @@ void func_80094870(Script *s)
       if (q == 0x7FFF000)
       dy = 0;
       ang = ratan2_v4(dx, dy);
-      o->vel[n].x = func_80075D48(rsin(ang), spd);
-      o->vel[n].y = func_80075D48(rcos_v3(ang), spd);
+      o->vel[n].x = fixed_mul(rsin(ang), spd);
+      o->vel[n].y = fixed_mul(rcos_v3(ang), spd);
       break;
     case 39:
       o->flags |= 4;
@@ -409,9 +409,9 @@ void func_80094870(Script *s)
       o->pos[1].y = q;
       break;
     case 40:
-      func_80096390(o, 0);
+      sprite_obj_clear(o, 0);
       o->type = op;
-      func_800947E8(&o->col[0], pc);
+      color_to_vector(&o->col[0], pc);
       pc += 2;
       break;
     case 41:
@@ -426,7 +426,7 @@ void func_80094870(Script *s)
       D_800E977E = 0;
       break;
     case 44:
-      func_8008DFF0(id);
+      sfx_play(id);
       break;
     case 45:
       D_801163F8[0] = S12();
@@ -440,7 +440,7 @@ void func_80094870(Script *s)
       n = *pc;
       if (n == 0xF)
       break;
-      func_80095E04(o, n);
+      script_cmd_unused_flag(o, n);
     case 64:
       pc++;
       break;
@@ -463,7 +463,7 @@ void func_80094870(Script *s)
     case 49:
     case 50:
     case 51:
-      func_80096390(o, 0x80000);
+      sprite_obj_clear(o, 0x80000);
       o->type = op;
       o->unk02 = (u8)*pc++;
       o->unkC0 = pc;
@@ -473,7 +473,7 @@ void func_80094870(Script *s)
       break;
     case 52:
     case 53:
-      func_80096390(o, 0x80000);
+      sprite_obj_clear(o, 0x80000);
       o->type = op;
       o->unk02 = (u8)*pc;
       o->unk50 = *pc++ >> 8;
@@ -488,7 +488,7 @@ void func_80094870(Script *s)
     case 54:
       dep = s->depth;
       if (dep >= 8)
-      func_800143C0(0x53, 0x16);
+      fatal_error(0x53, 0x16);
       adr = 0x80000000;
       adr = (id << 16) | adr;
       adr |= *pc++;
@@ -499,7 +499,7 @@ void func_80094870(Script *s)
     case 55:
       dep = s->depth;
       if (dep == 0)
-      func_800143C0(0x53, 0x17);
+      fatal_error(0x53, 0x17);
       dep--;
       pc = s->stack[dep];
       s->depth = dep;
@@ -513,7 +513,7 @@ void func_80094870(Script *s)
     case 57:
       dep = s->depth;
       if (dep >= 8)
-      func_800143C0(0x53, 0x16);
+      fatal_error(0x53, 0x16);
       s->cnt[dep] = id;
       s->stack[dep] = pc;
       s->depth = dep + 1;
@@ -527,10 +527,10 @@ void func_80094870(Script *s)
       break;
     case 59:
       adr = *pc++;
-      func_80094164(id, adr | (*pc++ << 16));
+      script_channel_start(id, adr | (*pc++ << 16));
       break;
     case 60:
-      func_800942A8(id);
+      script_channel_stop(id);
       break;
     case 61:
       s->timer = id;
@@ -544,25 +544,25 @@ void func_80094870(Script *s)
     case 69:
     case 70:
     case 71:
-      func_80096390(o, 0x80000);
+      sprite_obj_clear(o, 0x80000);
       o->type = 4;
       o->unk02 = (u8)*pc++;
-      func_80094820(pc, &o->pos[0]);
+      script_pen_pos_take(pc, &o->pos[0]);
       pc += 2;
-      func_80095D10(0x30, o);
+      sprite_set_frame(0x30, o);
       switch (op)
       {
       case 68:
-      n = func_80095CC4(D_800F0E90, 0);
+      n = score_digit_get(D_800F0E90, 0);
       break;
       case 69:
-      n = func_80095CC4(D_800F0E90, 1);
+      n = score_digit_get(D_800F0E90, 1);
       break;
       case 70:
-      n = func_80095CC4(D_800F0E92, 0);
+      n = score_digit_get(D_800F0E92, 0);
       break;
       case 71:
-      n = func_80095CC4(D_800F0E92, 1);
+      n = score_digit_get(D_800F0E92, 1);
       break;
       }
       o->w = 0x18000;
@@ -570,18 +570,18 @@ void func_80094870(Script *s)
       break;
     case 66:
     case 67:
-      func_80096390(o, 0x80000);
+      sprite_obj_clear(o, 0x80000);
       o->type = 4;
       o->unk02 = (u8)*pc;
       n = *pc++ >> 8;
-      func_80094820(pc, &o->pos[0]);
+      script_pen_pos_take(pc, &o->pos[0]);
       pc += 2;
       if (n == 0)
       {
       if (op == 66)
-      func_80095D10(0x54, o);
+      sprite_set_frame(0x54, o);
       else
-      func_80095D10(0x55, o);
+      sprite_set_frame(0x55, o);
       }
       else if ((s8)n >= 0)
       {
@@ -591,16 +591,16 @@ void func_80094870(Script *s)
       if (n < 0x20)
       {
       if (op == 66)
-      func_80095D10(n + 0x60, o);
+      sprite_set_frame(n + 0x60, o);
       else
-      func_80095D10(n + 0x80, o);
+      sprite_set_frame(n + 0x80, o);
       }
       else
       {
       if (op == 66)
-      func_80095D10(n + 0x8B, o);
+      sprite_set_frame(n + 0x8B, o);
       else
-      func_80095D10(n + 0x88, o);
+      sprite_set_frame(n + 0x88, o);
       }
       }
       else
@@ -611,16 +611,16 @@ void func_80094870(Script *s)
       if (n < 0x20)
       {
       if (op == 66)
-      func_80095D10(n + 0x60, o);
+      sprite_set_frame(n + 0x60, o);
       else
-      func_80095D10(n + 0x80, o);
+      sprite_set_frame(n + 0x80, o);
       }
       else
       {
       if (op == 66)
-      func_80095D10(n + 0x8B, o);
+      sprite_set_frame(n + 0x8B, o);
       else
-      func_80095D10(n + 0x88, o);
+      sprite_set_frame(n + 0x88, o);
       }
       }
       break;

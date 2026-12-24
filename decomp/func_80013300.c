@@ -6,7 +6,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 extern s8 D_800F790A[];
 extern s8 D_800E977E;
 
-void func_80013300(s8 arg0, s8 arg1, s8 arg2) {
+void set_clear_color(s8 arg0, s8 arg1, s8 arg2) {
     D_800E977E = 1;
     D_800F790A[0] = arg0;
     D_800F790A[1] = arg1;

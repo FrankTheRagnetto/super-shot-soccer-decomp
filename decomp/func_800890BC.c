@@ -13,61 +13,61 @@ extern u8 D_800FC1D8;
 extern u16 D_800F0FB0[];
 extern s8 D_80102974;
 
-void func_80094164();
-void func_800149AC();
-void func_80014758();
-int func_8008A2F4();
-void func_8008DFF0();
-void func_800762E4();
+void script_channel_start();
+void task_sleep();
+void task_pause();
+int menu_cursor_updown();
+void sfx_play();
+void camera_mode_set();
 
-void func_800890BC(void)
+void pause_camera_select_run(void)
 {
     s32 first;
     u8 old;
     u16 sel[4];
     u16 pad;
 
-    func_80094164(1, D_80098A76);
+    script_channel_start(1, D_80098A76);
     old = D_801028FC;
     sel[0] = old;
-    func_800149AC(1);
-    func_80014758(5);
+    task_sleep(1);
+    task_pause(5);
     first = 1;
     while (1) {
-        if (func_8008A2F4(D_800FC1D8, sel, 3, 1) == 1 || first == 1) {
+        if (menu_cursor_updown(D_800FC1D8, sel, 3, 1) == 1 || first == 1) {
             switch (sel[0]) {
             case 0:
-                func_80094164(1, D_80098AD8);
+                script_channel_start(1, D_80098AD8);
                 break;
             case 1:
-                func_80094164(1, D_80098AE4);
+                script_channel_start(1, D_80098AE4);
                 break;
             case 2:
-                func_80094164(1, D_80098AF0);
+                script_channel_start(1, D_80098AF0);
                 break;
             }
             if (first == 0) {
                 D_801028FC = sel[0];
             }
             first = 0;
-            func_800149AC(4);
+            task_sleep(4);
         }
         pad = D_800F0FB0[D_800FC1D8];
         if (pad & 0x40) {
-            func_8008DFF0(3);
+            sfx_play(3);
         } else if (pad & 0x10) {
-            func_8008DFF0(4);
+            sfx_play(4);
             D_801028FC = old;
         } else {
-            func_800149AC(1);
+            task_sleep(1);
             continue;
         }
         break;
     }
     if (D_80102974 == 0) {
-        func_800762E4(D_801028FC, 0);
+        camera_mode_set(D_801028FC, 0);
     }
-    func_80094164(2, D_80098AFC);
-    func_80094164(1, D_800989EE);
-    func_800149AC(7);
+    script_channel_start(2, D_80098AFC);
+    script_channel_start(1, D_800989EE);
+    task_sleep(7);
 }

@@ -32,14 +32,14 @@ extern u8 D_800F0EE5;
 extern u8 D_800F0F42;
 extern u8 D_800F7C70;
 extern s32 D_800FC388[];
-int func_800762D8();
-int func_80026070();
-int func_80045C30();
-int func_80046084();
-int func_80079F84();
-int func_8002E9EC();
-int func_800149AC();
-void func_8004A22C(u8 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
+int camera_shake_start();
+int player_attack_dir();
+int special_shot_interrupt();
+int special_shot_on_touch();
+int ball_launch_start();
+int match_event_push();
+int task_sleep();
+void special_wall_block(u8 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
 {
   s32 count;
   s32 new_var;
@@ -62,13 +62,13 @@ void func_8004A22C(u8 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
         arg5 = 0;
         if (arg1 == 0x18)
         {
-          func_800762D8(0x80);
+          camera_shake_start(0x80);
         }
       }
       D_800FC388[2] = val;
     }
     flag = 0;
-    if (func_80026070(arg0) == 0)
+    if (player_attack_dir(arg0) == 0)
     {
       flag = D_800FC388[0] < D_800F7D28[23].x;
     }
@@ -86,18 +86,18 @@ void func_8004A22C(u8 arg0, u8 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
       {
         if (D_800F0F42 < 0x17)
         {
-          func_80045C30(D_800F0F42);
+          special_shot_interrupt(D_800F0F42);
         }
-        func_80046084(0x17);
+        special_shot_on_touch(0x17);
         D_800F0EE5 = 0x17;
         D_800F0F42 = 0x17;
-        func_80079F84((s16) (0x1000 - D_800F7D28[23].heading), 0x46000, 0, 0x40000, 0x2000, flag);
-        func_8002E9EC(0x12, 0, 0);
+        ball_launch_start((s16) (0x1000 - D_800F7D28[23].heading), 0x46000, 0, 0x40000, 0x2000, flag);
+        match_event_push(0x12, 0, 0);
       }
-      func_800149AC(0x1E);
+      task_sleep(0x1E);
       return;
     }
-    func_800149AC(1);
+    task_sleep(1);
     count++;
     if (count >= 300)
     {

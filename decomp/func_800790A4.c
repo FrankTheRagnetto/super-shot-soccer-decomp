@@ -10,10 +10,10 @@ extern s32 D_800DC210[];
 extern s32 D_800D1E14[];
 extern u8 D_800F0E84;
 extern u8 D_800F0E8C;
-Info *func_80079490();
-s32 func_80075D48();
+Info *player_stats_get();
+s32 fixed_mul();
 
-Trip func_800790A4(u8 arg1) {
+Trip player_speed_get(u8 arg1) {
     Trip t;
     u8 s;
     Info *info;
@@ -24,9 +24,9 @@ Trip func_800790A4(u8 arg1) {
     } else {
         s = D_800F0E8C;
     }
-    info = func_80079490(arg1);
+    info = player_stats_get(arg1);
     i = info->idx;
     t.p = D_800DC208;
-    t.c = func_80075D48(D_800D1E14[s], D_800DC210[i]);
+    t.c = fixed_mul(D_800D1E14[s], D_800DC210[i]);
     return t;
 }

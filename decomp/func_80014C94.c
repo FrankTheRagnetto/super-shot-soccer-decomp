@@ -4,6 +4,6 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-void func_80014C94(void) {
-    func_80079534();
+void load_both_team_data_call(void) {
+    load_both_team_data();
 }

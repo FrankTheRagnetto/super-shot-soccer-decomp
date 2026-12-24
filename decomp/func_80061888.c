@@ -2,7 +2,7 @@
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 vx, vy, vz; } VEC;
-unsigned short func_80075088(void);
+unsigned short rand16(void);
 
 typedef struct {
     s16 h0;     /* 0x0 */
@@ -23,7 +23,7 @@ typedef struct {
     u16 total;  /* 0x1EC */
 } Path;
 
-void func_80061888(Out *o, Path *s)
+void shotfx_particle_spawn_on_edge(Out *o, Path *s)
 {
     u16 t;
     s32 a, b, c;
@@ -32,7 +32,7 @@ void func_80061888(Out *o, Path *s)
     o->b2 = 0;
     o->h0 = 0;
     o->b4 = 0;
-    t = func_80075088() % s->total;
+    t = rand16() % s->total;
     if (t < s->d[0]) {
         o->x = s->p[0].vx + ((s->p[1].vx - s->p[0].vx) * t) / s->d[0];
         o->y = 0;

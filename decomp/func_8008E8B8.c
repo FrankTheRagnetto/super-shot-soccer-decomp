@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8008E8B8(void) {
-    func_800C5634(0);
+void sound_all_keys_off(void) {
+    SsUtAllKeyOff(0);
 }

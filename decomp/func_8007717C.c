@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_801028E5;
 
 
-void func_8007717C(u8 arg0) {
+void camera_focus_set(u8 arg0) {
     D_801028E5 = arg0;
 }

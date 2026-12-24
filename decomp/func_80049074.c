@@ -14,20 +14,20 @@ typedef struct Obj {
 extern Obj D_800F7D28[];
 extern u32 D_800E9780[];
 extern s16 D_800F9560[];
-int func_8002FC84();
-int func_8002E960();
-int func_8004CC2C();
-int func_800459B8();
+int player_reach_ball_for_kick();
+int player_task_restart();
+int ball_stop_if_owner();
+int special_shot_start();
 int SquareRoot0_v3();
-int func_8001C3F0();
-int func_800149AC();
-int func_8008EE90();
-int func_8004CB38();
-void func_80035DBC();
-int func_8004DD58();
-void func_80045ADC();
+int player_anim_start_turned();
+int task_sleep();
+int crowd_react_strike();
+int angle_diff();
+void player_knocked_down_by_tackle();
+int anim_wait_end();
+void special_shot_finish();
 
-void func_80049074(Obj *arg0, u8 arg1) {
+void special10_spin_sweep(Obj *arg0, u8 arg1) {
     u8 st;
     s32 v;
     s16 ang;
@@ -38,23 +38,23 @@ void func_80049074(Obj *arg0, u8 arg1) {
     s32 unused[4];
 
     st = arg0->unkD1;
-    if (func_8002FC84(arg0, arg1, 0xB64) == -1) {
+    if (player_reach_ball_for_kick(arg0, arg1, 0xB64) == -1) {
         arg0->unkD1 = 0x6A;
-        func_8002E960(arg1);
+        player_task_restart(arg1);
         return;
     }
-    func_8004CC2C(arg1);
-    func_800459B8(arg1, st);
+    ball_stop_if_owner(arg1);
+    special_shot_start(arg1, st);
     v = (SquareRoot0_v3(D_800E9780[arg1]) << 12) - 0x28F5C;
     if (v < 0) {
         v = 0;
     }
     arg0->speed = v / 4;
     arg0->accel = 0;
-    func_8001C3F0(arg0, arg1, 0x9E, 0x100, 0x71, 0);
+    player_anim_start_turned(arg0, arg1, 0x9E, 0x100, 0x71, 0);
     ang = D_800F7D28[arg1].unk06;
-    func_800149AC(4);
-    func_8008EE90();
+    task_sleep(4);
+    crowd_react_strike();
     start = 1;
     arg0->accel = 0;
     arg0->speed = 0;
@@ -66,15 +66,15 @@ void func_80049074(Obj *arg0, u8 arg1) {
         for (j = start; j < start + 10; j++) {
             if ((D_800F7D28[j].flags & 0x8000) && D_800E9780[j] < 0x48C84) {
                 anim = D_800F7D28[j].unk6E & 0xFFFE;
-                if ((s16)func_8004CB38(ang, D_800F9560[j]) >= 0x556 && anim != 0xAC && anim != 0xDE && anim != 0xE0) {
-                    func_80035DBC(arg1, (u8)j, D_800F9560[j], 2, 0);
+                if ((s16)angle_diff(ang, D_800F9560[j]) >= 0x556 && anim != 0xAC && anim != 0xDE && anim != 0xE0) {
+                    player_knocked_down_by_tackle(arg1, (u8)j, D_800F9560[j], 2, 0);
                 }
             }
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_8004DD58(arg0);
-    func_80045ADC(arg1);
+    anim_wait_end(arg0);
+    special_shot_finish(arg1);
     arg0->unkD1 = 0x6A;
-    func_8002E960(arg1);
+    player_task_restart(arg1);
 }

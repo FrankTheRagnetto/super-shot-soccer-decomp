@@ -18,7 +18,7 @@ typedef struct
 } T3;
 extern Pl D_800F7D28[];
 extern T3 D_800FC374[];
-s32 func_80030D10(u16 a)
+s32 opponent_can_be_held_off(u16 a)
 {
   Pl *p;
   s32 t;

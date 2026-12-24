@@ -23,10 +23,10 @@ extern SndEnt D_800DDBC8[];
 extern s16 D_8010C2F8;
 extern VoiceSlot D_8010C428[];
 
-int func_800C5814();
-void func_800C5784();
+int SsUtKeyOn();
+void SsUtAutoVol();
 
-void func_8008E0E4(s32 idx, s32 vol2, s32 scale, s32 time)
+void ambient_play(s32 idx, s32 vol2, s32 scale, s32 time)
 {
     s32 vol;
     u8 prog;
@@ -43,15 +43,15 @@ void func_8008E0E4(s32 idx, s32 vol2, s32 scale, s32 time)
         vol = 0x7F;
     }
     if (time < 2) {
-        if (voice == func_800C5814(voice, D_8010C2F8, 0, prog, tone, note, vol, vol)) {
+        if (voice == SsUtKeyOn(voice, D_8010C2F8, 0, prog, tone, note, vol, vol)) {
             D_8010C428[idx].vol = vol << 12;
             D_8010C428[idx].time = 0;
             D_8010C428[idx].step = 0;
             D_8010C428[idx].voice = voice;
         }
     } else {
-        if (voice == func_800C5814(voice, D_8010C2F8, 0, prog, tone, note, (s16)vol2, (s16)vol2)) {
-            func_800C5784(voice, (s16)vol2, vol, (s16)time);
+        if (voice == SsUtKeyOn(voice, D_8010C2F8, 0, prog, tone, note, (s16)vol2, (s16)vol2)) {
+            SsUtAutoVol(voice, (s16)vol2, vol, (s16)time);
             D_8010C428[idx].vol = vol2 << 12;
             D_8010C428[idx].time = time;
             D_8010C428[idx].step = ((vol - vol2) << 12) / time;

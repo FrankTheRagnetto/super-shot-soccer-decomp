@@ -19,16 +19,16 @@ typedef struct {
 } Anim;
 
 extern SpriteFrame D_800D5CC8[];
-extern Anim *func_80071C7C(u16);
+extern Anim *sprite_anim_get(u16);
 
-int func_80071B00(SpriteFrame *out, u16 n, u16 id)
+int sprite_anim_frame_pick(SpriteFrame *out, u16 n, u16 id)
 {
     Anim *a;
     u16 sum;
     s32 i;
     u16 r;
 
-    a = func_80071C7C(id);
+    a = sprite_anim_get(id);
     sum = 0;
     for (i = 0; i < a->count; i++) {
         sum += a->weight[i];
@@ -47,7 +47,7 @@ int func_80071B00(SpriteFrame *out, u16 n, u16 id)
     return 0;
 }
 
-int func_80071C54(void)
+int sprite_anim_stub_zero(void)
 {
     return 0;
 }

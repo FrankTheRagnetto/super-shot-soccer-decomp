@@ -17,13 +17,13 @@ extern Rect6 D_800DB410;
 extern s32 D_800FC370;
 extern RGB D_800DB3FC[];
 extern RGB D_800FBDE8;
-int rsin(int); int rcos_v3(int); int func_80075D48(int, int);
-void func_80075EBC(MATRIX *, VECTOR *);
-void func_80075F1C(MATRIX *, MATRIX *, MATRIX *);
-void func_80075DB8(MATRIX *, MATRIX *);
-void func_80075E38(MATRIX *, SVECTOR *, s32);
+int rsin(int); int rcos_v3(int); int fixed_mul(int, int);
+void matrix_set_translation(MATRIX *, VECTOR *);
+void matrix_compose_gte(MATRIX *, MATRIX *, MATRIX *);
+void matrix_position_get(MATRIX *, MATRIX *);
+void point_project_to_screen(MATRIX *, SVECTOR *, s32);
 
-void func_8002B570(void)
+void sky_horizon_update(void)
 {
     s32 t[4];
     SVECTOR sv;
@@ -32,15 +32,15 @@ void func_8002B570(void)
     s32 k;
 
     ang = D_801029BA;
-    t[0] = -func_80075D48(rsin(ang), 0x37FFFF1);
-    t[1] = -func_80075D48(rcos_v3(ang), 0x244443A);
+    t[0] = -fixed_mul(rsin(ang), 0x37FFFF1);
+    t[1] = -fixed_mul(rcos_v3(ang), 0x244443A);
     v.vx = t[0] >> 12;
     v.vy = 0;
     v.vz = t[1] >> 12;
-    func_80075EBC(&D_800D1404, &v);
-    func_80075F1C(&D_800FBE18, &D_800D1404, (MATRIX *)0x1F800000);
-    func_80075DB8((MATRIX *)0x1F800000, &D_800FB4C0);
-    func_80075E38(&D_800FB4C0, &sv, D_800F0FA8);
+    matrix_set_translation(&D_800D1404, &v);
+    matrix_compose_gte(&D_800FBE18, &D_800D1404, (MATRIX *)0x1F800000);
+    matrix_position_get((MATRIX *)0x1F800000, &D_800FB4C0);
+    point_project_to_screen(&D_800FB4C0, &sv, D_800F0FA8);
     if (sv.vy >= -0x77) {
         D_800F77AA = 1;
         D_800DB410.y = sv.vy;

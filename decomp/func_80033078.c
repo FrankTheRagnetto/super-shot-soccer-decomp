@@ -22,58 +22,58 @@ typedef struct {
 } Obj;
 
 extern s16 D_800F9560[];
-int func_8004CB38();
-void func_80033510();
-void func_80033D94();
-void func_8001C3B0();
-void func_8001C3F0();
-void func_800149AC();
-void func_8004B974();
+int angle_diff();
+void run_turnaround();
+void run_straight_move();
+void obj_anim_change();
+void player_anim_start_turned();
+void task_sleep();
+void player_stop_stand();
 
-void func_80033078(Obj *arg0, u8 arg1) {
+void jog_back_facing_ball(Obj *arg0, u8 arg1) {
     s16 temp_s3;
     u16 i;
     int r;
 
     temp_s3 = arg0->unk80;
-    r = func_8004CB38(arg0->unkA, D_800F9560[arg1]);
+    r = angle_diff(arg0->unkA, D_800F9560[arg1]);
     if (arg1) {
         i = 0; /* artificial: a dead store behind a branch; it only ends the basic block after the call */
     }
     if ((s16)r >= 0x239) {
-        func_80033510(arg0, arg1);
-        func_80033D94(arg0, arg1, arg0->unk80, 0x30, 0x180, 4, 0xFF);
+        run_turnaround(arg0, arg1);
+        run_straight_move(arg0, arg1, arg0->unk80, 0x30, 0x180, 4, 0xFF);
         return;
     }
-    func_8001C3B0(arg0, arg1, 0x52, 0x133, 0xE3, 0);
+    obj_anim_change(arg0, arg1, 0x52, 0x133, 0xE3, 0);
     arg0->unk6 = temp_s3 + 0x800;
     arg0->unk4 = temp_s3;
     arg0->unk30 = 0x8000;
     arg0->unk2C = 0x12000;
     arg0->unk34 = 0x2000;
-    func_800149AC(8);
+    task_sleep(8);
     i = 0;
     do {
-        if ((s16)func_8004CB38(arg0->unk80, temp_s3) > 0x100 || arg0->unkC9 != 1) {
-            func_8004B974(arg0, arg1);
+        if ((s16)angle_diff(arg0->unk80, temp_s3) > 0x100 || arg0->unkC9 != 1) {
+            player_stop_stand(arg0, arg1);
             return;
         }
-        func_800149AC(1);
+        task_sleep(1);
         i++;
     } while (i < 0x16);
     arg0->unk34 = arg0->unk3C;
     arg0->unk2C = arg0->unk40;
-    func_8001C3F0(arg0, arg1, 0x34, 0x180, 0xE3, 0);
+    player_anim_start_turned(arg0, arg1, 0x34, 0x180, 0xE3, 0);
     arg0->unk6 = temp_s3;
     i = 0;
     do {
-        if ((s16)func_8004CB38(arg0->unk80, temp_s3) > 0x100) {
+        if ((s16)angle_diff(arg0->unk80, temp_s3) > 0x100) {
             return;
         }
         if (arg0->unkC9 != 1) {
             return;
         }
-        func_800149AC(1);
+        task_sleep(1);
         i++;
     } while (i < 9);
 }

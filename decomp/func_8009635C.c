@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern M2C_UNK D_800F790A;
 
 
-void func_8009635C(void *arg0) {
+void sprite_set_clear_color(void *arg0) {
     M2C_FIELD(&D_800F790A, s8 *, 0) = (s8) ((s32) M2C_FIELD(arg0, s32 *, 0x58) >> 0xC);
     M2C_FIELD(&D_800F790A, s8 *, 1) = (s8) ((s32) M2C_FIELD(arg0, s32 *, 0x5C) >> 0xC);
     M2C_FIELD(&D_800F790A, s8 *, 2) = (s8) ((s32) M2C_FIELD(arg0, s32 *, 0x60) >> 0xC);

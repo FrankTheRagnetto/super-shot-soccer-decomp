@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_800942CC(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
+void value_step_wrap(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     s32 temp_a1;
     s32 temp_v0;
     s32 temp_v1;

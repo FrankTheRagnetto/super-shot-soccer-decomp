@@ -15,18 +15,18 @@ typedef struct Obj {
 
 extern Obj D_800F7D28[];
 extern u32 D_800E9780[];
-extern int func_8002FC84(Obj *, u8, s32);
-extern void func_8002E960(u8);
-extern void func_8004CC2C(u8);
-extern void func_800459B8(u8, u8);
+extern int player_reach_ball_for_kick(Obj *, u8, s32);
+extern void player_task_restart(u8);
+extern void ball_stop_if_owner(u8);
+extern void special_shot_start(u8, u8);
 extern s32 SquareRoot0_v3(s32);
-extern void func_8001C3F0(Obj *, u8, s32, s32, s32, s32);
-extern void func_8004DD58(Obj *);
-extern void func_800145E4(void *, s32, u8, u8);
-extern void func_800149AC(s32);
-extern void func_800492F0(void);
+extern void player_anim_start_turned(Obj *, u8, s32, s32, s32, s32);
+extern void anim_wait_end(Obj *);
+extern void task_start_arg2(void *, s32, u8, u8);
+extern void task_sleep(s32);
+extern void special15_charge_knock_loop(void);
 
-void func_80049478(Obj *obj, u8 idx)
+void special_charge_knockdown(Obj *obj, u8 idx)
 {
     u8 kick;
     s32 v;
@@ -35,13 +35,13 @@ void func_80049478(Obj *obj, u8 idx)
     s32 unused[4];
 
     kick = obj->kick;
-    if (func_8002FC84(obj, idx, 0xB64) == -1) {
+    if (player_reach_ball_for_kick(obj, idx, 0xB64) == -1) {
         obj->kick = 0x6A;
-        func_8002E960(idx);
+        player_task_restart(idx);
         return;
     }
-    func_8004CC2C(idx);
-    func_800459B8(idx, kick);
+    ball_stop_if_owner(idx);
+    special_shot_start(idx, kick);
     v = (SquareRoot0_v3(D_800E9780[idx]) << 12) - 0x28F5C;
     if (v < 0) {
         v = 0;
@@ -51,8 +51,8 @@ void func_80049478(Obj *obj, u8 idx)
     obj->accel = -(t / 8);
     D_800F7D28[23].speed = t;
     D_800F7D28[23].accel = obj->accel;
-    func_8001C3F0(obj, idx, 0xDA, 0x100, 0x71, 0);
-    func_8004DD58(obj);
+    player_anim_start_turned(obj, idx, 0xDA, 0x100, 0x71, 0);
+    anim_wait_end(obj);
     pri = 0xF;
     obj->accel = 0;
     obj->speed = 0;
@@ -60,7 +60,7 @@ void func_80049478(Obj *obj, u8 idx)
     if (idx < 0xB) {
         pri = 0xE;
     }
-    func_800145E4(func_800492F0, pri, idx, kick);
-    func_800149AC(0x24);
-    func_8002E960(idx);
+    task_start_arg2(special15_charge_knock_loop, pri, idx, kick);
+    task_sleep(0x24);
+    player_task_restart(idx);
 }

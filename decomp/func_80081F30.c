@@ -26,28 +26,28 @@ typedef struct {
 } Ob;
 
 extern s16 D_800F9560[24];
-int func_8004CB70();
-void func_8001C3F0();
-int func_800824B8();
-void func_8004DD58();
-void func_800149AC();
+int angle_sub_signed();
+void player_anim_start_turned();
+int keeper_watch_and_react();
+void anim_wait_end();
+void task_sleep();
 
-void func_80081F30(Ob *obj, u8 arg1, s16 arg2)
+void keeper_turn_around_jog(Ob *obj, u8 arg1, s16 arg2)
 {
     s32 neg;
 
     obj->unk34 = -(obj->unk30 / 8);
     obj->unk04 = obj->unk0A;
-    if (func_8004CB70(D_800F9560[arg1], arg2) > 0) {
+    if (angle_sub_signed(D_800F9560[arg1], arg2) > 0) {
         neg = 0;
         obj->unk06 = obj->unk0A - 0x400;
     } else {
         neg = 1;
         obj->unk06 = obj->unk0A + 0x400;
     }
-    func_8001C3F0(obj, arg1, 0x76, 0x100, 0x38, neg);
+    player_anim_start_turned(obj, arg1, 0x76, 0x100, 0x38, neg);
     while (obj->unk73 < 7) {
-        if (func_800824B8(obj, arg1, 1) == 1) {
+        if (keeper_watch_and_react(obj, arg1, 1) == 1) {
             return;
         }
     }
@@ -56,11 +56,11 @@ void func_80081F30(Ob *obj, u8 arg1, s16 arg2)
     obj->unk06 = arg2;
     obj->unk34 = obj->unk3C;
     obj->unk2C = obj->unk40;
-    func_8004DD58(obj);
+    anim_wait_end(obj);
     while (!(obj->unk70 & 0x80)) {
-        if (func_800824B8(obj, arg1, 1) == 1) {
+        if (keeper_watch_and_react(obj, arg1, 1) == 1) {
             return;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
 }

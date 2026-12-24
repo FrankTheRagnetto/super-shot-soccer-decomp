@@ -4,7 +4,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 extern u16 D_800FC3F8;
 extern u16 D_800FC3FA;
-u16 func_80059910(u8 arg0) {
+u16 special_fx_frame_get(u8 arg0) {
     if (arg0 == 1) {
         return D_800FC3F8;
     }

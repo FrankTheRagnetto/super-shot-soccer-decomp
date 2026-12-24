@@ -16,7 +16,7 @@ extern u8 D_8010C598[][5];
 extern u8 D_800F0E96;
 extern u16 D_800F0FAE;
 
-void func_8009208C(u8 player) {
+void own_goal_record(u8 player) {
     if (player < 11) {
         D_8010C768.team = 0;
     } else {

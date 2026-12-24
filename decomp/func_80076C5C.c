@@ -8,19 +8,19 @@ extern u8 D_801028FC;
 extern u8 D_8010296D;
 extern u8 D_8010296C;
 extern u8 D_800F7852;
-void func_800762E4(u8, s32);
-void func_80015AA4(void);
-void func_80076C5C(void) {
+void camera_mode_set(u8, s32);
+void match_resume_tasks(void);
+void camera_cutscene_end(void) {
     s8 v = D_80102974;
     if (v == 1) {
         D_80102974 = 0;
-        func_800762E4(D_801028FC, 0);
+        camera_mode_set(D_801028FC, 0);
         D_8010296D = 0;
         D_8010296C = 0;
         if (D_800F7852 == v) {
-            func_80015AA4();
+            match_resume_tasks();
         }
     } else {
-        func_800762E4(D_801028FC, 1);
+        camera_mode_set(D_801028FC, 1);
     }
 }

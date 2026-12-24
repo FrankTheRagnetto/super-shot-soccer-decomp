@@ -51,14 +51,14 @@ typedef struct { u8 pad[0x14]; } Tbl5CC8;
 extern SprDef D_800D5664[];
 extern Tbl5CC8 D_800D5CC8[];
 
-int func_80059E9C();
-int func_800AACD8();
-int func_800AAC88();
-u16 func_800AABC8();
-u16 func_800AAC08();
-int func_800A0F88();
+int fx_sprite_from_def();
+int SetPolyFT4();
+int SetSemiTrans();
+u16 GetTPage();
+u16 GetClut();
+int memset();
 
-void func_80070E9C(Obj70E9C *arg0, s32 arg1, u8 arg2, u8 arg3) {
+void fx_ground_streak_init(Obj70E9C *arg0, s32 arg1, u8 arg2, u8 arg3) {
     GsSPRITE spr;
     s32 i;
     s32 j;
@@ -70,25 +70,25 @@ void func_80070E9C(Obj70E9C *arg0, s32 arg1, u8 arg2, u8 arg3) {
     d = (SprDef *)(arg2 * 14 + (u8 *)D_800D5664);
     for (i = 0, e = arg0->e; i < 30; i++, e++) {
         if (i == 0) {
-            func_80059E9C(&spr, &D_800D5CC8[d->v4], arg3);
+            fx_sprite_from_def(&spr, &D_800D5CC8[d->v4], arg3);
         } else if (i == 1) {
-            func_80059E9C(&spr, &D_800D5CC8[d->v3], arg3);
+            fx_sprite_from_def(&spr, &D_800D5CC8[d->v3], arg3);
         }
         m = &arg0->mat;
         for (j = 0; j < 2; j++) {
             for (k = 0; k < 2; k++) {
-                func_800AACD8(&e->p[k][j]);
-                func_800AAC88(&e->p[k][j], 0);
+                SetPolyFT4(&e->p[k][j]);
+                SetSemiTrans(&e->p[k][j], 0);
                 e->p[k][j].u0 = e->p[k][j].u1 = spr.u + spr.w - 1;
                 e->p[k][j].u2 = e->p[k][j].u3 = spr.u;
                 e->p[k][j].v0 = e->p[k][j].v2 = spr.v + (spr.h >> 1);
                 e->p[k][j].v1 = e->p[k][j].v3 = spr.v + j * (spr.h - 1);
                 if (arg3 == 1) {
-                    e->p[k][j].tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
-                    e->p[k][j].clut = func_800AAC08(spr.cx, spr.cy);
+                    e->p[k][j].tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x300, 0x100);
+                    e->p[k][j].clut = GetClut(spr.cx, spr.cy);
                 } else {
-                    e->p[k][j].tpage = func_800AABC8((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
-                    e->p[k][j].clut = func_800AAC08(spr.cx, spr.cy);
+                    e->p[k][j].tpage = GetTPage((spr.attribute >> 24) & 3, 1, 0x340, 0x100);
+                    e->p[k][j].clut = GetClut(spr.cx, spr.cy);
                 }
             }
         }
@@ -96,7 +96,7 @@ void func_80070E9C(Obj70E9C *arg0, s32 arg1, u8 arg2, u8 arg3) {
     arg0->unk15A1 = 0;
     arg0->unk159E = 0;
     arg0->unk15A0 = 0;
-    func_800A0F88(m, 0, 0x20);
+    memset(m, 0, 0x20);
     for (i = 0; i < 3; i++) {
         m->m[i][i] = 0x1000;
     }

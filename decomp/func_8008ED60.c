@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8008ED60(void) {
-    func_8007EE58();
+void goal_net_setup(void) {
+    goal_net_init();
 }

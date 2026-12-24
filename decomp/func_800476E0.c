@@ -37,25 +37,25 @@ extern u8 D_800F0F42;
 extern u8 D_800F0EE5;
 extern u32 D_800E9780[];
 
-int func_8002FC84();
-int func_8002E960();
-void func_800459B8();
-int func_8004EF9C();
-void func_8001C3F0();
-void func_8002EAC8();
-int func_8004B5D0();
-int func_8004B634();
-int func_8004DDB0();
-int func_80075D48();
-void func_8004BE78();
-int func_8008EE90();
-int func_8008EE80();
-int func_8004DD58();
-int func_8004CC7C();
-void func_800149AC();
-void func_80045ADC();
+int player_reach_ball_for_kick();
+int player_task_restart();
+void special_shot_start();
+int ball_touch_record();
+void player_anim_start_turned();
+void ball_forecast_get();
+int angle_from_point();
+int obj_dist_to_point();
+int anim_wait_frame();
+int fixed_mul();
+void special_move_knock_ball_ahead();
+int crowd_react_strike();
+int crowd_react_hush();
+int anim_wait_end();
+int ball_push_if_owner();
+void task_sleep();
+void special_shot_finish();
 
-void func_800476E0(Obj *arg0, u8 arg1) {
+void special09_leap_dribble(Obj *arg0, u8 arg1) {
     s32 v[2];
     u8 kick;
     s32 h;
@@ -64,47 +64,47 @@ void func_800476E0(Obj *arg0, u8 arg1) {
     u16 n;
 
     kick = arg0->kick;
-    if (func_8002FC84(arg0, arg1, 0x2341) == -1) {
+    if (player_reach_ball_for_kick(arg0, arg1, 0x2341) == -1) {
         arg0->kick = 0x6A;
-        func_8002E960(arg1);
+        player_task_restart(arg1);
         return;
     }
-    func_800459B8(arg1, kick);
-    func_8004EF9C(arg0, arg1, 0, 3);
-    func_8008EE80();
-    func_8001C3F0(arg0, arg1, 0x56, 0x100, 0x71, 0);
+    special_shot_start(arg1, kick);
+    ball_touch_record(arg0, arg1, 0, 3);
+    crowd_react_hush();
+    player_anim_start_turned(arg0, arg1, 0x56, 0x100, 0x71, 0);
     arg0->z = 0x1000;
     if (arg0->speed < 0x14000) {
         arg0->speed = 0x14000;
     }
-    spd = func_80075D48(arg0->speed, 0x1800);
-    func_8002EAC8(10, v);
-    h = func_8004B5D0(arg0, v[0], v[1]);
-    r = func_8004B634(arg0, v[0], v[1]);
+    spd = fixed_mul(arg0->speed, 0x1800);
+    ball_forecast_get(10, v);
+    h = angle_from_point(arg0, v[0], v[1]);
+    r = obj_dist_to_point(arg0, v[0], v[1]);
     arg0->accel = 0;
     arg0->heading = arg0->spin = h;
     arg0->unk2C = arg0->speed = (r + 0x28F5C) / 10;
-    func_8004DDB0(arg0, 0xC);
-    r = func_80075D48(spd, 0x1199);
+    anim_wait_frame(arg0, 0xC);
+    r = fixed_mul(spd, 0x1199);
     arg0->unk2C = arg0->speed = spd;
-    func_8004BE78(arg0, arg1, h, r, 0);
+    special_move_knock_ball_ahead(arg0, arg1, h, r, 0);
     D_800F7D28[23].kick = 9;
-    func_8008EE90();
+    crowd_react_strike();
     arg0->gravity = 0x1767;
     arg0->vz = 0xA3D1;
     arg0->unkBD = 0x3C;
-    func_8004DD58(arg0);
-    func_8001C3F0(arg0, arg1, 0x34, 0x180, 0xE3, 0);
+    anim_wait_end(arg0);
+    player_anim_start_turned(arg0, arg1, 0x34, 0x180, 0xE3, 0);
     for (n = 0; n < 60 && D_800F0F42 == 0x17 && arg1 == D_800F0EE5; n++) {
         if (D_800F7D28[23].z < 0x10624 && D_800E9780[arg1] < 0x7A61) {
             D_800F7D28[23].z = D_800F7D28[23].vz = 0;
             D_800F0EE5 = D_800F0F42 = arg1;
-            func_8004CC7C(arg1, arg0->unk0A, D_800F7D28[23].speed, -(D_800F7D28[23].speed / 16));
+            ball_push_if_owner(arg1, arg0->unk0A, D_800F7D28[23].speed, -(D_800F7D28[23].speed / 16));
             break;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
-    func_80045ADC(arg1);
+    special_shot_finish(arg1);
     arg0->kick = 0x6A;
-    func_8002E960(arg1);
+    player_task_restart(arg1);
 }

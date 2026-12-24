@@ -9,9 +9,9 @@ typedef struct { u8 pad[8]; s32 f8; u8 pad2[8]; u16 f14; u8 pad3[0x20 - 0x16]; }
 typedef struct { u8 pad[0xA]; u16 fA; u8 pad2[0x100 - 0xC]; } P;
 extern T D_800D517C[];
 extern u8 D_800F7D28[];
-void func_800A0F88(void *, s32, s32);
+void memset(void *, s32, s32);
 
-void func_8006AA20(A *arg0, u16 arg1, u8 arg2) {
+void shotfx_piece_init_tbl(A *arg0, u16 arg1, u8 arg2) {
     T *t = &D_800D517C[arg2];
     s32 i;
     s32 one;
@@ -19,7 +19,7 @@ void func_8006AA20(A *arg0, u16 arg1, u8 arg2) {
     arg0->f40 = 0;
     arg0->f3E = t->f14 + ((P *)(D_800F7D28 + (arg0->f44 << 8)))->fA;
     arg0->f38 = t->f8;
-    func_800A0F88(&arg0->mat, 0, sizeof(MATRIX));
+    memset(&arg0->mat, 0, sizeof(MATRIX));
     one = 0x1000;
     for (i = 2; i >= 0; i--) {
         arg0->mat.m[i][i] = one;

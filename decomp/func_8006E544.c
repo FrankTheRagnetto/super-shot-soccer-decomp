@@ -32,21 +32,21 @@ typedef struct {
     u16 tick; u16 frame; u16 cnt; u8 who;
 } Ent;
 typedef struct { s32 x, y; } Pos;
-void func_80048A44(void *);
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-Img *func_80071C5C(int);
+void special_pass_receiver_pos(void *);
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+Img *fx_anim_record_get(int);
 int ratan2_v4();
 int MoveImage_v3();
 int DrawSync_v2();
 int RotMatrixYXZ_gte();
-int func_80075EBC();
-int func_80075F1C();
-int func_80075ED8();
-int func_8001C0D0();
-int func_8001C234();
+int matrix_set_translation();
+int matrix_compose_gte();
+int gte_set_matrix();
+int model_draw_all();
+int model_draw_all_alt();
 
-s32 func_8006E544(Ent *e, u8 sel, u8 side)
+s32 fx08_model_to_receiver_draw(Ent *e, u8 sel, u8 side)
 {
     s32 pad[12];
     s16 off[2];
@@ -72,7 +72,7 @@ s32 func_8006E544(Ent *e, u8 sel, u8 side)
         off[1] = 0x100;
         q = &D_800EC4F8[t->idx];
     }
-    img = func_80071C5C(t->img);
+    img = fx_anim_record_get(t->img);
     a = t->a;
     s = a + t->b;
     cnt = e->cnt;
@@ -80,7 +80,7 @@ s32 func_8006E544(Ent *e, u8 sel, u8 side)
         return 1;
     }
     if (cnt >= s) {
-        func_80048A44(&v);
+        special_pass_receiver_pos(&v);
         rx = t->r1a;
         ry = t->r1b;
         rz = t->r1c;
@@ -89,11 +89,11 @@ s32 func_8006E544(Ent *e, u8 sel, u8 side)
         ang = ratan2_v4(v.x, v.y);
     } else {
         if (cnt < a) {
-            func_8005982C(&e->cnt, side);
+            fx_timer_tick(&e->cnt, side);
             return 0;
         }
         i = cnt - a;
-        func_80048A44(&v);
+        special_pass_receiver_pos(&v);
         v.x -= p->x;
         v.y -= p->y;
         ang = ratan2_v4(v.x, v.y);
@@ -102,7 +102,7 @@ s32 func_8006E544(Ent *e, u8 sel, u8 side)
         rz = t->r0c + (t->r1c - t->r0c) * i / t->b;
     }
     if (t->flag9 != 0) {
-        if (func_800598AC(side) == 0) {
+        if (special_fx_is_frozen(side) == 0) {
             e->rect = img->r[e->frame];
             e->rect.x += off[0];
             e->rect.y += off[1];
@@ -130,7 +130,7 @@ s32 func_8006E544(Ent *e, u8 sel, u8 side)
     e->sv->vx = 0;
     e->sv->vy = 0x400;
     e->sv->vz = 0;
-    func_80075EBC(e->m2, e->vec);
+    matrix_set_translation(e->m2, e->vec);
     RotMatrixYXZ_gte(e->sv, e->m2);
     e->vec->vx = p->x >> 12;
     e->vec->vy = -p->z >> 12;
@@ -138,18 +138,18 @@ s32 func_8006E544(Ent *e, u8 sel, u8 side)
     e->sv->vx = 0;
     e->sv->vy = ang;
     e->sv->vz = 0;
-    func_80075EBC(e->m3, e->vec);
+    matrix_set_translation(e->m3, e->vec);
     RotMatrixYXZ_gte(e->sv, e->m3);
-    func_80075F1C(e->m2, e->m0, e->m0);
-    func_80075F1C(e->m3, e->m0, e->m0);
-    func_80075F1C(e->m1, e->m0, e->m0);
-    func_80075ED8(e->m0);
+    matrix_compose_gte(e->m2, e->m0, e->m0);
+    matrix_compose_gte(e->m3, e->m0, e->m0);
+    matrix_compose_gte(e->m1, e->m0, e->m0);
+    gte_set_matrix(e->m0);
     DrawSync_v2(0);
     if (t->flag7 != 0) {
-        func_8001C0D0(buf, D_800E9628, q->u8_, 0xB);
+        model_draw_all(buf, D_800E9628, q->u8_, 0xB);
     } else {
-        func_8001C234(buf, D_800E9628, q->u8_, 0xB);
+        model_draw_all_alt(buf, D_800E9628, q->u8_, 0xB);
     }
-    func_8005982C(&e->cnt, side);
+    fx_timer_tick(&e->cnt, side);
     return 0;
 }

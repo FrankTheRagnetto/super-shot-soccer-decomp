@@ -11,30 +11,30 @@ typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
 extern u8 D_800F0F42;
-extern s32 func_8004AD18;
-extern s32 func_8004AE88;
-void func_800145E4();
-int func_800149AC();
-int func_8002E9C0();
-int func_80045ADC();
-void func_8004ADD4(s32 arg0, s32 arg1)
+extern s32 special_shockwave_user_pose;
+extern s32 special27_shockwave_hit_loop;
+void task_start_arg2();
+int task_sleep();
+int player_task_start();
+int special_shot_finish();
+void special_shockwave(s32 arg0, s32 arg1)
 {
   s32 var_a1;
   s32 var_s0;
   u32 temp_s1;
   u8 temp_s2;
   temp_s1 = arg1 & 0xFF;
-  func_8002E9C0(&func_8004AD18, arg0, temp_s1);
+  player_task_start(&special_shockwave_user_pose, arg0, temp_s1);
   var_a1 = 0xF;
   if (temp_s1 < 0xBU)
   {
     var_a1 = 0xE;
   }
-  func_800145E4(&func_8004AE88, var_a1, arg0, temp_s1);
+  task_start_arg2(&special27_shockwave_hit_loop, var_a1, arg0, temp_s1);
   temp_s2 = D_800F0F42;
   var_s0 = 0;
   loop_3:
-  func_800149AC(1);
+  task_sleep(1);
 
   var_s0 += 1;
   if (var_s0 < 0x5A)
@@ -44,5 +44,5 @@ void func_8004ADD4(s32 arg0, s32 arg1)
       goto loop_3;
     }
   }
-  func_80045ADC(temp_s1);
+  special_shot_finish(temp_s1);
 }

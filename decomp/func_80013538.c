@@ -9,7 +9,7 @@ extern u16 D_800F77BC;
 extern u8 D_800F9551;
 extern u16 D_800ECE70;
 
-s32 func_80013538(void) {
+s32 soft_reset_combo_check(void) {
     s32 r;
 
     r = 0;

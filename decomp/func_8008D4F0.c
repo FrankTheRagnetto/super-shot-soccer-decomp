@@ -4,8 +4,8 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 extern char *D_800DDB2C[];
-extern void func_8008D524(char *);
+extern void exec_program(char *);
 
-void func_8008D4F0(s32 arg0) {
-    func_8008D524(D_800DDB2C[arg0]);
+void exec_program_by_index(s32 arg0) {
+    exec_program(D_800DDB2C[arg0]);
 }

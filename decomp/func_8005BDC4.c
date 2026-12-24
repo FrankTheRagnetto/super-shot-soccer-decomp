@@ -29,18 +29,18 @@ extern s32 D_800E9628;
 extern u32 D_800ECE78[][0x800];
 extern s32 D_800F0FA8;
 extern MATRIX D_800FBE18;
-void func_8005982C(u16 *, u8);
-s32 func_80075D48(s32, s32);
-s32 func_8005A374(u16 *);
+void fx_timer_tick(u16 *, u8);
+s32 fixed_mul(s32, s32);
+s32 screen_quad_visible(u16 *);
 s32 rcos_v3(s32);
 s32 rsin(s32);
-int func_800A0F88();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+int memset();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 
-s32 func_8005BDC4(W *w, u8 id, u8 arg2)
+s32 shotfx_ground_ring_draw(W *w, u8 id, u8 arg2)
 {
     s16 pts[4][3];
     s16 scr[4][3];
@@ -67,12 +67,12 @@ s32 func_8005BDC4(W *w, u8 id, u8 arg2)
             w->c.vy = -o->z >> 12;
             w->c.vz = o->y >> 12;
         } else {
-            func_8005982C(&w->timer, arg2);
+            fx_timer_tick(&w->timer, arg2);
             return 0;
         }
     }
     if (e->acc * (w->timer - e->a) + e->speed >= 0) {
-        w->r = (func_80075D48(0x800, e->acc) * (w->timer - e->a) + e->speed) * (w->timer - e->a);
+        w->r = (fixed_mul(0x800, e->acc) * (w->timer - e->a) + e->speed) * (w->timer - e->a);
     }
     r[0] = w->r >> 12;
     r[0] = w->r >> 12;
@@ -88,12 +88,12 @@ s32 func_8005BDC4(W *w, u8 id, u8 arg2)
         w->pos[0] = pts[j][0];
         w->pos[1] = pts[j][1];
         w->pos[2] = pts[j][2];
-        func_800A0F88(w->m, 0, 0x20);
+        memset(w->m, 0, 0x20);
         w->m->m[0][0] = w->m->m[1][1] = w->m->m[2][2] = 0x1000;
-        func_80075EBC(w->m, w->pos);
-        func_80075F1C(&D_800FBE18, w->m, w->m);
-        func_80075DB8(w->m, &out);
-        func_80075E38(&out, scr[j], D_800F0FA8);
+        matrix_set_translation(w->m, w->pos);
+        matrix_compose_gte(&D_800FBE18, w->m, w->m);
+        matrix_position_get(w->m, &out);
+        point_project_to_screen(&out, scr[j], D_800F0FA8);
     }
     for (i = 0; i < 16; i++) {
         ang = (i + 1) * 256;
@@ -108,14 +108,14 @@ s32 func_8005BDC4(W *w, u8 id, u8 arg2)
             w->pos[0] = pts[j][0];
             w->pos[1] = pts[j][1];
             w->pos[2] = pts[j][2];
-            func_800A0F88(w->m, 0, 0x20);
+            memset(w->m, 0, 0x20);
             w->m->m[0][0] = w->m->m[1][1] = w->m->m[2][2] = 0x1000;
-            func_80075EBC(w->m, w->pos);
-            func_80075F1C(&D_800FBE18, w->m, w->m);
-            func_80075DB8(w->m, &out);
-            func_80075E38(&out, scr[j], D_800F0FA8);
+            matrix_set_translation(w->m, w->pos);
+            matrix_compose_gte(&D_800FBE18, w->m, w->m);
+            matrix_position_get(w->m, &out);
+            point_project_to_screen(&out, scr[j], D_800F0FA8);
         }
-        if (func_8005A374((u16 *)scr)) {
+        if (screen_quad_visible((u16 *)scr)) {
             z = (scr[0][2] + scr[1][2] + scr[2][2] + scr[3][2]) >> 6;
             if (z >= 0) {
                 w->poly[D_800E9628][i].r0 = w->poly[D_800E9628][i].g0 = w->poly[D_800E9628][i].b0 =
@@ -137,6 +137,6 @@ s32 func_8005BDC4(W *w, u8 id, u8 arg2)
             scr[1][j] = scr[3][j];
         }
     }
-    func_8005982C(&w->timer, arg2);
+    fx_timer_tick(&w->timer, arg2);
     return 0;
 }

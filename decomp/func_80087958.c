@@ -4,7 +4,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 typedef struct { u8 a, b, c; } T3;
 extern T3 D_80102CA4[];
-u8 func_80087958(u8 arg0) {
+u8 shot_power_gauge_get(u8 arg0) {
     s32 i = arg0 >= 11;
     return D_80102CA4[i].b;
 }

@@ -32,14 +32,14 @@ typedef struct Obj {
     u8  padC3[0x100 - 0xC3];
 } Obj;
 
-u8 func_8001C828(void *);
-void func_8002E960(u8);
-u8 func_80074FF8(void);
-void func_8001C3F0();
-void func_8001C598();
-void func_80045C30();
-void func_8004FDCC();
-void func_800149AC();
+u8 anim_frames_left(void *);
+void player_task_restart(u8);
+u8 rand_byte(void);
+void player_anim_start_turned();
+void player_anim_start_add_turn();
+void special_shot_interrupt();
+void ball_rebound_off_player();
+void task_sleep();
 int SquareRoot0_v3();
 
 extern u32 D_800E9780[];
@@ -47,7 +47,7 @@ extern u8 D_800F0F42;
 extern Obj D_800F7D28[24];
 extern u16 D_800F9560[];
 
-void func_8003FA58(Obj *p, u8 n) {
+void player_block_kick(Obj *p, u8 n) {
     u8 id;
     s32 s;
     s32 lim;
@@ -80,7 +80,7 @@ void func_8003FA58(Obj *p, u8 n) {
         t = 0x11C;
         break;
     }
-    func_8001C3F0(p, n, t, 0x100, 0xE3, 0);
+    player_anim_start_turned(p, n, t, 0x100, 0xE3, 0);
     if (t == 0x11C) {
         s = SquareRoot0_v3(D_800E9780[n]) << 12;
         if (s <= 0x44443) {
@@ -112,29 +112,29 @@ void func_8003FA58(Obj *p, u8 n) {
             b = D_800F7D28;
             v = -p->z - (h << 12) - b[23].z;
             if (lo < v && v < lim) {
-                w = (func_80074FF8() + 0x100) * 4;
+                w = (rand_byte() + 0x100) * 4;
                 if (b[23].speed < 0x32000) {
                     h = 0x32000;
                     b[23].speed = h;
                 }
-                func_80045C30(id);
-                func_8004FDCC(p, n, w, 0, 0);
-                r = func_8001C828(p);
+                special_shot_interrupt(id);
+                ball_rebound_off_player(p, n, w, 0, 0);
+                r = anim_frames_left(p);
                 if (r < 4) {
                     r = 4;
                 }
 p->accel = -(p->speed / (u8)(r >> 1)); done = 1; flag = 1;            }
         }
         if (flag == 0 && p->unk73 >= 0x18) {
-            r = func_8001C828(p);
+            r = anim_frames_left(p);
             if (r < 4) {
                 r = 4;
             }
 p->accel = -(p->speed / (u8)(r >> 1)); flag = 1;        }
-        func_800149AC(1);
+        task_sleep(1);
     }
     p->accel = 0;
     p->speed = 0;
-    func_8001C598(p, n, 0, 0x100, 0xE3, 0);
-    func_8002E960(n);
+    player_anim_start_add_turn(p, n, 0, 0x100, 0xE3, 0);
+    player_task_restart(n);
 }

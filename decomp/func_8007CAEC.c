@@ -18,11 +18,11 @@ typedef struct {
 
 extern Obj D_800F7D28[];
 extern u8 D_800F0EE5;
-void func_80045ADC();
-void func_8005D040(s32 arg0);
-void func_8005D034(void);
+void special_shot_finish();
+void bounce_shot_hit_mark(s32 arg0);
+void bounce_shot_fx_stop(void);
 
-s32 func_8007CAEC(void) {
+s32 special_shot_on_bounce(void) {
     s32 ret = 0;
     u8 st;
 
@@ -37,20 +37,20 @@ s32 func_8007CAEC(void) {
     case 8:
     case 20:
         D_800F7D28[23].unk28 = 0x2000;
-        func_80045ADC(D_800F7D28[23].unkD0);
+        special_shot_finish(D_800F7D28[23].unkD0);
         D_800F7D28[23].unk6 = 0;
         break;
     case 6:
         if (D_800F7D28[23].unkD2 >= 2) {
             D_800F7D28[23].unkD2--;
-            func_8005D040(3 - D_800F7D28[23].unkD2);
+            bounce_shot_hit_mark(3 - D_800F7D28[23].unkD2);
         } else {
-            func_8005D034();
+            bounce_shot_fx_stop();
         }
         if (D_800F7D28[23].unk30 < 0x20000) {
             D_800F7D28[23].unkD2 = 0;
             D_800F7D28[23].unkD1 = 0x6A;
-            func_80045ADC(0);
+            special_shot_finish(0);
         }
         ret = 1;
         break;

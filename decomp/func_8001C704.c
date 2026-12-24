@@ -26,7 +26,7 @@ typedef struct
   u8 *p88;
 } O;
 extern u8 *D_800F9528;
-void func_8001C704(O *arg0, u8 arg1, u16 arg2, u16 arg3, s16 arg4, u8 arg5)
+void player_anim_start(O *arg0, u8 arg1, u16 arg2, u16 arg3, s16 arg4, u8 arg5)
 {
   u8 *p;
   if (arg2 >= 0x200)

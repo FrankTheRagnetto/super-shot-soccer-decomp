@@ -14,7 +14,7 @@ extern u8 D_800E974D;
 extern u16 D_800F7D28;
 extern u8 D_800F955D;
 extern u8 D_8010285D;
-unsigned char func_800747C4(void)
+unsigned char marked_player_release_team1(void)
 {
   u16 *temp_v0;
   char *new_var;

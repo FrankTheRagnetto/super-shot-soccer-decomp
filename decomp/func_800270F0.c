@@ -43,8 +43,8 @@ extern Pair *D_800FB610;
 extern u8 D_800F77AC;
 extern s32 D_800FC230;
 extern s32 D_800FC250;
-void func_80026BE4(void *, s32, s32, s32);
-void func_800270F0(s8 arg0, u8 arg1)
+void team_ai_plan_reset(void *, s32, s32, s32);
+void formation_zone_set(s8 arg0, u8 arg1)
 {
   s32 i;
   int new_var;
@@ -80,6 +80,6 @@ void func_800270F0(s8 arg0, u8 arg1)
     D_800F7D28[i].formation = new_var;
   }
 
-  func_80026BE4(&D_800FC230, 1, 1, 1);
-  func_80026BE4(&D_800FC250, 0xC, 0, 1);
+  team_ai_plan_reset(&D_800FC230, 1, 1, 1);
+  team_ai_plan_reset(&D_800FC250, 0xC, 0, 1);
 }

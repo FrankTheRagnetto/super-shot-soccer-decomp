@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-s32 func_80026BC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 point_quadrant_bits(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 var_v0;
 
     var_v0 = arg0 < arg2;

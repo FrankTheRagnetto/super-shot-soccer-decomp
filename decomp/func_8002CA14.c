@@ -12,22 +12,22 @@ extern u16 D_800FBE58;
 extern u16 D_800FBE50;
 extern u16 D_800FBE52;
 extern u16 D_800FC1DA;
-void func_8002CB98();
-char func_8008BC34();
-void func_8002C978();
-void func_80096710();
-void func_8002D0D0();
-void func_80076CD8();
-void func_800149AC();
-int func_80026490();
-void func_80096930();
-void func_8008BC3C();
-void func_8002CC28();
-void func_8002CA14(u8 arg0, u8 arg1)
+void match_freeze();
+char stub_8008BC34();
+void replay_set_start();
+void fade_in_black();
+void replay_frame_show();
+void camera_script_start();
+void task_sleep();
+int skip_button_pressed();
+void fade_out_black_wait();
+void stub_8008BC3C();
+void match_unfreeze();
+void replay_short_play(u8 arg0, u8 arg1)
 {
   u8 t;
-  func_8002CB98(1);
-  func_8008BC34();
+  match_freeze(1);
+  stub_8008BC34();
   switch (arg1)
   {
     case 0:
@@ -35,7 +35,7 @@ void func_8002CA14(u8 arg0, u8 arg1)
     case 1:
 
     case 2:
-      func_8002C978(0x5A);
+      replay_set_start(0x5A);
       break;
 
     case 3:
@@ -44,11 +44,11 @@ void func_8002CA14(u8 arg0, u8 arg1)
     {
       t = 0x3C;
     }
-      func_8002C978((u8) (t + 0xF));
+      replay_set_start((u8) (t + 0xF));
       break;
 
     case 4:
-      func_8002C978(0x3C);
+      replay_set_start(0x3C);
       break;
 
   }
@@ -56,13 +56,13 @@ void func_8002CA14(u8 arg0, u8 arg1)
   do
   {
     D_800FBE50 = D_800FBE58 << 8;
-    func_80096710(8);
-    func_8002D0D0(D_800FBE50 << 16);
-    func_80076CD8(arg0);
-    func_800149AC(4);
-    while (func_80026490(0) != 1)
+    fade_in_black(8);
+    replay_frame_show(D_800FBE50 << 16);
+    camera_script_start(arg0);
+    task_sleep(4);
+    while (skip_button_pressed(0) != 1)
     {
-      func_8002D0D0(D_800FBE50 << 16);
+      replay_frame_show(D_800FBE50 << 16);
       D_800FBE50 += D_800FC1DA;
       if (((u8 *) (&D_800FBE50))[1] >= 0x78)
       {
@@ -72,12 +72,12 @@ void func_8002CA14(u8 arg0, u8 arg1)
       {
         break;
       }
-      func_800149AC(1);
+      task_sleep(1);
     }
 
   }
   while (0);
-  func_80096930(4);
-  func_8008BC3C();
-  func_8002CC28();
+  fade_out_black_wait(4);
+  stub_8008BC3C();
+  match_unfreeze();
 }

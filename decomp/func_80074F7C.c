@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern M2C_UNK D_80102860;
 
 
-void func_80074F7C(void) {
+void rand_stir(void) {
     M2C_FIELD(&D_80102860, s32 *, 0) = (s32) (M2C_FIELD(&D_80102860, s32 *, 0) + 0x17B9);
     M2C_FIELD(&D_80102860, s32 *, 4) = (s32) (M2C_FIELD(&D_80102860, s32 *, 4) + 0x2669);
     M2C_FIELD(&D_80102860, s32 *, 8) = (s32) (M2C_FIELD(&D_80102860, s32 *, 8) + 0x1B3B);

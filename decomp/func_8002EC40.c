@@ -3,7 +3,7 @@ typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef uns
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"
 
-void func_8002EC40(u8 n, u8 *ids, u32 *vals) {
+void sort_ids_by_value(u8 n, u8 *ids, u32 *vals) {
     u16 i;
     u16 j;
     u16 mi;

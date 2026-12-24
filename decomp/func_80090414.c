@@ -8,18 +8,18 @@ extern u16 D_800F0FB0[2];
 extern u8 D_8010C546[];
 extern u8 D_8009CCF8[];
 extern u8 D_8009F68A[];
-void func_80093F7C(void *, int);
-void func_80094164(int, void *);
-void func_800149AC(int);
-void func_800964B0(int);
-void func_800964EC(int);
-u16 func_800909D0(int, u16 *, u16 *, u8 (*)[12], int);
-void func_80090944(int, int, int);
-void func_80090B00(int);
-void func_80090E9C(int);
-void func_8008DFF0(int);
+void script_start(void *, int);
+void script_channel_start(int, void *);
+void task_sleep(int);
+void sprite_hide(int);
+void sprite_show(int);
+u16 team_grid_cursor_move(int, u16 *, u16 *, u8 (*)[12], int);
+void team_grid_icon_place(int, int, int);
+void team_preview_left_show(int);
+void team_preview_right_show(int);
+void sfx_play(int);
 
-s32 func_80090414(void)
+s32 team_select_both(void)
 {
     s32 done[2];
     u8 grid[3][12];
@@ -34,20 +34,20 @@ s32 func_80090414(void)
     s32 sel;
     s32 ret;
 
-    func_80093F7C(D_8009CCF8, 1);
+    script_start(D_8009CCF8, 1);
     for (i = 0; i < 3; i++) {
         for (j = 11; j >= 0; j--) {
             grid[i][j] = 1;
         }
     }
-    func_800149AC(0x1F);
+    task_sleep(0x1F);
     for (i = 0; i < 3; i++) {
         if ((grid[2][i + 8] = D_8010C546[i]) == 1) {
-            func_800964EC(i + 0xA0);
+            sprite_show(i + 0xA0);
         }
     }
     grid[2][11] = 0;
-    func_800149AC(0x32);
+    task_sleep(0x32);
     prev2 = -1;
     prev = -1;
     D_800E971C = 0;
@@ -59,19 +59,19 @@ s32 func_80090414(void)
         if (D_800E9664 == 1) {
             sel = 0x47;
         }
-        func_800964EC(sel);
+        sprite_show(sel);
         while (1) {
-            D_800E971C = func_800909D0(0, &a, &b, grid, 99);
-            func_80090944(sel, a, b);
+            D_800E971C = team_grid_cursor_move(0, &a, &b, grid, 99);
+            team_grid_icon_place(sel, a, b);
             if (prev != D_800E971C) {
                 prev = D_800E971C;
-                func_80090B00(prev);
-                func_800149AC(1);
+                team_preview_left_show(prev);
+                task_sleep(1);
             }
             if (D_800F0FB0[0] & 0x40) {
-                func_8008DFF0(3);
-                func_800149AC(1);
-                func_800964EC(0x4A);
+                sfx_play(3);
+                task_sleep(1);
+                sprite_show(0x4A);
                 if (D_800E971C != 0) {
                     c = 0;
                 } else {
@@ -80,96 +80,96 @@ s32 func_80090414(void)
                 d = 0;
                 ret = 0;
                 while (1) {
-                    D_800E971E = func_800909D0(0, &c, &d, grid, D_800E971C);
-                    func_80090944(0x4A, c, d);
+                    D_800E971E = team_grid_cursor_move(0, &c, &d, grid, D_800E971C);
+                    team_grid_icon_place(0x4A, c, d);
                     if (prev2 != D_800E971E) {
                         prev2 = D_800E971E;
-                        func_80090E9C(prev2);
-                        func_800149AC(1);
+                        team_preview_right_show(prev2);
+                        task_sleep(1);
                     }
                     if (D_800F0FB0[0] & 0x40) {
-                        func_8008DFF0(3);
-                        func_800149AC(8);
+                        sfx_play(3);
+                        task_sleep(8);
                         break;
                     }
                     if (D_800F0FB0[0] & 0x10) {
-                        func_80094164(2, D_8009F68A);
-                        func_8008DFF0(4);
-                        func_800149AC(1);
-                        func_800964B0(0x4A);
+                        script_channel_start(2, D_8009F68A);
+                        sfx_play(4);
+                        task_sleep(1);
+                        sprite_hide(0x4A);
                         prev2 = -1;
                         ret = -1;
                         break;
                     }
-                    func_800149AC(1);
+                    task_sleep(1);
                 }
                 if (ret == 0) {
                     break;
                 }
             }
             if (D_800F0FB0[0] & 0x10) {
-                func_8008DFF0(4);
+                sfx_play(4);
                 ret = -1;
                 break;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
     } else {
         c = 0xB;
         D_800E971E = 0x1B;
-        func_800964EC(0x47);
-        func_800964EC(0x48);
-        func_80090944(0x47, a, b);
+        sprite_show(0x47);
+        sprite_show(0x48);
+        team_grid_icon_place(0x47, a, b);
         ret = 0;
-        func_80090944(0x48, c, d);
+        team_grid_icon_place(0x48, c, d);
         done[1] = 0;
         done[0] = 0;
         while (done[0] == 0 || done[1] == 0) {
             if (done[0] == 0) {
-                D_800E971C = func_800909D0(0, &a, &b, grid, D_800E971E);
-                func_80090944(0x47, a, b);
+                D_800E971C = team_grid_cursor_move(0, &a, &b, grid, D_800E971E);
+                team_grid_icon_place(0x47, a, b);
                 if (prev != D_800E971C) {
                     prev = D_800E971C;
-                    func_80090B00(prev);
-                    func_800149AC(1);
+                    team_preview_left_show(prev);
+                    task_sleep(1);
                 }
                 if (D_800F0FB0[0] & 0x40) {
-                    func_8008DFF0(3);
+                    sfx_play(3);
                     done[0] = 1;
                 }
                 if (D_800F0FB0[0] & 0x10) {
-                    func_8008DFF0(4);
+                    sfx_play(4);
                     ret = -1;
                     break;
                 }
             } else if (D_800F0FB0[0] & 0x10) {
-                func_8008DFF0(4);
+                sfx_play(4);
                 done[0] = 0;
             }
             if (done[1] == 0) {
-                D_800E971E = func_800909D0(1, &c, &d, grid, D_800E971C);
-                func_80090944(0x48, c, d);
+                D_800E971E = team_grid_cursor_move(1, &c, &d, grid, D_800E971C);
+                team_grid_icon_place(0x48, c, d);
                 if (prev2 != D_800E971E) {
                     prev2 = D_800E971E;
-                    func_80090E9C(prev2);
-                    func_800149AC(1);
+                    team_preview_right_show(prev2);
+                    task_sleep(1);
                 }
                 if (D_800F0FB0[1] & 0x40) {
-                    func_8008DFF0(3);
+                    sfx_play(3);
                     done[1] = 1;
                 }
                 if (D_800F0FB0[1] & 0x10) {
-                    func_8008DFF0(4);
+                    sfx_play(4);
                     ret = -1;
                     break;
                 }
             } else if (D_800F0FB0[1] & 0x10) {
-                func_8008DFF0(4);
+                sfx_play(4);
                 done[1] = 0;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
-        func_800149AC(8);
+        task_sleep(8);
     }
     return ret;
 }

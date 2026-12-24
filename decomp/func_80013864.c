@@ -16,7 +16,7 @@ extern s16 D_800F7D0C[];
 extern s16 D_800E961C[];
 extern u8 D_800F958E[];
 extern u8 D_800E9612[];
-void func_80013864(void)
+void pad_buttons_default_set(void)
 {
   s32 i;
   for (i = 0; i < 2; i++)

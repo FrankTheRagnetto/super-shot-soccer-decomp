@@ -4,10 +4,10 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 typedef struct { u8 pad[0xF]; u8 v; } S;
-S *func_80079490(u8);
+S *player_stats_get(u8);
 extern s16 D_800DC250[];
 
-s16 func_800791CC(u8 arg0) {
-    S *p = func_80079490(arg0);
+s16 player_shot_curve_get(u8 arg0) {
+    S *p = player_stats_get(arg0);
     return D_800DC250[p->v];
 }

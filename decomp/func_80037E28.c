@@ -20,13 +20,13 @@ typedef struct Obj
   s16 unk7E;
   u8 pad80[0x100 - 0x80];
 } Obj;
-int func_800149AC();
-int func_8004CB38();
-int func_8004CB70();
-int func_8004B55C();
-int func_8004B598();
-int func_80036AC0();
-void func_80037E28(Obj *o, u8 arg1, u8 arg2, u16 arg3, s16 arg4, s16 arg5)
+int task_sleep();
+int angle_diff();
+int angle_sub_signed();
+int obj_dist2_to_target();
+int angle_from_anchor();
+int move_situation_class();
+void run_to_target_until_class_changes(Obj *o, u8 arg1, u8 arg2, u16 arg3, s16 arg4, s16 arg5)
 {
   u16 i;
   u16 a;
@@ -39,8 +39,8 @@ void func_80037E28(Obj *o, u8 arg1, u8 arg2, u16 arg3, s16 arg4, s16 arg5)
   {
     o->unk7E = 0xE3;
   }
-  func_800149AC(1);
-  t = func_8004CB38(o->unk0A, arg4);
+  task_sleep(1);
+  t = angle_diff(o->unk0A, arg4);
   a = 1;
   if (o->unk7E > 0)
   {
@@ -51,7 +51,7 @@ void func_80037E28(Obj *o, u8 arg1, u8 arg2, u16 arg3, s16 arg4, s16 arg5)
     a = 1;
   }
   b = a;
-  if (func_8004CB70(o->unk0A, arg4) > 0)
+  if (angle_sub_signed(o->unk0A, arg4) > 0)
   {
     v = arg5;
   }
@@ -59,20 +59,20 @@ void func_80037E28(Obj *o, u8 arg1, u8 arg2, u16 arg3, s16 arg4, s16 arg5)
   {
     v = -arg5;
   }
-  if (((s16) func_8004CB38(o->unk0C, v)) >= 0xE4)
+  if (((s16) angle_diff(o->unk0C, v)) >= 0xE4)
   {
     t = v / a;
-    func_8004CB70(o->unk0C, v);
+    angle_sub_signed(o->unk0C, v);
   }
   else
   {
     o->unk0C = 0;
   }
-  base = func_8004B55C(o);
+  base = obj_dist2_to_target(o);
   for (i = 0; i < arg2; i++)
   {
     {
-      o->spin = func_8004B598(o);
+      o->spin = angle_from_anchor(o);
       if (a != 0)
       {
         a--;
@@ -83,8 +83,8 @@ void func_80037E28(Obj *o, u8 arg1, u8 arg2, u16 arg3, s16 arg4, s16 arg5)
         b--;
       }
       o->heading = o->unk0A;
-      func_800149AC(1);
-      d = func_8004B55C(o);
+      task_sleep(1);
+      d = obj_dist2_to_target(o);
       if (((d < 0x4840) || (d < base)) || (o->unk02 != o->action))
       {
         return;
@@ -94,9 +94,9 @@ void func_80037E28(Obj *o, u8 arg1, u8 arg2, u16 arg3, s16 arg4, s16 arg5)
 
   while (1)
   {
-    o->spin = func_8004B598(o);
-    d = func_8004B55C(o);
-    if (((base < d) || (func_80036AC0(o, arg1, d, arg4) != arg3)) || (o->unk02 != o->action))
+    o->spin = angle_from_anchor(o);
+    d = obj_dist2_to_target(o);
+    if (((base < d) || (move_situation_class(o, arg1, d, arg4) != arg3)) || (o->unk02 != o->action))
     {
       return;
     }
@@ -117,7 +117,7 @@ void func_80037E28(Obj *o, u8 arg1, u8 arg2, u16 arg3, s16 arg4, s16 arg5)
       b--;
     }
     o->heading = o->unk0A;
-    func_800149AC(1);
+    task_sleep(1);
   }
 
 }

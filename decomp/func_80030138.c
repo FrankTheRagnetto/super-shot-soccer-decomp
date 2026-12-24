@@ -7,10 +7,10 @@ extern u8 D_800F0F42;
 extern Handler D_800D1524[];
 extern Handler D_800D1534[];
 extern Handler D_800D1574[];
-u8 func_80033FC8();
-int func_8003402C();
+u8 player_run_speed_level();
+int angle_gap_band();
 
-void func_80030138(u8 *arg0, u8 arg1) {
+void controlled_move_with_ball(u8 *arg0, u8 arg1) {
     u8 cnt;
     s32 last;
     s32 idx;
@@ -21,7 +21,7 @@ void func_80030138(u8 *arg0, u8 arg1) {
         cnt++;
         switch (arg0[0xC9]) {
         case 0:
-            r = func_80033FC8(arg0);
+            r = player_run_speed_level(arg0);
             if (r != last) {
                 last = r;
                 cnt = 0;
@@ -29,8 +29,8 @@ void func_80030138(u8 *arg0, u8 arg1) {
             D_800D1524[r](arg0, arg1, cnt);
             break;
         case 1:
-            r = func_80033FC8(arg0);
-            idx = func_8003402C(arg0, *(s16 *)(arg0 + 0x80), *(s16 *)(arg0 + 6)) | (r << 2);
+            r = player_run_speed_level(arg0);
+            idx = angle_gap_band(arg0, *(s16 *)(arg0 + 0x80), *(s16 *)(arg0 + 6)) | (r << 2);
             {
                 s32 t = (u8)idx;
                 t += 0x10;
@@ -42,8 +42,8 @@ void func_80030138(u8 *arg0, u8 arg1) {
             D_800D1534[idx](arg0, arg1, cnt);
             break;
         case 2:
-            r = func_80033FC8(arg0);
-            idx = func_8003402C(arg0, *(s16 *)(arg0 + 0x80), *(s16 *)(arg0 + 6)) | (r << 2);
+            r = player_run_speed_level(arg0);
+            idx = angle_gap_band(arg0, *(s16 *)(arg0 + 0x80), *(s16 *)(arg0 + 6)) | (r << 2);
             {
                 s32 t = (u8)idx;
                 t += 0x20;

@@ -25,10 +25,10 @@ extern s16 D_8010C2F4;
 extern VoiceSlot D_8010C300[];
 extern VoiceSlot D_8010C390[];
 
-int func_800C5814();
-void func_800C5784();
+int SsUtKeyOn();
+void SsUtAutoVol();
 
-void func_8008E434(s32 idx, s32 flag, s32 vol2, s32 scale, s32 time)
+void team_sfx_play(s32 idx, s32 flag, s32 vol2, s32 scale, s32 time)
 {
     s32 vol;
     u8 prog;
@@ -46,15 +46,15 @@ void func_8008E434(s32 idx, s32 flag, s32 vol2, s32 scale, s32 time)
     }
     if (flag == 0) {
         if (time < 2) {
-            if (voice == func_800C5814(voice, D_8010C2F2, 0, prog, tone, note, vol, vol)) {
+            if (voice == SsUtKeyOn(voice, D_8010C2F2, 0, prog, tone, note, vol, vol)) {
                 D_8010C300[idx].vol = vol << 12;
                 D_8010C300[idx].time = 0;
                 D_8010C300[idx].step = 0;
                 D_8010C300[idx].voice = voice;
             }
         } else {
-            if (voice == func_800C5814(voice, D_8010C2F2, 0, prog, tone, note, (s16)vol2, (s16)vol2)) {
-                func_800C5784(voice, (s16)vol2, vol, (s16)time);
+            if (voice == SsUtKeyOn(voice, D_8010C2F2, 0, prog, tone, note, (s16)vol2, (s16)vol2)) {
+                SsUtAutoVol(voice, (s16)vol2, vol, (s16)time);
                 D_8010C300[idx].vol = vol2 << 12;
                 D_8010C300[idx].time = time;
                 D_8010C300[idx].step = ((vol - vol2) << 12) / time;
@@ -64,15 +64,15 @@ void func_8008E434(s32 idx, s32 flag, s32 vol2, s32 scale, s32 time)
     } else {
         voice += 5;
         if (time < 2) {
-            if (voice == func_800C5814(voice, D_8010C2F4, 0, prog, tone, note, vol, vol)) {
+            if (voice == SsUtKeyOn(voice, D_8010C2F4, 0, prog, tone, note, vol, vol)) {
                 D_8010C390[idx].vol = vol << 12;
                 D_8010C390[idx].time = 0;
                 D_8010C390[idx].step = 0;
                 D_8010C390[idx].voice = voice;
             }
         } else {
-            if (voice == func_800C5814(voice, D_8010C2F4, 0, prog, tone, note, (s16)vol2, (s16)vol2)) {
-                func_800C5784(voice, (s16)vol2, vol, (s16)time);
+            if (voice == SsUtKeyOn(voice, D_8010C2F4, 0, prog, tone, note, (s16)vol2, (s16)vol2)) {
+                SsUtAutoVol(voice, (s16)vol2, vol, (s16)time);
                 D_8010C390[idx].vol = vol2 << 12;
                 D_8010C390[idx].time = time;
                 D_8010C390[idx].step = ((vol - vol2) << 12) / time;

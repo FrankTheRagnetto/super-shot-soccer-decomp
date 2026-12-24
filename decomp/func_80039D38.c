@@ -27,25 +27,25 @@ extern u8 D_800F0F42;
 extern s8 D_800ECDC8;
 extern u8 D_800FBE5C;
 extern s16 D_800F9560[];
-s32 func_80026BC8(s32, s32, s32, s32);
-s32 func_8002EA64(void *);
-s32 func_8003BF44(void *, s16);
-void func_8003C7BC(void *, u8, s16, s32);
-void func_8004B974(void *, u8);
-u8 func_80074FF8(void);
-u8 func_80075118(u8);
-void func_80076C5C(void);
-void func_80077188(u16);
-void func_80077194(s16);
-s16 func_8007A084(s32, u8, s32);
-s16 func_8007BA2C(s32, u8);
-int func_8007C2C4();
-int func_80075D48();
-int func_8003AD4C();
-int func_8003C128();
-void func_800149AC();
+s32 point_quadrant_bits(s32, s32, s32, s32);
+s32 player_action_changed(void *);
+s32 pad_steer_aim(void *, s16);
+void player_place_around_ball(void *, u8, s16, s32);
+void player_stop_stand(void *, u8);
+u8 rand_byte(void);
+u8 rand_below(u8);
+void camera_cutscene_end(void);
+void controls_turn_set(u16);
+void camera_yaw_set(s16);
+s16 shot_direction_get(s32, u8, s32);
+s16 pass_heading_or_cross(s32, u8);
+int ball_dir_to_lead_point();
+int fixed_mul();
+int set_piece_run_up_and_kick();
+int pad_read_set_piece_command();
+void task_sleep();
 
-void func_80039D38(Obj *o, u8 idx) {
+void corner_take(Obj *o, u8 idx) {
     s16 a;
     s32 s;
     s32 side;
@@ -57,7 +57,7 @@ void func_80039D38(Obj *o, u8 idx) {
     u16 tgt;
 
     D_800F0F42 = 0x17;
-    switch (func_80026BC8(D_800F7D28[23].x, D_800F7D28[23].y, 0, 0)) {
+    switch (point_quadrant_bits(D_800F7D28[23].x, D_800F7D28[23].y, 0, 0)) {
     case 0:
         a = 0x600;
         s = 0x11C;
@@ -80,34 +80,34 @@ void func_80039D38(Obj *o, u8 idx) {
     } else {
         side = -0x155;
     }
-    func_8003C7BC(o, idx, a + side, 0x204188);
-    func_8004B974(o, idx);
+    player_place_around_ball(o, idx, a + side, 0x204188);
+    player_stop_stand(o, idx);
     o->unk80 = s;
-    func_800149AC(1);
-    func_80077188(0);
+    task_sleep(1);
+    controls_turn_set(0);
     if (o->flags & 4) {
         for (i = 0; i < 300; i++) {
-            if (func_8003BF44(o, 0x1F4) == 1 && i > 0xF0) {
+            if (pad_steer_aim(o, 0x1F4) == 1 && i > 0xF0) {
                 i = 0xF0;
             }
-            func_80077194(a + o->unk80);
-            func_8003C7BC(o, idx, side + (a + o->unk80), 0x204188);
-            res = func_8003C128(o, idx, 1, &tgt, (s16)(a + o->unk80));
+            camera_yaw_set(a + o->unk80);
+            player_place_around_ball(o, idx, side + (a + o->unk80), 0x204188);
+            res = pad_read_set_piece_command(o, idx, 1, &tgt, (s16)(a + o->unk80));
             if (res != 0) {
                 goto done;
             }
-            func_800149AC(1);
+            task_sleep(1);
         }
         res = 3;
     } else {
-        func_800149AC(1);
-        func_80077194(a + o->unk80);
-        func_8003C7BC(o, idx, side + (a + o->unk80), 0x204188);
+        task_sleep(1);
+        camera_yaw_set(a + o->unk80);
+        player_place_around_ball(o, idx, side + (a + o->unk80), 0x204188);
         while (D_800ECDC8 != 1) {
-            func_800149AC(1);
+            task_sleep(1);
         }
         res = 3;
-        r = func_80074FF8();
+        r = rand_byte();
         n = (r & 7) + 3;
         for (i = 0; i < n; i++) {
             if (r & 8) {
@@ -115,40 +115,40 @@ void func_80039D38(Obj *o, u8 idx) {
             } else {
                 o->unk80 -= 0xD;
             }
-            func_80077194(a + o->unk80);
-            func_8003C7BC(o, idx, side + (a + o->unk80), 0x204188);
-            func_800149AC(1);
+            camera_yaw_set(a + o->unk80);
+            player_place_around_ball(o, idx, side + (a + o->unk80), 0x204188);
+            task_sleep(1);
         }
-        func_8003C7BC(o, idx, o->spin, 0x204188);
-        func_800149AC(func_80075118(0xF) + 3);
+        player_place_around_ball(o, idx, o->spin, 0x204188);
+        task_sleep(rand_below(0xF) + 3);
         o->spin = o->heading;
     }
 done:
     if (res != 4) {
-        func_80076C5C();
+        camera_cutscene_end();
     }
     D_800FBE5C = 10;
     dd = (a + o->unk80) & 0xFFF;
     switch (res) {
     case 1:
-        func_8003AD4C(o, idx, func_8007C2C4((u8)tgt, func_80075D48(D_800F7D28[tgt].speed, 0x800)), 0x11, (u8)tgt);
+        set_piece_run_up_and_kick(o, idx, ball_dir_to_lead_point((u8)tgt, fixed_mul(D_800F7D28[tgt].speed, 0x800)), 0x11, (u8)tgt);
         break;
     case 2:
-        func_8003AD4C(o, idx, dd, 0x21, 0x1F);
+        set_piece_run_up_and_kick(o, idx, dd, 0x21, 0x1F);
         break;
     case 3:
-        func_80077188(dd);
-        func_8007BA2C((s32)o, idx);
-        func_8003AD4C(o, idx, dd, 0x31, 0x1F);
+        controls_turn_set(dd);
+        pass_heading_or_cross((s32)o, idx);
+        set_piece_run_up_and_kick(o, idx, dd, 0x31, 0x1F);
         break;
     case 4:
-        func_80077188(dd);
-        func_8007A084((s32)o, idx, 1);
-        func_8003AD4C(o, idx, dd, 0x42, 0x1F);
+        controls_turn_set(dd);
+        shot_direction_get((s32)o, idx, 1);
+        set_piece_run_up_and_kick(o, idx, dd, 0x42, 0x1F);
         break;
     }
     o->heading = o->spin = D_800F9560[idx];
-    while (func_8002EA64(o) != 1) {
-        func_800149AC(3);
+    while (player_action_changed(o) != 1) {
+        task_sleep(3);
     }
 }

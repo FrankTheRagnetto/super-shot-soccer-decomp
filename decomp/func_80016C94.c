@@ -15,20 +15,20 @@ extern u32 D_8010C558[8];
 extern char D_8009FC64[];
 extern char D_8009FC6C[];
 extern char D_8009FC74[];
-void func_80015B0C(u16);
-void func_80015ED8(s32, s32);
-void func_80074B04(s32);
-int func_8008A2F4(u8, u16 *, u16, int);
-void func_8008CFA8(u8, s8);
-void func_8008DFF0(s32);
-void func_80093F7C(s32, unsigned int);
-void func_800941A0(void);
-void func_800941E0(s32);
-void func_800942A8(s32);
-void func_80096438(s32, s32, void *);
-int func_800149AC();
-void func_80016AB0();
-int func_80017B5C();
+void cursor_set_row(u16);
+void standings_player_row_blink(s32, s32);
+void tim_load(s32);
+int menu_cursor_updown(u8, u16 *, u16, int);
+void music_request_play(u8, s8);
+void sfx_play(s32);
+void script_start(s32, unsigned int);
+void script_stop(void);
+void sprite_all_fade_out(s32);
+void script_channel_stop(s32);
+void sprite_vec_set(s32, s32, void *);
+int task_sleep();
+void league_table_draw();
+int memcard_save_competition();
 typedef struct 
 {
   s32 a;
@@ -36,7 +36,7 @@ typedef struct
   u16 sel;
   u16 pad;
 } Params;
-void func_80016C94(s32 arg0)
+void league_table_screen(s32 arg0)
 {
   Params st;
   s32 i;
@@ -58,8 +58,8 @@ void func_80016C94(s32 arg0)
   k = i;
   st.a = 0xFFEFC000;
   st.b = (k * 0x18000) - 0x66000;
-  func_80074B04(0x192);
-  func_8008CFA8(1, 1);
+  tim_load(0x192);
+  music_request_play(1, 1);
   D_800F77AD = 2;
   if (arg0 == 1)
   {
@@ -67,25 +67,25 @@ void func_80016C94(s32 arg0)
     {
       if (D_800F9550 == 0)
       {
-        func_80093F7C((s32) D_8009FC64, 1);
+        script_start((s32) D_8009FC64, 1);
         goto start;
         retry:
-        func_800942A8(1);
+        script_channel_stop(1);
 
-        func_800941E0(8);
-        func_800149AC(10);
-        func_80017B5C(5);
-        func_800149AC(1);
-        func_8008CFA8(1, 1);
-        func_800149AC(4);
+        sprite_all_fade_out(8);
+        task_sleep(10);
+        memcard_save_competition(5);
+        task_sleep(1);
+        music_request_play(1, 1);
+        task_sleep(4);
         continue;
       }
-      func_80093F7C((s32) D_8009FC6C, 1);
+      script_start((s32) D_8009FC6C, 1);
       start:
       st.sel = 0;
 
-      func_800149AC(1);
-      func_80096438(0x42, 0, &st);
+      task_sleep(1);
+      sprite_vec_set(0x42, 0, &st);
       i = 0;
       n = k + 0x32;
       goto body;
@@ -103,14 +103,14 @@ void func_80016C94(s32 arg0)
         i++;
       }
 
-      func_800149AC(1);
+      task_sleep(1);
       body:
-      func_80015ED8(n, i);
+      standings_player_row_blink(n, i);
 
-      func_80016AB0();
-      if (func_8008A2F4(0, &st.sel, 3, 1) == 1)
+      league_table_draw();
+      if (menu_cursor_updown(0, &st.sel, 3, 1) == 1)
       {
-        func_80015B0C(st.sel);
+        cursor_set_row(st.sel);
       }
       if (i < 9)
       {
@@ -120,7 +120,7 @@ void func_80016C94(s32 arg0)
       {
         goto loop;
       }
-      func_8008DFF0(3);
+      sfx_play(3);
       if (st.sel != 0)
       {
         goto sel_nz;
@@ -133,26 +133,26 @@ void func_80016C94(s32 arg0)
   {
     do
     {
-      func_80093F7C((s32) D_8009FC74, 1);
-      func_800149AC(1);
-      func_80096438(0x42, 0, &st);
+      script_start((s32) D_8009FC74, 1);
+      task_sleep(1);
+      sprite_vec_set(0x42, 0, &st);
       i = 0;
       n = k;
       n = n + 0x32;
     }
     while (0);
-    while (func_80015ED8(n, i), func_80016AB0(), !(D_800F0FB0 & 0x40))
+    while (standings_player_row_blink(n, i), league_table_draw(), !(D_800F0FB0 & 0x40))
     {
       if (i < 300)
       {
         i++;
       }
-      func_800149AC(1);
+      task_sleep(1);
     }
 
-    func_8008DFF0(3);
+    sfx_play(3);
   }
   end:
-  func_800941A0();
+  script_stop();
 
 }

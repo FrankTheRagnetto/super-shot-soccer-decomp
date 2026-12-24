@@ -72,6 +72,6 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80018E70(void) {
-    func_80018AB0();
+void knockout_advance_round_call(void) {
+    knockout_advance_round();
 }

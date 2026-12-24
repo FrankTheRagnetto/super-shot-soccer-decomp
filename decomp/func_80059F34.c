@@ -10,7 +10,7 @@ typedef struct { HalfB h0; HalfB h1; u8 pad[0x20]; } ElemB;
 typedef struct { u16 cnt; s16 flags; } Hdr;
 typedef struct { u8 pad[8]; s32 *data; } Model;
 
-void func_80059F34(Model *arg0) {
+void model_uv_shift_away(Model *arg0) {
     s32 *base;
     s32 *p;
     s32 ngrp;

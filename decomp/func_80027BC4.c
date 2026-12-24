@@ -36,27 +36,27 @@ extern s32 D_800F9440;
 extern s32 D_800F9444;
 extern s8 D_800F955C;
 extern s8 D_800F955D;
-void func_800143C0();
-s32 func_80028CC0(s32, u8);
-u8 *func_80028D1C(u8 *, u8 *);
-s32 func_80028D4C(u8 *);
-void func_80028D64(u8, u8, s8, u8, s32 *, s32 *);
-void func_80028ECC(u8, u8, s8, u8, s32, s32);
-void func_80028F70(u8, u8, s8, u8, s32, s32);
-s8 func_80029158(u16, u8);
-s32 func_80029234(Obj *, s32 *, s32 *);
-s32 func_800292D4(void);
-void func_80029AC8(u16, u16, s32 *, s32 *);
-u8 func_80074FF8(void);
-u8 func_80075118(u8);
-s32 func_80075D48(s32, s32);
-u8 func_8008A8E8(u8);
+void fatal_error();
+s32 team_level_scale(s32, u8);
+u8 *read_be32_add(u8 *, u8 *);
+s32 formation_coord_decode(u8 *);
+void player_set_run_route(u8, u8, s8, u8, s32 *, s32 *);
+void player_set_formation_spot(u8, u8, s8, u8, s32, s32);
+void player_set_target_offset(u8, u8, s8, u8, s32, s32);
+s8 ai_score_situation(u16, u8);
+s32 zone_has_player(Obj *, s32 *, s32 *);
+s32 attack_dir_of_side_in_play(void);
+void pitch_zone_bounds(u16, u16, s32 *, s32 *);
+u8 rand_byte(void);
+u8 rand_below(u8);
+s32 fixed_mul(s32, s32);
+u8 player_tactical_role(u8);
 s32 ratan2_v4(s32, s32);
 s32 rsin(s32);
 s32 rcos_v3(s32);
 s32 SquareRoot0_v3(s32);
 
-void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
+void formation_script_run(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
 {
   u8 b[8];
   s32 xs[4];
@@ -90,60 +90,60 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
     case 0:
     case 1:
       n = *pc++;
-      xs[0] = func_80028D4C(pc); pc += 2;
-      ys[0] = func_80028D4C(pc); pc += 2;
+      xs[0] = formation_coord_decode(pc); pc += 2;
+      ys[0] = formation_coord_decode(pc); pc += 2;
       n += base;
       if (op == 1)
-      func_80028F70(3, 1, side, n, xs[0], ys[0]);
+      player_set_target_offset(3, 1, side, n, xs[0], ys[0]);
       else
-      func_80028F70(2, op, side, n, xs[0], ys[0]);
+      player_set_target_offset(2, op, side, n, xs[0], ys[0]);
       break;
     case 2:
     case 3:
       n = *pc++;
-      xs[0] = func_80028D4C(pc); pc += 2;
-      ys[0] = func_80028D4C(pc); pc += 2;
+      xs[0] = formation_coord_decode(pc); pc += 2;
+      ys[0] = formation_coord_decode(pc); pc += 2;
       n += base;
       if (op == 3)
-      func_80028ECC(3, 3, side, n, xs[0], ys[0]);
+      player_set_formation_spot(3, 3, side, n, xs[0], ys[0]);
       else
-      func_80028ECC(2, op, side, n, xs[0], ys[0]);
+      player_set_formation_spot(2, op, side, n, xs[0], ys[0]);
       break;
     case 4:
     case 5:
       n = *pc++;
-      xs[0] = func_80028D4C(pc); pc += 2;
-      ys[0] = func_80028D4C(pc); pc += 2;
-      xs[1] = func_80028D4C(pc); pc += 2;
-      ys[1] = func_80028D4C(pc); pc += 2;
-      xs[2] = func_80028D4C(pc); pc += 2;
-      ys[2] = func_80028D4C(pc); pc += 2;
-      xs[3] = func_80028D4C(pc); pc += 2;
-      ys[3] = func_80028D4C(pc); pc += 2;
+      xs[0] = formation_coord_decode(pc); pc += 2;
+      ys[0] = formation_coord_decode(pc); pc += 2;
+      xs[1] = formation_coord_decode(pc); pc += 2;
+      ys[1] = formation_coord_decode(pc); pc += 2;
+      xs[2] = formation_coord_decode(pc); pc += 2;
+      ys[2] = formation_coord_decode(pc); pc += 2;
+      xs[3] = formation_coord_decode(pc); pc += 2;
+      ys[3] = formation_coord_decode(pc); pc += 2;
       n += base;
       if (op == 4)
-      func_80028D64(0x10, 4, side, n, xs, ys);
+      player_set_run_route(0x10, 4, side, n, xs, ys);
       else
-      func_80028D64(0x11, op, side, n, xs, ys);
+      player_set_run_route(0x11, op, side, n, xs, ys);
       break;
     case 6:
       n = *pc++;
       n += base;
-      xs[0] = func_80028D4C(pc); pc += 2;
-      ys[0] = func_80028D4C(pc); pc += 2;
-      r = func_80028D4C(pc); pc += 2;
-      q = func_80028D4C(pc); pc += 2;
+      xs[0] = formation_coord_decode(pc); pc += 2;
+      ys[0] = formation_coord_decode(pc); pc += 2;
+      r = formation_coord_decode(pc); pc += 2;
+      q = formation_coord_decode(pc); pc += 2;
       if (side == 1)
       {
       xs[0] = -xs[0];
       ys[0] = -ys[0];
       }
       ang = ratan2_v4(D_800F7D28[23].x - xs[0], D_800F7D28[23].y - ys[0]);
-      xs[1] = D_800F7D28[23].x - func_80075D48(rsin(ang), r);
-      ys[1] = D_800F7D28[23].y - func_80075D48(rcos_v3(ang), r);
+      xs[1] = D_800F7D28[23].x - fixed_mul(rsin(ang), r);
+      ys[1] = D_800F7D28[23].y - fixed_mul(rcos_v3(ang), r);
       ang += 0x400;
-      D_800F7D28[n].offset_x = xs[1] - func_80075D48(rsin(ang), q);
-      D_800F7D28[n].offset_y = ys[1] - func_80075D48(rcos_v3(ang), q);
+      D_800F7D28[n].offset_x = xs[1] - fixed_mul(rsin(ang), q);
+      D_800F7D28[n].offset_y = ys[1] - fixed_mul(rcos_v3(ang), q);
       D_800F7D28[n].action = 0x12;
       break;
     case 7:
@@ -166,11 +166,11 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       D_800F7D28[m].unkCB = op;
       break;
     case 10:
-      t[0] = func_80028D1C(pc, script); pc += 4;
-      t[1] = func_80028D1C(pc, script); pc += 4;
-      t[2] = func_80028D1C(pc, script); pc += 4;
-      t[3] = func_80028D1C(pc, script); pc += 4;
-      t[4] = func_80028D1C(pc, script); pc += 4;
+      t[0] = read_be32_add(pc, script); pc += 4;
+      t[1] = read_be32_add(pc, script); pc += 4;
+      t[2] = read_be32_add(pc, script); pc += 4;
+      t[3] = read_be32_add(pc, script); pc += 4;
+      t[4] = read_be32_add(pc, script); pc += 4;
       if (base < 11)
       tgt = t[D_800F77B0];
       else
@@ -179,9 +179,9 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       pc = tgt;
       break;
     case 11:
-      t[0] = func_80028D1C(pc, script); pc += 4;
-      t[1] = func_80028D1C(pc, script); pc += 4;
-      t[2] = func_80028D1C(pc, script); pc += 4;
+      t[0] = read_be32_add(pc, script); pc += 4;
+      t[1] = read_be32_add(pc, script); pc += 4;
+      t[2] = read_be32_add(pc, script); pc += 4;
       if (base < 11)
       tgt = t[D_800F7C5E];
       else
@@ -192,7 +192,7 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
     case 12:
       n = *pc++;
       n += base;
-      tgt = func_80028D1C(pc, script); pc += 4;
+      tgt = read_be32_add(pc, script); pc += 4;
       if (D_800F0EE5 == n)
       pc = tgt;
       break;
@@ -200,18 +200,18 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
     case 14:
       n = *pc++;
       n += base;
-      tgt = func_80028D1C(pc, script); pc += 4;
+      tgt = read_be32_add(pc, script); pc += 4;
       if (D_800F7D28[n].action == 8)
       pc = tgt;
       break;
     case 16:
       pc += 3;
-      tgt = func_80028D1C(pc, script); pc += 4;
+      tgt = read_be32_add(pc, script); pc += 4;
       break;
     case 17:
       n = *pc++;
       n += base;
-      tgt = func_80028D1C(pc, script); pc += 4;
+      tgt = read_be32_add(pc, script); pc += 4;
       if (!(D_800F7D28[n].flags & 0x8000))
       pc = tgt;
       break;
@@ -226,24 +226,24 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       b[5] = *pc++;
       b[6] = *pc++;
       b[7] = *pc++;
-      tgt = func_80028D1C(pc, script); pc += 4;
-      ang = func_8008A8E8(n);
+      tgt = read_be32_add(pc, script); pc += 4;
+      ang = player_tactical_role(n);
       if (ang > 0)
       {
-      if (func_80074FF8() < b[ang - 1])
+      if (rand_byte() < b[ang - 1])
       pc = tgt;
       }
       break;
     case 20:
-      t[0] = func_80028D1C(pc, script); pc += 4;
-      t[1] = func_80028D1C(pc, script); pc += 4;
-      t[2] = func_80028D1C(pc, script); pc += 4;
-      t[3] = func_80028D1C(pc, script); pc += 4;
-      t[4] = func_80028D1C(pc, script); pc += 4;
-      t[5] = func_80028D1C(pc, script); pc += 4;
-      t[6] = func_80028D1C(pc, script); pc += 4;
-      t[7] = func_80028D1C(pc, script); pc += 4;
-      if (func_800292D4() == 0)
+      t[0] = read_be32_add(pc, script); pc += 4;
+      t[1] = read_be32_add(pc, script); pc += 4;
+      t[2] = read_be32_add(pc, script); pc += 4;
+      t[3] = read_be32_add(pc, script); pc += 4;
+      t[4] = read_be32_add(pc, script); pc += 4;
+      t[5] = read_be32_add(pc, script); pc += 4;
+      t[6] = read_be32_add(pc, script); pc += 4;
+      t[7] = read_be32_add(pc, script); pc += 4;
+      if (attack_dir_of_side_in_play() == 0)
       r = D_800F7D28[23].x + 0x1C00000;
       else
       r = D_800F7D28[23].x - 0x1C00000;
@@ -256,8 +256,8 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       break;
     case 19:
       k = *pc++;
-      tgt = func_80028D1C(pc, script); pc += 4;
-      if (func_800292D4() == 0)
+      tgt = read_be32_add(pc, script); pc += 4;
+      if (attack_dir_of_side_in_play() == 0)
       r = D_800F7D28[23].x + 0x1C00000;
       else
       r = D_800F7D28[23].x - 0x1C00000;
@@ -268,9 +268,9 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       pc = tgt;
       break;
     case 21:
-      r = func_80028D4C(pc); pc += 2;
-      tgt = func_80028D1C(pc, script); pc += 4;
-      if (func_800292D4() == 0)
+      r = formation_coord_decode(pc); pc += 2;
+      tgt = read_be32_add(pc, script); pc += 4;
+      if (attack_dir_of_side_in_play() == 0)
       px = (D_800F7D28[23].x + 0x1C00000) >> 12;
       else
       px = (D_800F7D28[23].x - 0x1C00000) >> 12;
@@ -281,22 +281,22 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       break;
     case 22:
       k = *pc++;
-      tgt = func_80028D1C(pc, script); pc += 4;
-      func_80029AC8(base, k, xs, ys);
+      tgt = read_be32_add(pc, script); pc += 4;
+      pitch_zone_bounds(base, k, xs, ys);
       n = 0xC;
       if (base < 11)
       n = 1;
-      if (func_80029234(&D_800F7D28[n], xs, ys) == 0)
+      if (zone_has_player(&D_800F7D28[n], xs, ys) == 0)
       pc = tgt;
       break;
     case 23:
       k = *pc++;
-      tgt = func_80028D1C(pc, script); pc += 4;
-      func_80029AC8(base, k, xs, ys);
+      tgt = read_be32_add(pc, script); pc += 4;
+      pitch_zone_bounds(base, k, xs, ys);
       n = 1;
       if (base < 11)
       n = 0xC;
-      if (func_80029234(&D_800F7D28[n], xs, ys) == 0)
+      if (zone_has_player(&D_800F7D28[n], xs, ys) == 0)
       pc = tgt;
       break;
     case 24:
@@ -308,13 +308,13 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       break;
     case 15:
       pc++;
-      tgt = func_80028D1C(pc, script); pc += 4;
+      tgt = read_be32_add(pc, script); pc += 4;
       break;
     case 25:
       k = *pc++;
       op = *pc++;
       n = *pc++;
-      tgt = func_80028D1C(pc, script); pc += 4;
+      tgt = read_be32_add(pc, script); pc += 4;
       if (k == D_800F0E96)
       {
       clk = D_800F0FAE >> 8;
@@ -324,14 +324,14 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       break;
     case 26:
       k = *pc++;
-      tgt = func_80028D1C(pc, script); pc += 4;
-      if (func_80029158(base, k) == 0)
+      tgt = read_be32_add(pc, script); pc += 4;
+      if (ai_score_situation(base, k) == 0)
       pc = tgt;
       break;
     case 27:
-      q = func_80028D4C(pc); pc += 2;
-      r2 = func_80028D4C(pc); pc += 2;
-      tgt = func_80028D1C(pc, script); pc += 4;
+      q = formation_coord_decode(pc); pc += 2;
+      r2 = formation_coord_decode(pc); pc += 2;
+      tgt = read_be32_add(pc, script); pc += 4;
       py = D_800F9444;
       if (side == 1)
       py = -py;
@@ -339,9 +339,9 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       pc = tgt;
       break;
     case 28:
-      q = func_80028D4C(pc); pc += 2;
-      r2 = func_80028D4C(pc); pc += 2;
-      tgt = func_80028D1C(pc, script); pc += 4;
+      q = formation_coord_decode(pc); pc += 2;
+      r2 = formation_coord_decode(pc); pc += 2;
+      tgt = read_be32_add(pc, script); pc += 4;
       px = D_800F9440;
       if (side == 1)
       px = -px;
@@ -350,8 +350,8 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       break;
     case 29:
       op = *pc++;
-      tgt = func_80028D1C(pc, script); pc += 4;
-      if (func_80074FF8() < op)
+      tgt = read_be32_add(pc, script); pc += 4;
+      if (rand_byte() < op)
       pc = tgt;
       break;
     case 30:
@@ -365,29 +365,29 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       D_800E9660[3] = D_800F77AC + base;
       break;
     case 31:
-      r = func_80028D4C(pc); pc += 2;
+      r = formation_coord_decode(pc); pc += 2;
       if (out->f12 != 0 || out->f13 == 0)
-      out->f13 = func_80075118(0x1E) + 0x3C;
+      out->f13 = rand_below(0x1E) + 0x3C;
       out->f12 = 0;
-      out->f14 = func_80028CC0(r, base);
+      out->f14 = team_level_scale(r, base);
       out->f18 = D_800F7D28[23].x;
       out->f1C = D_800F7D28[23].y;
       break;
     case 32:
-      r = func_80028D4C(pc); pc += 2;
+      r = formation_coord_decode(pc); pc += 2;
       if (out->f12 != 1 || out->f13 == 0)
-      out->f13 = func_80075118(0x1E) + 0x3C;
+      out->f13 = rand_below(0x1E) + 0x3C;
       out->f12 = 1;
-      out->f14 = func_80028CC0(r, base);
+      out->f14 = team_level_scale(r, base);
       out->f18 = D_800F7D28[23].x;
       out->f1C = D_800F7D28[23].y;
       break;
     case 33:
-      r = func_80028D4C(pc); pc += 2;
+      r = formation_coord_decode(pc); pc += 2;
       if (out->f12 != 2 || out->f13 == 0)
-      out->f13 = func_80075118(0x1E) + 0x3C;
+      out->f13 = rand_below(0x1E) + 0x3C;
       out->f12 = 2;
-      out->f14 = func_80028CC0(r, base);
+      out->f14 = team_level_scale(r, base);
       out->f18 = D_800F7D28[23].x;
       out->f1C = D_800F7D28[23].y;
       break;
@@ -403,15 +403,15 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
     case 37:
       op = *pc++;
       n = *pc++;
-      ctx->timer = op + func_80075118(n);
+      ctx->timer = op + rand_below(n);
       ctx->pc = pc;
       return;
     case 38:
       ctx->pc = pc;
       break;
     case 39:
-      px = func_80028D4C(pc); pc += 2;
-      py = func_80028D4C(pc); pc += 2;
+      px = formation_coord_decode(pc); pc += 2;
+      py = formation_coord_decode(pc); pc += 2;
       if (side == 1)
       {
       px = -px;
@@ -495,10 +495,10 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       out->f4 = b[D_800F77B1];
       break;
     case 59:
-      pc = func_80028D1C(pc, script);
+      pc = read_be32_add(pc, script);
       break;
     case 60:
-      tgt = func_80028D1C(pc, script); pc += 4;
+      tgt = read_be32_add(pc, script); pc += 4;
       if (ctx->depth < 10)
       {
       ctx->stack[ctx->depth] = pc;
@@ -506,7 +506,7 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       ctx->depth++;
       }
       else
-      func_800143C0(0x53, 1);
+      fatal_error(0x53, 1);
       break;
     case 61:
       if (ctx->depth != 0)
@@ -515,7 +515,7 @@ void func_80027BC4(Script *ctx, s8 side, u16 base, u8 *script, Out *out)
       pc = ctx->stack[ctx->depth];
       }
       else
-      func_800143C0(0x53, 2);
+      fatal_error(0x53, 2);
       break;
     default:
       return;

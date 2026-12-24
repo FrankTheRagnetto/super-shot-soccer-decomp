@@ -9,13 +9,13 @@ extern Tbl D_800DCEB8;
 extern s32 D_800E9628;
 extern Slot D_800ECDD0[];
 
-void func_800AB668(Cfg *, Slot *, s32);
+void GsSortFastSprite(Cfg *, Slot *, s32);
 
-void func_80087774(s32 x, s32 y) {
+void shootout_mark_scored_draw(s32 x, s32 y) {
     Cfg *c = (Cfg *)0x1F800000; /* scratchpad */
 
     *c = D_800DCEB8.cfg;
     c->y = y;
     c->x = x;
-    func_800AB668(c, &D_800ECDD0[D_800E9628], 3);
+    GsSortFastSprite(c, &D_800ECDD0[D_800E9628], 3);
 }

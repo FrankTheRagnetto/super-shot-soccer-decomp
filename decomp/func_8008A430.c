@@ -2,9 +2,9 @@
 typedef unsigned char u8; typedef unsigned short u16; typedef short s16; typedef int s32;
 extern u16 D_800F77BC[2];
 extern u16 D_800F0FA0[2];
-void func_8008DFF0(s32);
+void sfx_play(s32);
 
-s32 func_8008A430(u8 pad, u16 *val, u16 count, s32 sound)
+s32 menu_cursor_leftright(u8 pad, u16 *val, u16 count, s32 sound)
 {
     s32 ret = 0;
 
@@ -15,7 +15,7 @@ s32 func_8008A430(u8 pad, u16 *val, u16 count, s32 sound)
             *val = *val - 1;
         }
         if (sound == 1) {
-            func_8008DFF0(5);
+            sfx_play(5);
         }
         ret = 1;
     }
@@ -26,7 +26,7 @@ s32 func_8008A430(u8 pad, u16 *val, u16 count, s32 sound)
             *val = 0;
         }
         if (sound == 1) {
-            func_8008DFF0(5);
+            sfx_play(5);
         }
         ret = 1;
     }

@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #include "m2c_macros.h"
 extern u32 D_800E9630, D_800F7C30, D_800E9654, D_800E9650;
 
-void func_800137A0(void) {
+void heap_reset(void) {
     D_800E9630 = 0x801F5400;
     D_800E9654 = (D_800F7C30 + 3) & ~3;
     D_800E9650 = D_800E9630 - D_800E9654;

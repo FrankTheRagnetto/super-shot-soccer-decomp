@@ -11,15 +11,15 @@ extern u8 D_80104770;
 extern u8 D_800F77AE;
 extern u8 D_800F7C5E;
 
-void func_80019528(void *);
-void func_800195AC(void);
-void func_8008A840(void);
+void roster_init(void *);
+void squad_kept_to_match_team0(void);
+void team0_tactics_default(void);
 
-void func_80019244(void) {
-    func_80019528(D_800FA298);
-    func_800195AC();
-    func_80019528(D_800FA3D8);
-    func_8008A840();
+void rosters_init_both(void) {
+    roster_init(D_800FA298);
+    squad_kept_to_match_team0();
+    roster_init(D_800FA3D8);
+    team0_tactics_default();
     D_800FA288.unk6 = 1;
     D_801028FC = 1;
     D_800FA288.unk0 = D_80104770;

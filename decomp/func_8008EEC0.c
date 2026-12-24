@@ -4,10 +4,10 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-void func_8008EEC0(void) {
-    func_8008E288(0, 0, 0x78);
-    func_8008E288(1, 0, 0x78);
-    func_8008E3B8(3);
-    func_8008E3B8(6);
-    func_800147A8(8);
+void ambient_stop_crowd(void) {
+    ambient_fade_to(0, 0, 0x78);
+    ambient_fade_to(1, 0, 0x78);
+    ambient_stop(3);
+    ambient_stop(6);
+    task_kill(8);
 }

@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32;
 typedef struct { u8 a, b, c; } Rec3;
 extern s8 D_800FC3B0;
 
-void func_8004B1B4(void) {
+void team_powerup_reapply(void) {
     D_800FC3B0 = 0;
 }
 

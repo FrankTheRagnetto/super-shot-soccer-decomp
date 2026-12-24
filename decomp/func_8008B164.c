@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern M2C_UNK D_80102E98;
 
 
-void func_8008B164(void) {
+void goal_scene_view_init(void) {
     M2C_FIELD(&D_80102E98, s32 *, 0) = 0;
     M2C_FIELD(&D_80102E98, s32 *, 8) = 0x7D0;
     M2C_FIELD(&D_80102E98, s32 *, 4) = 0;
@@ -82,5 +82,5 @@ void func_8008B164(void) {
     M2C_FIELD(&D_80102E98, s32 *, 0x14) = -0xFA0;
     M2C_FIELD(&D_80102E98, s32 *, 0x18) = 0;
     M2C_FIELD(&D_80102E98, s32 *, 0x1C) = 0;
-    func_800ACA88(&D_80102E98);
+    GsSetRefView2(&D_80102E98);
 }

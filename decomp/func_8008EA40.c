@@ -73,7 +73,7 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_8010C538;
 
 
-void func_8008EA40(void) {
+void options_set_defaults(void) {
     M2C_FIELD(&D_8010C538, u8 *, 0) = 2;
     M2C_FIELD(&D_8010C538, s8 *, 1) = 1;
     M2C_FIELD(&D_8010C538, s8 *, 8) = 1;

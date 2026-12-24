@@ -21,14 +21,14 @@ extern s8 D_80102974;
 extern u8 D_800D16E8[];
 extern void D_800515CC();
 
-int func_800147C0(int);
-void func_8004B47C(u8, int);
-void func_80014644(void *, int, int, int, int);
-void func_800147A8(int);
-void func_80076C5C(void);
-void func_800469C8(void);
+int task_is_active(int);
+void player_stats_boost(u8, int);
+void task_start_arg3(void *, int, int, int, int);
+void task_kill(int);
+void camera_cutscene_end(void);
+void special_palette_restore(void);
 
-void func_80045C30(u8 arg0) {
+void special_shot_interrupt(u8 arg0) {
     s32 slot;
     s32 slot2;
     s32 side;
@@ -47,25 +47,25 @@ void func_80045C30(u8 arg0) {
     }
     v = D_800FC374[side].a;
     if (v != 0x20 && v != 0x1A && v != 0x1F) {
-        ret = func_800147C0(slot);
+        ret = task_is_active(slot);
         if (ret == 1) {
-            func_8004B47C(arg0, 0x1000);
+            player_stats_boost(arg0, 0x1000);
             c = D_800FC374[side].c;
             D_800F7D28[arg0].flags &= 0xFBFF;
             if (D_800D16E8[c / 3] != 0xFF) {
-                func_80014644(D_800515CC, slot, arg0, c, ret);
+                task_start_arg3(D_800515CC, slot, arg0, c, ret);
             }
         }
         D_800FC374[side].a = 0x6A;
         D_800FC374[side].c = 0x6A;
         D_800FC374[side].b |= 0x80;
-        func_800147A8(slot2);
+        task_kill(slot2);
     }
     {
         s32 b = D_80102940 >= 11;
         if (b == side && D_80102974 == 1) {
-            func_80076C5C();
+            camera_cutscene_end();
         }
     }
-    func_800469C8();
+    special_palette_restore();
 }

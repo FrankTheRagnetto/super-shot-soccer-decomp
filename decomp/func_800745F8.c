@@ -12,7 +12,7 @@ typedef float f32;
 typedef double f64;
 extern u16 D_800F7D28;
 extern u8 D_8010285C;
-void func_800745F8(s32 arg0)
+void one_two_receiver_set_team0(s32 arg0)
 {
   u8 temp_a0;
   char *new_var;

@@ -26,14 +26,14 @@ typedef struct {
     u8 unkC9;
 } Obj;
 
-u16 func_8004CB38(s16, s16);
-s16 func_8004CB70(s16, s16);
-s32 func_8004E038();
-s16 func_8004C9E4(s16, s16, s16);
-void func_8001C3F0();
-void func_800149AC();
+u16 angle_diff(s16, s16);
+s16 angle_sub_signed(s16, s16);
+s32 run_anim_matching_start_frame();
+s16 angle_turn_toward(s16, s16, s16);
+void player_anim_start_turned();
+void task_sleep();
 
-void func_800336A0(Obj *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
+void dash_curve_run(Obj *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     s16 q;
     s16 temp_s3;
     u16 half;
@@ -45,11 +45,11 @@ void func_800336A0(Obj *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
     temp_s3 = arg0->unk80;
     arg0->unk34 = arg0->unk50;
     arg0->unk2C = arg0->unk54;
-    q = func_8004CB38(arg0->unkA, temp_s3);
+    q = angle_diff(arg0->unkA, temp_s3);
     half = arg4 >> 1;
     rest = arg4 - half;
     q = q / arg4;
-    if (func_8004CB70(arg0->unk6, temp_s3) > 0) {
+    if (angle_sub_signed(arg0->unk6, temp_s3) > 0) {
         flag = 0;
         v = arg2;
     } else {
@@ -60,24 +60,24 @@ void func_800336A0(Obj *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
         arg0->unk7E = q;
     } else {
         if ((u16)(arg0->unk6E - 0x24) < 0x4C) {
-            flag = func_8004E038(arg0, 0);
+            flag = run_anim_matching_start_frame(arg0, 0);
         }
-        func_8001C3F0(arg0, arg1, arg3, 0x1D9, q, flag);
+        player_anim_start_turned(arg0, arg1, arg3, 0x1D9, q, flag);
     }
     arg0->unk6 = temp_s3;
-    ((void (*)(s16, s16))func_8004CB70)(arg0->unkC, v);
+    ((void (*)(s16, s16))angle_sub_signed)(arg0->unkC, v);
     arg0->unk4 = arg0->unkA;
     for (i = 0; i < half; i++) {
-        arg0->unk4 = func_8004C9E4(arg0->unk4, temp_s3, 0x100);
+        arg0->unk4 = angle_turn_toward(arg0->unk4, temp_s3, 0x100);
         if (arg0->unk3 == 7) {
             return;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     arg0->unk4 = temp_s3;
     for (i = 0; i < rest; i++) {
         arg0->unk4 = arg0->unkA;
-        q = (s16)func_8004CB38(arg0->unk80, temp_s3);
+        q = (s16)angle_diff(arg0->unk80, temp_s3);
         if (q > 0x100) {
             return;
         }
@@ -87,6 +87,6 @@ void func_800336A0(Obj *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4) {
         if (arg0->unk2 != arg0->unk3) {
             return;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
 }

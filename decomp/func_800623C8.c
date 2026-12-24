@@ -36,19 +36,19 @@ typedef struct Model {
 } Model;
 
 extern s32 D_800F7C98;
-void func_8005982C(u16 *, u8);
-s32 func_800598AC(u8);
-void func_8008B43C(void *, void *);
-int func_8008BD3C();
-void func_80062768();
-void func_8008AC98();
-void func_8008A9BC();
-void func_80075EBC();
-void func_800ACA88();
-void func_800AD848();
-void func_800AC028();
-void func_800ABFF8();
-void func_800AE4D8();
+void fx_timer_tick(u16 *, u8);
+s32 special_fx_is_frozen(u8);
+void coord_set_rotation(void *, void *);
+int goal_scene_side_pieces_show();
+void fx_side_pieces_park();
+void goal_scene_side_pieces_flatten();
+void goal_scene_side_pieces_wave();
+void matrix_set_translation();
+void GsSetRefView2();
+void GsGetLws();
+void GsSetLightMatrix();
+void GsSetLsMatrix_v3();
+void GsSortObject5J();
 int rsin();
 int rcos_v3();
 
@@ -59,7 +59,7 @@ extern Obj D_800F7D28[24];
 extern s32 D_800E9628;
 extern GsOT D_800ECE48[];
 
-s32 func_800623C8(Model *m, u8 arg1, u8 arg2) {
+s32 fx_model_piece_draw(Model *m, u8 arg1, u8 arg2) {
     MATRIX ls;
     MATRIX lw;
     s32 pad[18];
@@ -72,7 +72,7 @@ s32 func_800623C8(Model *m, u8 arg1, u8 arg2) {
     t = &D_800D4A24[arg1];
     o = &D_80102CB8[m->a.idx];
     if (m->a.timer >= t->a + t->c + t->d) {
-        func_80062768();
+        fx_side_pieces_park();
         return 1;
     }
     if (m->a.timer >= t->a + t->b + t->c) {
@@ -84,7 +84,7 @@ s32 func_800623C8(Model *m, u8 arg1, u8 arg2) {
             m->pos.vy = (-D_800F7D28[23].z >> 12) - 300;
             m->pos.vz = (D_800F7D28[23].y >> 12) - (rsin(m->rot.vy) * 500 >> 12);
         }} else if (m->a.timer >= t->a) {{
-            func_8008AC98();
+            goal_scene_side_pieces_flatten();
             m->rot.vx = 0;
             m->rot.vy = D_800F7D28[m->a.who].unk0A + 0x400;
             m->rot.vz = 0;
@@ -101,23 +101,23 @@ s32 func_800623C8(Model *m, u8 arg1, u8 arg2) {
             d >>= 12;
             m->pos.vz = (D_800F7D28[23].y >> 12) - d;
         }} else {
-        func_8005982C(&m->a.timer, arg2);
+        fx_timer_tick(&m->a.timer, arg2);
         return 0;
     }
-    func_8008BD3C(1);
-    func_80075EBC(&D_80102EB8[m->a.idx].coord, &m->pos);
-    func_8008B43C(&m->rot, &D_80102EB8[m->a.idx]);
+    goal_scene_side_pieces_show(1);
+    matrix_set_translation(&D_80102EB8[m->a.idx].coord, &m->pos);
+    coord_set_rotation(&m->rot, &D_80102EB8[m->a.idx]);
     D_80102EB8[m->a.idx].flg = 0;
     if (m->a.timer >= t->a + t->b + t->c) {
-        if (func_800598AC(arg2) == 0) func_8008A9BC();
+        if (special_fx_is_frozen(arg2) == 0) goal_scene_side_pieces_wave();
     }
-    func_800ACA88(&D_800F7C98);
-    func_800AD848(o->coord2, &lw, &ls);
-    func_800AC028(&lw);
-    func_800ABFF8(&ls);
-    func_800AE4D8(o, &D_800ECE48[D_800E9628], 3, m->unk00);
-    func_8008BD3C(0);
-    func_80062768();
-    func_8005982C(&m->a.timer, arg2);
+    GsSetRefView2(&D_800F7C98);
+    GsGetLws(o->coord2, &lw, &ls);
+    GsSetLightMatrix(&lw);
+    GsSetLsMatrix_v3(&ls);
+    GsSortObject5J(o, &D_800ECE48[D_800E9628], 3, m->unk00);
+    goal_scene_side_pieces_show(0);
+    fx_side_pieces_park();
+    fx_timer_tick(&m->a.timer, arg2);
     return 0;
 }

@@ -27,11 +27,11 @@ extern Obj D_800F7D28[24];
 extern u32 D_800E9780[24];
 extern s16 D_800F9560[24];
 extern u8 D_800F0F42;
-s32 func_8004B834(Obj *, u8);
-s32 func_8004CB38(s32, s32);
-s32 func_8004CB70(s32, s32);
+s32 angle_from_attacked_goal(Obj *, u8);
+s32 angle_diff(s32, s32);
+s32 angle_sub_signed(s32, s32);
 
-s32 func_80030BCC(Obj *obj, u8 i)
+s32 carrier_chase_side(Obj *obj, u8 i)
 {
     s32 ret = 0;
     s32 d;
@@ -44,14 +44,14 @@ s32 func_80030BCC(Obj *obj, u8 i)
         } else if (D_800F0F42 >= 11) {
             return 0;
         }
-        d = (s16)func_8004CB38(func_8004B834(&D_800F7D28[D_800F0F42], D_800F0F42), D_800F9560[i]);
+        d = (s16)angle_diff(angle_from_attacked_goal(&D_800F7D28[D_800F0F42], D_800F0F42), D_800F9560[i]);
         if (d > 0x400) {
-            d = (s16)func_8004CB38(obj->unk0A, D_800F9560[i]);
+            d = (s16)angle_diff(obj->unk0A, D_800F9560[i]);
             if (d < 0x200) {
                 ret = 1;
             } else if (d < 0x600) {
                 ret = 3;
-                if (func_8004CB70(obj->unk0A, D_800F9560[i]) < 0) {
+                if (angle_sub_signed(obj->unk0A, D_800F9560[i]) < 0) {
                     ret = 2;
                 }
             } else {

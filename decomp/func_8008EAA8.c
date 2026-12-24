@@ -13,11 +13,11 @@ extern u8 D_800F7C56[];
 extern u8 D_800E9664;
 extern u8 D_800F7C4D;
 
-int func_8008ED20();
-u32 func_80074FF8();
-void func_8008EC30(int, int);
+int scene_variant_random();
+u32 rand_byte();
+void match_weather_time_set(int, int);
 
-void func_8008EAA8(void)
+void match_options_apply(void)
 {
     int a;
     int b;
@@ -41,8 +41,8 @@ void func_8008EAA8(void)
             D_800F7C7C = 1;
             break;
         }
-        a = func_8008ED20();
-        b = func_80074FF8() >= 0xB3;
+        a = scene_variant_random();
+        b = rand_byte() >= 0xB3;
     } else {
         D_801028FC = 1;
         b = D_8010C538[9] & 1;
@@ -50,7 +50,7 @@ void func_8008EAA8(void)
         D_800F7C7C = (D_8010C538[12] & 1) ^ 1;
         D_800E962C = ((D_8010C538[11] & 1) ^ 1) << 1;
     }
-    func_8008EC30(a, b);
+    match_weather_time_set(a, b);
     D_800F7C56[1] = 0;
     D_800F7C56[0] = 0;
     if (D_8010C538[13] == 0) {

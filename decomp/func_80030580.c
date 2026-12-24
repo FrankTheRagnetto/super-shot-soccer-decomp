@@ -28,15 +28,15 @@ extern u32 D_800E9780[];
 extern u8 D_800F0F42;
 extern Big D_800F7D28;
 
-int func_8004CB38();
-int func_80075D48();
+int angle_diff();
+int fixed_mul();
 int rsin();
 int rcos_v3();
 
-void func_80030580(Obj *arg0, u8 arg1, s16 arg2) {
+void dribble_keep_ball_at_feet(Obj *arg0, u8 arg1, s16 arg2) {
     s16 r;
 
-    r = func_8004CB38(arg2, D_800F9560[arg1]);
+    r = angle_diff(arg2, D_800F9560[arg1]);
     if (D_800E9780[arg1] >= 0x2DA && r < 0x400) {
         u16 t = D_800F9560[arg1];
         arg0->x6 = t;
@@ -44,8 +44,8 @@ void func_80030580(Obj *arg0, u8 arg1, s16 arg2) {
         return;
     }
     if (D_800F0F42 == arg1) {
-        D_800F7D28.x1718 = arg0->x18 - func_80075D48(rsin(arg2), 0x28F5C);
-        D_800F7D28.x171C = arg0->x1C - func_80075D48(rcos_v3(arg2), 0x28F5C);
+        D_800F7D28.x1718 = arg0->x18 - fixed_mul(rsin(arg2), 0x28F5C);
+        D_800F7D28.x171C = arg0->x1C - fixed_mul(rcos_v3(arg2), 0x28F5C);
         D_800F7D28.x1704 = arg2;
         if (D_800F7D28.x1730 < arg0->x30) {
             D_800F7D28.x1730 = arg0->x30;

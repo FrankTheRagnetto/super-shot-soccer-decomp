@@ -1013,7 +1013,7 @@ typedef struct {
 
 extern u16 D_801165B2;
 
-void func_80096074(Src *arg0, s32 arg1) {
+void sprite_draw_gline(Src *arg0, s32 arg1) {
     Scr *s = (Scr *) 0x1F800000;
 
     s->a = arg0->w4;
@@ -1027,5 +1027,5 @@ void func_80096074(Src *arg0, s32 arg1) {
     s->c[3] = arg0->w58[3] >> 12;
     s->c[4] = arg0->w58[4] >> 12;
     s->c[5] = arg0->w58[5] >> 12;
-    func_800AAF78((Scr *) 0x1F800000, arg1, (u16) (arg0->h2 << D_801165B2));
+    GsSortGLine((Scr *) 0x1F800000, arg1, (u16) (arg0->h2 << D_801165B2));
 }

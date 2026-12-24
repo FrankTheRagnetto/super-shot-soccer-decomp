@@ -10,7 +10,7 @@ typedef struct {
 
 extern Player D_800F7D28[];
 
-void func_80073E04(u8 i) {
+void control_release_team1(u8 i) {
     if (i == 11) {
         D_800F7D28[i].unk3 = 4;
     } else {

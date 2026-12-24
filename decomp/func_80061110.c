@@ -72,7 +72,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_80061110(void *arg0, s16 arg1) {
+void shotfx_target_model_init(void *arg0, s16 arg1) {
     M2C_FIELD(arg0, s16 *, 0x14) = arg1;
     M2C_FIELD(arg0, s16 *, 0x16) = 0;
     M2C_FIELD(arg0, s16 *, 0x18) = 0;

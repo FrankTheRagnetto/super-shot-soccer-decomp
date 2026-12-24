@@ -54,18 +54,18 @@ extern u8 D_800FC41C[];
 extern MATRIX D_800FBE18;
 extern s32 D_800F0FA8;
 
-void func_8005982C();
-int func_800598AC();
-int func_8005A374();
-s32 func_80075D48(s32, s32);
+void fx_timer_tick();
+int special_fx_is_frozen();
+int screen_quad_visible();
+s32 fixed_mul(s32, s32);
 int rcos_v3();
 int rsin();
-void func_80075EBC();
-void func_80075F1C();
-void func_80075DB8();
-void func_80075E38();
+void matrix_set_translation();
+void matrix_compose_gte();
+void matrix_position_get();
+void point_project_to_screen();
 
-s32 func_8005C6D4(Work *p, u8 kind, u8 speed)
+s32 bounce_shot_burst_draw(Work *p, u8 kind, u8 speed)
 {
     s32 r[2];
     s16 pts[4][3];
@@ -88,11 +88,11 @@ s32 func_8005C6D4(Work *p, u8 kind, u8 speed)
         p->pos[0] = ball->x >> 12;
         p->pos[1] = -ball->z >> 12;
         p->pos[2] = ball->y >> 12;
-        func_8005982C(&p->cnt, speed);
+        fx_timer_tick(&p->cnt, speed);
         return 0;
     }
     t = p->cnt - def->delay;
-    if (func_800598AC(speed) == 0) {
+    if (special_fx_is_frozen(speed) == 0) {
         for (i = 0, e = p->e; i < 3; i++, e++) {
             if (e->flag == 0 && D_800FC41C[i] != 0) {
                 e->flag = 1;
@@ -108,7 +108,7 @@ s32 func_8005C6D4(Work *p, u8 kind, u8 speed)
     for (i = 0, e = p->e; i < 3; i++, e++) {
         if (e->flag != 0) {
             if (def->acc[i] * e->age + def->vel[i] >= 0) {
-                e->r = (func_80075D48(0x800, def->acc[i]) * e->age + def->vel[i]) * e->age;
+                e->r = (fixed_mul(0x800, def->acc[i]) * e->age + def->vel[i]) * e->age;
             }
             r[0] = e->r >> 12;
             r[1] = r[0] + def->width[i];
@@ -124,10 +124,10 @@ s32 func_8005C6D4(Work *p, u8 kind, u8 speed)
                 p->vec->vy = pts[j][1];
                 p->vec->vz = pts[j][2];
                 *p->m0 = p->mat;
-                func_80075EBC(p->m0, p->vec);
-                func_80075F1C(p->m1, p->m0, p->m0);
-                func_80075DB8(p->m0, p->m3);
-                func_80075E38(p->m3, out[j], D_800F0FA8);
+                matrix_set_translation(p->m0, p->vec);
+                matrix_compose_gte(p->m1, p->m0, p->m0);
+                matrix_position_get(p->m0, p->m3);
+                point_project_to_screen(p->m3, out[j], D_800F0FA8);
             }
             for (k = 0; k < 8; k++) {
                 ang = (k + 1) * 512 + t * 2048 / 18;
@@ -143,12 +143,12 @@ s32 func_8005C6D4(Work *p, u8 kind, u8 speed)
                     p->vec->vy = pts[j][1];
                     p->vec->vz = pts[j][2];
                     *p->m0 = p->mat;
-                    func_80075EBC(p->m0, p->vec);
-                    func_80075F1C(p->m1, p->m0, p->m0);
-                    func_80075DB8(p->m0, p->m3);
-                    func_80075E38(p->m3, out[j], D_800F0FA8);
+                    matrix_set_translation(p->m0, p->vec);
+                    matrix_compose_gte(p->m1, p->m0, p->m0);
+                    matrix_position_get(p->m0, p->m3);
+                    point_project_to_screen(p->m3, out[j], D_800F0FA8);
                 }
-                if (func_8005A374(out)) {
+                if (screen_quad_visible(out)) {
                     z = (out[0][2] + out[1][2] + out[2][2] + out[3][2]) >> 6;
                     if (z >= 0) {
                         e->poly[D_800E9628][k].r0 = e->poly[D_800E9628][k].g0 = e->poly[D_800E9628][k].b0 = (def->life[i] - e->age) * 128 / def->life[i];
@@ -168,7 +168,7 @@ s32 func_8005C6D4(Work *p, u8 kind, u8 speed)
                     out[1][j] = out[3][j];
                 }
             }
-            func_8005982C(&e->age, speed);
+            fx_timer_tick(&e->age, speed);
             if (def->life[i] <= e->age) {
                 e->flag = 0;
             }
@@ -179,6 +179,6 @@ s32 func_8005C6D4(Work *p, u8 kind, u8 speed)
         p->pos[1] = -ball->z >> 12;
         p->pos[2] = ball->y >> 12;
     }
-    func_8005982C(&p->cnt, speed);
+    fx_timer_tick(&p->cnt, speed);
     return 0;
 }

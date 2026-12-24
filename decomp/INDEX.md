@@ -1,6 +1,6 @@
 # What each piece is
 
-1491 of the 1491 pieces have a working name and one line on what they do, read from the code and from how the game calls them. The same line is the first line of each file. Files keep the name `func_<address>`: the address is what the checks use.
+1491 of the 1491 pieces have a working name and one line on what they do, read from the code and from how the game calls them. The same line is the first line of each file. Inside the C the functions are called by these names. Files keep the name `func_<address>`, and [symbol_addrs.txt](symbol_addrs.txt) says which address each name is: that is what the checks read.
 
 ## graphics (316)
 
@@ -1144,7 +1144,7 @@
 | [80026BC8](func_80026BC8.c) | `point_quadrant_bits` | Compares two points and says on which side of each other they are, as two yes/no bits. |
 | [80028D1C](func_80028D1C.c) | `read_be32_add` | Reads a 4-byte big-endian number from packed data and adds an offset (used to find formation data). |
 | [8002EC40](func_8002EC40.c) | `sort_ids_by_value` | Puts a list of numbers (e.g. players) in order from the smallest to the largest of their matching values. |
-| [8003402C](func_8003402C.c) | `angle_gap_band` | Sorts the gap between two directions into 4 bands: almost straight, slight, wide, behind (the glued func_80034098 does the same for distances). |
+| [8003402C](func_8003402C.c) | `angle_gap_band` | Sorts the gap between two directions into 4 bands: almost straight, slight, wide, behind (the glued distance_band does the same for distances). |
 | [8003C058](func_8003C058.c) | `heading_turn_limited` | Turns a direction slowly toward a wanted direction, or says no if the wanted direction is outside the allowed range. |
 | [8004407C](func_8004407C.c) | `percent_scale_u8` | Scales a 0-255 value by a percentage (e.g. 150 = one and a half times), capped at 255. |
 | [80044E50](func_80044E50.c) | `ball_low_meeting_frame` | Looks along the ball's predicted path for the first moment when it will be low and at a distance the player can cover by then, and gives how many frames away it is (0 if never). |

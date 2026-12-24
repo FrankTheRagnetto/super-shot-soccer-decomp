@@ -5,7 +5,7 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 typedef struct { s32 a, b; } P;
 typedef struct { P hdr; P arr[1][25]; } S;
 extern S D_8010C7B8;
-void func_80096438(s32 arg0, s32 arg1, P *arg2) {
+void sprite_vec_set(s32 arg0, s32 arg1, P *arg2) {
     D_8010C7B8.arr[arg0][arg1].a = arg2->a;
     D_8010C7B8.arr[arg0][arg1].b = arg2->b;
 }

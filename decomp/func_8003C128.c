@@ -17,16 +17,16 @@ extern u16 D_800F7910[];
 extern u16 D_800F77C4[];
 extern u16 D_800F7D0C[];
 extern u16 D_800FB536;
-s16 func_8004B708(void *, u8);
-u16 func_800743DC();
-int func_8007C2C4(u8, u8 *);
-void func_800878B4(u8);
-s32 func_800878F0(u8);
-u8 func_8004478C();
-u8 func_8004E4D0();
-u8 *func_80075D48();
+s16 angle_between_objects(void *, u8);
+u16 pass_target_find();
+int ball_dir_to_lead_point(u8, u8 *);
+void kick_charge_start(u8);
+s32 shot_power_charge_78f0(u8);
+u8 special_shot_available();
+u8 most_advanced_teammate_find();
+u8 *fixed_mul();
 
-u8 func_8003C128(Obj *o, u8 id, u8 mode, u16 *out, s16 arg4) {
+u8 pad_read_set_piece_command(Obj *o, u8 id, u8 mode, u16 *out, s16 arg4) {
     s32 pad;
     u8 r;
     u16 t;
@@ -39,18 +39,18 @@ u8 func_8003C128(Obj *o, u8 id, u8 mode, u16 *out, s16 arg4) {
         switch (mode) {
         case 0:
             if (D_800F0FB0[pad] & 0x80) {
-                r = func_8004478C(id, 6, 1);
+                r = special_shot_available(id, 6, 1);
                 if ((u8)(r / 3U) == 20) {
-                    t = func_8004E4D0(id, 0xB1BE39);
+                    t = most_advanced_teammate_find(id, 0xB1BE39);
                     *out = t;
-                    o->unk80 = func_8004B708(o, t);
+                    o->unk80 = angle_between_objects(o, t);
                     return r | 0x80;
                 }
             }
             break;
         case 2:
             if (D_800F0FB0[pad] & 0x10) {
-                r = func_8004478C(id, 6, 1);
+                r = special_shot_available(id, 6, 1);
                 if ((u8)(r / 3U) == 7) {
                     return r | 0x80;
                 }
@@ -58,7 +58,7 @@ u8 func_8003C128(Obj *o, u8 id, u8 mode, u16 *out, s16 arg4) {
             break;
         case 3:
             if (D_800F0FB0[pad] & 0x40) {
-                r = func_8004478C(id, 6, 1);
+                r = special_shot_available(id, 6, 1);
                 if ((u8)(r / 3U) == 0x1D) {
                     return r | 0x80;
                 }
@@ -70,10 +70,10 @@ u8 func_8003C128(Obj *o, u8 id, u8 mode, u16 *out, s16 arg4) {
         return 0;
     }
     if (D_800F0FB0[pad] & D_800F7910[pad]) {
-        t = func_800743DC(o, id, arg4);
+        t = pass_target_find(o, id, arg4);
         if (t < 0x17) {
             *out = t;
-            o->unk80 = func_8007C2C4(t, func_80075D48(D_800F7D28[t].speed, 0x800));
+            o->unk80 = ball_dir_to_lead_point(t, fixed_mul(D_800F7D28[t].speed, 0x800));
             return 1;
         }
         return 2;
@@ -84,8 +84,8 @@ u8 func_8003C128(Obj *o, u8 id, u8 mode, u16 *out, s16 arg4) {
     if (mode != 0) {
         if (D_800F0FB0[pad] & D_800F7D0C[pad]) {
             if (D_800FB536 != 3 && D_800FB536 != 4) {
-                func_800878B4(id);
-                func_800878F0(id);
+                kick_charge_start(id);
+                shot_power_charge_78f0(id);
             }
             return 4;
         }

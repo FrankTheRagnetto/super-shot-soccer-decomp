@@ -70,7 +70,7 @@ M2C_UNK D_80011748();                               /* static */
 M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 
 
-void func_8004B680(u16 *arg0, s16 arg1, s32 arg2, u16 **arg3) {
-    M2C_FIELD(arg3, u16 **, 0) = M2C_FIELD(arg0, s32 *, 0x18) - func_80075D48(rsin((s32) arg1), arg2);
-    M2C_FIELD(arg3, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - func_80075D48(rcos_v3((s32) arg1), arg2));
+void point_at_angle_from_obj(u16 *arg0, s16 arg1, s32 arg2, u16 **arg3) {
+    M2C_FIELD(arg3, u16 **, 0) = M2C_FIELD(arg0, s32 *, 0x18) - fixed_mul(rsin((s32) arg1), arg2);
+    M2C_FIELD(arg3, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 0x1C) - fixed_mul(rcos_v3((s32) arg1), arg2));
 }

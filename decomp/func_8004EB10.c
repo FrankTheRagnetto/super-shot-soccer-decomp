@@ -14,7 +14,7 @@ typedef struct {
 extern Obj D_800F7D28[];
 extern u8 D_800FC3B8[];
 
-u8 func_8004EB10(u8 start, u8 skip, s32 x, s32 y, s32 w, s32 h) {
+u8 players_in_box_list(u8 start, u8 skip, s32 x, s32 y, s32 w, s32 h) {
     u16 n;
     u16 i;
     s32 xmax, xmin, ymin, ymax;

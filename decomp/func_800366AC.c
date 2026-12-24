@@ -5,14 +5,14 @@ typedef short s16;
 typedef unsigned short u16;
 typedef int s32;
 typedef unsigned int u32;
-void func_8001C704(void *, u8, u16, u16, s16, u8);
-u8 func_8001C828(void *);
-void func_8004B974(void *, u8);
-void func_8004DD58(void *);
-u8 func_80074FF8(void);
-void func_8001C3F0();
-void func_8001C598();
-void func_800149AC();
+void player_anim_start(void *, u8, u16, u16, s16, u8);
+u8 anim_frames_left(void *);
+void player_stop_stand(void *, u8);
+void anim_wait_end(void *);
+u8 rand_byte(void);
+void player_anim_start_turned();
+void player_anim_start_add_turn();
+void task_sleep();
 typedef struct Obj
 {
   u16 flags;
@@ -28,7 +28,7 @@ typedef struct Obj
   u8 pad38[0x70 - 0x38];
   u8 unk70;
 } Obj;
-void func_800366AC(Obj *o, u8 id, s16 dir)
+void tackler_fall_after_miss(Obj *o, u8 id, s16 dir)
 {
   s32 a2;
   s32 big;
@@ -36,13 +36,13 @@ void func_800366AC(Obj *o, u8 id, s16 dir)
   u8 n;
   u16 i;
   o->flags |= 0x2000;
-  kind = func_80074FF8() >= 0xCD;
+  kind = rand_byte() >= 0xCD;
   a2 = 0x102;
   if (!kind)
   {
     a2 = 0x104;
   }
-  func_8001C3F0(o, id, a2, 0x100, 0x38, 0);
+  player_anim_start_turned(o, id, a2, 0x100, 0x38, 0);
   big = 0x14000;
   if (big < o->unk30)
   {
@@ -51,8 +51,8 @@ void func_800366AC(Obj *o, u8 id, s16 dir)
   o->dir = dir;
   o->unk34 = 0x5000;
   o->unk2C = big;
-  func_800149AC(1);
-  n = func_8001C828(o) >> 1;
+  task_sleep(1);
+  n = anim_frames_left(o) >> 1;
   if (n < 4)
   {
     n = 4;
@@ -60,27 +60,27 @@ void func_800366AC(Obj *o, u8 id, s16 dir)
   for (i = 0; i < ((u16) n); i++)
   {
     o->rotY = o->unkA;
-    func_800149AC(1);
+    task_sleep(1);
   }
 
   o->unk34 = -(o->unk30 / n);
   while (!(o->unk70 & 0x80))
   {
     o->rotY = o->unkA;
-    func_800149AC(1);
+    task_sleep(1);
   }
 
   if (!kind)
   {
-    func_8004B974(o, id);
+    player_stop_stand(o, id);
   }
   else
   {
     o->unk34 = 0;
     o->unk30 = 0;
-    func_8001C704(o, id, 0x116, 0x100, 0x38, 0);
-    func_8004DD58(o);
-    func_8001C598(o, id, 0, 0x100, 0xE3, 0);
+    player_anim_start(o, id, 0x116, 0x100, 0x38, 0);
+    anim_wait_end(o);
+    player_anim_start_add_turn(o, id, 0, 0x100, 0xE3, 0);
   }
   o->flags &= 0xDFFF;
 }

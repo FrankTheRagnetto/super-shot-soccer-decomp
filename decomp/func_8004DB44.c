@@ -7,15 +7,15 @@ typedef struct Obj {
 extern Obj D_800F7D28[24];
 extern u32 D_800E9780[24];
 extern s8 D_800ECDC8;
-void func_800149AC(s32);
+void task_sleep(s32);
 
-void func_8004DB44(s32 arg0, u8 arg1)
+void wait_players_settle(s32 arg0, u8 arg1)
 {
     u16 t;
     u16 i;
 
     while (D_800ECDC8 != 1) {
-        func_800149AC(1);
+        task_sleep(1);
     }
     for (t = 0; t < 60; t++) {
         for (i = 0; i < 22; i++) {
@@ -27,6 +27,6 @@ void func_8004DB44(s32 arg0, u8 arg1)
             if (D_800F7D28[i].speed > 0) break;
         }
         if (i == 22) return;
-        func_800149AC(1);
+        task_sleep(1);
     }
 }

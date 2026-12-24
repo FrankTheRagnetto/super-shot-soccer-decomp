@@ -27,15 +27,15 @@ typedef struct {
     s32 ox, oy, oz, u58;
     u16 cnt; u8 who;
 } Ent;
-void func_8005982C(u16 *, u8);
+void fx_timer_tick(u16 *, u8);
 int ratan2_v4();
 int RotMatrixYXZ_gte();
-int func_80075EBC();
-int func_80075F1C();
-int func_80075ED8();
-int func_8001C0D0();
+int matrix_set_translation();
+int matrix_compose_gte();
+int gte_set_matrix();
+int model_draw_all();
 
-s32 func_8006DF6C(Ent *e, u8 sel, u8 side)
+s32 fx08_model_rise_draw(Ent *e, u8 sel, u8 side)
 {
     s32 pad[12];
     VECTOR v;
@@ -73,7 +73,7 @@ s32 func_8006DF6C(Ent *e, u8 sel, u8 side)
         v.vz = e->pz - e->oz;
     } else {
         if (cnt < a) {
-            func_8005982C(&e->cnt, side);
+            fx_timer_tick(&e->cnt, side);
             return 0;
         }
         i = cnt - a;
@@ -90,7 +90,7 @@ s32 func_8006DF6C(Ent *e, u8 sel, u8 side)
         e->oz = e->pz;
         e->u58 = e->u48;
         if (i == 0) {
-            func_8005982C(&e->cnt, side);
+            fx_timer_tick(&e->cnt, side);
             return 0;
         }
     }
@@ -114,7 +114,7 @@ s32 func_8006DF6C(Ent *e, u8 sel, u8 side)
     e->vec->vx = 0;
     e->vec->vy = e->py;
     e->vec->vz = e->pz;
-    func_80075EBC(e->m0, e->vec);
+    matrix_set_translation(e->m0, e->vec);
     RotMatrixYXZ_gte(e->sv, e->m0);
     e->vec->vx = p->x >> 12;
     e->vec->vy = -p->z >> 12;
@@ -122,13 +122,13 @@ s32 func_8006DF6C(Ent *e, u8 sel, u8 side)
     e->sv->vx = 0;
     e->sv->vy = p->unk0A;
     e->sv->vz = 0;
-    func_80075EBC(e->m2, e->vec);
+    matrix_set_translation(e->m2, e->vec);
     RotMatrixYXZ_gte(e->sv, e->m2);
-    func_80075F1C(e->m0, e->m3, e->m0);
-    func_80075F1C(e->m2, e->m0, e->m0);
-    func_80075F1C(e->m1, e->m0, e->m0);
-    func_80075ED8(e->m0);
-    func_8001C0D0(buf, D_800E9628, q->u8_, 0xB);
-    func_8005982C(&e->cnt, side);
+    matrix_compose_gte(e->m0, e->m3, e->m0);
+    matrix_compose_gte(e->m2, e->m0, e->m0);
+    matrix_compose_gte(e->m1, e->m0, e->m0);
+    gte_set_matrix(e->m0);
+    model_draw_all(buf, D_800E9628, q->u8_, 0xB);
+    fx_timer_tick(&e->cnt, side);
     return 0;
 }

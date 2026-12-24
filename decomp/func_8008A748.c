@@ -4,6 +4,6 @@ typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsign
 #define NULL 0
 #include "m2c_macros.h"
 
-void func_8008A748(void) {
-    func_8008A56C();
+void team_attitude_update_unused(void) {
+    team_attitude_update();
 }

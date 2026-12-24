@@ -14,7 +14,7 @@ extern u8 D_800D1C14[];
 extern u8 D_800D1C00[][4];
 extern u8 D_800D1BDC[][7];
 
-void func_800171E4(void) {
+void team_skill_levels_set(void) {
     u8 k = D_8010C53F;
     u8 m;
 

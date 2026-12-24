@@ -1,12 +1,12 @@
 /* point_goal_area_code - Tells where a point is compared with the pitch and the goals: on the pitch, out at a side, behind a goal line, inside a goal, over its top or beside its posts. (name and description are a best reading, not yet confirmed) */
 typedef int s32;
 typedef unsigned short u16;
-u16 func_80026B70(s32, s32, s32, s32, s32, s32);
+u16 point_box_region(s32, s32, s32, s32, s32, s32);
 
-s32 func_80026178(s32 arg0, s32 arg1, s32 arg2) {
+s32 point_goal_area_code(s32 arg0, s32 arg1, s32 arg2) {
     s32 r;
 
-    r = func_80026B70(arg0, arg1, 0xFE400000, 0x1C00000, 0xFEDB50A4, 0x124AF5C);
+    r = point_box_region(arg0, arg1, 0xFE400000, 0x1C00000, 0xFEDB50A4, 0x124AF5C);
     if (r != 0) {
         switch (r) {
         case 2:
@@ -17,7 +17,7 @@ s32 func_80026178(s32 arg0, s32 arg1, s32 arg2) {
                 r = 4;
                 break;
             }
-            r = func_80026B70(arg0, arg1, 0xFE30A3DF, 0xFE3CED8A, 0xFFE17360, 0x1E8CA0);
+            r = point_box_region(arg0, arg1, 0xFE30A3DF, 0xFE3CED8A, 0xFFE17360, 0x1E8CA0);
             switch (r) {
             case 0:
                 r = 12;
@@ -57,7 +57,7 @@ s32 func_80026178(s32 arg0, s32 arg1, s32 arg2) {
                 r = 3;
                 break;
             }
-            r = func_80026B70(arg0, arg1, 0x1C31267, 0x1CF5C30, 0xFFE17360, 0x1E8CA0);
+            r = point_box_region(arg0, arg1, 0x1C31267, 0x1CF5C30, 0xFFE17360, 0x1E8CA0);
             switch (r) {
             case 0:
                 r = 11;

@@ -64,24 +64,24 @@ extern ShotEntry D_800D22E8[];
 extern TrailPoint D_800F7918[];
 extern Obj D_800F7D28[];
 
-int func_8004CB70();
-u8 func_8004E1D0();
-int func_8004CA70();
-int func_8004CB38();
-int func_80075D48();
+int angle_sub_signed();
+u8 run_cycle_phase();
+int angle_midpoint();
+int angle_diff();
+int fixed_mul();
 int rsin();
 int rcos_v3();
-int func_8001C3F0();
-void func_800149AC();
-int func_8004D648();
-int func_8004D734();
-int func_8003E5F0();
-int func_8004C890();
-int func_8004D0C8();
-int func_8001C598();
-int func_8002E960();
+int player_anim_start_turned();
+void task_sleep();
+int obj_jump_to_point_in_frames();
+int move_to_point_in_frames();
+int special_shot_bowls_player();
+int player_hit_loose_ball();
+int ball_deflect_off_player();
+int player_anim_start_add_turn();
+int player_task_restart();
 
-void func_8003D5F0(Obj *obj, u8 id) {
+void first_time_kick_move_run(Obj *obj, u8 id) {
     VECTOR off;
     VECTOR pos;
     ShotEntry *e;
@@ -112,14 +112,14 @@ void func_8003D5F0(Obj *obj, u8 id) {
     n = obj->unkC1;
     idx = obj->shot_power & 0xF;
     angle = obj->unk80 & 0xFFF;
-    flip = (u32)func_8004CB70((s16)obj->unk0A, angle) >> 31;
+    flip = (u32)angle_sub_signed((s16)obj->unk0A, angle) >> 31;
     if (idx == 0) {
         if (!(obj->shot_power & 0xF0)) {
             flip = 0;
         }
         if ((u32)(obj->unk6E - 0x24) < 0x4C) {
             idx = 10;
-            t = func_8004E1D0(obj);
+            t = run_cycle_phase(obj);
             if (flip == 1) {
                 if (t >= 12) {
                     t = t - 12;
@@ -157,13 +157,13 @@ void func_8003D5F0(Obj *obj, u8 id) {
     if ((anim & 0xFFFE) == 0xF2) {
         dir = (s16)h;
     }
-    a = func_8004CA70(dir, (s16)h);
-    b = (s16)func_8004CB38(a, (s16)obj->unk0A) / n;
+    a = angle_midpoint(dir, (s16)h);
+    b = (s16)angle_diff(a, (s16)obj->unk0A) / n;
     sum = a + rot;
-    off.vx = func_80075D48(rsin(sum), dist);
-    off.vy = func_80075D48(rcos_v3(sum), dist);
+    off.vx = fixed_mul(rsin(sum), dist);
+    off.vy = fixed_mul(rcos_v3(sum), dist);
     i = n - 1;
-    off.vz = func_80075D48(e->unk4, obj->unk64);
+    off.vz = fixed_mul(e->unk4, obj->unk64);
     pos.vx = D_800F7918[i].x + off.vx;
     pos.vy = D_800F7918[i].y + off.vy;
     pos.vz = D_800F7918[i].z - off.vz;
@@ -175,10 +175,10 @@ void func_8003D5F0(Obj *obj, u8 id) {
     obj->gravity = 0x1000;
     obj->accel = -(obj->speed / 4);
     obj->spin = dir;
-    func_8001C3F0(obj, id, anim, spd, b, 0);
+    player_anim_start_turned(obj, id, anim, spd, b, 0);
     if (e->unk2 != 0) {
         while (e->unk2 > obj->unk73) {
-            func_800149AC(1);
+            task_sleep(1);
             if (n >= 2) {
                 n--;
             }
@@ -186,17 +186,17 @@ void func_8003D5F0(Obj *obj, u8 id) {
         if (n < 2) {
             n = 2;
         }
-        func_8004D648(obj, &pos, (u8)n);
+        obj_jump_to_point_in_frames(obj, &pos, (u8)n);
     } else {
-        func_800149AC(1);
+        task_sleep(1);
         n = i;
         if (n < 2) {
             n = 2;
         }
-        func_8004D734(obj, &pos, (u8)n);
+        move_to_point_in_frames(obj, &pos, (u8)n);
     }
     flag = 0;
-    func_800149AC(n);
+    task_sleep(n);
     dz = D_800F7D28[23].z - off.vz - obj->z;
     dx = (D_800F7D28[23].x + off.vx - obj->x) >> 12;
     dy = (D_800F7D28[23].y + off.vy - obj->y) >> 12;
@@ -204,38 +204,38 @@ void func_8003D5F0(Obj *obj, u8 id) {
         dz = -dz;
     }
     if (dx * dx + dy * dy < 0x1210 && dz < 0x6D3A0 && D_800F7D28[23].unkCC >= 2) {
-        if (func_8003E5F0(id) == -1) {
+        if (special_shot_bowls_player(id) == -1) {
             return;
         }
         idx = obj->shot_power & 7;
         if (idx >= 5) {
             idx -= 5;
         }
-        func_8004C890(obj, id, angle, idx);
+        player_hit_loose_ball(obj, id, angle, idx);
         flag = 1;
     }
     obj->unk74 = 0x100;
-    obj->speed = func_80075D48(obj->speed, 0xC00);
+    obj->speed = fixed_mul(obj->speed, 0xC00);
     obj->accel = -(obj->speed / 16);
     if ((anim & 0xFFFE) == 0xF2) {
         obj->heading = obj->unk0A;
     }
-    func_800149AC(1);
+    task_sleep(1);
     obj->unkC1 = 0;
     n = -1;
     while (!(obj->unk70 & 0x80)) {
         if (--n == 0) {
-            obj->speed = func_80075D48(obj->speed, 0xC00);
+            obj->speed = fixed_mul(obj->speed, 0xC00);
             obj->accel = -(obj->speed / 16);
         }
         if (!flag && D_800F0F42 == 0x17 && obj->unkBE != 0) {
-            func_8004D0C8(obj, id, angle, 1);
+            ball_deflect_off_player(obj, id, angle, 1);
             flag = 1;
         }
-        func_800149AC(1);
+        task_sleep(1);
     }
     obj->speed = 0;
     obj->accel = 0;
-    func_8001C598(obj, id, 0, 0x100, 0xE3, 0);
-    func_8002E960(id);
+    player_anim_start_add_turn(obj, id, 0, 0x100, 0xE3, 0);
+    player_task_restart(id);
 }

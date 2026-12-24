@@ -73,13 +73,13 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern u8 D_80104FB8;
 
 
-void func_8008CC54(void) {
+void cd_mode_data(void) {
     u8 sp10;
 
     if (D_80104FB8 != 2) {
         sp10 = 0x80;
-        func_8008D3B8(0xE, &sp10, NULL);
-        func_8008CB40(3);
+        cd_command_retry(0xE, &sp10, NULL);
+        wait_frames(3);
         D_80104FB8 = 2;
     }
 }

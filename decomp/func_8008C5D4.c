@@ -2,7 +2,7 @@
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { u8 a; u16 b; s32 c; s32 d; } E;
 extern u8 D_80104788; extern E D_80107190[];
-void func_8008C5D4(void) {
+void cd_load_queue_pop(void) {
     s32 i;
     if (--D_80104788 != 0) {
         for (i = 0; i < D_80104788; i++) {

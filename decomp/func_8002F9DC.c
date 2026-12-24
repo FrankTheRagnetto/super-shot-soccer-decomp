@@ -4,7 +4,7 @@ typedef struct { u16 flags; u8 pad[0x6C]; u16 anim; u8 pad2[0x90]; } P;
 extern P D_800F7D28[];
 extern u32 D_800E9780[];
 
-s32 func_8002F9DC(u8 arg0) {
+s32 opponent_sliding_near_ball(u8 arg0) {
     u16 i;
     u16 end;
     i = 1;

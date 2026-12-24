@@ -10,10 +10,10 @@ extern B D_800D5CC8[];
 extern E D_800D4760[];
 typedef struct { char pad[0x1718]; s32 x; s32 y; s32 z; } G;
 extern G D_800F7D28;
-int func_80059E9C();
-int func_800A0F88();
+int fx_sprite_from_def();
+int memset();
 
-void func_8005E224(u8 *arg0, u16 arg1, u8 arg2, u8 arg3) {
+void shotfx_sprite_trail_init(u8 *arg0, u16 arg1, u8 arg2, u8 arg3) {
     B *t;
     s32 i;
     E *e;
@@ -27,11 +27,11 @@ void func_8005E224(u8 *arg0, u16 arg1, u8 arg2, u8 arg3) {
     p = (char *)(arg0 + 0x28);
     q = e->idx;
     for (i = 2; i >= 0; i--) {
-        func_80059E9C(p, (B *)(*q * sizeof(B) + (u32)t), arg3);
+        fx_sprite_from_def(p, (B *)(*q * sizeof(B) + (u32)t), arg3);
         p += 0x24;
         q++;
     }
-    func_800A0F88(arg0 + 0x94, 0, 0x20);
+    memset(arg0 + 0x94, 0, 0x20);
     {
         s16 one = 0x1000;
         for (i = 2; i >= 0; i--) {

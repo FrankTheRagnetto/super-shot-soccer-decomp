@@ -8,17 +8,17 @@ typedef struct {
     s16 angle;
 } S8003C058;
 
-s32 func_8004CB38(s16, s16);
-s32 func_8004CB70(s16, s16);
+s32 angle_diff(s16, s16);
+s32 angle_sub_signed(s16, s16);
 
-s32 func_8003C058(S8003C058 *arg0, s16 arg1, s16 arg2) {
-    if (arg1 < (s16)func_8004CB38(0, arg2)) {
-        func_8004CB70(arg0->angle, arg2);
+s32 heading_turn_limited(S8003C058 *arg0, s16 arg1, s16 arg2) {
+    if (arg1 < (s16)angle_diff(0, arg2)) {
+        angle_sub_signed(arg0->angle, arg2);
         return 1;
     }
-    if ((s16)func_8004CB38(arg0->angle, arg2) < 0xD) {
+    if ((s16)angle_diff(arg0->angle, arg2) < 0xD) {
         arg0->angle = arg2;
-    } else if (func_8004CB70(arg0->angle, arg2) < 0) {
+    } else if (angle_sub_signed(arg0->angle, arg2) < 0) {
         arg0->angle += 0xD;
     } else {
         arg0->angle -= 0xD;

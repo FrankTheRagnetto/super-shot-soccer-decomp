@@ -4,12 +4,12 @@ typedef struct { u16 code; u16 arg; } Entry;
 typedef struct { u8 data[0x18]; } Rec;
 extern Entry D_800D56D4[];
 extern Rec D_800E97E0[];
-extern s32 func_80014C04(u16);
-extern void func_80074890(s32, s32, s32, s32, s32);
-extern void func_80015354(u16, s32);
-extern void func_80059F34(Rec *);
+extern s32 archive_load_temp(u16);
+extern void tim_upload_offset(s32, s32, s32, s32, s32);
+extern void model_load_slot(u16, s32);
+extern void model_uv_shift_away(Rec *);
 
-void func_800596C8(u8 id, u8 side) {
+void team_special_fx_load(u8 id, u8 side) {
     Entry *e;
     s32 idx;
     s32 x;
@@ -32,12 +32,12 @@ void func_800596C8(u8 id, u8 side) {
             e++;
             for (; e->code >= 0x24; e++) {
                 if (e->code == 0x24) {
-                    func_80074890(func_80014C04(e->arg), x, 0, y, 0);
+                    tim_upload_offset(archive_load_temp(e->arg), x, 0, y, 0);
                 }
                 if (e->code == 0x25) {
-                    func_80015354(e->arg, idx);
+                    model_load_slot(e->arg, idx);
                     if (side != 0) {
-                        func_80059F34(&D_800E97E0[idx]);
+                        model_uv_shift_away(&D_800E97E0[idx]);
                     }
                     idx++;
                 }

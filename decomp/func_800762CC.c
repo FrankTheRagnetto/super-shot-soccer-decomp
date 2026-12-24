@@ -73,6 +73,6 @@ M2C_UNK GsSetLsMatrix_v2(M2C_UNK);                  /* static */
 extern s32 D_8010293C;
 
 
-void func_800762CC(void) {
+void camera_blend_timer_clear(void) {
     D_8010293C = 0;
 }

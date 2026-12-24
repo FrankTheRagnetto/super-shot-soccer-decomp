@@ -11,9 +11,9 @@ extern u8 D_800F9AD8[];
 extern u8 D_800F9AC2[];
 extern u8 D_800F9AC4[];
 extern u8 D_800F9AC8[];
-int func_8001691C();
-int func_80016828();
-void func_800165B8(s32 arg0)
+int bracket_markers_move_up();
+int bracket_markers_close_in();
+void bracket_markers_advance(s32 arg0)
 {
   u8 buf[16];
   u8 c;
@@ -45,8 +45,8 @@ void func_800165B8(s32 arg0)
 
       }
 
-        func_8001691C(0x44, 8, buf);
-        func_80016828(0x20, 8, buf, 1);
+        bracket_markers_move_up(0x44, 8, buf);
+        bracket_markers_close_in(0x20, 8, buf, 1);
         break;
 
       case 8:
@@ -63,8 +63,8 @@ void func_800165B8(s32 arg0)
 
       }
 
-        func_8001691C(0x38, 8, buf);
-        func_80016828(0x40, 8, buf, 2);
+        bracket_markers_move_up(0x38, 8, buf);
+        bracket_markers_close_in(0x40, 8, buf, 2);
         break;
 
       case 4:
@@ -81,8 +81,8 @@ void func_800165B8(s32 arg0)
 
       }
 
-        func_8001691C(0x44, 8, buf);
-        func_80016828(0x80, 8, buf, 4);
+        bracket_markers_move_up(0x44, 8, buf);
+        bracket_markers_close_in(0x80, 8, buf, 4);
         break;
 
     }

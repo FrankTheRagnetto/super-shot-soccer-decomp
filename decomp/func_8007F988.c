@@ -2,15 +2,15 @@
 typedef int s32;
 typedef struct { char pad[0x171C]; s32 z; } G;
 extern G D_800F7D28;
-void func_8007E4AC();
-void func_8007F988(void) {
+void ball_mirror_heading_quiet();
+void ball_keep_inside_net(void) {
     G *g = &D_800F7D28;
     if (g->z > 0x1E8CA0) {
         g->z = 0x1D44F2;
-        func_8007E4AC();
+        ball_mirror_heading_quiet();
     }
     if (g->z < -0x1E8CA0) {
         g->z = -0x1D44F2;
-        func_8007E4AC();
+        ball_mirror_heading_quiet();
     }
 }

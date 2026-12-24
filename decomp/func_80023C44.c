@@ -11,9 +11,9 @@ extern u16 D_800FB588;
 extern u8 D_800F0FA7;
 extern u8 D_800F7C70;
 extern u8 D_800E9620;
-void func_80072174();
+void control_switch_tasks_start();
 
-u8 func_80023C44(void) {
+u8 match_event_next(void) {
     u8 c;
     u8 off;
 
@@ -115,7 +115,7 @@ u8 func_80023C44(void) {
         break;
     case 18:
         D_800E9620 = 2;
-        func_80072174();
+        control_switch_tasks_start();
         c = 0;
         break;
     }

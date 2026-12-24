@@ -76,11 +76,11 @@ extern s16 D_800FB50C;
 extern s16 D_800FB50E;
 
 
-void func_80020020(void) {
+void shadow_matrix_update(void) {
     s32 temp_s0;
 
     temp_s0 = D_800FB50E << 0xC;
-    D_800FB50A = (u16) (func_80075D48(temp_s0, 0x547) >> 0xC);
-    D_800FB50C = (s16) (func_80075D48(temp_s0, 0x12A3) >> 0xC);
+    D_800FB50A = (u16) (fixed_mul(temp_s0, 0x547) >> 0xC);
+    D_800FB50C = (s16) (fixed_mul(temp_s0, 0x12A3) >> 0xC);
     RotMatrixYXZ_gte(&D_800FB4F0, &D_800D0C18);
 }

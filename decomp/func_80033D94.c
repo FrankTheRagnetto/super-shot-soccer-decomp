@@ -29,17 +29,17 @@ typedef struct {
     u8 padCA[0x100 - 0xCA];
 } Obj;
 
-u16 func_8004CB38(s16, s16);
-int func_8004E038();
-void func_8001C3F0();
-void func_800149AC();
+u16 angle_diff(s16, s16);
+int run_anim_matching_start_frame();
+void player_anim_start_turned();
+void task_sleep();
 
-void func_80033D94(Obj *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 arg6) {
+void run_straight_move(Obj *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4, u16 arg5, u8 arg6) {
     s16 d;
     u32 v;
     u16 i;
 
-    d = func_8004CB38(arg0->unk0A, arg2);
+    d = angle_diff(arg0->unk0A, arg2);
     d = d / (arg5 >> 1);
     if (arg0->unk30 < arg0->unk38) {
         arg0->unk30 = arg0->unk38;
@@ -53,15 +53,15 @@ void func_80033D94(Obj *arg0, u8 arg1, s16 arg2, u16 arg3, u16 arg4, u16 arg5, u
         if (arg6 < 100) {
             v = arg6;
         } else if ((u16)(arg0->unk6E - 0x24) < 0x4C) {
-            v = func_8004E038(arg0, (s8)arg3);
+            v = run_anim_matching_start_frame(arg0, (s8)arg3);
         }
-        func_8001C3F0(arg0, arg1, arg3, arg4, d, v);
+        player_anim_start_turned(arg0, arg1, arg3, arg4, d, v);
     }
     arg0->unk06 = arg2;
     arg0->unk04 = arg2;
     i = 0;
-    while (i < arg5 && (d = func_8004CB38(arg0->unk80, arg2)) < 0x101 && arg0->unkC9 == 1 && arg0->unk02 == arg0->unk03) {
-        func_800149AC(1);
+    while (i < arg5 && (d = angle_diff(arg0->unk80, arg2)) < 0x101 && arg0->unkC9 == 1 && arg0->unk02 == arg0->unk03) {
+        task_sleep(1);
         i++;
     }
     arg0->unk0C = 0;

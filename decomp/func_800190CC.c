@@ -6,20 +6,20 @@ typedef struct { s32 unk0; s32 a[8]; } Slots;
 
 extern u8 D_800D08AC[8][8];
 
-Slots *func_80017F64();
-void func_80018544();
-void func_800183B8();
+Slots *group_get();
+void group_simulate_match();
+void group_set_result();
 
-void func_800190CC(s32 id, s32 arg1, s32 arg2) {
+void league_play_matchday(s32 id, s32 arg1, s32 arg2) {
     Slots *p;
     s32 j, i;
 
-    p = func_80017F64(0);
+    p = group_get(0);
     if (p != 0) {
         for (i = 0; i < 8; i++) {
             for (j = i; j < 8; j++) {
                 if (D_800D08AC[i][j] == arg1 + 1) {
-                    func_80018544(p->a[i], p->a[j]);
+                    group_simulate_match(p->a[i], p->a[j]);
                 }
             }
         }
@@ -30,7 +30,7 @@ void func_800190CC(s32 id, s32 arg1, s32 arg2) {
         }
         for (i = 0; i < 8; i++) {
             if (D_800D08AC[j][i] == arg1 + 1) {
-                func_800183B8(p, j, i, arg2);
+                group_set_result(p, j, i, arg2);
             }
         }
     }

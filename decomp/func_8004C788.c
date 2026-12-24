@@ -6,34 +6,34 @@ extern u8 D_800F0EE5;
 extern u8 D_800F0F42;
 extern u8 D_800F7C71;
 
-void func_8004EF9C(s32, u8, s32, s32);
-void func_8002E9EC(s32, u8, u8);
-void func_8007C2E8(u8, s32);
-void func_8007C5C8(u8, s32, s32, s32);
-void func_8007C644(s16, s32, s32);
-void func_8007C6F8(s16, u8);
+void ball_touch_record(s32, u8, s32, s32);
+void match_event_push(s32, u8, u8);
+void ball_pass_to_player(u8, s32);
+void ball_pass_to_player_b(u8, s32, s32, s32);
+void ball_kick_ground_a(s16, s32, s32);
+void ball_kick_dir_fixed(s16, u8);
 
-void func_8004C788(s32 arg0, u8 arg1, u8 arg2, s16 arg3, u8 arg4) {
+void player_first_time_kick(s32 arg0, u8 arg1, u8 arg2, s16 arg3, u8 arg4) {
     u8 temp;
 
     temp = D_800F0F42;
     if (temp == 0x17) {
         D_800F7C71 = arg1;
-        func_8004EF9C(arg0, arg1, 3, 0);
+        ball_touch_record(arg0, arg1, 3, 0);
         D_800F0EE5 = D_800F0F42 = temp;
         if (arg2 < 0x17) {
-            func_8002E9EC(1, arg1, arg2);
+            match_event_push(1, arg1, arg2);
             if (arg4 == 0) {
-                func_8007C2E8(arg2, 0);
+                ball_pass_to_player(arg2, 0);
             } else {
-                func_8007C5C8(arg2, 0, 0, 1);
+                ball_pass_to_player_b(arg2, 0, 0, 1);
             }
         } else {
-            func_8002E9EC(3, arg1, 0);
+            match_event_push(3, arg1, 0);
             if (arg4 == 0) {
-                func_8007C644(arg3, 8, 1);
+                ball_kick_ground_a(arg3, 8, 1);
             } else {
-                func_8007C6F8(arg3, arg4);
+                ball_kick_dir_fixed(arg3, arg4);
             }
         }
     }
