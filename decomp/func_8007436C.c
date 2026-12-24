@@ -1,3 +1,4 @@
+/* control_resume_with_keepers - Turns human control back on: everyone else to the computer, both goalkeepers in keeper mode, controlled players re-marked. */
 typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 flags; u8 a; u8 st; char pad[0xFC]; } P;
 extern P D_800F7D28[];

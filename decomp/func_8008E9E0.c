@@ -1,3 +1,4 @@
+/* vab_transfer_wait - Waits up to one second for the sound samples to finish copying into the sound chip. */
 #include "m2c_macros.h"
 extern volatile unsigned int D_800ECE40;
 int func_800C9354(int);

@@ -1,3 +1,4 @@
+/* special_team_powerup - A special that boosts the whole team's abilities by 60% for about 7.5 seconds, then puts them back. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

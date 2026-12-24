@@ -1,3 +1,4 @@
+/* fx_sprite_piece_init_tbl - Prepares a flat picture piece of special-shot effect kind 32: picks its picture from the effect sprite list (home or away copy) and sets its start frame. */
 typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { char pad[0x1E]; u16 x1E; } A;
 typedef struct { char d[0x14]; } B;

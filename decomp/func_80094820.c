@@ -1,3 +1,4 @@
+/* script_pen_pos_take - When a screen script places a new picture, takes the x/y written in the script (or, if 0x8000, keeps the current pen position), remembers it as the pen position and gives it to the picture. */
 
 typedef signed char s8;
 typedef unsigned char u8;

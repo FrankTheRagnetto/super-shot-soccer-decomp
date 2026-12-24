@@ -1,3 +1,4 @@
+/* pause_menu_run - Runs the pause menu during a match: Continue, team settings (formation and style), camera, or Quit, moving with the d-pad and choosing with Cross, Start or Triangle closing it. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

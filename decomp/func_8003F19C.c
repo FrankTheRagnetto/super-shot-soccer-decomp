@@ -1,3 +1,4 @@
+/* pad_read_loose_ball_command - Reads what the human player asks when nobody has the ball: a special move allowed on a loose ball (L1 + triangle/square/cross, his slots 3-5) or one of the three action buttons for a first-time kick. */
 
 typedef unsigned char u8;
 typedef unsigned short u16;

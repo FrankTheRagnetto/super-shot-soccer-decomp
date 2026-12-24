@@ -1,3 +1,4 @@
+/* special_kind7_active - Tells whether either team is doing a special of kind 7 (during which players stand and block, and the ball is hidden). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

@@ -1,3 +1,4 @@
+/* player_set_target_offset - Sends an idle or roaming player to a spot at a given distance from where the play restarted, kept inside the pitch. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

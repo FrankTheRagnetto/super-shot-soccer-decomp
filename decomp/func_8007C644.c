@@ -1,3 +1,4 @@
+/* ball_kick_ground_a - Kicks the ball low along the ground in a direction, with one of 8 strengths (only strengths 0 and 4 are used by the game). */
 typedef int s32; typedef short s16; typedef unsigned short u16;
 typedef struct { char pad[0x1704]; s16 a; s16 b; char pad2[0x20]; s32 d; s32 pad3; s32 e; } G;
 extern G D_800F7D28;

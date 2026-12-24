@@ -1,3 +1,4 @@
+/* ball_give_at_saved_spot_unused - Unused leftover: would put the still ball on a saved spot and hand it to a player; nothing in the game calls it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

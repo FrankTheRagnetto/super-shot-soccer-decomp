@@ -1,3 +1,4 @@
+/* control_switch_on_knockdown - When the outfield player a team is moving gets knocked down, restarts that team's switching helper so control jumps to another player. */
 #include "m2c_macros.h"
 extern unsigned char D_800E974C;
 extern unsigned char D_800E974D;

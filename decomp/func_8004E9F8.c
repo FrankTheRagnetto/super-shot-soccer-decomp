@@ -1,3 +1,4 @@
+/* opponent_in_box - Tells whether an opponent stands inside a box around a point. */
 typedef int s32; typedef unsigned char u8;
 void func_8004EA4C(s32, s32, s32, s32, s32, s32);
 void func_8004E9F8(u8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {

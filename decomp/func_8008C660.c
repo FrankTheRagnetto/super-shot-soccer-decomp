@@ -1,3 +1,4 @@
+/* music_queue_pop - Removes the first request from the CD job's music queue (play, pause, resume or stop) once it has been handled. */
 typedef unsigned char u8; typedef unsigned short u16; typedef short s16; typedef int s32;
 
 typedef struct { u8 a; u8 b; u8 c; } Rgb3;

@@ -1,3 +1,4 @@
+/* shotfx_ball_flash_init - Prepares the spinning flash sprite of a special-shot effect (drawn on the ball or a fixed spot, fading in and out): sets its start frame and resets its brightness. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

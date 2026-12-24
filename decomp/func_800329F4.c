@@ -1,3 +1,4 @@
+/* player_stand_face_ball - When the player in control without the ball is not being moved, he stands still turning to face the ball, in a ready stance if an opponent with the ball is close. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

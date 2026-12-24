@@ -1,3 +1,4 @@
+/* ai_dribble_sprint_choose - Decides whether a computer player with the ball sprints: only when an opponent is chasing close by and none stands in his path, and then only by a chance from his team's behaviour record. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj { u16 flags; u8 pad[0xFE]; } Obj;

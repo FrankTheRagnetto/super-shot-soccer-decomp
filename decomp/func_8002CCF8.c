@@ -1,3 +1,4 @@
+/* pause_requested - Tells whether a human player pressed Start (or pulled out his controller) to pause the match, and remembers whose controller will drive the pause menu. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

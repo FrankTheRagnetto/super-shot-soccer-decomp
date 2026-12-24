@@ -1,3 +1,4 @@
+/* anim_length - Tells how many frames a body animation lasts. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16;
 extern u8 *D_800F9528;

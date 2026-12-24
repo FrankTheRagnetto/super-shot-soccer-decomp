@@ -1,3 +1,4 @@
+/* model_link_slot - Hooks a loaded 3D model into one of the game's scene slots and attaches it to the world position. */
 typedef int s32;
 typedef struct { s32 flags; void *p; char pad[0x10]; } E;
 extern E D_800E97E0[];

@@ -1,3 +1,4 @@
+/* ball_touch_record - Remembers who touched the ball last, where, with which foot or head, and his team's active special shot (keeping the touch before), which later gives the goal caption its scorer, assist, shot distance and special-shot name. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

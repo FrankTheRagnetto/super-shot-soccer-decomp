@@ -1,3 +1,4 @@
+/* special_pass_12_ball_aim - For the special pass of kind 18 (Brazil, Japan, Yugoslavia), picks the spot ahead of the receiving team-mate in the direction his team attacks, clamps it inside the pitch, and sets the ball's direction, speed and arrival time so it flies fast and flat to meet him. */
 
 typedef signed char s8;
 typedef unsigned char u8;

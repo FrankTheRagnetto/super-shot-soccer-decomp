@@ -1,3 +1,4 @@
+/* sub_notice_push - Adds a substitution (team, player going off, player coming on) to the queue of notices shown one at a time for 60 frames each, up to 6 waiting. */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 typedef struct { u8 n; u8 timer; u8 a[6]; u8 b[6]; u8 c[6]; } Q;

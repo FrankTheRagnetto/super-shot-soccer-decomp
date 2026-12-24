@@ -1,3 +1,4 @@
+/* player_nearest_ball_selectable - Finds the team's selectable player closest to where the ball is about to be (a few frames ahead), or nobody. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

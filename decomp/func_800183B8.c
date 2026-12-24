@@ -1,3 +1,4 @@
+/* group_set_result - Writes a match result into the group table: win 3 points, loss 0, draw 1 each. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

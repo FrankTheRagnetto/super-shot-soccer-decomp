@@ -1,3 +1,4 @@
+/* cup_group_script_start - Starts the 2D animation that shows one of the eight cup groups (four teams each) on the group-table screen. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

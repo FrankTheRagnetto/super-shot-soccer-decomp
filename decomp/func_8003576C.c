@@ -1,3 +1,4 @@
+/* lunge_tackle_contact_step - Each frame of a lunging tackle, checks if the tackler reaches the ball: if so he steals it, knocks the carrier over sideways, cancels the carrier team's special move and keeps the ball at his own feet. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

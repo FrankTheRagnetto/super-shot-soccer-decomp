@@ -1,3 +1,4 @@
+/* special_fx_18_setup - Prepares the five on-screen pieces of the effect of special shot kind 18 (the curling shot of Brazil, Japan and Yugoslavia, probably "Canary Shot" / "Samurai Blade" / "Danube Stream") for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005D090();

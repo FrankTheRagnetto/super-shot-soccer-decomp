@@ -1,3 +1,4 @@
+/* players_start_all_tasks - Starts the behaviour job of every player who is on the pitch, then the ball's job. */
 typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern P D_800F7D28[];

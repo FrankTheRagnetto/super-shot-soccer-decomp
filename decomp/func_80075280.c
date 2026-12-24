@@ -1,3 +1,4 @@
+/* text_draw - Writes a line of text (up to 128 letters) on screen at a chosen place and colour; the base of the game's menu and message writing. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

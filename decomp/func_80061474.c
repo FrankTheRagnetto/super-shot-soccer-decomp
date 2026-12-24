@@ -1,3 +1,4 @@
+/* shotfx_particles_init - Prepares a special-shot particle effect (up to 30 particles appearing over a patch of the pitch): sets its start frame and switches all particles off. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

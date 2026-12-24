@@ -1,3 +1,4 @@
+/* rand16 - Gives a random 16-bit number (the game's main dice). */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* ball_bounce_sideways - Bounces the ball off a goal surface that runs along the pitch (post side or side netting) and tells the special shot it hit the goal. */
 
 typedef signed char s8;
 typedef unsigned char u8;

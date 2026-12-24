@@ -1,3 +1,4 @@
+/* cd_read_sectors_wait - Reads sectors from the disc and waits (frame by frame) until done; -1 on error. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #include "m2c_macros.h"

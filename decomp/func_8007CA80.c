@@ -1,3 +1,4 @@
+/* ball_kick_reset - Wipes the ball's previous kick (spin, kicker, special-shot kind, after-touch) just before every new kick or release. */
 typedef signed char s8; typedef short s16; typedef int s32;
 typedef struct { s32 a; s32 b; } V;
 typedef struct {

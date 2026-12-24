@@ -1,3 +1,4 @@
+/* scene_actor_activate - In a scripted match scene (goal, card, kick-off), turns the script's actor code into the real player, referee or star of the scene and switches him on so he appears and moves in the scene. */
 
 typedef signed char s8;
 typedef unsigned char u8;

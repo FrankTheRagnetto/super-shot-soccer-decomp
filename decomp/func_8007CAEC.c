@@ -1,3 +1,4 @@
+/* special_shot_on_bounce - When a kicked ball hits the ground, ends a special shot's effect (or, for the bouncing shot kind 6, counts its bounces) and restores normal gravity for shots that flew without it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

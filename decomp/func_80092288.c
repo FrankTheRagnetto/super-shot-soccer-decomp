@@ -1,3 +1,4 @@
+/* match_stats_count_any_unused - A left-over general version of the match statistics counter (kind 0 = shot with the kicker's tally, kinds 1-7 = the other columns); nothing in the game calls it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

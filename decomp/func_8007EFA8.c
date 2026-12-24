@@ -1,3 +1,4 @@
+/* ball_enter_net - When the ball crosses the goal line into the net, caps its speed and switches it to the in-the-net motion so the net catches it. */
 
 typedef signed char s8;
 typedef unsigned char u8;

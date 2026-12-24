@@ -1,3 +1,4 @@
+/* player_action_force - Forces a player into a new action straight away and restarts his job. */
 
 typedef signed char s8;
 typedef unsigned char u8;

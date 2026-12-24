@@ -1,3 +1,4 @@
+/* player_task_restart - Restarts a player's own job with his default behaviour. */
 typedef int s32; typedef unsigned char u8;
 typedef struct { char pad[0xBF]; u8 b; char pad2[0x40]; } P;
 extern P D_800F7D28[];

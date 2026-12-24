@@ -1,3 +1,4 @@
+/* dash_dribble_stride - While the player in control dashes with the ball at speed, he kicks it ahead with a strength that depends on which step of his run he is on. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

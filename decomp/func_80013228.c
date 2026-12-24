@@ -1,3 +1,4 @@
+/* frame_clear_bg - Each frame tells the drawing system to wipe the screen with the background colour; during a match the colour is the sky or the ground colour depending on where the horizon falls. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

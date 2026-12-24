@@ -1,3 +1,4 @@
+/* group_get_result - Tells how many points team A got against team B (0xFF = not played). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

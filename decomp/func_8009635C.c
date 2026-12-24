@@ -1,3 +1,4 @@
+/* sprite_set_clear_color - For a screen picture of the "background colour" kind, copies its (possibly fading) colour into the screen's background colour each frame, so scripts can tint or fade the whole backdrop. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

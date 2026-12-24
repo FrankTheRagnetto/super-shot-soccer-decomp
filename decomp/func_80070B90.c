@@ -1,3 +1,4 @@
+/* fx_shooter_piece_start - Switches on a piece of special-shot effect kind 19 at the moment of the kick, starting its clock at 0 and remembering which player kicked so the effect sits on him. */
 
 typedef signed char s8;
 typedef unsigned char u8;

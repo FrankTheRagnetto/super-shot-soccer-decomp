@@ -1,3 +1,4 @@
+/* special_shockwave - Special kind 27 (without the ball): a shockwave that for 1.5 seconds makes every outfield player standing near the user stumble (whoever has the ball loses it), ending early once the ball changes hands. (name and description are a best reading, not yet confirmed) */
 
 typedef signed char s8;
 typedef unsigned char u8;

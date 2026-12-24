@@ -1,3 +1,4 @@
+/* restart_whistle_and_pause - Blows the referee's whistle at the start of a restart (goal kick, throw-in, corner or free kick) and holds the action for about half a second around a short screen effect before the ball is placed. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef int s32;
 void func_8008DFF0(s32);
 int func_800149AC();

@@ -1,3 +1,4 @@
+/* first_time_shot_move_run - Carries out a first-time shot (volley or header): the player meets the ball at the chosen moment and strikes it at goal; a ball arriving from the special pass is hit with the special strike instead. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

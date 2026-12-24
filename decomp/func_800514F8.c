@@ -1,3 +1,4 @@
+/* special_fx_task - Background task (slot 10 home, 11 away) that plays the on-screen effect of the special shot a team just started, running the effect routine of that shot's kind. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 extern void (*D_800D3A40[])(s32, u16, u8, u8);

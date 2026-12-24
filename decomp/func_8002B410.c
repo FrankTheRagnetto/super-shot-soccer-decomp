@@ -1,3 +1,4 @@
+/* rain_streak_spawn - Starts one rain streak at a random place across the screen at the top, with its falling speed and slant, so the rain keeps coming. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

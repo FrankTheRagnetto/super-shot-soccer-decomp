@@ -1,3 +1,4 @@
+/* player_off_status_get - Tells whether a player of the 22 has left the pitch (0 = playing, 2 = taken off or sent off), so he is not built or picked. */
 
 typedef int s32;
 typedef signed char s8;

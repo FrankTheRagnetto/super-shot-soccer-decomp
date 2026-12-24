@@ -1,3 +1,4 @@
+/* match_unfreeze - Ends a pause or replay: shows the newest recorded frame, puts every player and the ball back exactly as they were and lets the match run again. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

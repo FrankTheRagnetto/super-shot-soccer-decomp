@@ -1,3 +1,4 @@
+/* ambient_fade_to - Makes a playing background sound slide to a new loudness over a number of frames. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

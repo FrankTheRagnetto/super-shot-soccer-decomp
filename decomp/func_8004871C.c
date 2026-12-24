@@ -1,3 +1,4 @@
+/* ai_first_time_shot_wait - While a kicked ball is flying to a computer player, keeps him turned toward the goal he attacks until it arrives and, as soon as a shot is possible, sets up a first-time shot. (name and description are a best reading, not yet confirmed) */
 
 typedef unsigned char u8;
 typedef short s16;

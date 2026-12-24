@@ -1,3 +1,4 @@
+/* run_cycle_phase - Tells where a player is in his 24-frame running cycle, mirrored for the other-foot animation. */
 typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { char pad[0x6E]; u16 x6E; char pad2[3]; u8 x73; } S;
 u8 func_8004E1D0(S *arg0) {

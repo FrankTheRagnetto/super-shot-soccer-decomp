@@ -1,3 +1,4 @@
+/* ai_special_shot_try - Lets a computer player roll the dice on using one of his (up to 3) special shots, with a chance that depends on where the ball is on the pitch and how close the opponents are. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;

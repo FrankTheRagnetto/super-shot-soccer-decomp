@@ -1,3 +1,4 @@
+/* stadium_flags_visibility_reset - Decides which of the ten waving flags around the stadium are shown: all of them normally, the first three hidden for camera modes 3-5. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef int s32;
 
 extern u8 D_800FA4A8[10];

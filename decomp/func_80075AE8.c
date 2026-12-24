@@ -1,3 +1,4 @@
+/* draw_line - Draws a coloured straight line on screen, optionally see-through. */
 typedef int s32; typedef short s16; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { s32 a; s16 b, c, d, e; u8 f, g, h; } SP;
 #define S ((SP *)0x1F800000)

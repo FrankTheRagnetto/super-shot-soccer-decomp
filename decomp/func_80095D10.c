@@ -1,3 +1,4 @@
+/* sprite_set_frame - Gives a 2D screen object a picture from the current frame table (size, colours, texture place). */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* wait_players_settle - Before a throw-in or a goalkeeper's release, waits (up to one second) until no other outfield player near the ball is still running. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

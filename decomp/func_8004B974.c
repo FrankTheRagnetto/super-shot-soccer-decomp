@@ -1,3 +1,4 @@
+/* player_stop_stand - Stops a player dead on the spot and puts him in his standing pose (animation 0), used whenever a behaviour ends with him standing still. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef int s32;
 typedef struct { char pad[0x30]; s32 a; s32 b; } S;
 void func_8001C3F0(S *, s32, s32, s32, s32, s32);

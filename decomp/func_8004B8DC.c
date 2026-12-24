@@ -1,3 +1,4 @@
+/* attack_heading - Gives the facing that points toward the goal the player's team is attacking. */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 int func_80026070(u8);

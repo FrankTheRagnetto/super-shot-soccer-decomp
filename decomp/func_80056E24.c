@@ -1,3 +1,4 @@
+/* special_fx_24_setup - Gets ready the on-screen pieces of the effect for special-shot kind 24 (a 3D shape at the shot's target spot, a cloud of up to 30 particles and a rising 3D shape) for one team. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 void func_80061110(void *, u16, u8, u8);

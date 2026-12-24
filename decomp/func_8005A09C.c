@@ -1,3 +1,4 @@
+/* line_cross_segment_unused - Checks whether two points lie on opposite sides of a line and if so finds the crossing point; leftover code the shipped game never calls. */
 typedef int s32;
 
 s32 func_80075D48(s32, s32);

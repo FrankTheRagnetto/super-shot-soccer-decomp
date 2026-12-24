@@ -1,3 +1,4 @@
+/* coord_set_rotation - Turns a 3D object's position frame to a given rotation, keeping where it is. */
 typedef short s16; typedef int s32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;
 typedef struct { s32 x0; MATRIX m; } S;

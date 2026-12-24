@@ -1,3 +1,4 @@
+/* pause_quit_confirm - The 'quit the match?' question in the pause menu: No/Yes with the d-pad, Cross on Yes ends the match and goes back to the menus, Triangle or Cross on No returns to the pause menu. */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

@@ -1,3 +1,4 @@
+/* special_shot_f11_launch - Fires the special shot of family 0x11: the ball sets off sideways towards a point far ahead and is then flown by its own special motion routine. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef short s16; typedef int s32;
 typedef struct {

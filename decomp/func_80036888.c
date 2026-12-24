@@ -1,3 +1,4 @@
+/* player_stumble - Makes a player stumble (two animations, slowing down) after a special shot's ball bounces off him, then he plays on. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

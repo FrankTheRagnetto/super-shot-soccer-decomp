@@ -1,3 +1,4 @@
+/* team_preview_left_show - On the team-select screen, shows the information panel of the team under the cursor on the left side: country name and the names of its three special moves. */
 typedef unsigned short u16;
 
 extern char D_8009D122[];

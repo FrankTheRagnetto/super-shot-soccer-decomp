@@ -1,3 +1,4 @@
+/* league8_init - Sets up a single 8-team league, putting the player's team at a random place if it is not already in the list. */
 extern unsigned char D_800D08AC[8][8];
 extern void func_80018900(int, int);
 extern int func_80017F64(int);

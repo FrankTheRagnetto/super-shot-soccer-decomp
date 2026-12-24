@@ -1,3 +1,4 @@
+/* team_ai_plan_reset - Resets one team's AI plan (the 16 tactical values the formation script sets, its mode and a distance), optionally restarting its decision timer and its aim from the attacked goal to the ball. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

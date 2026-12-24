@@ -1,3 +1,4 @@
+/* sprite_show - Shows again a screen picture hidden by sprite_hide. */
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

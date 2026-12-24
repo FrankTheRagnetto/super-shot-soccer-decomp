@@ -1,3 +1,4 @@
+/* player_freeze_during_special7 - During a special shot of kind 7, every other player stands still facing the ball; if the ball comes at one of them within reach and at body height, it bounces off him in a random direction and he stumbles. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

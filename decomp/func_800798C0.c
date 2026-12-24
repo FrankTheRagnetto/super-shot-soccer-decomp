@@ -1,3 +1,4 @@
+/* player_rating_speed - Gives the fifth ability rating on the player data screen, the player's speed: running speed for keepers, best of running-with-ball and running speed for defenders/midfielders, running-with-ball for forwards. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 u8 *func_800795C0(u8, u8);

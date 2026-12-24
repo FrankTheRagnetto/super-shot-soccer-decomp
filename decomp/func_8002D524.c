@@ -1,3 +1,4 @@
+/* replay_step_back - Moves the action replay one frame backward, saying when it has reached the start. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

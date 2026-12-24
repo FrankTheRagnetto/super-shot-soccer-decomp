@@ -1,3 +1,4 @@
+/* dribble_start_touch - When the player in control starts running with the ball from almost standing, he taps it ahead in the chosen direction and runs after it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

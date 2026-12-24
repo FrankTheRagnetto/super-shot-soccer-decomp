@@ -1,3 +1,4 @@
+/* replay_special_end_normal - In a replay, when a recorded special shot ends normally, plays its closing effect (if that shot has one) and puts the normal colours back. */
 typedef unsigned char u8; typedef int s32;
 extern u8 D_800D16C4[];
 void D_800515CC(void);

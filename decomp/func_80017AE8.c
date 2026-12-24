@@ -1,3 +1,4 @@
+/* memcard_load_competition - Runs the memory-card screen to load a saved competition, then rebuilds the menu screen and puts back the two sound volumes stored in the loaded options. */
 
 typedef signed char s8;
 typedef unsigned char u8;

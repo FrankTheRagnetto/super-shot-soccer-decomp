@@ -1,3 +1,4 @@
+/* special_dribble16_timer - Ends the kind-16 special dribble after 2 seconds (pause not counted) or as soon as the player loses the ball, clearing his special state and the ball's special mark. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

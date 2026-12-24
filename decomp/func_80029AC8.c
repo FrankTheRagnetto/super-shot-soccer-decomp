@@ -1,3 +1,4 @@
+/* pitch_zone_bounds - Gives the edges of one pitch zone (8 lengthways x 5 across) as seen by the given player's team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

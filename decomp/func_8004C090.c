@@ -1,3 +1,4 @@
+/* player_lob_to_point - If the player has the ball he lobs it in an arc onto a spot (a team-mate's position); used at a throw-in when a special move is chosen, to feed the team-mate who performs it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

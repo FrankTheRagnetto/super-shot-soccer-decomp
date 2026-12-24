@@ -1,3 +1,4 @@
+/* last_holder_is_teammate - Tells whether the last player who had the ball is on this player's team. */
 typedef unsigned char u8; typedef int s32;
 extern u8 D_800F0EE5;
 s32 func_8004E420(u8 arg0) {

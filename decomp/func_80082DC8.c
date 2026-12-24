@@ -1,3 +1,4 @@
+/* keeper_attackers_far - Tells the goalkeeper whether every opposing outfield player on the pitch is at least a given distance from him and from the ball, so he can choose a calmer save. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern P D_800F7D28[]; extern u32 D_800E9780[];

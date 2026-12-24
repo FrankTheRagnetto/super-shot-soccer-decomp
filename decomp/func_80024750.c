@@ -1,3 +1,4 @@
+/* keeper_hold_watch - While the goalkeeper holds the ball, watches for a few frames whether a goal is scored or the ball goes over the goal line, and notes which. */
 typedef int s32; typedef signed char s8; typedef unsigned short u16; typedef unsigned int u32; typedef unsigned char u8;
 extern u16 D_800FB58C;
 extern u8 D_800F7C70;

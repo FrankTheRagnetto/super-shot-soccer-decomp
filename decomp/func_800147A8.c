@@ -1,3 +1,4 @@
+/* task_kill - Stops a task for good by emptying its slot. */
 
 typedef signed char s8;
 typedef unsigned char u8;

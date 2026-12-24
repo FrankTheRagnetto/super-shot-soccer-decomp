@@ -1,3 +1,4 @@
+/* player_return_to_routine - After an interruption (stumble, loose-ball chase...) sends a player back to normal play: keepers restart their full routine, outfield players go back to computer play or to the human's control if the pad was driving them. */
 
 typedef signed char s8;
 typedef unsigned char u8;

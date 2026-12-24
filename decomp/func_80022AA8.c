@@ -1,3 +1,4 @@
+/* throw_in_taker_pick - Picks who takes a throw-in: the first of three players named by the formation data who is on the pitch, otherwise a fourth fallback player. */
 typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern u8 D_800E9660[]; extern u8 D_800F77AC; extern P D_800F7D28[];

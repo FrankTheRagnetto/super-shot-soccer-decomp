@@ -1,3 +1,4 @@
+/* special_fx_28_setup - Prepares the five on-screen pieces of the effect of special-move kind 28 (a no-ball move of Senegal, Ireland and Ecuador, probably "Desert Rally" / "Celtic Magic" / "Condor Wing") for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8006D2B4();

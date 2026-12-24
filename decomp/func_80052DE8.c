@@ -1,3 +1,4 @@
+/* special_fx_05_play - Plays the on-screen effect of special-shot kind 5 for the team that used it, frame by frame until all its pieces and its sounds are done; kind 5 belongs to teams 3, 7 and 13, in slot 0 and slot 3 (shots 0x0F-0x11). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

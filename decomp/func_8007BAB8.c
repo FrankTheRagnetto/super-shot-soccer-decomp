@@ -1,3 +1,4 @@
+/* ball_kick_to_point_marked - Kicks the ball in a quiet arc to a spot on the pitch and marks it with a special kind, for special passes to a team-mate. (name and description are a best reading, not yet confirmed) */
 typedef int s32; typedef unsigned char u8;
 s32 func_8007BB14(s32, u8, s32, s32, s32, s32);
 void func_8007A478(u8, u8, u8);

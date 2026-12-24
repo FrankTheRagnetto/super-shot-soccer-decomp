@@ -1,3 +1,4 @@
+/* sound_bank_load - Loads a sound bank (header and samples, two archive files) into the sound chip, retrying until it works. */
 typedef int s32; typedef unsigned short u16;
 
 void func_80014B7C(s32, s32, s32);

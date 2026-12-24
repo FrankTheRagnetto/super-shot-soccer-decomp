@@ -1,3 +1,4 @@
+/* ball_hand_holder_clear_if - Lets go of the ball from a player's hand, but only if he is the one holding it (used when he throws, kicks or loses it). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

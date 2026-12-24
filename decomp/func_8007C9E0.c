@@ -1,3 +1,4 @@
+/* kick_direction_from_input - Reads which way a kick should go: the d-pad direction (turned to match the camera) for a human player, or the computer player's chosen aim. */
 
 typedef unsigned char u8;
 typedef short s16;

@@ -1,3 +1,4 @@
+/* special_fx_16_setup - Prepares the pieces of the on-screen effect of special-shot kind 16 (a 3D piece fx_piece_reset_0x34 and piece 8005BBFC) for one team, before special_fx_16_play runs it; kind 16 belongs to teams 22 and 28, slot 1 (shots 0x30-0x31). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005BBFC();

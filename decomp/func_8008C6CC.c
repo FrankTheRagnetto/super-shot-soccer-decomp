@@ -1,3 +1,4 @@
+/* cd_load_queue_push_file - Adds a file to the CD job's background loading queue, to be read from the disc into a given memory place; nothing in the game uses it. */
 typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { u8 a; u8 pad; u16 b; s32 c; s32 d; } E;
 extern u8 D_80104788; extern E D_80107190[];

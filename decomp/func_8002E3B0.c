@@ -1,3 +1,4 @@
+/* player_behaviour_loop - A player's never-ending job: looks at what he has been told to do (run, wait, tackle, shoot...) and runs the matching behaviour. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

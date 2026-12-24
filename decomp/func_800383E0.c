@@ -1,3 +1,4 @@
+/* run_route_leg - Keeps a player running one leg of his tactical run (a decoy or overlapping run through four points), easing his turn into the new direction, until he gets near the point or is given a new job. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

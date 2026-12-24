@@ -1,3 +1,4 @@
+/* player_run_anim_keep_stride - Switches a player to another running animation starting on the same step of his stride, so the change of pace looks seamless. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

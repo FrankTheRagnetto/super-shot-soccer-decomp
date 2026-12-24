@@ -1,3 +1,4 @@
+/* players_reset_for_scene - Stops all 22 players and the ball, pulls anyone outside the pitch back inside, and leaves nobody controlling the ball. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

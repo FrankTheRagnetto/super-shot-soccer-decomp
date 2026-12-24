@@ -1,3 +1,4 @@
+/* special_tackle_charge_hit - For the charging-tackle special (kind 22), checks whether the charging player has reached anyone: then he slows down, the ball is knocked loose if that player had it, and outfield players are knocked over. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

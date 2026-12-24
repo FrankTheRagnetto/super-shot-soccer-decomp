@@ -1,3 +1,4 @@
+/* bcd_byte_to_ascii - Turns a two-digit coded number into its two text digits. */
 typedef int s32; typedef unsigned char u8;
 void func_800758D8(u8 arg0, u8 *arg1) {
     arg1[0] = (arg0 >> 4) + '0';

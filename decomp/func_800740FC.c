@@ -1,3 +1,4 @@
+/* outfield_restart_positions - For a restart, either sends every outfield player at once to his restart position (arg 1) or asks them all to resume normal computer play (other arg). */
 typedef int s32; typedef signed char s8; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern P D_800F7D28[];

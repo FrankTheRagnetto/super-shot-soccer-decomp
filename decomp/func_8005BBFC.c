@@ -1,3 +1,4 @@
+/* shotfx_ground_ring_init - Prepares the flat ring of pictures that spreads out on the pitch around a player during many special-shot effects: builds its 16 picture pieces (twice, for the two screen buffers) in the home or away team's colours. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

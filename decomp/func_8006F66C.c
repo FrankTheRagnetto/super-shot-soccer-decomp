@@ -1,3 +1,4 @@
+/* fx08_quad_burst_init - Prepares the four white 3D picture squares (kept twice for the two screen buffers) of special-shot effect kind 8, with the picture flipped, and sets their start frame. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

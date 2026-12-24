@@ -1,3 +1,4 @@
+/* pad_read_onball_command - Reads what the human player asks while he has the ball: a special shot (L1 + triangle/square/cross for his 3 special shots) or one of the three action buttons: shoot, pass, charged kick. */
 typedef unsigned char u8; typedef unsigned short u16;
 extern u16 D_800F77BC[]; extern u16 D_800F0FB0[]; extern u16 D_800F7D0C[]; extern u16 D_800F7910[]; extern u16 D_800F77C4[];
 u8 func_8004478C(u8, int, int);

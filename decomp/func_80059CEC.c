@@ -1,3 +1,4 @@
+/* quad_across_segment_end - Builds the four corners of a band across the end of a line, between two distances from it. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

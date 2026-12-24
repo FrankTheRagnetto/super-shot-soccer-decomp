@@ -1,3 +1,4 @@
+/* match_kits_choose - Decides which kit each team wears (first or second, to avoid a colour clash) and which goalkeeper kit each one uses, from a team-vs-team table. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 extern u8 D_800DBA20[][35];
 extern u16 D_800E971C;

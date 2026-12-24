@@ -1,3 +1,4 @@
+/* goal_scene_side_pieces_draw_unused - Unused: would draw only the two side pieces of the goal-scene 3D model; the game draws them with 8008BD8C instead. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

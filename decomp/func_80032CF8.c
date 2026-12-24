@@ -1,3 +1,4 @@
+/* dash_curve_slight - When the player in control without the ball holds dash in a slightly different direction, he sprints round in a gentle curve. */
 #include "m2c_macros.h"
 unsigned int func_80030BCC(int, unsigned char);
 void func_800336A0(int, unsigned char, int, int, int);

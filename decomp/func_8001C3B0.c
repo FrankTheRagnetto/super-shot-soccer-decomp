@@ -1,3 +1,4 @@
+/* obj_anim_change - Switches a player to a new body animation, unless that animation is already playing. */
 typedef int s32; typedef short s16; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { char pad[0x6E]; u16 x; } S;
 void func_8001C3F0(S *, u8, u16, u16, s16, u8);

@@ -1,3 +1,4 @@
+/* stadium_draw_on - Switches the stadium back on after a special-shot blackout: the pitch, stands and flags are drawn again and the sky colour returns. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

@@ -1,3 +1,4 @@
+/* match_scene_setup - Prepares the stadium look before play: the waving flags, the weather, the background colour, the light angle for the special setting, the overlays, and normal ball size. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

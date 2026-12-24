@@ -1,3 +1,4 @@
+/* ball_trail_reset - Fills the ball's 48-step memory of past positions with where the ball is now. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 
 typedef struct { s32 x, y, z; } Vec3;

@@ -1,3 +1,4 @@
+/* memcard_overlay_run - Loads the memory-card program from the disc and runs its screen (load, save options or cup progress), then returns its answer. */
 
 typedef signed char s8;
 typedef unsigned char u8;

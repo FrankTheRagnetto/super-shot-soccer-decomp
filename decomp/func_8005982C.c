@@ -1,3 +1,4 @@
+/* fx_timer_tick - Moves an effect's frame counter forward by one, unless the effect is frozen. */
 typedef unsigned char u8; typedef unsigned short u16;
 int func_800598AC(u8);
 void func_8005982C(u16 *arg0, u8 arg1) {

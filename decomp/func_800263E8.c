@@ -1,3 +1,4 @@
+/* nearest_of_ten_players_to_point_unused - Would find which of ten players (from a given number, e.g. one team's outfield players) stands closest to a spot on the pitch; left-over code the shipped game never calls. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; char pad[0x16]; s32 x18; s32 x1C; char pad2[0xE0]; } P;
 extern P D_800F7D28[];

@@ -1,3 +1,4 @@
+/* special_fx_17_setup - Prepares the pieces of the on-screen effect of special-shot kind 17 (shots 0x33-0x35, owned by team 2 and team 15 record 7) for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 void func_800627E0(s32 *, u16, u8, u8);

@@ -1,3 +1,4 @@
+/* sfx_play - Plays one numbered sound effect at the chosen effects volume (used in 100 places). */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

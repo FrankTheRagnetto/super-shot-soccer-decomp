@@ -1,3 +1,4 @@
+/* receiver_run_heading - Guesses which way a pass receiver will run: at the goal he attacks when he is already near it, otherwise straight up the pitch. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

@@ -1,3 +1,4 @@
+/* start_speed_for_distance - Works out the starting speed needed to cover a distance in N frames while slowing down by a set amount each frame (for timed ball touches). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

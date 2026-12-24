@@ -1,3 +1,4 @@
+/* sprite_draw_player_name - Draws the name of a player of a team on screen, taken from the team's data file. */
 typedef int s32; typedef short s16; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { s32 r, g, b; } C;
 typedef struct { u16 h0; u16 h2; s32 a; s32 x; s32 y; char pad[0x40]; u8 k; char pad2[7]; s32 cr, cg, cb; } O;

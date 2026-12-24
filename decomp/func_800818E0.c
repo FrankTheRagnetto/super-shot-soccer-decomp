@@ -1,3 +1,4 @@
+/* keeper_position_move_pick - Chooses the goalkeeper's next positioning move: stand still, turn to face the ball, a small, medium or long step depending on how far his spot is and how far the ball is, a side-step, or a backpedal when the spot is behind him. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* shotfx_ring_aura_draw - Draws the glowing five-sided rings that grow and fade around the shooter, his team or the ball during special shots of kinds 13, 22 and 31. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;

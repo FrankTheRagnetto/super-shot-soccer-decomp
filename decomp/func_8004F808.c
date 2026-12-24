@@ -1,3 +1,4 @@
+/* ball_auto_trap_chooser - Each frame while the ball is loose, picks for each team the one player who should go and trap it (the last toucher, the team's chosen receiver, or the first outfield player able to reach it) and sends him. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

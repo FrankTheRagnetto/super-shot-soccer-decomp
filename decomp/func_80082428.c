@@ -1,3 +1,4 @@
+/* keeper_box_margin - Measures how far the goalkeeper is inside his penalty area (distance to its nearest edge), so that after catching the ball while rushing out he stops before leaving it. */
 
 typedef signed char s8;
 typedef unsigned char u8;

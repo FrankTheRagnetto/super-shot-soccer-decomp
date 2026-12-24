@@ -1,3 +1,4 @@
+/* hud_shot_power_bar_draw - Draws, for about half a second after the button is pressed, the blue shot-power bar of a team under the top of the screen, growing with how long the shoot button is held. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* move_anim_until_class_changes - Lets a player's movement animation play to the end, but if his distance/angle situation to his target changes or he gets a new action, switches him to a given animation and reports it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

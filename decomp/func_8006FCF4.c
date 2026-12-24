@@ -1,3 +1,4 @@
+/* shotfx_screen_flash - Makes the whole screen flash white during a special shot: fades in, holds, fades out. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

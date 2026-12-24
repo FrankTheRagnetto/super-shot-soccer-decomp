@@ -1,3 +1,4 @@
+/* pass_receiver_lock_team1_unused - A left-over copy of the pass-receiver lock for team 1 only (marks the player as team 1's receiver and takes him off the pad); nothing in the game calls it. */
 
 typedef signed char s8;
 typedef unsigned char u8;

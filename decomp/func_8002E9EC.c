@@ -1,3 +1,4 @@
+/* match_event_push - Posts a match event (what happened, which player, extra) for the referee and the match flow to read. */
 typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u8 a, b, c; } T3;
 extern T3 D_800F7CB8[];

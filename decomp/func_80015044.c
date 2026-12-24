@@ -1,3 +1,4 @@
+/* player_head_reload - When a player on the pitch changes (substitution) puts the new player's head model in place, and empties the replay recorder so no replay shows the wrong head. */
 
 typedef signed char s8;
 typedef unsigned char u8;

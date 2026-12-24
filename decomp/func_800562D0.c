@@ -1,3 +1,4 @@
+/* special_fx_20_run - Plays the on-screen effect of special-move kind 20 (a set-piece move of Korea and Ecuador, probably "Seoul Tower" / "Andes Throw"): a rising 3D shape, a glowing trail behind the ball and a third 3D piece. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

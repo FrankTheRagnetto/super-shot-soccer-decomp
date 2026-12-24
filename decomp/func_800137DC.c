@@ -1,3 +1,4 @@
+/* heap_alloc - Takes a block of the free memory (rounded to 4 bytes) and stops the game if there isn't enough. */
 
 typedef signed char s8;
 typedef unsigned char u8;

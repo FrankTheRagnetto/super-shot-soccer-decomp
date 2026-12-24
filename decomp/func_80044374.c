@@ -1,3 +1,4 @@
+/* tackle_side_or_reach_check_unused - Would tell whether a player stands to the side of the ball carrier (1), or failing that is within tackling reach of the ball (2), else 0; left-over code the shipped game never calls. (name and description are a best reading, not yet confirmed) */
 
 typedef struct 
 {

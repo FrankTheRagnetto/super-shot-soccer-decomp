@@ -1,3 +1,4 @@
+/* camera_script_task - The camera job that plays a camera script from start to end and then keeps the camera moving each frame. */
 #include "m2c_macros.h"
 extern void *D_800DA1D0[];
 extern void *D_800DA880[];

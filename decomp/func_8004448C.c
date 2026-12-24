@@ -1,3 +1,4 @@
+/* ai_path_to_keeper_clear - Tells a computer player with the ball whether he is near enough to the opposing goalkeeper and nobody stands in between, i.e. he has a free run at goal. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

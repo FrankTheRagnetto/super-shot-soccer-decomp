@@ -1,3 +1,4 @@
+/* marked_player_release_team0 - Frees team 0's marked player (one-two receiver or set-piece player): back to the human if he is the one being controlled, otherwise to the computer. */
 
 typedef signed char s8;
 typedef unsigned char u8;

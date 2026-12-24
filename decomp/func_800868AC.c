@@ -1,3 +1,4 @@
+/* keeper_restart_role - Tells the goalkeeper logic who took the last restart: his own team (0), the other team (1), or nobody any more because the ball has since rebounded off the frame (2). (name and description are a best reading, not yet confirmed) */
 
 typedef signed char s8;
 typedef unsigned char u8;

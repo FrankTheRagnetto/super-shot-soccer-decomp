@@ -1,3 +1,4 @@
+/* squad_kept_to_match_team0 - Copies the player's kept 20-man squad into team 0's match squad, marking the first 11 as starters. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

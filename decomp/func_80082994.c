@@ -1,3 +1,4 @@
+/* keeper_may_rush_out - Tells whether the goalkeeper may run out at the ball carrier: yes if the ball is in his small goal area or already very close to him. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;

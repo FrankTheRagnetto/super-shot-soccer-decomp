@@ -1,3 +1,4 @@
+/* pad_init - Starts up both controllers at boot (clears their buffers, turns on vibration where present, starts reading them). */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

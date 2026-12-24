@@ -1,3 +1,4 @@
+/* music_request_play - Asks the CD job to play a music track from the disc (looping or once), waiting if 15 requests are already queued. */
 typedef signed char s8; typedef unsigned char u8;
 typedef struct { s8 a; u8 b; u8 c; } E;
 extern u8 D_8010477E; extern E D_80107160[];

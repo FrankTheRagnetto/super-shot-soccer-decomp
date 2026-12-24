@@ -1,3 +1,4 @@
+/* num_to_2digits - Turns a number into two digits of text, showing 99 at most. */
 
 typedef signed char s8;
 typedef unsigned char u8;

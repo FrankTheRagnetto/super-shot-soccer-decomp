@@ -1,3 +1,4 @@
+/* keep_out_of_restart_circle - At kick-off keeps every player except the taker outside the circle around the restart spot (the centre circle). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

@@ -1,3 +1,4 @@
+/* shotfx_spin_pair_draw_unused - Would draw two spinning 3D pieces around a player; leftover test code the shipped game never calls. */
 
 typedef signed char s8;
 typedef unsigned char u8;

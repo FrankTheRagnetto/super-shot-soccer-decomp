@@ -1,3 +1,4 @@
+/* load_team_kit_players - Loads a team's kit picture and the 3D body of its 10 outfield players, in its first or second kit, for the home or the away side. */
 #include "m2c_macros.h"
 typedef unsigned short u16;
 void func_80015298(u16, int);

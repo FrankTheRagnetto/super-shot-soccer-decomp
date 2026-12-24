@@ -1,3 +1,4 @@
+/* roster_random_condition - Draws a random day-form value (0-4) for a squad player, from a percentage table chosen by an options setting; the keeper and some modes use the middle column. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

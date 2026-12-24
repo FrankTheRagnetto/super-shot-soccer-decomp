@@ -1,3 +1,4 @@
+/* special_fx_26_run - Plays the on-screen effect of special-move kind 26 (Saudi Arabia, Sweden, Japan): one large effect piece plus a rising 3D shape. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

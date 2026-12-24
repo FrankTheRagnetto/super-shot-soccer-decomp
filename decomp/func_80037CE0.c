@@ -1,3 +1,4 @@
+/* player_idle_until_situation_changes - Keeps a player standing on his spot until his situation (distance and direction to his target) changes, checking again after a random reaction time that is longer when the ball is far away. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

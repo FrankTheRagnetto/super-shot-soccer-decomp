@@ -1,3 +1,4 @@
+/* wait_action_change - Waits up to a number of frames for the player to be given a new action; says yes if it came. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

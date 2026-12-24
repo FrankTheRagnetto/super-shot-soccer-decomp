@@ -1,3 +1,4 @@
+/* players_draw - Each frame draws every player (and object 22) in full 3D, or, for those not worth drawing, only works out where they are on screen. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

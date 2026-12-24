@@ -1,3 +1,4 @@
+/* player_rating_f - Gives the sixth ability rating on the player data screen: for goalkeepers the average of their four keeper skills, for defenders tackling, for forwards ball-keeping, for midfielders the better of the two plus one. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 c; u8 x1; u8 x2; s8 x3; u8 pad[4]; } Slot;

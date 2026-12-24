@@ -1,3 +1,4 @@
+/* int_to_bcd - Turns a number into the digit-by-digit form used to print it (up to 8 digits, keeps the sign). */
 #include "m2c_macros.h"
 /* best 10/35: logic and regs right; build puts nops around multu (one in the bnez delay slot, one before the 2nd multu) where the original has multu scheduled - same maspsx mult-hazard issue as func_8004B55C */
 typedef unsigned int u32;

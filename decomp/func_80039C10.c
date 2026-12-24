@@ -1,3 +1,4 @@
+/* throwin_turn_to_aim - While a player waits to take a throw-in, turns him with a side-step animation toward where he is aiming, then puts him back in the standing pose. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

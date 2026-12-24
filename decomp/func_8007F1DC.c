@@ -1,3 +1,4 @@
+/* goal_net_mid_to_top - Helper for bending the goal net when the ball hits the middle row: puts the top net point halfway between the hit spot and the top of the net. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

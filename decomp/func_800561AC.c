@@ -1,3 +1,4 @@
+/* special19_kick_mark - When a player kicks the ball on during special shot kind 19, remembers who kicked it and tells that team's kind-19 effect to flash and play its sound. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

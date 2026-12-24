@@ -1,3 +1,4 @@
+/* sprite_obj_clear - Wipes a screen picture's record before a script fills it in: all zero, size 100%, and both colours set to black (0) or normal brightness (0x80000 = 128). */
 #include "m2c_macros.h"
 typedef struct { char pad[0x58]; int m[2][3]; char pad2[0xA4 - 0x70]; int sx; int sy; char pad3[0xC8 - 0xAC]; } O;
 void func_80096390(O *o, int v) {

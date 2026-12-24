@@ -1,3 +1,4 @@
+/* exe_load_from_disc - Finds a program file on the disc and reads its header and then its code into memory, retrying up to 10 times. */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* player_kick_unowned_unused - Unused leftover: would make a player kick the ball with a preset strength without checking he has it; nothing in the game ever calls it. */
 #include "m2c_macros.h"
 extern char D_800E9624;
 extern char D_800F0EE5;

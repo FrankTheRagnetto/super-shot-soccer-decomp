@@ -1,3 +1,4 @@
+/* player_hit_loose_ball - When the ball is loose (coming through the air), the player meets it and knocks it on in a direction or toward a spot, with a strength from his ball-control stat; nobody owns it afterwards. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef short s16; typedef int s32;
 extern u8 D_800F0F42; extern u8 D_800F7C71; extern u8 D_800F0EE5;
 void func_8004EF9C(void *, u8, s32, s32); void func_8002E9EC(s32, u8, s32); void func_8007C154(void *, u8, s16, u8);

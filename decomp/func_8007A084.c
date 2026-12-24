@@ -1,3 +1,4 @@
+/* shot_direction_get - Gives the direction a player shoots: his stick direction (or the computer's aim) turned into a spot in the goal mouth, or the raw direction when asked. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef short s16; typedef int s32;
 s16 func_8007C9E0(s32, u8, s32);
 s32 func_8007CC18(u8, s16, s32);

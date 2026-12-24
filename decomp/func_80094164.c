@@ -1,3 +1,4 @@
+/* script_channel_start - Starts one of the 9 channels of the 2D screen animation on a given script, so menus and screens can play several animated pieces at once. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

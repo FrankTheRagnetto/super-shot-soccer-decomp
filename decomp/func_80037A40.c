@@ -1,3 +1,4 @@
+/* run_turnaround_long - Makes a running player brake, play the longer turning animation and accelerate the new way in two steps (used for turns of more than about 135 degrees). */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

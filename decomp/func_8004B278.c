@@ -1,3 +1,4 @@
+/* team_stats_boost - Multiplies the abilities of a team's 10 outfield players on the pitch by a factor (x1.6 during a power-up, x1.0 to restore). */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u16 f0; u8 pad[0x3E]; int x40; int x44; int x48; int x4C; int x50; int x54; int x58; int x5C; u8 pad2[0xA0]; } P;

@@ -1,3 +1,4 @@
+/* anim_start_by_run_phase - Starts a dribbling cut move in the version that fits the step the running player is on, waiting a frame when his current step can't link into it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

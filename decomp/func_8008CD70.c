@@ -1,3 +1,4 @@
+/* archive_offset_to_cdpos - Turns a byte position inside the archive into the disc's minute/second/sector address. */
 typedef unsigned char u8;
 typedef int s32;
 

@@ -1,3 +1,4 @@
+/* league_play_matchday - Plays one league matchday: computer-vs-computer games are simulated and the player's own result is written in. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

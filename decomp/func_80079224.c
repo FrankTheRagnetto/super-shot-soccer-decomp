@@ -1,3 +1,4 @@
+/* player_tackle_get - Gives a field player's tackling strength, his chance of winning the ball from the player who has it (byte 17 of his record). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

@@ -1,3 +1,4 @@
+/* special_fx_25_setup - Prepares the two on-screen pieces of the effect of special-move kind 25 (the defensive wall of Slovenia, Italy and Russia, probably "Alpine Wall" / "Catenaccio" / "Aurora Wall") for one team: a 3D shape at the aimed spot and a rising 3D shape. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005FBCC();

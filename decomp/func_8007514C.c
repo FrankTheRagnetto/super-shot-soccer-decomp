@@ -1,3 +1,4 @@
+/* read_be32 - Reads a 4-byte number stored in big-endian order (as in some data files). */
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
 
 typedef struct { u32 b0:8; u32 b1:8; u32 b2:8; u32 b3:8; } Bytes4;

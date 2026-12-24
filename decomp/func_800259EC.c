@@ -1,3 +1,4 @@
+/* ball_place_goal_kick - Puts the ball still at the corner of the goal area for a goal kick and sets the goal-kick shape. */
 typedef int s32; typedef unsigned short u16;
 typedef struct { char pad[0x1718]; s32 x, z, a, b, c, d, e, f; } G;
 extern G D_800F7D28;

@@ -1,3 +1,4 @@
+/* ball_bounce_vertical - Bounces the ball down or up when it hits the crossbar or the roof of the net, and tells the special shot it hit the goal. */
 
 typedef signed char s8;
 typedef unsigned char u8;

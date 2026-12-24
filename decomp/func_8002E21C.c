@@ -1,3 +1,4 @@
+/* predict_position_from - Forecasts where a player will be after a number of frames if he speeds up from his current speed with his own acceleration and top speed, for a special-shot move. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

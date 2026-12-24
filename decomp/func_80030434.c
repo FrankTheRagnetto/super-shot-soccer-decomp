@@ -1,3 +1,4 @@
+/* dribble_push_ball_ahead_dir - Like dribble_push_ball_ahead but for a direction the player is not facing yet: taps the ball there without turning him and gives back the spot it will reach. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj { u16 flags; u8 unk02; u8 action; s16 heading; u8 pad06[0x18 - 6]; s32 x; s32 y; u8 pad20[0x100 - 0x20]; } Obj;

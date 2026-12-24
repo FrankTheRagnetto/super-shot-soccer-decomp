@@ -1,3 +1,4 @@
+/* sprite_set_pos - Places 2D screen object number i at x,y. */
 typedef int s32;
 
 typedef struct {

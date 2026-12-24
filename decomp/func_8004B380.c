@@ -1,3 +1,4 @@
+/* special_player_powerup - A special that boosts the controlled player's abilities by 60% for up to 5 seconds, moving the boost when control switches. */
 typedef unsigned char u8;
 extern u8 D_800E974C;
 extern u8 D_800E974D;

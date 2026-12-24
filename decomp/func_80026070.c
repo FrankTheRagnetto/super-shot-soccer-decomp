@@ -1,3 +1,4 @@
+/* player_attack_dir - Tells which way a player's team is attacking (flips when the teams change ends). */
 
 typedef signed char s8;
 typedef unsigned char u8;

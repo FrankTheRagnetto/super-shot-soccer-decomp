@@ -1,3 +1,4 @@
+/* set_piece_wait_kick - During a corner keeps the teams moving into shape and waits for the kicker to pass, kick or shoot, but gives up if the kicker is changed so the corner can be set up again. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* formation_buffers_alloc - Reserves the two 13.5 KB memory blocks that hold each team's formation data and marks both as "no formation loaded yet". */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

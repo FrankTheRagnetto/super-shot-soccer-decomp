@@ -1,3 +1,4 @@
+/* player_shoot_basic - If the player has the ball he takes an ordinary shot (three kinds) and the match is told a shot happened. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

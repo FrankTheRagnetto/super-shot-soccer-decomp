@@ -1,3 +1,4 @@
+/* restart_prepare - Gets ready for any stoppage (goal, throw-in, corner, goal kick, free kick, keeper holding the ball, shoot-out): records its kind, stops two match jobs and hands the outfield players to the computer. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

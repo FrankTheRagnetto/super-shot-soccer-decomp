@@ -1,3 +1,4 @@
+/* player_apply_requested_action - Makes a player start at once the action he was asked to do and restarts his behaviour. */
 
 typedef signed char s8;
 typedef unsigned char u8;

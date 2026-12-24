@@ -1,3 +1,4 @@
+/* restart_goal_kick - Runs a goal kick: stops play, cancels special shots, puts the ball at the corner of the goal area, gives the goalkeeper control, shows the goal-kick caption and camera, then lets play restart when he kicks. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

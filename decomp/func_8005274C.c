@@ -1,3 +1,4 @@
+/* special_fx_04_setup - Prepares the pieces of the on-screen effect of special-shot kind 4 (a spinning ball flash, 8005A508 and two 8005E224 pieces each with its own reset matrix (fx_matrix_reset_28)) for one team, before special_fx_04_play runs it; kind 4 belongs to teams 16, 18 and 23 (shots 0x0C-0x0E). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005A508();

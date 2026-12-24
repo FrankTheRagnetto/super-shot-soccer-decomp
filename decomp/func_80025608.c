@@ -1,3 +1,4 @@
+/* ball_place_throw_in - Puts the ball still on the sideline where it went out and sets both teams' shapes for the throw-in. */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

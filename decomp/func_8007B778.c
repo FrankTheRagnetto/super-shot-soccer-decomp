@@ -1,3 +1,4 @@
+/* kick_target_in_box_pick - When a long kick or knock-on is played without a direction, chooses where it goes: a team-mate standing in front of the opposing goal (the nearest for a weak kick, the farthest for a strong one), else the goal mouth, with a little random spread. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 x, y; } Vec2;

@@ -1,3 +1,4 @@
+/* cd_load_queue_contains - Tells whether a given disc file is still waiting in the CD job's background loading queue (-1 yes, 0 no); nothing in the game uses it. */
 typedef unsigned char u8; typedef unsigned short u16; typedef short s16; typedef int s32;
 
 typedef struct { u8 a; u8 b; u8 c; } Rgb3;

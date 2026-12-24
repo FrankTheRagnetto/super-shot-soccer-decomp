@@ -1,3 +1,4 @@
+/* special_fx_31_setup - Gets ready the on-screen pieces of the goalkeeper's special kind 31 (a rising 3D shape, a burst in front of the goal and one more piece) and clears the team's 'keeper caught it' signal. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

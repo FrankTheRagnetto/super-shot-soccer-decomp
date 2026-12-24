@@ -1,3 +1,4 @@
+/* ball_place_free_kick - Puts the ball still on the spot of the foul (or of the offside) for a free kick and sets the free-kick shape. */
 typedef unsigned char u8; typedef int s32;
 
 typedef struct {

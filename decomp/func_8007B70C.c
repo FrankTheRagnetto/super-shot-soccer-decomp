@@ -1,3 +1,4 @@
+/* player_past_attack_line - Tells whether a player has gone far enough up the pitch toward the goal he attacks (0 = yes, -1 = not yet). */
 typedef unsigned char u8; typedef int s32;
 
 typedef struct { u8 pad[0x18]; s32 x; } Obj;

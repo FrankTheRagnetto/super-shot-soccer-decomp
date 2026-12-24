@@ -1,3 +1,4 @@
+/* cup_menu_new_or_continue - Menu of the Cup (32 teams, groups then knockout): choose New to pick a team and start, or Continue to load the saved cup from the memory card; Back returns. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 

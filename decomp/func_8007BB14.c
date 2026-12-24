@@ -1,3 +1,4 @@
+/* ball_kick_to_point - Kicks the ball in an arc so it lands on a given spot on the pitch at a given height, optionally without the kick sound. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

@@ -1,3 +1,4 @@
+/* shotfx_debris_burst_init - Prepares a burst of 15 small flying bits that spring out from the ball, the shooter or his goalkeeper at the end of most special shots, each with its own random direction, speed and delay. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

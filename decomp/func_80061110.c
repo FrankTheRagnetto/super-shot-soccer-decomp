@@ -1,3 +1,4 @@
+/* shotfx_target_model_init - Prepares a 3D shape with an animated picture placed on the spot a special shot is aimed at: sets its start frame and clears its animation counters. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

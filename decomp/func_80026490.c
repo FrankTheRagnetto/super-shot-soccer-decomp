@@ -1,3 +1,4 @@
+/* skip_button_pressed - Tells whether a human player is pressing Start or Cross to skip a banner, a goal caption or a replay, using the right controller for the game mode. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern s8 D_800F7C18;

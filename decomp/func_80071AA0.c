@@ -1,3 +1,4 @@
+/* special_followup_fx_get - Tells which effect routine and setting play as the follow-up effect of a special shot (two columns; the game always asks for the second). */
 #include "m2c_macros.h"
 typedef signed char s8; typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { s8 x, y; } V;

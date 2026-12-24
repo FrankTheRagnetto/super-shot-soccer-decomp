@@ -1,3 +1,4 @@
+/* music_volume_set_level - Sets the music volume from the 16-step option (0-15) chosen on the Options screen. */
 typedef int s32; typedef unsigned int u32; typedef unsigned char u8;
 extern u8 D_800DDB1C[];
 extern u32 D_80104FA0;

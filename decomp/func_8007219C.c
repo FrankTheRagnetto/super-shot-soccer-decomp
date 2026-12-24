@@ -1,3 +1,4 @@
+/* control_switch_task_team0 - Starts (or restarts) team 0's background helper that keeps picking the player it controls: human rules when a pad drives the team, computer rules otherwise. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

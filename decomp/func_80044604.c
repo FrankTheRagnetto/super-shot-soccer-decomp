@@ -1,3 +1,4 @@
+/* opponent_near_ball - Tells whether any opposing outfield player who is still on his feet is closer to the ball than a given distance; the computer uses it to decide whether to try a special shot. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern P D_800F7D28[]; extern u32 D_800E9780[];

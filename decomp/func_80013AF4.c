@@ -1,3 +1,4 @@
+/* pad_reset_all - Forgets every button state of both controllers, so buttons held during an action replay do not leak into the match when it resumes. */
 typedef unsigned char u8; typedef short s16; typedef int s32;
 extern s16 D_800F0FA0[]; extern s16 D_800F0FB0[]; extern s16 D_800F77BC[];
 void func_80013B70(u8);

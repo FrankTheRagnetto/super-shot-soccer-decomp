@@ -1,3 +1,4 @@
+/* sound_pause_all - When the game is paused, silences every playing sound and stops the background-sound job. */
 
 typedef short s16;
 typedef int s32;

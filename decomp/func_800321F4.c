@@ -1,3 +1,4 @@
+/* dribble_sprint_touch - While the player in control sprints with the ball, he pushes it ahead with short touches at first and longer ones after a few frames. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

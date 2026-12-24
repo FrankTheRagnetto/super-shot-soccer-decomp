@@ -1,3 +1,4 @@
+/* shotfx_ball_light_rays_init - Prepares the burst of 14 light rays that shoot out from the ball on screen during the special shots of kinds 0, 1, 7 and 29: builds their triangle pieces and gives each ray its angle and start time. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

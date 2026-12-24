@@ -1,3 +1,4 @@
+/* knockout_menu_new_or_continue - Menu of the Knockout (16 teams): New to pick a team and start, or Continue from the memory card. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 

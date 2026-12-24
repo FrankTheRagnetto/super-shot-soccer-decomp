@@ -1,3 +1,4 @@
+/* pass_lead_scale_unused - Would scale how far ahead of a running team-mate a pass is aimed, by distance and by angle; an unused twin of pass_lead_scale_by_dist_angle that the shipped game never calls. */
 typedef short s16; typedef int s32;
 extern s32 D_800DC918[][8];
 extern s32 D_800DCA38[][8];

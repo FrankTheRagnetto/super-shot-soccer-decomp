@@ -1,3 +1,4 @@
+/* ball_push_if_owner - If the player has the ball, sends it in a new direction with a new speed and slowdown (a dribbling touch); also how a special-move runner retakes the ball. */
 typedef int s32; typedef short s16; typedef unsigned char u8;
 typedef struct { char pad[0x1724]; s32 a; s32 b; } G;
 extern G D_800F7D28;

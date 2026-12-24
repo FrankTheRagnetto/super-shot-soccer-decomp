@@ -1,3 +1,4 @@
+/* onside_target_x - If a player of the attacking team is beyond the offside line, gives him a spot just back on the right side of it, so his off-ball runs do not leave him offside. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

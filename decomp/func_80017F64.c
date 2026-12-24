@@ -1,3 +1,4 @@
+/* group_get - Gives the record of cup group number n (0-15), or nothing if out of range. */
 typedef unsigned int u32; typedef int s32;
 typedef struct { char d[0x64]; } E;
 extern E D_800F9AF0[]; extern char D_80010020[];

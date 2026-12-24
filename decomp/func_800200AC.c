@@ -1,3 +1,4 @@
+/* object_get_pos - Gives the position (x, y, height) of a player or the ball. */
 typedef int s32; typedef short s16; typedef unsigned char u8;
 typedef struct { s16 a, b, c; } T6;
 typedef struct { s32 x, y, z; } V;

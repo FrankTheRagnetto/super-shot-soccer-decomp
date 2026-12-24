@@ -1,3 +1,4 @@
+/* quad_around_segment - Builds the four corners of a band of given width that follows a line between two points (used for streaks and beams). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

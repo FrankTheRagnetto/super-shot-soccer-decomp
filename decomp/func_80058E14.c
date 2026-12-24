@@ -1,3 +1,4 @@
+/* special_fx_33_setup - Prepares the pieces of the common follow-up effect (routine 33) played at the ball when most special shots finish: one 3D piece, a marker at the ball's spot and three bursts of flying bits. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005FEF4();

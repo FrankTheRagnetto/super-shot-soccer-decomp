@@ -1,3 +1,4 @@
+/* ai_count_blockers_toward - Counts how many opponents stand between a computer player and the team-mate he wants to pass to. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

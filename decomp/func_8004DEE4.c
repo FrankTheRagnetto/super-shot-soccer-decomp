@@ -1,3 +1,4 @@
+/* player_run_anim_set_accel - Starts the normal running animation (0x30) and sets top speed and acceleration, leaving the current speed alone so he speeds up smoothly. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { char pad[0x2C]; int b; int pad2; int a; } O;

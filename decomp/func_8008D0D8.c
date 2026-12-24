@@ -1,3 +1,4 @@
+/* music_request_resume - When the game is unpaused, asks the CD job to resume the music, or to start the match music if none was playing. */
 
 typedef signed char s8;
 typedef unsigned char u8;

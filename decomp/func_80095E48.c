@@ -1,3 +1,4 @@
+/* sprite_draw_image - Draws a 2D screen object as a picture, plain or scaled and rotated. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

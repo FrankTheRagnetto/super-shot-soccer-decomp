@@ -1,3 +1,4 @@
+/* team_sfx_stop - Stops one of the 12 team-specific sounds (from the team's own sound bank, used by special shots) for the home or away team. */
 typedef unsigned char u8; typedef short s16; typedef unsigned int u32;
 typedef struct { s16 note; s16 unk2; int unk4; int unk8; } Voice;
 extern Voice D_8010C300[12]; extern Voice D_8010C390[12];

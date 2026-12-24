@@ -1,3 +1,4 @@
+/* special_move_steer_loop - While a special move with the ball is running (forward juggling, kind 11, or the ball pose, kind 13), lets the human steer the player with the d-pad, or turns a computer player toward the goal he attacks. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

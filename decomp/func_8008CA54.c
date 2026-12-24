@@ -1,3 +1,4 @@
+/* cd_search_file_retry - Looks for a file on the game disc by name and keeps trying, resetting the CD drive every 100 failed tries, until it is found. */
 
 int CdSearchFile_v4(char *, void *);
 int CdInit_v4(void);

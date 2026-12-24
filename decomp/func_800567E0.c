@@ -1,3 +1,4 @@
+/* special_fx_22_setup - Prepares the three on-screen pieces of the effect of special-move kind 22, the "Charge" tackle of Uruguay, Costa Rica and Argentina, for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005FBCC();

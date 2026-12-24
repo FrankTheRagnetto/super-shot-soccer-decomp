@@ -1,3 +1,4 @@
+/* task_setup - Fills one task slot with the routine to run, marks it ready and gives it its own stack. */
 typedef int s32; typedef short s16; typedef unsigned short u16;
 typedef struct { u16 a; s16 b; s32 c; s32 d; char pad[0x14]; } S;
 extern S D_800F9598[];

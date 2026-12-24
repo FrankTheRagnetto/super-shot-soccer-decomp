@@ -1,3 +1,4 @@
+/* ball_stick_to_feet_facing - If the player has the ball, keeps it at his feet moving at his own speed in the way he is facing (carrying the ball). (name and description are a best reading, not yet confirmed) */
 typedef int s32; typedef short s16; typedef unsigned char u8;
 typedef struct { char pad[0xA]; s16 a; char pad2[0x24]; s32 b; } O;
 typedef struct { char pad[0x1730]; s32 x; s32 y; } G;

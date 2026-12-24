@@ -1,3 +1,4 @@
+/* player_stumble_lose_ball - Makes a player hit by the shockwave special stumble: he stops, and if he had the ball it pops away from him, then he gets up. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

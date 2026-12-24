@@ -1,3 +1,4 @@
+/* player_deep_in_attack_half - Tells whether a player stands deep in the half his team attacks (beyond about 55% of the way to the goal), noted when a pass is made. */
 typedef int s32; typedef unsigned char u8;
 typedef struct { char pad[0x18]; s32 x; char pad2[0xE4]; } P;
 extern P D_800F7D28[];

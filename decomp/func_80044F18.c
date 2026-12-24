@@ -1,3 +1,4 @@
+/* special_shots_cancel - Cancels the special shots running for both teams (all of them, or all but two kinds that must finish), and stops their effects. */
 typedef unsigned char u8; typedef int s32;
 extern u8 D_800FC374[6];
 void func_800147A8(s32);

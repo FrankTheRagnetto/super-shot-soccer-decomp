@@ -1,3 +1,4 @@
+/* team_select_home - The team choice screen: shows the 3x12 grid of teams, keeps the three hidden teams locked until their competition is won and team 35 always locked, and stores the chosen team as the home team. */
 
 typedef signed char s8;
 typedef unsigned char u8;

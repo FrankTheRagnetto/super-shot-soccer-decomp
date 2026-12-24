@@ -1,3 +1,4 @@
+/* obj_predict_position - Works out where a moving player or the ball will be after a number of frames if it keeps its direction and speeds up or slows down as now. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

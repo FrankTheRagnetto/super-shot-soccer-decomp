@@ -1,3 +1,4 @@
+/* control_setup_kickoff - Before a kick-off, makes sure each team's selected player is the right one and wired to its controller, and switches the automatic player-switching off until play starts. */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;

@@ -1,3 +1,4 @@
+/* ball_deflect_off_player - The ball bounces off a player (a block or a parry) and becomes free; it flies off much harder if that player's team has special kind 0x15 running. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef short s16; typedef int s32;
 extern u8 D_800F0EE5;

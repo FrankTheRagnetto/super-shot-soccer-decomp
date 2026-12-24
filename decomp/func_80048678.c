@@ -1,3 +1,4 @@
+/* players_start_block_special - When play restarts during a kind-7 special, gives every player on the pitch the stand-and-block behaviour; because of an original slip player number 7 is always left out. (name and description are a best reading, not yet confirmed) */
 typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern P D_800F7D28[];

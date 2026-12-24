@@ -1,3 +1,4 @@
+/* offside_line_compute - Finds the offside line: the outfield player of the given team deepest towards his own goal (or the ball if deeper). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

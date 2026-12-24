@@ -1,3 +1,4 @@
+/* ball_forecast_get - Tells where the ball will be a given number of frames from now, so players can run to meet it. */
 typedef unsigned short u16; typedef int s32;
 typedef struct { s32 x, y, z; } V;
 typedef struct { V v; s32 w; } E;

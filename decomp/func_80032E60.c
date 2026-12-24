@@ -1,3 +1,4 @@
+/* dash_cut_back - When the player in control without the ball holds dash back the way he came, he slows, plants a side step a quarter turn round and sprints off the new way. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

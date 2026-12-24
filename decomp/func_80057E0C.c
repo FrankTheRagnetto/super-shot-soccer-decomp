@@ -1,3 +1,4 @@
+/* special_fx_28_run - Plays the effect of special-move kind 28 (Senegal, Ireland, Ecuador): a row of 30 small pieces, a rising shape, a 3D piece, sparkles around the ball and one more piece. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

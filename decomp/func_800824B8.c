@@ -1,3 +1,4 @@
+/* keeper_watch_and_react - Lets the goalkeeper watch the ball for some frames and, the moment he must act, makes him catch, dive one of four ways, or come out. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

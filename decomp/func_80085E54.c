@@ -1,3 +1,4 @@
+/* keeper_ball_clear_of_attackers - Tells the goalkeeper whether no opposing attacker can get to or deflect the ball before it reaches him (-1), so he can commit to a dive; 0 means an attacker is close enough to play it. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

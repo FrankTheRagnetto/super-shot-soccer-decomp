@@ -1,3 +1,4 @@
+/* opening_logo_screen - Shows an opening still-and-animation screen at start-up and waits until it ends or the player presses Start/Cross; with argument 1 it just draws it without waiting. (name and description are a best reading, not yet confirmed) */
 typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
 extern u8 D_800F77AD;
 extern u16 D_800F0FB0;

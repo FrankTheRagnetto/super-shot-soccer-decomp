@@ -1,3 +1,4 @@
+/* overlay_model_link - Prepares the extra 3D scene model from archive file 0x193 (which must hold exactly 18 parts), hidden until shown. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

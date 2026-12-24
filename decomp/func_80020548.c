@@ -1,3 +1,4 @@
+/* shirt_number_set - Puts a player's shirt number on his kit: points the two number polygons of his body model at that number's picture in the numbers texture, with his team's colours. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { u8 pad[0xC]; u8 u0, v0; u16 clut; u8 pad1[4]; u8 u1, v1; u16 tpage; u8 pad2[4]; u8 u2, v2; u16 p2; u8 pad3[4]; u8 u3, v3; u16 p3; } POLY;
 typedef struct { char pad[8]; char *ot; } S;

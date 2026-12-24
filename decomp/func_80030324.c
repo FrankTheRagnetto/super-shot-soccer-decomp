@@ -1,3 +1,4 @@
+/* dribble_push_ball_ahead - Taps the ball (only if the player has it) so it rolls to a spot a set distance ahead of where the player will be after a few frames, so he meets it again while dribbling. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

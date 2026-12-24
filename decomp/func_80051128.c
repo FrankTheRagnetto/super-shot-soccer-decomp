@@ -1,3 +1,4 @@
+/* ball_push_down_if_owner - If this player now has the ball, kills its bounce and pulls it down so it settles at his feet (part of trapping it). */
 
 typedef signed char s8;
 typedef unsigned char u8;

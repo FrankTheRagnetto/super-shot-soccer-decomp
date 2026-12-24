@@ -1,3 +1,4 @@
+/* player_stats_get - Gives the data record (abilities) of a player on the pitch, from his team's data file. */
 typedef unsigned char u8; typedef int s32;
 
 typedef struct { u8 b; u8 pad[7]; } Entry;             /* 0x8 */

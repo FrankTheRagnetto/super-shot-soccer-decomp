@@ -1,3 +1,4 @@
+/* special_fx_06_play - Plays the on-screen effect of special-shot kind 6 (the bouncing shot) for the team that used it, frame by frame until all its pieces and its sounds are done; kind 6 belongs to teams 1, 2 (record 8) and 5 (shots 0x12-0x14). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

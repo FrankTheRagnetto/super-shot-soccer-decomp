@@ -1,3 +1,4 @@
+/* special_fx_03_play - Plays the on-screen effect of special-shot kind 3 for the team that used it, frame by frame until all its pieces and its sounds are done; kind 3 belongs to teams 4 (slot 2), 6 (slot 1) and 24 (shots 0x09-0x0B). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

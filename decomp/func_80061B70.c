@@ -1,3 +1,4 @@
+/* shotfx_patch_corners_at_target - Works out the four corners of the patch of pitch where the kind-24 special effect (the wall in front of the ball carrier) throws its particles, turned and placed on the spot the move is aimed at. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

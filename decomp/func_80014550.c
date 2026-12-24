@@ -1,3 +1,4 @@
+/* task_start - Starts a routine as a background task in the given slot (43 places use it). */
 #include "m2c_macros.h"
 typedef unsigned short u16;
 extern u16 D_800F9594;

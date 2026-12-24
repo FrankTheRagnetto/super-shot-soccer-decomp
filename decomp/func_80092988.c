@@ -1,3 +1,4 @@
+/* match_scene_play - Starts a scripted match scene (kick-off intro, winner's or draw celebration, end of match, half time) and, for most of them, waits until it ends or the player skips it with Start/Cross; says whether it was skipped. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

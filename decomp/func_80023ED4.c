@@ -1,3 +1,4 @@
+/* ball_restore_saved_pos - Puts the ball back still on the remembered spot with nobody owning it. */
 #include "m2c_macros.h"
 extern char D_800F0EE5;
 extern char D_800F0F42;

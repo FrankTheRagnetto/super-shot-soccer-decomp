@@ -1,3 +1,4 @@
+/* match_state_save - Saves the positions and states of the 22 players and the ball, plus ball owner, controlled players and running special shots, so the match can be put back exactly after a pause or replay. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

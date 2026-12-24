@@ -1,3 +1,4 @@
+/* match_stats_count_shot - Adds a shot to the match statistics: one to the team's shot count and one to the kicker's personal tally, and starts the short just-shot timer. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

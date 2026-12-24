@@ -1,3 +1,4 @@
+/* tournament_load_bracket - Copies the knockout lists of every round played so far (16, 8, 4, 2 teams) into the bracket screen so it can draw who went through. */
 
 typedef signed char s8;
 typedef unsigned char u8;

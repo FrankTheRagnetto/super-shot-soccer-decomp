@@ -1,3 +1,4 @@
+/* shadow_setup_default - Sets the normal straight-down light for shadows and links each player to the shadow part of his model, unless the slanted-light stadium setting is on. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

@@ -1,3 +1,4 @@
+/* special_fx_08_play - Plays the on-screen effect of special-shot kind 8 (the special pass, effect drawn on the receiver) for the team that used it, frame by frame until all its pieces and its sounds are done; kind 8 belongs to teams 14, 15 and 22 (record 8) (shots 0x18-0x1A). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

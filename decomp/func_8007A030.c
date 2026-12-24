@@ -1,3 +1,4 @@
+/* ball_relaunch - Changes the flying ball's direction, speed, slowdown, lift and gravity without restarting its movement job (used for bounces and deflections). */
 
 typedef signed char s8;
 typedef unsigned char u8;

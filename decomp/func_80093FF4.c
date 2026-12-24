@@ -1,3 +1,4 @@
+/* script_play_fresh_wait - Clears the screen animation system, starts a 2D screen animation and waits frame by frame until it has finished, for start-up logos, the title and the 'game over' screen. */
 typedef unsigned char u8; typedef int s32;
 
 typedef struct { u8 data[0x14]; } Slot;

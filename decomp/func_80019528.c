@@ -1,3 +1,4 @@
+/* roster_init - Fills a 20-player squad: numbers 0-19, the first 11 as starters, everyone with a random day-form. */
 typedef int s32; typedef unsigned char u8;
 typedef struct { u8 b[8]; } B8;
 u8 func_8001A3D4(s32);

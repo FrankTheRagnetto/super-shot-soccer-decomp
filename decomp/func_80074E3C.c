@@ -1,3 +1,4 @@
+/* mem_zero - Fills a block of memory with zeros, a word at a time when it can; a general helper that the finished game never calls. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

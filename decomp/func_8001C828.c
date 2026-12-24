@@ -1,3 +1,4 @@
+/* anim_frames_left - Tells how many frames a player's current animation still needs at its speed (at least 1), so a move can wait for it to finish. */
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

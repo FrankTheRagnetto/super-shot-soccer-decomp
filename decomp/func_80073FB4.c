@@ -1,3 +1,4 @@
+/* outfield_to_computer - Hands every outfield player (goalkeepers excluded) to the computer's normal behaviour and unplugs them from the controllers. */
 typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 flags; u8 a; u8 st; char pad[0xFC]; } P;
 extern P D_800F7D28[];

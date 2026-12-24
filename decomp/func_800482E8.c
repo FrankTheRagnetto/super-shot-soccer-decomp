@@ -1,3 +1,4 @@
+/* special_spin_dribble_start - Starts special kind 16: the player whirls round for half a second, faster and faster, and if he still has the ball he sets off with it in special mode (ball hidden) for up to 2 seconds. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

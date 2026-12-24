@@ -1,3 +1,4 @@
+/* script_stop - Stops the 2D screen animation and clears its 9 channels. */
 typedef int s32; typedef unsigned char u8;
 typedef struct { u8 a; char pad[0x2F]; } S;
 extern S D_80116400[];

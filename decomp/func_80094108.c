@@ -1,3 +1,4 @@
+/* script_reset_all - Before a new 2D screen animation starts, stops its 9 channels, removes all 200 screen pictures and puts the pen position and pending command back to zero. */
 typedef unsigned char u8; typedef int s32;
 typedef struct { u8 a; u8 b; u8 c; char pad[0x2D]; } A;
 typedef struct { u8 a; u8 b; char pad[0xC6]; } B;

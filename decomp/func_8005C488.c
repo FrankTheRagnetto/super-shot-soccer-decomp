@@ -1,3 +1,4 @@
+/* bounce_shot_burst_init - Prepares the three bursts of the bouncing special shot (kind 6, teams 1, 2, 5) that appear where the heavy ball hits the ground: places them at the ball and builds their picture pieces in the team's colours. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

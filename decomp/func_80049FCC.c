@@ -1,3 +1,4 @@
+/* special23_barrier_repel - Special move kind 23 (teams 9 and 14): for about 3 seconds a barrier rises at the player's spot; a ball carrier who runs into it is knocked down and the ball bounces back off it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

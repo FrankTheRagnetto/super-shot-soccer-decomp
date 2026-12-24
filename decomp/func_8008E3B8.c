@@ -1,3 +1,4 @@
+/* ambient_stop - Stops a background sound and frees its slot. */
 typedef int s32; typedef short s16;
 typedef struct { s16 a; s16 b; s32 c; s32 d; } E;
 extern E D_8010C428[];

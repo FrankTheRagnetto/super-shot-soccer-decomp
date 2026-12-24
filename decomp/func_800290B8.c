@@ -1,3 +1,4 @@
+/* player_target_follow_ball - Moves a player's target to the ball plus his own fixed offset, kept inside the pitch. */
 
 typedef signed char s8;
 typedef unsigned char u8;

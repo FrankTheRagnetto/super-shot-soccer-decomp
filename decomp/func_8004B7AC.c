@@ -1,3 +1,4 @@
+/* pad_direction_world - Tells which way a controller's d-pad points on the pitch (taking the camera turn into account), or none. */
 
 typedef signed char s8;
 typedef unsigned char u8;

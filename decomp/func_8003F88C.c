@@ -1,3 +1,4 @@
+/* shot_power_charge - When the human presses the charged-kick button with the ball, starts the kick and raises its power while the button is held (8 power levels). */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { char p0[2]; u8 x2; char p1[0xBF - 3]; u8 xBF; u8 xC0; } S;
 extern u8 D_800F0F42; extern u16 D_800F77C4[]; extern u16 D_800F77BC[];

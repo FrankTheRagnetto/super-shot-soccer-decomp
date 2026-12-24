@@ -1,3 +1,4 @@
+/* special_fx_12_setup - Prepares the pieces of the on-screen effect of special-shot kind 12 (shots 0x24-0x26, owned by teams 13 and 32) for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 void func_80063374(s32 *, u16, u8, u8);

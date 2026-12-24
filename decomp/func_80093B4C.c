@@ -1,3 +1,4 @@
+/* scene_camera_follow - In a scripted match scene, points the camera at the chosen actor (a player, the referee, the ball or one of the scene's two stars) so the shot follows him. */
 
 typedef signed char s8;
 typedef unsigned char u8;

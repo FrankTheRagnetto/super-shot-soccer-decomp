@@ -1,3 +1,4 @@
+/* keeper_continue_move - Lets a goalkeeper keep doing his current positioning move (small step or backpedal) for as long as the move chooser still picks that same move, breaking off at once if he must react to the ball. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 
 s32 func_800824B8(void *, u8, s32);

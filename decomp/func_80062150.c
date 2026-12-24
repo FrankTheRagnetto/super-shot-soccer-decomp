@@ -1,3 +1,4 @@
+/* fx_pos_at_ball - Puts an effect at the ball's current spot and sets its timer. */
 #include "m2c_macros.h"
 typedef short s16;
 typedef struct { char pad[0x18]; int x; int y; int z; } G;

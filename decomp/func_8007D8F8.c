@@ -1,3 +1,4 @@
+/* special_pass_12_ball_aim_unused - Would aim the special pass of kind 18 straight up the pitch ahead of a team-mate and set its speed and flight; an unused, slightly faster twin of special_pass_12_ball_aim that the shipped game never calls. */
 
 typedef signed char s8;
 typedef unsigned char u8;

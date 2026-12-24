@@ -1,3 +1,4 @@
+/* ball_move_frame - Moves the ball for one frame, turns its spinning look by its speed and counts down the just-shot timer, then waits for the next frame. */
 typedef int s32; typedef unsigned short u16;
 typedef struct { char pad[0x1704]; u16 a; u16 pad2; u16 b; u16 c; char pad3[0x24]; s32 v; } G;
 extern G D_800F7D28;

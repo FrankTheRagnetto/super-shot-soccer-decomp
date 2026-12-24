@@ -1,3 +1,4 @@
+/* ball_aim_at_target - Points the ball at its target spot and works out the distance and flight time. */
 #include "m2c_macros.h"
 int SquareRoot0_v3(int);
 short ratan2_v4(int, int);

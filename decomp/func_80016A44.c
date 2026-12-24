@@ -1,3 +1,4 @@
+/* bracket_blink_player - Makes the player's team marker on the bracket blink. */
 typedef unsigned char u8; typedef unsigned short u16;
 extern u16 D_800F9AC0; extern u8 D_800F9AE8;
 void func_800964B0(u8);

@@ -1,3 +1,4 @@
+/* pass_target_scan - Looks through ten team-mates and picks the best one to receive a pass in a given direction: free to take control, not too close and not too far from the ball, roughly in that direction, the nearest and most in line winning. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; u8 b2; u8 state; u8 pad[0xFC]; } Player;

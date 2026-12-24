@@ -1,3 +1,4 @@
+/* pass_heading_or_cross - Gives the direction a player passes: when he is far up the pitch it becomes a cross into the penalty area (marked with a flag), otherwise his stick or computer aim. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #include "m2c_macros.h"

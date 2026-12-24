@@ -1,3 +1,4 @@
+/* squad_find_starter - Tells at which of the first 11 squad places a given player sits (11 if he is not a starter); used to find the team's special-shot star. */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 typedef struct { u8 b[8]; } E;

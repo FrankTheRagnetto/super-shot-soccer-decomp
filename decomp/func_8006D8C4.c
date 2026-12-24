@@ -1,3 +1,4 @@
+/* shotfx_goal_fx_init - Prepares the effect of goalkeeper special kind 31 in front of the shooting team's goal (beside its keeper), switched off until the keeper's catch moment. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

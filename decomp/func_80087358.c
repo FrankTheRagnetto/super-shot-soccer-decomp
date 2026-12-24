@@ -1,3 +1,4 @@
+/* hud_controlled_players_draw - Draws the name tags of the two players the controllers are moving, at the bottom left and right. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 pad[0x14]; } Ot14;

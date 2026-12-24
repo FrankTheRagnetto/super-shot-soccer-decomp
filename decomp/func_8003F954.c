@@ -1,3 +1,4 @@
+/* opponent_kicker_to_block_find - Finds the opposing team's controlled player when he is near and in the middle of a kick, so this player can throw himself in the way to block it. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned int u32;

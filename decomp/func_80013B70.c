@@ -1,3 +1,4 @@
+/* pad_clear_history - Clears the 32-frame button history of one controller, which the game uses to auto-repeat a held button in menus. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef short s16;
 extern s16 D_800F7858[][32];

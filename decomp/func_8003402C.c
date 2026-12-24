@@ -1,3 +1,4 @@
+/* angle_gap_band - Sorts the gap between two directions into 4 bands: almost straight, slight, wide, behind (the glued func_80034098 does the same for distances). */
 typedef int s32; typedef short s16; typedef unsigned int u32;
 s32 func_8003402C(s32 arg0, s16 arg1, s16 arg2) {
     s16 d = (arg1 - arg2) & 0xFFF;

@@ -1,3 +1,4 @@
+/* special_fx_18_run - Plays the on-screen effect of special shot kind 18 (the curling shot of Brazil, Japan and Yugoslavia) for the team that used it, frame by frame with its sounds, until every piece has finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

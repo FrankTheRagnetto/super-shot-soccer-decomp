@@ -1,3 +1,4 @@
+/* ball_set_kicker - Records on the ball who kicked it and which kind of kick it was. */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 typedef signed char s8;

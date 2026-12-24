@@ -1,3 +1,4 @@
+/* player_kick_ball - If the player has the ball he kicks it away with a plain kick (three kinds) and the ball becomes free; also used for the short throw at a throw-in. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

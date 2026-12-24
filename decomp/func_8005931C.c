@@ -1,3 +1,4 @@
+/* special_fx_load_common_pics_unused - Would load 26 shared special-shot effect pictures from the disc into video memory, but nothing in the shipped game ever calls it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

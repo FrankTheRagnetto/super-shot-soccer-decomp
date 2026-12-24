@@ -1,3 +1,4 @@
+/* special_fx_07_play - Plays the on-screen effect of special-shot kind 7 (the freeze shot: very fast flat drive) for the team that used it, frame by frame until all its pieces and its sounds are done; kind 7 belongs to team 8 (record 5) and team 33 (record 1), both in slot 6 (shots 0x15-0x16). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

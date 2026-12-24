@@ -1,3 +1,4 @@
+/* fx_quad_edge_lengths - Measures the four sides of a flat four-cornered effect shape lying on the pitch, and their total, so the special-shot effect of kind 24 can stretch its pictures along the edges. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

@@ -1,3 +1,4 @@
+/* special_palette_swap_on - Switches two colour palettes to their special-shot version (copied from the row just below each), once, for the special-shot scenes. (name and description are a best reading, not yet confirmed) */
 typedef int s32; typedef short s16;
 typedef struct { s16 x, y, w, h; } RECT;
 extern RECT D_800D16B4[];

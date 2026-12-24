@@ -1,3 +1,4 @@
+/* cd_get_status - Asks the CD drive for its status, retrying and resetting the drive until it answers. */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 int CdControl_v4(u8, u8 *, u8 *);

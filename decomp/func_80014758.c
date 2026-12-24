@@ -1,3 +1,4 @@
+/* task_pause - Freezes a task until it is resumed (used to pause the match). */
 
 typedef signed char s8;
 typedef unsigned char u8;

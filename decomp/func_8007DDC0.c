@@ -1,3 +1,4 @@
+/* ball_set_speed_lift_scaled - Sets a normal pass's lift and speed so the ball reaches the team-mate's lead spot in the planned flight time, using pass calibration factors. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

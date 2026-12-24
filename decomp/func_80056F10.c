@@ -1,3 +1,4 @@
+/* special_fx_24_run - Plays the on-screen effect of special-move kind 24 (the "wall" defence of Denmark, South Africa and China, probably "Viking Ship" / "Golden Wall" / "Great Wall"): a 3D shape at the aimed spot, a cloud of particles and a rising 3D shape. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

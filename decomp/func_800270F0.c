@@ -1,3 +1,4 @@
+/* formation_zone_set - Chooses the formation shape both teams take for a situation (kick-off, free kick, zone of the pitch) and resets their tactics. */
 
 typedef signed char s8;
 typedef unsigned char u8;

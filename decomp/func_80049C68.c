@@ -1,3 +1,4 @@
+/* special31_keeper_catch - Special move kind 31 (keeper, Germany and Saudi Arabia): the moment the goalkeeper catches the ball he holds it in his hands with the catch animation, the special camera shot plays, and when the effect ends play goes on. */
 
 typedef signed char s8;
 typedef unsigned char u8;

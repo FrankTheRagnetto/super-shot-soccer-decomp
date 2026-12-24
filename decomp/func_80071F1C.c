@@ -1,3 +1,4 @@
+/* fx_sounds_stop_mask - Stops the special-shot sounds that the effect's sound list started (one bit per voice), for the team that fired. */
 typedef unsigned char u8; typedef int s32;
 void func_8008E784(s32, s32);
 void func_80071F1C(s32 arg0, u8 arg1) {

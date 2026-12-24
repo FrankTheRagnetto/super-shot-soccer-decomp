@@ -1,3 +1,4 @@
+/* ball_parry_launch - Sends the ball off in a given direction, strength (halved) and lift; used when the goalkeeper punches or fumbles a shot away. */
 
 typedef signed char s8;
 typedef unsigned char u8;

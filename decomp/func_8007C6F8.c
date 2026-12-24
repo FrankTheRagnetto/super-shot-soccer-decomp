@@ -1,3 +1,4 @@
+/* ball_kick_dir_fixed - Hits a loose ball first time into space with one fixed strength and a small lift, when the alternative pass style has no team-mate to go to. */
 typedef short s16; typedef int s32;
 typedef struct { char p0[0x1704]; s16 x1704; char p1[0x1728 - 0x1706]; s32 x1728; s32 x172C; s32 x1730; } S;
 extern S D_800F7D28; extern s16 D_800DCDF0; extern s32 D_800DCDEC; extern s32 D_800DCDE8;

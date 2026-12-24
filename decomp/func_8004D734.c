@@ -1,3 +1,4 @@
+/* move_to_point_in_frames - Turns a character toward a point and sets his speed so he gets there in the given number of frames. */
 typedef int s32; typedef short s16; typedef unsigned char u8;
 typedef struct { char pad[4]; s16 rot; char pad2[0x26]; s32 a; s32 b; s32 c; } O;
 typedef struct { s32 x, z; } V2;

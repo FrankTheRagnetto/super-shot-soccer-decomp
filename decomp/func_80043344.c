@@ -1,3 +1,4 @@
+/* opponent_in_special_dribble - Tells a computer player whether the opposing team's controlled player is in the middle of a special dribble move, so the computer can hold back instead of rushing in. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; u8 pad[0xFE]; } P;

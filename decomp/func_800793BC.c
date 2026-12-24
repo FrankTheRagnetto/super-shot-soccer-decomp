@@ -1,3 +1,4 @@
+/* keeper_catch_chance_get - Gives a goalkeeper's chance (0-255) of going for a clean catch on a hard close shot instead of a punch or block (byte 19 of his record), scaled by his team's strength level. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef int s32;
 
 typedef struct { u8 pad[0x13]; u8 unk13; u8 pad14[0x20 - 0x14]; } Rec;

@@ -1,3 +1,4 @@
+/* special_fx_06_setup - Prepares the pieces of the on-screen effect of special-shot kind 6 (shots 0x12-0x14, owned by teams 1, 2 and 5; probably the heavy bouncing shot) for one team. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 void func_8005C488(void *, u16, u8, u8);

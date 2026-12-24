@@ -1,3 +1,4 @@
+/* ball_path_level_with_keeper - Works out where the ball's flight passes level with the goalkeeper (across the pitch at his own sideways position) and, if that spot is just in front of his goal line, sets it as the spot to get to. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* ball_keep_inside_net - Keeps a ball that is inside the goal between the two side nets, bouncing it back sideways if it touches one. */
 typedef int s32;
 typedef struct { char pad[0x171C]; s32 z; } G;
 extern G D_800F7D28;

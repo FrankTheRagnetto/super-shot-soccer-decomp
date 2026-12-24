@@ -1,3 +1,4 @@
+/* special_fx_20_setup - Gets ready the on-screen pieces of the effect for special-shot kind 20 (a rising 3D shape, a trail behind the ball and a third 3D piece) for one team. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { s32 a[0x48]; u16 h; } S;

@@ -1,3 +1,4 @@
+/* sprite_draw_text - Draws the text attached to a 2D screen object in its colour. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 
 typedef struct { s32 vx, vy, vz, pad; } VECTOR;

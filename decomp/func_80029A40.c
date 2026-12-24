@@ -1,3 +1,4 @@
+/* pitch_clamp_x - Keeps a player's planned position along the length of the pitch inside the field after adding his personal offset, so the team shape never puts anyone past the goal line. */
 
 typedef signed char s8;
 typedef unsigned char u8;

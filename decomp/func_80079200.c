@@ -1,3 +1,4 @@
+/* player_keep_ball_get - Gives a field player's strength at keeping the ball when an opponent tackles him (byte 16 of his record). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

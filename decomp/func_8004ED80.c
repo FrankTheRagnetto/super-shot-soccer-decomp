@@ -1,3 +1,4 @@
+/* ball_touch_history_reset - Forgets who touched the ball last (and the special shot of the touch before) at a goal or restart, so the next goal's scorer and assist are not taken from old play. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

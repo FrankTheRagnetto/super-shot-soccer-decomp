@@ -1,3 +1,4 @@
+/* special_fx_32_setup - Prepares the three on-screen pieces of the effect of special-move kind 32 (the team-spirit move of Paraguay, Germany and Tunisia, probably "Gods Voice" / "German Spirit" / "African Soul") for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005F33C();

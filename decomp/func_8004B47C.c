@@ -1,3 +1,4 @@
+/* player_stats_boost - Multiplies two abilities of one player on the pitch by a factor (x1.6 for a power-up, x1.0 to restore). */
 #include "m2c_macros.h"
 typedef struct { int a; int b; int c; int d; } Tmp;
 typedef struct { char pad[0x40]; int f40; char pad2[0x10]; int f54; char pad3[0xA8]; } Player;

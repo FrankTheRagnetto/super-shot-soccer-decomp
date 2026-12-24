@@ -1,3 +1,4 @@
+/* camera_orbit_update_moving - Updates the camera when it circles around a point that is itself sliding along, during scripted camera moves. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

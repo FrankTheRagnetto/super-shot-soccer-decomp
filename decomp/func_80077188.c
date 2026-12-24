@@ -1,3 +1,4 @@
+/* controls_turn_set - Sets how much the controller directions are turned so that up/down/left/right on the pad match what the camera shows during set pieces. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

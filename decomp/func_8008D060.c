@@ -1,3 +1,4 @@
+/* music_request_pause - Asks the CD job to pause the music (used when the game is paused). */
 
 typedef signed char s8;
 typedef unsigned char u8;

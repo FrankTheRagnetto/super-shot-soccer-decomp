@@ -1,3 +1,4 @@
+/* special_fx_23_setup - Gets ready the on-screen pieces of the effect for special-shot kind 23 (a rising 3D shape plus a turning 3D piece) for one team. */
 #include "m2c_macros.h"
 typedef struct {
     void *p0, *p1, *p2, *p3;

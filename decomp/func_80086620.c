@@ -1,3 +1,4 @@
+/* keeper_try_catch - The goalkeeper tries to grab the ball: if the shot can be held (or he snatches it from a player) he becomes the owner, knocking the old owner down; otherwise he is thrown back. */
 
 typedef signed char s8;
 typedef unsigned char u8;

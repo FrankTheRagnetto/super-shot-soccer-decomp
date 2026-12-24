@@ -1,3 +1,4 @@
+/* special_fx_03_setup - Prepares the pieces of the on-screen effect of special-shot kind 3 (a spinning ball flash, 8005A508, a spark cloud on the ball and the ball trail) for one team, before special_fx_03_play runs it; kind 3 belongs to teams 4 (slot 2), 6 (slot 1) and 24 (shots 0x09-0x0B). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005A508();

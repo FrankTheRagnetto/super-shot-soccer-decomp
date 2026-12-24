@@ -1,3 +1,4 @@
+/* attack_dir_of_side_in_play - Tells which way the team that has the restart / play is attacking. */
 
 typedef signed char s8;
 typedef unsigned char u8;

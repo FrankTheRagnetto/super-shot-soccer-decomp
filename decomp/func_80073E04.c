@@ -1,3 +1,4 @@
+/* control_release_team1 - Gives a team-1 player back to the computer: goalkeeper behaviour for player 11, normal behaviour otherwise. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 
 typedef struct {

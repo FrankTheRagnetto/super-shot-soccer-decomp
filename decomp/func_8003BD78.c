@@ -1,3 +1,4 @@
+/* player_take_restart_position - Behaviour 0: before a kick-off or other restart, puts a player straight onto his restart spot facing the right way (the kick-off partner beside the centre spot, others outside the circle), then he stands still until given a new job. */
 
 typedef signed char s8;
 typedef unsigned char u8;

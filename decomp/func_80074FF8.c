@@ -1,3 +1,4 @@
+/* rand_byte - Gives a random number from 0 to 255. */
 
 typedef signed char s8;
 typedef unsigned char u8;

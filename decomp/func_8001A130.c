@@ -1,3 +1,4 @@
+/* player_yellow_card - Shows a player a card after a foul: a first card is just recorded (at most 5 booked players per team); a second card sends him off, using one of the team's 3 allowed sending-offs. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 b0, b1, b2, b3, b4; s8 b5; u8 b6, b7; } Slot;

@@ -1,3 +1,4 @@
+/* replay_last_special_ids - Left-over code never used by the game: would read from the newest replay frame which special shot each team had running. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 extern char *D_800FBE70;
 void func_8002D9D4(int *a0, int *a1) {

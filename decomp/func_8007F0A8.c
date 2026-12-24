@@ -1,3 +1,4 @@
+/* net_mid_to_right - Helper for bulging the goal net: the point halfway between a value and the net's +488 edge. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

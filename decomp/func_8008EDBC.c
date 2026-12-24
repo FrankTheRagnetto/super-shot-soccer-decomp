@@ -1,3 +1,4 @@
+/* ambient_start_crowd - Starts (or brings back) the crowd noise over two seconds and starts the job that makes the crowd react to the play. */
 
 typedef signed char s8;
 typedef unsigned char u8;

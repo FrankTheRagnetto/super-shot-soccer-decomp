@@ -1,3 +1,4 @@
+/* replay_buffer_alloc - While a match loads, reserves the 45 KB memory block that records the last 120 frames for the action replay (also borrowed as scratch space to unpack one model). */
 typedef int s32;
 s32 func_800137DC(s32);
 extern s32 D_800FBE70;

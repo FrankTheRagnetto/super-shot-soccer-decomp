@@ -1,3 +1,4 @@
+/* fx_ball_model_tumble_draw - Draws, each frame, the 3D piece of special-shot effect kind 1 that sits on the ball, tumbling over and growing from a start size, and says when it has finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

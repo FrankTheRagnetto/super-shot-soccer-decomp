@@ -1,3 +1,4 @@
+/* player_shoot - The player shoots at goal in one of seven ways, including special shots 6 (bouncing) and 0x1D (dead straight); way 0x12 is the strike of a ball in the air and works even if nobody owns it. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

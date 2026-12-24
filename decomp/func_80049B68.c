@@ -1,3 +1,4 @@
+/* special_keeper_wall_stance - Special kind 31: the team's own goalkeeper takes a blocking stance and stands still for up to about 5 seconds while the special lasts. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { u16 f0; u16 f2; u16 f4; u16 f6; u8 pad[0x28]; int x30; int x34; } S;

@@ -1,3 +1,4 @@
+/* goal_net_setup - At match start gets the goal net ready so it can bend when the ball hits it (just calls goal_net_init). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

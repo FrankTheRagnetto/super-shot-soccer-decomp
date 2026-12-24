@@ -1,3 +1,4 @@
+/* objects_count_and_clear_unused - Would count how many of four match objects (every second one from a start number) are active and then switch off eight objects from another start number; left-over code the shipped game never calls, real purpose unknown. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;

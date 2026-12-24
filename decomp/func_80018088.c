@@ -1,3 +1,4 @@
+/* group_team_points - Gives one team of a group (or of the league) with its total points so far, for the standings and for deciding who goes through. */
 typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 v; u16 pad; } E4;
 typedef struct { s32 pad; E4 e[8]; u8 m[8][8]; } R;

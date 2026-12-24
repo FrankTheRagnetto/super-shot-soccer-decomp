@@ -1,3 +1,4 @@
+/* team_skill_levels_set - Before each match sets how strong each team plays (level 0-15): against the computer the player's side is fixed at 10 and the computer's level grows with the difficulty and the competition round; otherwise both sides get the same level from the difficulty. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

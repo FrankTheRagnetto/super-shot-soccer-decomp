@@ -1,3 +1,4 @@
+/* players_in_box_list - Lists the players of a group (except one) standing inside a rectangle on the pitch and says how many. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

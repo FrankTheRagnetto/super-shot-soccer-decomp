@@ -1,3 +1,4 @@
+/* team_player_in_box - Tells whether any player of a group (except one) is inside a rectangle on the pitch. */
 typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 flags; char pad[0x16]; s32 x; s32 z; char pad2[0xE0]; } P;
 extern P D_800F7D28[];

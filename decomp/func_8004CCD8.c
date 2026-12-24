@@ -1,3 +1,4 @@
+/* ball_push_keep_dir_if_owner - If the player has the ball, changes how fast it rolls and slows but keeps its direction (a dribbling touch). */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef short s16;
 typedef struct { char pad[0x1704]; s16 a; char pad2[0x1724 - 0x1706]; int b; int c; } S;

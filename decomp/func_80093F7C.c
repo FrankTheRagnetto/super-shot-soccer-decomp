@@ -1,3 +1,4 @@
+/* script_start - Starts a 2D screen animation script as background task 6. */
 
 typedef signed char s8;
 typedef unsigned char u8;

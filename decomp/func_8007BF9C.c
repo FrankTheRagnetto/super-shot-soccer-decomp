@@ -1,3 +1,4 @@
+/* ball_kick_long_plain - Kicks the ball (a pass/clearance, not a shot) with one of 8 strengths from the charge bar, long and high, with no curve. (name and description are a best reading, not yet confirmed) */
 typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { char p0[0x1704]; s16 x1704; char p1[0x1728 - 0x1706]; s32 x1728; s32 x172C; s32 x1730; } S;
 extern S D_800F7D28; extern s16 D_800DCCB4[]; extern s32 D_800DCC74[]; extern s32 D_800DCD5C;

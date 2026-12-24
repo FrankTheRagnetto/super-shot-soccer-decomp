@@ -1,3 +1,4 @@
+/* star_markers_draw_unused - Unused leftover: would draw a marker over each human team's special-shot star player, raised when the star is the player being controlled. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj { u16 flags; u8 pad[0x100 - 2]; } Obj;

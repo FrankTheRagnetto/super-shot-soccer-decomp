@@ -1,3 +1,4 @@
+/* script_channel_stop - Stops one channel of the 2D screen animation (its pictures stay where they are). */
 
 typedef signed char s8;
 typedef unsigned char u8;

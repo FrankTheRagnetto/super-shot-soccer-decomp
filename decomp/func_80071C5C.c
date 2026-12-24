@@ -1,3 +1,4 @@
+/* fx_anim_record_get - Finds one 60-byte record of effect-sprite keyframes (a short header and up to six 8-byte frames) used by special-shot effect pictures. (name and description are a best reading, not yet confirmed) */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* special_fx_22_run - Plays the effect of special-move kind 22, the "Charge" tackle of Uruguay, Costa Rica and Argentina: a 3D piece, glowing five-sided rings around the player and a rising 3D shape. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

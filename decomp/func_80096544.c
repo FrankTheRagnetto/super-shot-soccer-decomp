@@ -1,3 +1,4 @@
+/* sprite_get_clut_y - Reads which palette row a screen picture uses, so a menu can light up the chosen option by switching it to the highlighted palette. */
 typedef unsigned short u16; typedef int s32;
 typedef struct { char pad[0x54]; u16 x54; u16 x56; char pad2[0xC8 - 0x58]; } S;
 extern S D_8010C7B8[];

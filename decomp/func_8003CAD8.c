@@ -1,3 +1,4 @@
+/* first_time_kick_move_find - Looks along the ball's predicted flight for the best moment and body move to knock it first time in a given direction (a clearance or a kick into space); gives the move, the frame and the direction, or -1. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

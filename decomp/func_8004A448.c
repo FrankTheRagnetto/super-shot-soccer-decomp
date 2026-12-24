@@ -1,3 +1,4 @@
+/* special26_wind - Special move kind 26 (teams 17, 23, 28): for about 11.5 seconds a wind pushes every high ball along the length of the pitch, stronger when the ball is higher. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

@@ -1,3 +1,4 @@
+/* camera_look_at_target_set - Works out the point the scripted camera looks at this frame (the ball, a player, halfway between the ball and the player who owns it, or a stored spot), keeps it inside the pitch limits and turns it into the camera target. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

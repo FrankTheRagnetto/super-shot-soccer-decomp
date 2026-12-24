@@ -1,3 +1,4 @@
+/* obj_in_attacking_half - Tells whether an object (player or ball) is in the half of the pitch that the given team attacks, i.e. the opponents' half (0 = yes, -1 = no). */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 typedef struct { char pad[0x18]; int x; } O;

@@ -1,3 +1,4 @@
+/* fx_shooter_piece_off - Keeps a piece of special-shot effect kind 19 switched off until the player actually kicks the ball. */
 
 typedef signed char s8;
 typedef unsigned char u8;

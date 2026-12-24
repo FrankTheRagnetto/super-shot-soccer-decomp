@@ -1,3 +1,4 @@
+/* team_player_roles_set - Fills a team's 11 players' tactical roles from its formation number and style (one of three tables). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

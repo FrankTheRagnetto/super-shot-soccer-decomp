@@ -1,3 +1,4 @@
+/* fx_trail_init_6D2B4 - Prepares a special-shot effect of kind 28 made of a row of 30 small pieces: hides them all, clears its counters, sets its start frame and straightens its rotation. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef short s16;
 typedef struct { s16 m[3][3]; int t[3]; } MATRIX;

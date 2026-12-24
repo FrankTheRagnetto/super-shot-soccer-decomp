@@ -1,3 +1,4 @@
+/* control_mark_cpu - While play is live, makes a player the computer team's key player: he runs the same behaviour as a human-driven player but the computer decides for him, with fresh reaction timers. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 
 typedef struct {

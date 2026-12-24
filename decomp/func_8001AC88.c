@@ -1,3 +1,4 @@
+/* player_detail_levels_set - Each frame chooses which players are drawn in full 3D: those on screen, the ball carrier and the two controlled players; the others only get their screen position worked out. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

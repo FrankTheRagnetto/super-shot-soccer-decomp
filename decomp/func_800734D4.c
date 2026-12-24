@@ -1,3 +1,4 @@
+/* player_selectable - Tells whether a player can be taken under control (on the pitch and not busy with a locked action). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

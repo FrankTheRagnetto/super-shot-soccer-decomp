@@ -1,3 +1,4 @@
+/* save_data_unpack - Restores game data from a memory-card buffer: either the options, or a cup in progress (team 0's squad, team records, the two teams, round, 16 cup entries). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_800E9621;

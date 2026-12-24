@@ -1,3 +1,4 @@
+/* player_kick_charged - If the player has the ball he kicks it with the power charged by holding (or, at a throw-in, mashing) the button, in one of five styles. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

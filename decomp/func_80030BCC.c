@@ -1,3 +1,4 @@
+/* carrier_chase_side - For a player close to an opponent who has the ball, tells whether he is chasing him from the side or behind rather than standing between him and the goal, and whether the ball is in front, to the left, to the right or behind him (0 = not chasing). (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

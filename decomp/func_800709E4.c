@@ -1,3 +1,4 @@
+/* fx_debris_spawn_b - Throws one bit of the follow-up special-shot effect from a spot with random sideways push, random upward speed and random spin. */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

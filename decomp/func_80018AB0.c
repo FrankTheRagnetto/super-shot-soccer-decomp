@@ -1,3 +1,4 @@
+/* knockout_advance_round - Plays out a knockout round: the player's team always goes through, every other tie is decided by a coin toss; returns how many teams are left. */
 
 typedef signed char s8;
 typedef unsigned char u8;

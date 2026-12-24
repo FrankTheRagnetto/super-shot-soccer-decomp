@@ -1,3 +1,4 @@
+/* opponent_nearest_ball_any - Finds the opposing outfield player closest to the ball with no distance limit, so a computer ball carrier can see who is pressing him. */
 typedef int s32; typedef unsigned int u32; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 flags; char pad[0xFE]; } P;
 extern P D_800F7D28[];

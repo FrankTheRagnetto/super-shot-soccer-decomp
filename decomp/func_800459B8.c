@@ -1,3 +1,4 @@
+/* special_shot_start - Starts a special shot for a player: records which shot and who, and starts its picture effect. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

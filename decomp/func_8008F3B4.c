@@ -1,3 +1,4 @@
+/* main_menu_run - Runs the main menu (Friendly, Cup, League, Knockout, Options) with its music until the player has chosen and set up a game mode. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 

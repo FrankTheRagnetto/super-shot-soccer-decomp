@@ -1,3 +1,4 @@
+/* player_rating_c - Gives the third ability rating on the player data screen: catching for goalkeepers, passing for defenders and midfielders, passing plus beating the keeper for forwards. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8;
 typedef struct { u8 pad[0xD]; u8 d; u8 e; u8 pad2[4]; u8 x13; u8 x14; } S;
 S *func_800795C0();

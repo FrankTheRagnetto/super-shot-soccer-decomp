@@ -1,3 +1,4 @@
+/* player_set_run_route - The team-tactics script uses it to give an off-ball player a loop of four points to keep running through (for example a decoy or overlapping run), turned around for the team attacking the other way. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 pad[3]; u8 f3; u8 pad2[0x98 - 4]; s32 f98[4][2]; u8 pad3[0xCA - 0xB8]; u8 fCA; u8 pad4[0x100 - 0xCB]; } P;

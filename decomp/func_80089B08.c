@@ -1,3 +1,4 @@
+/* result_goal_list_scroll - On the end-of-match result screen, shows the list of goals and lets the player scroll it up and down until he presses a button to go back. */
 
 typedef signed char s8;
 typedef unsigned char u8;

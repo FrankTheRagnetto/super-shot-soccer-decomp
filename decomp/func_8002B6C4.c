@@ -1,3 +1,4 @@
+/* sky_ground_colors_init - Before the match sets the sky colour for the chosen weather/time (blue day, grey cloudy or rainy, dark night) and the green ground colour. */
 typedef unsigned char u8;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { char pad[0xC]; C3 c; } H;

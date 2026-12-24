@@ -1,3 +1,4 @@
+/* pad_vibration_update - Every frame updates the rumble of both controllers: counts down the short buzz and the strong shake started by tackles and hard knocks, and sends them to the pad only if vibration is ON in the Options. */
 
 typedef signed char s8;
 typedef unsigned char u8;

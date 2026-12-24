@@ -1,3 +1,4 @@
+/* match_objects_reset - Resets all players and the ball to a standing start, reloads the players' abilities and clears who is marked on the ball. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

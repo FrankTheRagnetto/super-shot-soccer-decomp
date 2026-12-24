@@ -1,3 +1,4 @@
+/* model_draw_prims - Draws a whole 3D model (the ball, its shadow and some player parts) by sending each polygon group to the drawing routine for its kind. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

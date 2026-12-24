@@ -1,3 +1,4 @@
+/* shotfx_target_model_draw - Draws, each frame, the 3D shape of a special-shot effect that sits on the spot the move is aimed at, animating its picture, and says when it has finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

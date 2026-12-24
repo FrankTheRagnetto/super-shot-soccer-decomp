@@ -1,3 +1,4 @@
+/* player_behind_ball - Tells whether a player is caught on the wrong side of the ball (further from the goal under attack than the ball), so the switching helper moves control to someone better placed. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { char p0[0x1718]; s32 x1718; s32 x171C; } S;
 extern u8 D_800F0EE5; extern S D_800F7D28; extern s16 D_800F9560[];

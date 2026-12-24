@@ -1,3 +1,4 @@
+/* special_fx_30_run - Plays the effect of goalkeeper special kind 30 (Poland, Italy, the "Wave" save): a rising 3D shape and a turning 3D piece. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

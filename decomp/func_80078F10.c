@@ -1,3 +1,4 @@
+/* player_dribble_chase_speed_get - Turns a player's byte 6 into the speed he uses when he pushes the ball ahead and runs after it while dribbling. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

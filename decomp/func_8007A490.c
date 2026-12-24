@@ -1,3 +1,4 @@
+/* ball_shot_to_goal_centre - Fires a shot at the middle of the goal the kicker attacks: a normal shot whose lift depends on the distance to the goal and to the goalkeeper, a flat ground shot, or a slower rising shot, and counts it in the shot statistics. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

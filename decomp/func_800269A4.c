@@ -1,3 +1,4 @@
+/* offside_player_involved - Checks the players caught offside and returns the first one who actually plays the ball, remembering his spot for the free kick. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

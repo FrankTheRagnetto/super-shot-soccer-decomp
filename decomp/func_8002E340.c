@@ -1,3 +1,4 @@
+/* obj_predict_speed - Works out how fast a player will be going after a number of frames if he keeps accelerating or slowing as now. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 int func_8002E340(int *p, unsigned short n) {
     int i;

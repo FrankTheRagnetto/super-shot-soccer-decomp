@@ -1,3 +1,4 @@
+/* body_part_draw - Draws the polygons of one body part of a player with the game's fast hand-written 3D routine, picking one of two variants per polygon group. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

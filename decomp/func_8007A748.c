@@ -1,3 +1,4 @@
+/* special_shot_f01_lob - Fires the special shot of family 1: a high lob towards the goal the kicker attacks, longer the farther away he is. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_800F9428[];

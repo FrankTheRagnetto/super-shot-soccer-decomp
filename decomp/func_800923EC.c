@@ -1,3 +1,4 @@
+/* goal_list_add - Adds the goal just scored to the match records: the team's goals for the period, the goal list with the running score (up to 32 goals) and, unless it was carried in, takes it off the scorer's missed-shot tally. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 team; u8 who; u8 kind; u8 c; u8 d; u8 e; u8 f; u8 pad; s32 time; } Ev;

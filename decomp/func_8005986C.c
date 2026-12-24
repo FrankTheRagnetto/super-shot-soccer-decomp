@@ -1,3 +1,4 @@
+/* fx_timer_untick - Moves an effect's frame counter back by one, unless the effect is frozen. */
 typedef unsigned char u8; typedef unsigned short u16;
 int func_800598AC(u8);
 /* second function at 8005986C, merged into func_8005982C by the split */

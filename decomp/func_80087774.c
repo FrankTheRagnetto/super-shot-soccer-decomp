@@ -1,3 +1,4 @@
+/* shootout_mark_scored_draw - Draws the "scored" mark in one box of the penalty-shootout board. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 
 typedef struct { s32 unk0; s16 x; s16 y; s32 rest[7]; } Cfg;     /* 0x24 */

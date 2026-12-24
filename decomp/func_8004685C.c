@@ -1,3 +1,4 @@
+/* ball_in_own_penalty_area - Tells whether the ball is inside the penalty area a player's team defends (a margin makes the area smaller); used by the goalkeeper and by the special-move lookup. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { char p0[0x1718]; s32 x1718; s32 x171C; } G;
 extern G D_800F7D28;

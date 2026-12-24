@@ -1,3 +1,4 @@
+/* sprite_all_fade_out - Makes every 2D screen object fade its colour down to nothing over a number of frames. */
 typedef unsigned char u8;
 typedef int s32;
 #include "m2c_macros.h"

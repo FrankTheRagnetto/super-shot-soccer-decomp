@@ -1,3 +1,4 @@
+/* prematch_setup_task - Background job that runs the pre-match team setup screen, then applies the substitutions chosen there for both teams and puts players and ball at their kick-off spots. */
 typedef int s32; typedef signed char s8; typedef unsigned char u8;
 typedef struct { s32 w[6]; } B24;
 extern u8 D_801034E9;

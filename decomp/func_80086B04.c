@@ -1,3 +1,4 @@
+/* match_clock_tick - Moves the match clock forward while the ball is in play, fills the special-shot gauges, and tells whether the half still has time left. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

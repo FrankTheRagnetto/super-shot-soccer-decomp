@@ -1,3 +1,4 @@
+/* special_fx_27_setup - Prepares the six on-screen pieces of the effect of special-move kind 27, the "Tower" move of France, Nigeria and England ("Eiffel Tower", "Oil Tower", "Big Ben"), for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005FBCC();

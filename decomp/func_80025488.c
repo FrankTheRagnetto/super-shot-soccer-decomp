@@ -1,3 +1,4 @@
+/* player_nearest_center - Finds the player of a team whose place on the pitch is closest to the centre spot (the one who takes the kick-off). */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; char pad[0x96]; s32 x98; s32 x9C; char pad2[0x60]; } P;
 extern P D_800F7D28[];

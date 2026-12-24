@@ -1,3 +1,4 @@
+/* team_grid_cursor_move - Moves a player's cursor on the 12x3 team-select grid, skipping empty squares and the team the other player already chose. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* fx_piece_reset_0x5A - Prepares a second 3D piece of special-shot effect kind 8: sets its start frame, clears two counters and straightens its rotation. */
 typedef int s32; typedef short s16; typedef unsigned short u16;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;
 typedef struct { char pad[0x24]; MATRIX mat; char pad2[0x12]; s16 a; s16 b; u16 c; } O;

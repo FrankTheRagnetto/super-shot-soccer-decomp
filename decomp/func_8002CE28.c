@@ -1,3 +1,4 @@
+/* replay_record_frame - Every frame writes the position and pose of all 22 players and the ball, plus who has the ball and the special-shot effect state, into the action-replay recorder, keeping the last 120 frames (2 seconds). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

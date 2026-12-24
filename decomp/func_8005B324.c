@@ -1,3 +1,4 @@
+/* fx_sprite3d_init - Sets up an effect sprite that starts from the camera's point of view, picking its picture for the home or away team. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef unsigned short u16; typedef short s16;
 typedef struct { s16 x, y, w, h; } RECT;
 typedef struct { u8 pad[0x10]; u8 unk10; u8 pad11[3]; } Ent14;

@@ -1,3 +1,4 @@
+/* ball_straight_at_player_check_unused - A left-over check, switched off in the finished game, that would tell whether the ball is flying straight at a player through the middle of the pitch; it always answers "no". */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

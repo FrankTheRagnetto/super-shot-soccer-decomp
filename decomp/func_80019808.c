@@ -1,3 +1,4 @@
+/* roster_condition_drift - Between competition matches moves each of the player's 20 squad members' day-form one step up or down by chance (kept 0-4). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

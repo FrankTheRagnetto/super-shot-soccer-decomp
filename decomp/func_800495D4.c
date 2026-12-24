@@ -1,3 +1,4 @@
+/* special_steer_run - Special kind 12: the player runs with the ball in special mode and keeps steering, with the pad if human or toward the goal if computer, until the special ends. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

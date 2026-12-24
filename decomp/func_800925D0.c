@@ -1,3 +1,4 @@
+/* debug_cheat_task - Developer cheat loop left in the game: buttons fill both special-shot gauges, add goals, jump the match clock or pause tasks. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u16 held; u16 pressed; } Pad;

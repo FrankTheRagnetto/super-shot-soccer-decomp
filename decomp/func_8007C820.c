@@ -1,3 +1,4 @@
+/* ball_deflect_half_speed - Makes the ball glance off a player in a new direction at half its speed and flat, for deflections where the ball just brushes him. */
 typedef int s32; typedef short s16;
 typedef struct { char pad[0x1704]; s16 a; char pad2[0x22]; s32 b; s32 pad3; s32 c; } G;
 extern G D_800F7D28;

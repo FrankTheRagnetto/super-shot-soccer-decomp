@@ -1,3 +1,4 @@
+/* frame_draw_stadium_only - Each frame draws only the stadium surroundings (stadium, sky, flags, weather) without players or ball, for the moments outside live play. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef signed char s8;
 typedef struct { int w[5]; } R;

@@ -1,3 +1,4 @@
+/* tim_clut_list_load - Sends the colour palettes of a list of pictures into video memory. */
 #include "m2c_macros.h"
 typedef unsigned int u32; typedef short s16;
 typedef struct { s16 x, y, w, h; } RECT;

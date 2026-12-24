@@ -1,3 +1,4 @@
+/* special_shot_finish - Ends a team's special shot: if its effect was still on, starts the follow-up effect when that shot has one, then clears the marks. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 a, b, c; } Tri;

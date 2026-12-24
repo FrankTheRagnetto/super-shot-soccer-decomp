@@ -1,3 +1,4 @@
+/* ball_stop_if_owner - If the player has the ball, stops it dead (keeping its direction) so he can hold it still. */
 
 typedef signed char s8;
 typedef unsigned char u8;

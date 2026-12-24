@@ -1,3 +1,4 @@
+/* special_fx_33_run - Plays the common follow-up effect at the ball after a special shot ends (bursts of flying bits around where the ball is), with its sounds. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

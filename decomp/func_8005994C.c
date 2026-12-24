@@ -1,3 +1,4 @@
+/* special_fx_frame_set - Stores the current frame number of a team's running special-shot effect (0 at start, 0xFFFF when it ends) for the action replay. */
 typedef unsigned short u16; typedef unsigned char u8;
 extern u16 D_800FC3F8;
 extern u16 D_800FC3FA;

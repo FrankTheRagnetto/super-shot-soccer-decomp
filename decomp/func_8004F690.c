@@ -1,3 +1,4 @@
+/* ball_trap_cooldown_reset - Clears the short wait (16 frames) that stops players from automatically trapping a loose ball right after someone touched it, when the match scene is set up. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

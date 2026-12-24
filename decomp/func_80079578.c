@@ -1,3 +1,4 @@
+/* player_record_index_get - Tells which record of the team data file belongs to a player on the pitch. */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 typedef struct { u8 b[8]; } E;

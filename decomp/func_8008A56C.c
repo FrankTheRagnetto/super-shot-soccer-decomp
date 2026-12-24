@@ -1,3 +1,4 @@
+/* team_attitude_update - Chooses how attacking or defensive each computer-controlled team plays, from its club, the period, the time and the score, before each restart of play. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8  D_800F0E96;

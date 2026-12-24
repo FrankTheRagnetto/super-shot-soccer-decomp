@@ -1,3 +1,4 @@
+/* sprite_anim_get - Finds the description of a small sprite animation (which pictures to show and for how long) by its number, for the special-shot effects. */
 
 typedef signed char s8;
 typedef unsigned char u8;

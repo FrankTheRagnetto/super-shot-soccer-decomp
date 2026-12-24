@@ -1,3 +1,4 @@
+/* special_aura_holder_pose - For special kind 13: the player with the ball turns to it and holds his pose for a quarter of a second, while the special knocks down opponents who come close in front of him. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 extern unsigned short D_800F9560[];
 void func_8004B974(void *, int);

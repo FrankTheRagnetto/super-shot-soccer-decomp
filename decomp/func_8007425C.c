@@ -1,3 +1,4 @@
+/* control_mark_both - Marks the currently controlled player of each team as human-driven and wires him to his controller. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

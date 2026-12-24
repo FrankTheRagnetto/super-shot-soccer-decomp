@@ -1,3 +1,4 @@
+/* exec_program - Loads another PlayStation program from the disc and jumps into it, ending the main game program. */
 
 typedef unsigned char u8;
 typedef int s32;

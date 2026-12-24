@@ -1,3 +1,4 @@
+/* pad_direction_or_facing - Gives the direction a player's controller is pushing (turned by the camera), or the way the player is facing if nothing is pressed; used to aim first-time passes and goalkeeper kicks. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

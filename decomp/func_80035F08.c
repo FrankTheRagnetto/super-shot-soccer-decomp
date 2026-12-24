@@ -1,3 +1,4 @@
+/* player_knocked_over_hit - Knocks a player over after a hard hit (body collision, a goalkeeper bumping him, a hard ball); if he had the ball it goes loose, credited to the victim when the hitter was a goalkeeper. */
 
 typedef signed char s8;
 typedef unsigned char u8;

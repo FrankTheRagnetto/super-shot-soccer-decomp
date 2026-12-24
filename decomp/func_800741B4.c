@@ -1,3 +1,4 @@
+/* outfield_wait_all_normal - Checks whether every outfield player is back in normal computer play, nudging any that are not. */
 typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 flags; u8 a; u8 st; char pad[0xFC]; } P;
 extern P D_800F7D28[];

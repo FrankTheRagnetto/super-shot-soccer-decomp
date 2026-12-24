@@ -1,3 +1,4 @@
+/* knockout_opponent - Finds a team's opponent in the current knockout round (its neighbour in the list). */
 typedef unsigned char u8; typedef int s32;
 extern s32 D_800D08EC; extern s32 D_800D08F0; extern u8 D_800FA130[][0x11];
 s32 func_80018C1C(s32 arg0) {

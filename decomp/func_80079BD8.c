@@ -1,3 +1,4 @@
+/* ball_object_reset - Puts the ball object back to a clean state: on the pitch at the centre spot, not moving or spinning, with its normal gravity and bounce. */
 
 typedef struct 
 {

@@ -1,3 +1,4 @@
+/* bracket_markers_move_up - Animation step of the bracket: lifts the markers of the teams that won up one level, 2 pixels a frame, while the player's marker keeps blinking. */
 typedef signed char s8; typedef int s32;
 typedef struct { s32 x; s32 y; } V;
 void func_80096474(s8, s32, V *); void func_80096438(s8, s32, V *); void func_80016A44(void); void func_800149AC(s32);

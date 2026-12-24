@@ -1,3 +1,4 @@
+/* point_box_region - Tells where a point lies compared with a rectangle: 0 inside, or 1 to 8 for the eight areas around it (behind, in front, to the sides, corners). */
 
 typedef signed char s8;
 typedef unsigned char u8;

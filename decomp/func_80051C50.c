@@ -1,3 +1,4 @@
+/* special_fx_01_setup - Prepares the five pieces of the on-screen effect of special-shot kind 1 (shots 0x03-0x05, owned by teams 4, 21 and 27) for one team. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 void func_80061ED4(void *, u16, u8, u8);

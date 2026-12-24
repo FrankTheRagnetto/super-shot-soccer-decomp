@@ -1,3 +1,4 @@
+/* sound_shutdown - Stops all music and sounds, closes every loaded sound bank and shuts the sound system down (before another program starts). */
 typedef signed char s8; typedef short s16; typedef int s32;
 extern s16 D_8010C420;
 extern s8 D_8010C2F0;

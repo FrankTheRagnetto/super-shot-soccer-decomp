@@ -1,3 +1,4 @@
+/* ball_set_lift_for_target - Works out how long the ball will fly to its target and the upward push needed to arrive at the target height. */
 #include "m2c_macros.h"
 typedef struct {
     char pad0[0x1720];

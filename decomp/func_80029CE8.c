@@ -1,3 +1,4 @@
+/* formation_zone_update_rev - Same as the zone update but for the team playing towards the other goal (zones counted from the other end). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

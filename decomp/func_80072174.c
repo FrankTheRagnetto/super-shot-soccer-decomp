@@ -1,3 +1,4 @@
+/* control_switch_tasks_start - Starts the helpers that keep choosing which player each team's controller (or the computer) moves, once play is live. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

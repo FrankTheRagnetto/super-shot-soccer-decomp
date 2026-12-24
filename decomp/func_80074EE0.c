@@ -1,3 +1,4 @@
+/* mem_compare_n_unused - Checks whether two texts are the same for up to a given number of letters, stopping at the end of the first one (0 = same, -1 = different); a general helper that the finished game never calls. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

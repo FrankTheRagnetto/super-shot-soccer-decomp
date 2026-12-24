@@ -1,3 +1,4 @@
+/* match_teams_reset - At the start of every match gets both teams ready: gives team 1 its club's default formation and style, clears the goal log, works out each team's attitude, fills both teams' 11 position roles and resets substitutions, cards and line-ups. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

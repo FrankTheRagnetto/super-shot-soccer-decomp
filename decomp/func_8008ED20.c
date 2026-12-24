@@ -1,3 +1,4 @@
+/* scene_variant_random - Rolls a random match setting: 0 most of the time (60%), otherwise 1 or 2 (20% each). */
 
 typedef signed char s8;
 typedef unsigned char u8;

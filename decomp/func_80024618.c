@@ -1,3 +1,4 @@
+/* camera_aim_nudge_by_owner_unused - Would shift the camera's aim point a little along the pitch depending on where the ball carrier is on screen and which team is asked; left-over code the shipped game never calls. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

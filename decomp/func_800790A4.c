@@ -1,3 +1,4 @@
+/* player_speed_get - Gives a player's running speed without the ball from his record (byte 10), raised or lowered by his team's strength level. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

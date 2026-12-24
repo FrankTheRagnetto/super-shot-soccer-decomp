@@ -1,3 +1,4 @@
+/* ball_set_speed_lift_dist - Sets the ball's speed for a given distance and the upward push it needs to land at its target height. */
 typedef int s32; typedef unsigned short u16; typedef unsigned int u32;
 typedef struct { char pad[0x1720]; s32 a; s32 b; s32 c; s32 pad2; s32 d; char pad3[0x38]; u16 e; char pad4[0x26]; s32 f; } G;
 extern G D_800F7D28;

@@ -1,3 +1,4 @@
+/* replay_special_end_interrupted - In a replay, when a recorded special shot was cut short (player knocked down, keeper caught it), plays its interrupted-ending effect (if any) and puts the normal colours back. */
 typedef unsigned char u8; typedef int s32;
 extern u8 D_800D16E8[];
 void D_800515CC(void);

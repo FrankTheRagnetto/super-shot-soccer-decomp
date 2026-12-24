@@ -1,3 +1,4 @@
+/* marker_sprite_draw - Draws one team's player marker picture at a point on screen (taller version when asked). */
 typedef int s32; typedef short s16;
 typedef struct { s32 a; s16 x, y, w, h; s32 rest[6]; } S36;
 typedef struct { s32 w[5]; } T20;

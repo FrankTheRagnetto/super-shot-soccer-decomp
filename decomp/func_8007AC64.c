@@ -1,3 +1,4 @@
+/* special_shot_f1D_straight - Fires the special shot of family 0x1D: a very fast dead-straight ball at the middle of the goal, with no arc and no gravity. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

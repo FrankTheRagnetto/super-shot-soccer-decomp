@@ -1,3 +1,4 @@
+/* ball_bounce_lengthways - Bounces the ball back off a goal surface facing the pitch (front of a post or back of the net) and tells the special shot it hit the goal. */
 
 typedef signed char s8;
 typedef unsigned char u8;

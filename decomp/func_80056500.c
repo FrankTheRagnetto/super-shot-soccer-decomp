@@ -1,3 +1,4 @@
+/* special_fx_21_setup - Gets ready the on-screen pieces of the effect for special-shot kind 21 (a rising 3D shape plus one more piece) for one team. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 void func_80066A28(void *, u16, u8, u8);

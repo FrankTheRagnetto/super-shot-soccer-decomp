@@ -1,3 +1,4 @@
+/* special_fx_19_setup - Prepares the effect of special-shot kind 19, the special pass (shots 0x39-0x3B, owned by teams 0, 26 and 29), and clears that team's 'special pass just kicked' trigger. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

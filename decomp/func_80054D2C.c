@@ -1,3 +1,4 @@
+/* special_fx_14_setup - Prepares the pieces of the on-screen effect of special-shot kind 14 (shots 0x2A-0x2C, owned by teams 10, 27 and 34) for one team. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

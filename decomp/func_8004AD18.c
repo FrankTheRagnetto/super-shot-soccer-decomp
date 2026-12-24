@@ -1,3 +1,4 @@
+/* special_shockwave_user_pose - During the shockwave special (kind 27) the player who used it stands still and cannot be picked while the ball is loose (at most 1.5 seconds), then plays on. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16;
 extern u8 D_800F0F42;

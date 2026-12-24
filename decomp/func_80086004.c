@@ -1,3 +1,4 @@
+/* ball_forecast_enters_own_goal - Looks through the ball's 48-frame forecast for the first moment it will be inside the player's own goal (past the line, between the posts, under the bar) and says which frame. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef int s32;

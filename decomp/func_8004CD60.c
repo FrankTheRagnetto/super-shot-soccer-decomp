@@ -1,3 +1,4 @@
+/* ball_stick_to_feet - If the player has the ball, places it just in front of his feet and makes it move with him. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { char p0[0x1704]; u16 x1704; char p1[0x1718 - 0x1706]; s32 x1718; s32 x171C; char p2[0x1730 - 0x1720]; s32 x1730; s32 x1734; } G;
 typedef struct { char p0[0xA]; u16 xA; char p1[0x18 - 0xC]; s32 x18; s32 x1C; char p2[0x30 - 0x20]; s32 x30; } S;

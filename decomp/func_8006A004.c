@@ -1,3 +1,4 @@
+/* fx_piece_reset_0x3C - Prepares a 3D piece of a special-shot effect: sets the frame its clock starts from and puts its rotation back to straight. */
 typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;
 typedef struct { char pad[0x14]; MATRIX mat; char pad2[8]; u16 x3C; } S;

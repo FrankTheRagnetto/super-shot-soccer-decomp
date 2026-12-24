@@ -1,3 +1,4 @@
+/* sprite_set_field56 - Writes the stored number at offset 0x56 of a 2D screen object. */
 
 typedef signed char s8;
 typedef unsigned char u8;

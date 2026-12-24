@@ -1,3 +1,4 @@
+/* teams_refresh_for_restart - Before play restarts applies any line-up changes (substitutions), reloads the players changed, resets players and ball, sets each team's attitude from the score, and picks the player each controller moves. (name and description are a best reading, not yet confirmed) */
 
 typedef signed char s8;
 typedef unsigned char u8;

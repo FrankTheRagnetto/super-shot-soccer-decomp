@@ -1,3 +1,4 @@
+/* run_pose_hold_while_dashing - Points a player in his new running direction, starts the matching running pose and keeps it for a few frames while the sprint input stays held and nothing changes; used when a defender runs at the ball carrier. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

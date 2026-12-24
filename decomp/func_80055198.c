@@ -1,3 +1,4 @@
+/* special_fx_15_play - Plays the on-screen effect of special-shot kind 15 (the charge that knocks over everyone close) for the team that used it, frame by frame until all its pieces and its sounds are done; kind 15 belongs to teams 17 and 30 (shots 0x2D-0x2E). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

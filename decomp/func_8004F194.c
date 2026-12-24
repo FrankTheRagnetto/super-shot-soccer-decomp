@@ -1,3 +1,4 @@
+/* heading_to_intercept_owner - Gives the direction a player should run to cut off the ball carrier (aiming where he will be), except when a human carrier is in the middle of a special move: then he keeps his current direction. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

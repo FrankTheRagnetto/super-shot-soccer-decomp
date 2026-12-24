@@ -1,3 +1,4 @@
+/* special_fx_02_play - Plays the on-screen effect of special-shot kind 2 (a special shot aimed off to one side) for the team that used it, frame by frame until all its pieces and its sounds are done; kind 2 belongs to teams 11 and 19 (shots 0x06-0x07). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

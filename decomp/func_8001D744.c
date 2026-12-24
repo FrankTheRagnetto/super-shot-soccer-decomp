@@ -1,3 +1,4 @@
+/* players_anim_blend_clear - At every restart of play makes all 22 players show their new pose at once instead of blending in from the old one. */
 
 typedef signed char s8;
 typedef unsigned char u8;

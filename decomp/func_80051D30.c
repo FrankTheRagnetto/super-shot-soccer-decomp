@@ -1,3 +1,4 @@
+/* special_fx_01_play - Plays the on-screen effect of special-shot kind 1 (the special lob) for the team that used it, frame by frame until all its pieces and its sounds are done; kind 1 belongs to teams 4 (record 10), 21 and 27 (shots 0x03-0x05). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* team0_tactics_default - Gives team 0 its club's default formation and style from the club table and resets its attitude to neutral. */
 
 typedef signed char s8;
 typedef unsigned char u8;

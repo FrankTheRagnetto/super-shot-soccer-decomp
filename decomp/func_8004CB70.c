@@ -1,3 +1,4 @@
+/* angle_sub_signed - Gives the signed difference between two directions (which way to turn). */
 typedef unsigned char u8; typedef short s16; typedef int s32; typedef unsigned int u32;
 extern u32 D_800EC598[][22];
 s16 func_8004CB70(s16 arg0, s16 arg1) {

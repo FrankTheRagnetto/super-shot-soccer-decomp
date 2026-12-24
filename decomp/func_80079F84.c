@@ -1,3 +1,4 @@
+/* ball_launch_start - Sends the ball off with a given direction, speed, slowdown, lift and gravity and starts the ball's movement job; used for knocks, stops, pushes and pop-aways. */
 
 typedef int s32;
 typedef short s16;

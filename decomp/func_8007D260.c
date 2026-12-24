@@ -1,3 +1,4 @@
+/* lead_distance_by_speed - Scales how far ahead of a team-mate a pass is aimed by how fast that team-mate is running (faster runner, longer lead). */
 typedef int s32;
 extern s32 D_800DCA18[];
 extern s32 D_800DCB38[];

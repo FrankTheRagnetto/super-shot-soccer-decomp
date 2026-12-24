@@ -1,3 +1,4 @@
+/* player_nearest_landing_selectable - Finds the team's selectable player closest to where a kicked ball will come down (or where the carrier will be in 15 frames), so control goes to the one who can reach it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

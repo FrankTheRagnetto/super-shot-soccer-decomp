@@ -1,3 +1,4 @@
+/* player_place_around_ball - Puts a player at a set angle and distance from the ball (for corners and other set pieces), side-stepping him round to face that way. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

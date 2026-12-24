@@ -1,3 +1,4 @@
+/* effect_model_193_load - Loads the 18-piece 3D model (archive file 0x193) used by the after-goal/restart scene and by some special-shot effects, and prepares it hidden. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

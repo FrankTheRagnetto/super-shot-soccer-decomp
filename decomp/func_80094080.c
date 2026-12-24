@@ -1,3 +1,4 @@
+/* script_play_wait - Starts a 2D screen animation on top of what is already showing and waits until it has finished, used by the skippable title intro. */
 typedef unsigned char u8; typedef int s32;
 
 typedef struct { u8 data[0x14]; } Slot;

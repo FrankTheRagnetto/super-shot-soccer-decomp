@@ -1,3 +1,4 @@
+/* team_sfx_play - Plays one of the 12 team-specific sounds (from the home or away team's own sound bank) at the effects volume, optionally fading it in, mainly for special-shot effects. */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

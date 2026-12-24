@@ -1,3 +1,4 @@
+/* ball_set_lift_fraction - Sets the ball's upward push for only part of its flight time while still landing at the target height; nothing in the game calls it (leftover). (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

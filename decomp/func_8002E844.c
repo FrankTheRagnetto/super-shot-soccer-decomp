@@ -1,3 +1,4 @@
+/* match_kill_object_tasks - Stops the jobs of the 24 match objects except number 22. */
 #include "m2c_macros.h"
 typedef unsigned short u16;
 void func_800147A8(int);

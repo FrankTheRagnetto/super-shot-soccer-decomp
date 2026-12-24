@@ -1,3 +1,4 @@
+/* ball_shown_no_special - Tells whether the ball should be visible: answers 0 while either team is doing a special of kind 7, 14 or 16 (the ball is hidden then), otherwise 1. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

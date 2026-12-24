@@ -1,3 +1,4 @@
+/* run_anim_start_frame - When a running player switches to another running animation, picks the frame to start it on so his stride stays on the same foot. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* zone_has_player - The team-tactics script asks it whether a player stands inside one of the 40 pitch zones (opcode 0x16 for its own team, 0x17 for the opponents); in practice it only ever looks at the team's player number 1. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

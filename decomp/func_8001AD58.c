@@ -1,3 +1,4 @@
+/* clamp_screen_point - Copies a screen point and keeps it inside the visible area, so the arrows over players stay on screen even when the player is off camera. */
 
 typedef signed char s8;
 typedef unsigned char u8;

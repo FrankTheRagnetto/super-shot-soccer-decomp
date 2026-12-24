@@ -1,3 +1,4 @@
+/* special_fx_17_run - Plays the on-screen effect of special-move kind 17 (Uruguay's and Portugal's second move, probably "La Plata Dribble" / "Ocean Wave") for the team that used it, frame by frame with its sounds, until every piece has finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

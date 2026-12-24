@@ -1,3 +1,4 @@
+/* shotfx_ball_sparkcloud_init - Prepares a cloud of up to 30 sparkles that pop up around the ball during a special-shot effect: hides them all, clears counters, straightens its orientation. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;
 typedef struct { char pad[0xB]; u8 x; char pad2[2]; } E;

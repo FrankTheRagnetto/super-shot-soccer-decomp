@@ -1,3 +1,4 @@
+/* player_first_time_kick - When the ball arrives loose, the player hits it first time: a pass to a team-mate or a kick into space. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

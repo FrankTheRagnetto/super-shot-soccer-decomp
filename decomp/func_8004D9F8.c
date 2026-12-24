@@ -1,3 +1,4 @@
+/* move_to_point_avoid_ball_unused - Unused leftover: would send a player to a spot, pushed away from the ball if too close; nothing in the game calls it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 s32 ratan2_v4(s32, s32);

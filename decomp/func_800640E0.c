@@ -1,3 +1,4 @@
+/* fx26_scrolling_tiles_init - Prepares the big scrolling tiled picture (a 3x3 grid of picture squares, kept twice for the two screen buffers) that sweeps across the screen during the effect of special move kind 26, by choosing its picture from the effect table and setting its start frame. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

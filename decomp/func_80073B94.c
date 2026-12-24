@@ -1,3 +1,4 @@
+/* controlled_set_team0 - Makes a team-0 player the one its controller moves and gives him the behaviour for the restart he is taking (kick-off, free kick, corner...). */
 
 typedef signed char s8;
 typedef unsigned char u8;

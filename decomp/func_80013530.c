@@ -1,3 +1,4 @@
+/* empty_stub_after_screen_mode - An empty routine that does nothing; a leftover sitting right after the screen-mode setup and never used by the game. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

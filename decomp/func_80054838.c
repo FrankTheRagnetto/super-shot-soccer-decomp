@@ -1,3 +1,4 @@
+/* special_fx_12_play - Plays the on-screen effect of special-shot kind 12 (the steering run) for the team that used it, frame by frame until all its pieces and its sounds are done; kind 12 belongs to teams 13 and 32 (shots 0x24-0x25). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

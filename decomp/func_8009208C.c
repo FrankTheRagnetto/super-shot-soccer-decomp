@@ -1,3 +1,4 @@
+/* own_goal_record - Records an own goal: counts it for the team that benefits in the current period, with no scorer and no assist. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 
 typedef struct {

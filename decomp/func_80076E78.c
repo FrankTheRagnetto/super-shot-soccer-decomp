@@ -1,3 +1,4 @@
+/* camera_reset - Puts the camera back to a starting state looking at the ball from a given angle and distance with default limits; nothing in the game calls it. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef signed char s8; typedef short s16; typedef int s32;
 typedef struct { s32 x, y, z; } V3;

@@ -1,3 +1,4 @@
+/* special_fx_02_setup - Prepares the pieces of the on-screen effect of special-shot kind 2 (a spinning ball flash, the ball trail, 8005A508 and two 3D pieces from a table turned to the shooter (shotfx_piece_init_tbl)) for one team, before special_fx_02_play runs it; kind 2 belongs to teams 11 and 19 (shots 0x06-0x07). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005A508();

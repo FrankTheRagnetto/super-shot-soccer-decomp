@@ -1,3 +1,4 @@
+/* special_shot_f06_bounce - Fires the special shot of family 6 at the middle of the goal: a fairly slow, high, heavy ball that bounces several times on its way in. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

@@ -1,3 +1,4 @@
+/* league_won_ending - After the player finishes first in the 8-team League, plays his team's ending movie, unlocks hidden team 32 in team select and goes to the memory-card save. */
 typedef int s32; typedef unsigned short u16; typedef unsigned char u8;
 extern u8 D_800F77AD, D_8010C546;
 void func_800137A0(void);

@@ -1,3 +1,4 @@
+/* shotfx_piece_init_at_player - Places a 3D piece of special-shot effect kind 27 on the shooter's spot, at a height from a table, with a random spin, and sets its start frame. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

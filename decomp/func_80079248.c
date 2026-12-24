@@ -1,3 +1,4 @@
+/* keeper_run_speed_get - Gives a goalkeeper's running speed when he moves to stop a shot (byte 16 of his record), raised or lowered by his team's strength level. */
 typedef int s32; typedef unsigned char u8;
 typedef struct { char pad[0x10]; u8 k; } R;
 extern s32 D_800DC270[];

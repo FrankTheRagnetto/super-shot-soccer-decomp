@@ -1,3 +1,4 @@
+/* cd_music_loop_check - Called by the CD drive while music plays: when the track runs past its end it jumps back to the start so the music loops (or pauses it if looping is off). */
 typedef unsigned char u8; typedef short s16;
 typedef struct { u8 minute; u8 second; u8 sector; u8 track; } CdlLOC;
 extern s16 D_8010477C;

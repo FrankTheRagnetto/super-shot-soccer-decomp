@@ -1,3 +1,4 @@
+/* substitution_record - Records one substitution: puts the 'player in / player out' notice on screen and marks the outgoing player as substituted so he cannot come back. */
 typedef int s32; typedef unsigned char u8;
 typedef struct { u8 a, b, c, d; s32 e; } E;
 extern u8 D_800FA33B[];

@@ -1,3 +1,4 @@
+/* player_free_play_move - Behaviour 2 and 3 of a computer-controlled player: keeps moving him toward his current target spot, choosing to stand, turn on the spot, walk, jog, run or sprint (always sprinting in behaviour 3) with the right animations and turns, so the team keeps its shape and makes its runs. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

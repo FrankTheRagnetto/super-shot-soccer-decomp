@@ -1,3 +1,4 @@
+/* ball_near_hand - Tells whether the ball is within a given distance of the tracked player's hand, so a goalkeeper knows he can grab it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

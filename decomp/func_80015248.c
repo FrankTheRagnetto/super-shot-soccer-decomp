@@ -1,3 +1,4 @@
+/* world_coord_init - Resets the world's base position and rotation that all 3D models of the match hang from. */
 
 typedef signed char s8;
 typedef unsigned char u8;

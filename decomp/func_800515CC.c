@@ -1,3 +1,4 @@
+/* special_fx_followup_task - Background task that plays the after-effect of a team's special shot when it finishes, if that shot has one. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern u8 D_800D9508[][2];

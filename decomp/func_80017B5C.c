@@ -1,3 +1,4 @@
+/* memcard_save_competition - Runs the memory-card screen to save the cup, league or knockout in progress, then rebuilds the competition screen so the player can carry on. */
 typedef unsigned char u8; typedef short s16; typedef int s32;
 extern u8 D_800F77AD;
 void func_80013324(s32);

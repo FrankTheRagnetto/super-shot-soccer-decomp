@@ -1,3 +1,4 @@
+/* special_fx_30_setup - Prepares the two on-screen pieces of the effect of goalkeeper special kind 30 (Poland's and Italy's keeper move, "Baltic Wave" / "Azzuri Wave") for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005FBCC();

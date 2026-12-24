@@ -1,3 +1,4 @@
+/* match_weather_time_set - Sets the match's look from two choices, weather and day/night: which stadium lighting set, rain or not, and the sky colour. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef int s32;
 typedef unsigned char u8;

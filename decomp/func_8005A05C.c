@@ -1,3 +1,4 @@
+/* line_from_points_unused - Works out the straight line passing through two points; only used by a helper the game never calls. */
 typedef int s32;
 
 void func_8005A05C(s32 *arg0, s32 *arg1, s32 *arg2);

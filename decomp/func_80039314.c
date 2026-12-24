@@ -1,3 +1,4 @@
+/* player_deep_on_wing_unused - Would tell whether a player is far back in his own half (beyond a given distance toward his own goal) and out wide near a touchline; left-over code the shipped game never calls. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

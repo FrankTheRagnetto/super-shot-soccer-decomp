@@ -1,3 +1,4 @@
+/* match_resume_tasks - Unfreezes the match after a pause. */
 typedef int s32; typedef unsigned char u8;
 extern u8 D_800F7852;
 void func_80014728(s32);

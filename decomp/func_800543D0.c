@@ -1,3 +1,4 @@
+/* special_fx_11_setup - Prepares the pieces of the on-screen effect of special-shot kind 11 (shots 0x21-0x23, owned by team 0 record 9 and team 21 record 8) for one team. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 void func_8005BBFC(void *, u16, u8, u8);

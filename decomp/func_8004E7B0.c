@@ -1,3 +1,4 @@
+/* nearest_of_ten_to_point - Finds which of 10 players (one team) is closest to a point, and how far. */
 #include "m2c_macros.h"
 typedef unsigned short u16; typedef unsigned int u32;
 typedef struct { int x; int z; char pad[0xF8]; } Pl;

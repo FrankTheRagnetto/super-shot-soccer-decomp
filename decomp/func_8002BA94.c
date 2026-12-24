@@ -1,3 +1,4 @@
+/* ball_dist2_to_hand - Gives how far (squared) the ball is from the hand of the player whose hand is being tracked (a goalkeeper or a thrower), or a huge value for any other player. */
 typedef unsigned char u8; typedef int s32;
 typedef struct { s32 x, y, z; } V;
 typedef struct { char p0[0x1718]; s32 x1718; s32 x171C; s32 x1720; } S;

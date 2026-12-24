@@ -1,3 +1,4 @@
+/* camera_angles_from_eye - Works out the camera's angles and distance from where it stands and where it looks, keeping the distance within limits. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

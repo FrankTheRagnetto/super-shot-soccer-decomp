@@ -1,3 +1,4 @@
+/* ai_cross_into_box - Lets a computer player with the ball loft a charged kick into the area in front of the goal he attacks when a team-mate is waiting there, choosing the least crowded of nine landing spots (or, when still far away, a long kick toward that area). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

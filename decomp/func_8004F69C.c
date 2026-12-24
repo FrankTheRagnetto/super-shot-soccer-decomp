@@ -1,3 +1,4 @@
+/* player_knocked_by_ball - Knocks a player over when a ball he can't control hits him: forward if he faces the way the ball travels, otherwise thrown backwards, and he can't be picked meanwhile. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

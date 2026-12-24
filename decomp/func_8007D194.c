@@ -1,3 +1,4 @@
+/* pass_lead_scale_by_dist_angle - Scales how far ahead of a running team-mate a pass is aimed: the further away he is and the more his run crosses the ball's line, the smaller the lead (from about 3.8 times down to 0.4), with a second table for the special/second kind of pass. */
 typedef short s16; typedef int s32;
 extern s32 D_800DC918[][8];
 extern s32 D_800DCA38[][8];

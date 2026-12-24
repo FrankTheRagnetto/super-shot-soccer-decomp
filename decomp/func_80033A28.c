@@ -1,3 +1,4 @@
+/* anim_wait_while_steady - Waits for a stopping animation to finish but gives up early if the player turns too far, his run/sprint input changes or he gets a new action. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

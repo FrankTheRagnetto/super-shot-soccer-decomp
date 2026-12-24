@@ -1,3 +1,4 @@
+/* shot_incoming_at_keeper - Tells whether a fast ball is flying towards a goalkeeper close enough for him to deal with it, so no outfield team-mate tries to trap it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

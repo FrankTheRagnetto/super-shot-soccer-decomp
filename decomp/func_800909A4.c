@@ -1,3 +1,4 @@
+/* team_grid_index - Turns a cursor position on the team-choice grid into a team number (3 rows, 12 columns grouped in blocks of 4). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

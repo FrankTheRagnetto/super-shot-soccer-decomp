@@ -1,3 +1,4 @@
+/* rosters_init_both - Before a new competition or friendly fills the player's kept 20-man squad and copies it into his match squad, fills the opponent's squad, and sets team 0's default formation, style and camera mode. */
 typedef unsigned char u8; typedef int s32;
 
 typedef struct { u8 unk0; u8 unk1; u8 unk2; u8 pad3[3]; u8 unk6; } Hdr;

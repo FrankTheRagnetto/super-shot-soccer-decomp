@@ -1,3 +1,4 @@
+/* result_digit_draw - Draws one score digit (0-9) at a spot in a goal-list row of the result screen. */
 typedef short s16; typedef int s32; typedef unsigned int u32;
 typedef struct { s32 x0; s16 x4; s16 x6; s32 rest[7]; } S;
 typedef struct { char d[0x14]; } T;

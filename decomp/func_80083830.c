@@ -1,3 +1,4 @@
+/* keeper_ball_meet_point_set - Chooses the spot where the goalkeeper goes to meet the ball (the first point he can reach in time, the nearest point of the ball's path, where it crosses his goal line or where it passes level with him) and says whether he can get there. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 a; s32 b; s32 c; s32 d; } Ent;

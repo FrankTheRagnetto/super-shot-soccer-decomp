@@ -1,3 +1,4 @@
+/* tackle_from_behind - A defender challenging the ball carrier from behind follows right behind him for 11 frames, then, if still close, has a much smaller chance to win: if he wins the carrier is knocked down and the ball pops ahead, otherwise the tackler falls. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* group_set_result_teams - Records a result between two teams, finding their group and places first. */
 typedef int s32;
 typedef struct { s32 x0; s32 ids[1]; } T;
 extern s32 D_800D0838;

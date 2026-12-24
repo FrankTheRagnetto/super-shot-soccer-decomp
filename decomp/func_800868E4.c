@@ -1,3 +1,4 @@
+/* ball_path_cross_goal_line - Works out where the ball's flight will cross the player's own goal line and, if that is within the goal mouth reach, sets it as the goalkeeper's spot to get to. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

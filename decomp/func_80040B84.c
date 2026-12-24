@@ -1,3 +1,4 @@
+/* ai_ball_holder_choose_action - Decides what a computer player with the ball does next: a special shot first, otherwise shoot, charged kick or pass as allowed by his team's behaviour record, or keep dribbling. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

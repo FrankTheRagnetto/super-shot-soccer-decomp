@@ -1,3 +1,4 @@
+/* players_settled_check - Each frame, after a short countdown, says whether every other player near the ball has stopped, so a restart can be taken. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

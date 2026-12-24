@@ -1,3 +1,4 @@
+/* camera_special_scene_start - Starts the special camera shot that goes with a special shot, if that shot has one and none is already playing. */
 #include "m2c_macros.h"
 extern void *D_800DAFC4[];
 extern char D_801028D2;

@@ -1,3 +1,4 @@
+/* bracket_find_player - Finds where the player's team sits in the 16-team bracket and picks its marker to blink, restarting the blink timer. */
 typedef int s32; typedef unsigned short u16; typedef unsigned char u8; typedef short s16;
 extern u16 D_800F0E8E;
 extern u8 D_800F9AD8[];

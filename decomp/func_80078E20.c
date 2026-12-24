@@ -1,3 +1,4 @@
+/* player_body_size_get - Turns a player's body byte (height in 6 bits, build in 2 bits) into the two sizes his 3D body is drawn with on the pitch. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef int s32;
 typedef struct { s32 a; s32 b; } Pair32;

@@ -1,3 +1,4 @@
+/* cd_load_queue_pop - Removes the first entry from the CD job's background file-load queue (files to read from the disc, some sent straight to video memory). (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { u8 a; u16 b; s32 c; s32 d; } E;
 extern u8 D_80104788; extern E D_80107190[];

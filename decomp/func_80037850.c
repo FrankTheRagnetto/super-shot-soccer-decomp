@@ -1,3 +1,4 @@
+/* player_turn_anim_start - When a player starts running toward his spot, turns him with a small-turn pose, or a left or right turning pose for a big turn. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 
 typedef struct {

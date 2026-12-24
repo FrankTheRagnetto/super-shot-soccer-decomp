@@ -1,3 +1,4 @@
+/* group_opponent_on_matchday - Tells which team a team meets on a given matchday of its Cup group (the fixed 4-team round-robin). */
 typedef int s32;
 typedef struct { s32 pad; s32 ids[1]; } R;
 extern s32 D_800D0838;

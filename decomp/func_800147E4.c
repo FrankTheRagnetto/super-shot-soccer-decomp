@@ -1,3 +1,4 @@
+/* task_return_exit - The place a job's routine returns to when it finishes: it closes that job's slot. */
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

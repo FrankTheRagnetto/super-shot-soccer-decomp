@@ -1,3 +1,4 @@
+/* read_be12 - Reads a 12-bit number stored high byte first in two bytes, used to read angles and values from camera and match-scene scripts. */
 
 typedef signed char s8;
 typedef unsigned char u8;

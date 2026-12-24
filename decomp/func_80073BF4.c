@@ -1,3 +1,4 @@
+/* controlled_set_team1 - Makes a team-1 player the one its controller moves and gives him the behaviour for the restart he is taking. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16;
 typedef struct { u16 flags; u8 pad; s8 v; u8 rest[0x100 - 4]; } P;

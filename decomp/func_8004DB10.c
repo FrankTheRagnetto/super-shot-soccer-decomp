@@ -1,3 +1,4 @@
+/* player_side_of_x - Tells whether a player is beyond or short of a line across the pitch, seen from his own team's direction of play (used when picking where to throw the ball). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

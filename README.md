@@ -67,6 +67,11 @@ On the first `split` the toolkit downloads the public PsyQ signature list from
 [ps1-recomp](https://github.com/PS1Recomp/ps1-recomp) into `.cache/` (ignored by git) to name Sony's library
 functions; `--no-sony` skips it.
 
+## What each piece is
+
+[decomp/INDEX.md](decomp/INDEX.md) lists the pieces by area of the game (players, ball, match, graphics...) with a working name
+and one line on what each does; the same line opens each file.
+
 ## How the C was written
 
 Drafts by [m2c](https://github.com/matt-kempster/m2c), then automatic fixes, then

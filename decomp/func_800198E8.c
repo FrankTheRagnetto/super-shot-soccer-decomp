@@ -1,3 +1,4 @@
+/* lineups_reset_both - Resets both teams' line-up order to players 0-19 in order and clears their counters. */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 typedef struct { u8 a; u8 b; u8 c; u8 d[20]; } Rec17;

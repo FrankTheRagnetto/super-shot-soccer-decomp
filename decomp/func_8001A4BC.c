@@ -1,3 +1,4 @@
+/* stub_return_zero - Does nothing and always answers 0 (a left-over check called from many player moves). */
 typedef unsigned char u8;
 extern u8 D_800E9621;
 extern u8 D_8010C538[];

@@ -1,3 +1,4 @@
+/* lineup_player_sent_off - Tells whether the player in a given place of a team's line-up has been sent off, so the line-up screen can mark him and keep him out. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 c; u8 x1; u8 x2; s8 x3; u8 pad[4]; } Slot;

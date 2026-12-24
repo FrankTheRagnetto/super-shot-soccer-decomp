@@ -1,3 +1,4 @@
+/* player_wait_action_frames - Waits a number of frames, stopping early if the player's action changes. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

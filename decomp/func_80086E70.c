@@ -1,3 +1,4 @@
+/* hud_team_names_draw - Draws the two teams' short names at the top of the screen on a grey box, in the order they are playing. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

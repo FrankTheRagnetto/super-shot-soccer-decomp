@@ -1,3 +1,4 @@
+/* team_special_fx_load - Before a match, loads the special-shot effect picture and 3D models of one team (home or away) so its special-shot effects can be drawn. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { u16 code; u16 arg; } Entry;
 typedef struct { u8 data[0x18]; } Rec;

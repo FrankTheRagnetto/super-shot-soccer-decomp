@@ -1,3 +1,4 @@
+/* group_pick_higher_pair - Of two teams in a group keeps the one with more points; on equal points prefers the player's team, then team number 1, then the team with the higher built-in strength. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

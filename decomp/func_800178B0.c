@@ -1,3 +1,4 @@
+/* title_intro_skippable - Plays the title animation with the first music track at start-up; after one second Start or Cross jumps straight to its end; says whether it was skipped. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

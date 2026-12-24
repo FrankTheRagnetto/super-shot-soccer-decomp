@@ -1,3 +1,4 @@
+/* obj_brake_and_wait - At the end of a trap move slows the player down (sharply, or just down to a cap) and waits a few frames. */
 typedef int s32; typedef unsigned char u8;
 typedef struct { char pad[0x2C]; s32 a; s32 b; s32 c; } O;
 s32 func_80075D48(s32, s32);

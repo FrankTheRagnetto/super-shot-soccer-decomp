@@ -1,3 +1,4 @@
+/* hud_score_draw - Draws the score (like 2-1) at the top-left, home side first, capped at 99. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

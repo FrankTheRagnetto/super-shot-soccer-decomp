@@ -1,3 +1,4 @@
+/* take_ball_passing_by - While a player waits for a pass or a loose ball, if the ball is low, close and about to roll past him, he takes it at once and taps it ahead the way he faces; tells the caller if he did. */
 
 typedef signed char s8;
 typedef unsigned char u8;

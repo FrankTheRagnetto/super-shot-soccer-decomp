@@ -1,3 +1,4 @@
+/* pass_to_receiver_task - Plays a pass: the player kicks the ball to the team-mate already chosen as receiver (ahead of him if he is running into the attacking third), then goes back to normal play. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef signed char s8;
 typedef struct { s8 kind; u8 b1; u8 b2; u8 pl; u8 b4; u8 b5; } T;

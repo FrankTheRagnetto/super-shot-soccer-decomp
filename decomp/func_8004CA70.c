@@ -1,3 +1,4 @@
+/* angle_midpoint - Gives the direction halfway between two directions. */
 typedef short s16; typedef int s32;
 
 s16 func_8004CA70(s16 a, s16 b) {

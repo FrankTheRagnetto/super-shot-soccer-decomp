@@ -1,3 +1,4 @@
+/* color_to_vector - Turns a red/green/blue colour into a fixed-point number triple (x4096). */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 
 typedef struct { s32 vx, vy, vz; } VECTOR;

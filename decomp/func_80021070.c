@@ -1,3 +1,4 @@
+/* period_end_whistle - Blows the referee's whistle that ends a period (two blasts at half time, three at the end of the match) and stops all the match jobs and special shots. */
 
 typedef signed char s8;
 typedef unsigned char u8;

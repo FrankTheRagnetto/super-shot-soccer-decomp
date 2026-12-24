@@ -1,3 +1,4 @@
+/* control_resume - Unused leftover: would turn human control back on like control_resume_with_keepers but without resetting the goalkeepers. */
 typedef unsigned short u16; typedef unsigned char u8;
 typedef struct { u16 flags; u8 a; u8 st; char pad[0xFC]; } P;
 extern u8 D_8010284C;

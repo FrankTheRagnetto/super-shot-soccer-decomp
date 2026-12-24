@@ -1,3 +1,4 @@
+/* options_row_change - On the Options screen, changes the value of the chosen row with left/right (difficulty, match length, day/night, weather, extra time, penalties, vibration, music volume, effects volume) and shows the new value. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

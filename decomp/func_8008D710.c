@@ -1,3 +1,4 @@
+/* sound_system_init - Starts the sound system at power-on and marks every sound bank as not loaded. */
 
 typedef signed char s8;
 typedef unsigned char u8;

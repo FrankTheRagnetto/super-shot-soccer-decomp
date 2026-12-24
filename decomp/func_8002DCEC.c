@@ -1,3 +1,4 @@
+/* ball_predict_path - Simulates the ball's next 48 frames to know where it will be and on which frame it first touches the ground. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

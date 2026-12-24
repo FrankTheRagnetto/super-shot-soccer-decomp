@@ -1,3 +1,4 @@
+/* player_anim_start - Starts a new body animation on a player (or other character) with a given speed, blend time and start frame, optionally mirrored, so every move and pose in the game can play. */
 
 typedef int s32;
 typedef short s16;

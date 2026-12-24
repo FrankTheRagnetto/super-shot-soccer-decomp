@@ -1,3 +1,4 @@
+/* fx_sprite_from_def - Copies a sprite description for an effect and moves its picture coordinates into the home or away team's effect area of video memory. */
 
 typedef signed char s8;
 typedef unsigned char u8;

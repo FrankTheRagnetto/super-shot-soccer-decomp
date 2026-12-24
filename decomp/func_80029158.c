@@ -1,3 +1,4 @@
+/* ai_score_situation - The team-tactics script asks it whether the score is level, one goal up, two or more up, one down or two or more down for the player's team, so the computer can change shape with the score. */
 #include "m2c_macros.h"
 typedef int s32;
 typedef short s16;

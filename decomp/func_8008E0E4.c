@@ -1,3 +1,4 @@
+/* ambient_play - Starts a background sound in its slot, either at once or fading in over a number of frames. */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

@@ -1,3 +1,4 @@
+/* ball_knock_away - Makes the ball bounce off a player who blocks or parries it, at a set speed with a little lift (much harder when his team's special 0x15 is on). */
 
 typedef signed char s8;
 typedef unsigned char u8;

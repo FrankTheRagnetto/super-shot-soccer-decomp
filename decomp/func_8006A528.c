@@ -1,3 +1,4 @@
+/* fx_init_at_ball - Resets an effect's orientation and places it where the ball is now. */
 
 typedef signed char s8;
 typedef unsigned char u8;

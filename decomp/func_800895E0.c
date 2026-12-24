@@ -1,3 +1,4 @@
+/* result_screen_run - Shows the score screen at half time and at the end of a match (goals per period and the match statistics), lets the player pick between the goal list and continuing, and returns when he continues. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* goal_scene_coords_init - Sets the starting positions of the goal-celebration effect's 18 pieces: 16 flying pieces in front of the camera and two side pieces lower down. */
 typedef short s16;
 typedef unsigned int u32;
 typedef int s32;

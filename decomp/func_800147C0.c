@@ -1,3 +1,4 @@
+/* task_is_active - Tells whether a task slot is still busy (running or sleeping). */
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

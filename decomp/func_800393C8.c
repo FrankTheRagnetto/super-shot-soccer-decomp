@@ -1,3 +1,4 @@
+/* tackle_angle_class - Tells from which side a defender comes at the ball holder: 0 face to face, 1 from the side, 2 from behind; this picks the kind of challenge. */
 
 typedef unsigned char u8;
 typedef short s16;

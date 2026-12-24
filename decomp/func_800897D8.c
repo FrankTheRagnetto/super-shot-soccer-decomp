@@ -1,3 +1,4 @@
+/* result_goals_by_period_draw - Writes on the result screen how many goals each team scored in each period (two halves, two extra-time halves, penalties), with -- for periods not played. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

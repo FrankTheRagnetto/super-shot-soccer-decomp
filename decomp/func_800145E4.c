@@ -1,3 +1,4 @@
+/* task_start_arg2 - Starts a background task and hands it two values to work with. */
 typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { s16 a; char pad[0xE]; s32 x10; s32 x14; char pad2[8]; } E;
 extern u16 D_800F9594; extern E D_800F9598[];

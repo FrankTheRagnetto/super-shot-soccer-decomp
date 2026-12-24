@@ -1,3 +1,4 @@
+/* special_fx_19_sound - Plays the team sound of special-shot kind 19 for team 1 or 2 each time the special pass is kicked (sound 1 for the first two variants, sound 3 for the third). */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 extern u16 D_800D8364;
 void func_8008E434(s32, s32, u16, u16, s32);

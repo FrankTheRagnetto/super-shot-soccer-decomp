@@ -1,3 +1,4 @@
+/* cd_mode_audio - Switches the CD drive to music playing mode at the chosen volume. */
 
 typedef signed char s8;
 typedef unsigned char u8;

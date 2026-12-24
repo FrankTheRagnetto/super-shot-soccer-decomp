@@ -1,3 +1,4 @@
+/* replay_scrub_input - Left-over code never used by the game: would let a player wind a replay forward with Right or back with Left on the d-pad, one frame at a time while holding Cross. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

@@ -1,3 +1,4 @@
+/* special_fx_29_setup - Gets ready the on-screen pieces of the effect for special-shot kind 29 (a spinning flash on the ball, sprites and two more 3D pieces) for one team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

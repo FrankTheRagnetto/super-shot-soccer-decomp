@@ -1,3 +1,4 @@
+/* keeper_first_reachable_ball_frame - Looks through the ball's forecast for the first moment (from frame 4) when the ball, low enough to catch and inside his own end near the goal, will be within the distance the goalkeeper can run by then. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

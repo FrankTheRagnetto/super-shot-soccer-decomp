@@ -1,3 +1,4 @@
+/* scene_sort_team1_by_ball - Same as for team 0 but for team 1: lists its outfield players (minus the scene's two stars) from nearest to farthest from the ball for the scene script. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 
 extern u8 D_8010C77B;

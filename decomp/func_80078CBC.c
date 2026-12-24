@@ -1,3 +1,4 @@
+/* cam_script_read_angle_mirrored - Reads the next angle from the running camera script, turned half round when the action happens on the other side of the pitch. */
 typedef int s32; typedef short s16; typedef unsigned char u8;
 extern s32 D_801028D4;
 extern u8 D_80102938, D_8010296E;

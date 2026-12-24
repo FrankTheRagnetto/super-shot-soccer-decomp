@@ -1,3 +1,4 @@
+/* run_stop_from_sprint - When the player in control without the ball lets go of the direction while sprinting, he plays a skidding stop and halts exactly as it ends. */
 #include "m2c_macros.h"
 int func_8004E038(int *, int);
 void func_8001C3F0(int *, unsigned char, int, int, int, int);

@@ -1,3 +1,4 @@
+/* team_name_label_draw - Draws a team's short name label (a 32x12 picture) at a screen spot; used in the match overlay, shootout and result screens. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

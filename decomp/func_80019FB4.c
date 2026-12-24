@@ -1,3 +1,4 @@
+/* lineup_undo_pending_move - When a player is sent off while a line-up change from the pause menu is still waiting to be applied, puts the player who was in that place back so the pending swap does not use the sent-off man. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* load_team_data - Loads and keeps the data file of one team (archive file 0x11A + team: 20 player records of 0x20 bytes). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

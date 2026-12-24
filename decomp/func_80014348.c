@@ -1,3 +1,4 @@
+/* player_team_set_from_home - Makes the home team the player's team (team number capped at 31). */
 typedef unsigned short u16;
 extern u16 D_800E971C;
 extern u16 D_800F0E8E;

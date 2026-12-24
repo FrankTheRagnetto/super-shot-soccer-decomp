@@ -1,3 +1,4 @@
+/* first_time_kick_move_run - Carries out a first-time kick: the player moves or jumps to meet the ball at the chosen moment with the chosen move and knocks it on in the chosen direction, with nobody owning it afterwards. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

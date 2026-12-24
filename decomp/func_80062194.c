@@ -1,3 +1,4 @@
+/* shotfx_spin_model_at_ball_draw - Each frame draws a team's 3D effect shape spinning round at the ball's spot during the common after-special effect, and says when its time is up. */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* goal_scene_start - After a normal goal, starts background job 9 that plays the goal celebration: the goal jingle, the flying 3D goal effect, the new score and the scorer's name. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

@@ -1,3 +1,4 @@
+/* keeper_wait_move_start - Lets the goalkeeper finish the start of a positioning move, giving up (returns -1) if the chosen move changes, his state changes or he must react to the ball. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

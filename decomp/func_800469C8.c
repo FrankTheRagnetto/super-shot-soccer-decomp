@@ -1,3 +1,4 @@
+/* special_palette_restore - Puts back the two normal colour palettes saved at the start of the match, ending the special-shot colours. */
 
 typedef signed char s8;
 typedef unsigned char u8;

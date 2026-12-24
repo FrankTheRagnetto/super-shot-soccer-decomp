@@ -1,3 +1,4 @@
+/* lineup_slot_player - Tells which player of the team file stands in a given position of a team's line-up. */
 typedef unsigned char u8; typedef int s32;
 
 typedef struct { u8 unk0[3]; u8 slot[20]; } Row;      /* 0x17 */

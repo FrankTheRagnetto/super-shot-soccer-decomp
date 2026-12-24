@@ -1,3 +1,4 @@
+/* shot_aftertouch_bend - After a curling shot, lets the shooter bend the ball once, left or right, by pushing the d-pad away from where it pointed at the kick, for half the flight. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

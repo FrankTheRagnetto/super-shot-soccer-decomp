@@ -1,3 +1,4 @@
+/* human_onball_input - Reads the human player's controller while he has the ball: turns him smoothly toward the d-pad direction, notes when he wants to sprint, and starts a shot, pass, charged kick or special shot when the matching button is pressed. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

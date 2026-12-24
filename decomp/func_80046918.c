@@ -1,3 +1,4 @@
+/* special_palette_backup - Saves the two normal colour palettes that special-shot scenes swap, so they can be put back afterwards. (name and description are a best reading, not yet confirmed) */
 
 typedef signed char s8;
 typedef unsigned char u8;

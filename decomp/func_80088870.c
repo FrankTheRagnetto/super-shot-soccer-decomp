@@ -1,3 +1,4 @@
+/* match_event_announce - For a match moment (kick-off after goal, throw-in, foul, offside, free kick, goal kick, corner, penalty, half time, full time) shows its caption picture and adds it to the match statistics. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

@@ -1,3 +1,4 @@
+/* run_turnaround - Makes a running player brake, play the turning animation to the side of the new direction, then speed off the new way (used when the player in control asks to go back the way he came). */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

@@ -1,3 +1,4 @@
+/* special_fx_13_play - Plays the on-screen effect of special-shot kind 13 (the aura that knocks down opponents in front) for the team that used it, frame by frame until all its pieces and its sounds are done; kind 13 belongs to teams 18 (record 6), 19 and 26, slot 1 (shots 0x27-0x29). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

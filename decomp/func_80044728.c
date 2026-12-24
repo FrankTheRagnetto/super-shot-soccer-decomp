@@ -1,3 +1,4 @@
+/* special_gauge_spend - Takes from the shooting team's special-shot bar the price of the special shot it just used. */
 typedef unsigned char u8; typedef int s32;
 extern s32 D_800FC368[]; extern u8 D_800D1680[];
 void func_80044728(u8 arg0, s32 arg1) {

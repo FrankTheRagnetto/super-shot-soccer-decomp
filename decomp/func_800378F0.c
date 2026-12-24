@@ -1,3 +1,4 @@
+/* run_turnaround_short - Makes a running player brake, play the short turning animation and set off in the new direction (a sharp turn on the way to his spot). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

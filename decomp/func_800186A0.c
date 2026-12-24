@@ -1,3 +1,4 @@
+/* group_set_result_matchday - Writes the player's own Cup group result (win, loss or draw) against that matchday's opponent into the group table. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

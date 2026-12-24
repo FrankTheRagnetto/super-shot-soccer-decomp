@@ -1,3 +1,4 @@
+/* special_shot_curve - Fires the curling shot (special shot kinds 2 and 18, and the volley of a ball in the air): the ball flies to the goal in an arc that bends sideways by the amount given, with gentle lift. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_800F9428[];

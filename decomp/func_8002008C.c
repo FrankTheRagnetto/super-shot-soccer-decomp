@@ -1,3 +1,4 @@
+/* object_screen_pos_get - Gives where an object is on the screen (x, y, depth); the special-shot effects use it to place their effects on the ball. */
 typedef int s32; typedef short s16; typedef unsigned char u8;
 typedef struct { s16 a, b, c; } T6;
 extern T6 D_800ECD38[];

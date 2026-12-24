@@ -1,3 +1,4 @@
+/* obj_set_target_on_pitch - Sets where a player is heading, kept inside the pitch. */
 #include "m2c_macros.h"
 void func_8004D994(char *p, int x, int y) {
     if (x > 0x1BDFFFF) x = 0x1BE0000;

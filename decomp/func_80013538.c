@@ -1,3 +1,4 @@
+/* soft_reset_combo_check - Watches for the reset combination (hold Select, then press Start and hold both about 2 seconds) and says when to go back to the start of the game. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern s32 D_80104F98;

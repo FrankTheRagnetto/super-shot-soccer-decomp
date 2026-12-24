@@ -1,3 +1,4 @@
+/* one_two_receiver_set_team1 - When a team-1 player plays the special pass (pass kind 2), locks the team-mate receiving it into a first-time return pass to the passer (a one-two). (name and description are a best reading, not yet confirmed) */
 
 typedef signed char s8;
 typedef unsigned char u8;

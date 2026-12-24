@@ -1,3 +1,4 @@
+/* fx_particle_init_jitter - Starts one effect particle at a given spot with a small random offset, full brightness and normal size; used by the spark/particle piece shared by several special shots. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

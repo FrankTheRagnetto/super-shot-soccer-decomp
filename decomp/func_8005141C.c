@@ -1,3 +1,4 @@
+/* player_wanted_heading - Gives the direction a player wants to face: the controller's direction if a human drives him, otherwise his own planned direction. */
 typedef short s16; typedef unsigned short u16;
 typedef struct { u16 x0; char pad[8]; s16 xA; } S;
 typedef struct { u16 a; u16 b; } P;

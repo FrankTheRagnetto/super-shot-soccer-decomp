@@ -1,3 +1,4 @@
+/* sprite_vec_get - Reads one x/y pair of a screen picture (pair 0 = its position), so code can nudge a picture from where it is. */
 typedef int s32;
 typedef struct { s32 x, y; } V;
 typedef struct { s32 h0, h1; V arr[1][25]; } S;

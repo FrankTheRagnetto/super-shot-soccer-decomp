@@ -1,3 +1,4 @@
+/* player_meet_incoming_ball - Behaviour 7: the player runs to where a moving ball will arrive, waits for it and controls it, giving up as soon as someone else gets it. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

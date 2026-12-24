@@ -1,3 +1,4 @@
+/* player_rating_a - Gives the first of six ability ratings on the player data screen: 0 for goalkeepers, byte 7 for defenders, and the better of byte 7 and shooting power for midfielders and forwards. (name and description are a best reading, not yet confirmed) */
 
 typedef signed char s8;
 typedef unsigned char u8;

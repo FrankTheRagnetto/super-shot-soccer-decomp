@@ -1,3 +1,4 @@
+/* task_resume - Lets a paused task run again. */
 
 typedef signed char s8;
 typedef unsigned char u8;

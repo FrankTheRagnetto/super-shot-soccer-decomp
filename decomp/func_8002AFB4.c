@@ -1,3 +1,4 @@
+/* rain_init - Before a rainy match it sets up the falling rain: 80 streaks, a new one every 4 frames, falling fast, with random starting places. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* fx_ball_glow_step - Draws for one frame the flat glowing picture of special-shot effect kind 7 on the ball (or a fixed spot), growing and fading between two sizes and brightnesses, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

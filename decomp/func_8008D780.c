@@ -1,3 +1,4 @@
+/* sound_common_banks_load - Loads the game's three shared sound banks from the disc and starts sound playback with reverb. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* tackle_from_side - A defender challenging the ball carrier from the side runs shoulder to shoulder with him for 11 frames, then, if still close, wins the ball (the carrier is knocked down) or misses and falls himself, by a dice roll of his tackling against the carrier's ball keeping. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

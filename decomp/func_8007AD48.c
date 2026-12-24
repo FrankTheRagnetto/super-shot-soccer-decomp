@@ -1,3 +1,4 @@
+/* ball_shoot_with_stats - Shoots the ball in a given direction with speed and lift set by his team's build-up counter and his shooting power, plus his personal curve. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags; u8 unk02; u8 action; s16 heading; u8 pad06[0x28 - 0x06];

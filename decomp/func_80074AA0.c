@@ -1,3 +1,4 @@
+/* tim_pixels_load_at - Copies a picture's pixels into video memory at the given spot and waits until done. */
 #include "m2c_macros.h"
 typedef unsigned long u_long; typedef unsigned short u_short;
 typedef struct { short x, y, w, h; } RECT;

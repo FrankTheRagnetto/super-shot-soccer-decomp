@@ -1,3 +1,4 @@
+/* tackle_duel_roll - Rolls the dice when a defender challenges the ball carrier from the side or behind: the defender's tackling against the carrier's ball-keeping, with a penalty for bad angles, decides who wins. */
 typedef unsigned char u8; typedef int s32;
 s32 func_80079200(u8); s32 func_80079224(u8); s32 func_80075D48(s32, s32); s32 func_80075D64(s32, s32); u8 func_80074FF8(void);
 s32 func_80034AAC(u8 arg0, u8 arg1, s32 arg2) {

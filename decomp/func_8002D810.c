@@ -1,3 +1,4 @@
+/* match_state_restore - Puts back the saved positions and states of the 22 players and the ball, plus ball owner and controlled players. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

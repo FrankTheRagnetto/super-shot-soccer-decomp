@@ -1,3 +1,4 @@
+/* fx_ribbon_edge_points - Works out the two edge points of a ribbon at one bend (from three points in a row and a width), so a special-shot trail can be drawn as a smooth band behind the ball. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 vx, vy, vz, pad; } VECTOR;

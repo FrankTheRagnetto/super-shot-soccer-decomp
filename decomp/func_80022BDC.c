@@ -1,3 +1,4 @@
+/* restart_throw_in - Runs a throw-in: stops play, cancels special shots, puts the ball on the sideline where it went out, picks the thrower and gives him control, shows the throw-in caption and camera, then lets play restart when the ball is thrown. */
 
 typedef signed char s8;
 typedef unsigned char u8;

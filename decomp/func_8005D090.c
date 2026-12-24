@@ -1,3 +1,4 @@
+/* shotfx_ball_ribbon_init - Prepares the coloured ribbon that streams behind the ball during some special shots (kinds 0, 7, 18, 19): builds its strip of picture pieces, one slice of the picture each, in the team's colours. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct SpriteFrame {

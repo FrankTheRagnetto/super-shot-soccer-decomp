@@ -1,3 +1,4 @@
+/* match_team_records_reset - At the start of a match clears both teams' counters of substitutions made, players sent off and cards shown, and stores team 1's attitude, formation and style in its team record. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

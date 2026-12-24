@@ -1,3 +1,4 @@
+/* knockout_team_count - Tells how many teams started the knockout phase (16 in Cup and Knockout), so the bracket screen knows how many rounds to draw. */
 typedef int s32;
 typedef unsigned char u8;
 

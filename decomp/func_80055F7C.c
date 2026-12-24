@@ -1,3 +1,4 @@
+/* special_fx_19_run - Plays the effect of special-move kind 19, the special pass (France, Croatia, Belgium; probably "Tricolor Beam" / "Adriatic Flash" / "Blue Bird"): a glowing ribbon on the ball and, each time the pass is kicked, a rising shape on the kicker with the team sound. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* fade_init - Prepares the full-screen rectangle used for fades, sized to the current screen mode. */
 typedef unsigned char u8; typedef short s16; typedef int s32;
 typedef struct { s32 a; s16 x; s16 y; s16 w; s16 h; } S;
 extern S D_801165B8; extern s32 D_800F7C74; extern s32 D_801165D0; extern u8 D_801165CC; extern u8 D_801165D8;

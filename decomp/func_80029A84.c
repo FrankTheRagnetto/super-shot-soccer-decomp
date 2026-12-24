@@ -1,3 +1,4 @@
+/* pitch_clamp_y - Keeps a player's planned position across the width of the pitch inside the touchlines after adding his personal offset. */
 
 typedef signed char s8;
 typedef unsigned char u8;

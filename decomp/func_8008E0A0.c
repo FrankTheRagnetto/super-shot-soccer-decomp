@@ -1,3 +1,4 @@
+/* sfx_key_off_unused - Leftover routine that would stop one of six numbered sounds; the game never uses it. */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

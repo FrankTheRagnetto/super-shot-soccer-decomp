@@ -1,3 +1,4 @@
+/* player_run_speed_level - Tells how fast a running player is going, as a level from 0 (not really running) to 3 (sprinting). */
 
 typedef signed char s8;
 typedef unsigned char u8;

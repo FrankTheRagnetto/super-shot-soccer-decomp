@@ -1,3 +1,4 @@
+/* draw_box_fill - Draws a filled coloured rectangle on screen, optionally see-through. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { s32 x0; s16 x4; s16 x6; s16 x8; s16 xA; u8 xC; u8 xD; u8 xE; } S;
 #define SP ((S *)0x1F800000)

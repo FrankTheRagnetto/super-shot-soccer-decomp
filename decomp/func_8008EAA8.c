@@ -1,3 +1,4 @@
+/* match_options_apply - Before each match decides weather, day or night, golden-goal extra time, penalty shoot-out and vibration: from the Options in a friendly, by the rules of the Cup, League or Knockout otherwise. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

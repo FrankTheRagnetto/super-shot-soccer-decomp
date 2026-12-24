@@ -1,3 +1,4 @@
+/* control_mark_team0 - While play is live, turns a team-0 player into the human-driven player and wires him to his controller. */
 
 typedef signed char s8;
 typedef unsigned char u8;

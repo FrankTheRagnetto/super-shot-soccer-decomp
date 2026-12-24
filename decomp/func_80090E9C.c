@@ -1,3 +1,4 @@
+/* team_preview_right_show - On the two-team select screen, shows the information panel of the second player's (right side) team: country name and the names of its three special moves. */
 typedef unsigned short u16;
 
 extern char D_8009E3D6[];

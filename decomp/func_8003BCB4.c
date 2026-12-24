@@ -1,3 +1,4 @@
+/* ball_within_reach - Tells whether the ball is close enough for the player to touch it, a bit further when it is to his side, and never while a deflection is already happening. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

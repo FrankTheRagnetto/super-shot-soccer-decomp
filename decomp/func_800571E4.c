@@ -1,3 +1,4 @@
+/* special_fx_25_run - Plays the on-screen effect of special-move kind 25 (the defensive wall of Slovenia, Italy and Russia): a 3D shape with an animated picture at the aimed spot and a rising 3D shape. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* special_fx_04_play - Plays the on-screen effect of special-shot kind 4 for the team that used it, frame by frame until all its pieces and its sounds are done; kind 4 belongs to teams 16, 18 and 23 (shots 0x0C-0x0E). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

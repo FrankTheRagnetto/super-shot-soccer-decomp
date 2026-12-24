@@ -1,3 +1,4 @@
+/* caption_sprite_draw - Draws the current match caption banner centred on the screen each frame, for 30 frames, then says it is over. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

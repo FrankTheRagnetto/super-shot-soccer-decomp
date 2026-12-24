@@ -1,3 +1,4 @@
+/* player_record_position_get - Tells a player's playing position (0 keeper, 1 defender, 2 midfielder, 3 forward; low half of byte 1 of his record), shown as the icon next to his name. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

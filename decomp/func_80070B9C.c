@@ -1,3 +1,4 @@
+/* fx_shooter_rising_model_draw - Draws, each frame, the rising 3D shape of the special pass (kind 19) on the player who has just kicked it, and says when it has finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

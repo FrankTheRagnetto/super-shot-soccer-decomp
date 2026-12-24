@@ -1,3 +1,4 @@
+/* goal_scene_init - When a match loads, prepares the 3D goal-celebration effect: places its 18 pieces, sets its camera view and its light. */
 
 typedef signed char s8;
 typedef unsigned char u8;

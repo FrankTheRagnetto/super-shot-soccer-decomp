@@ -1,3 +1,4 @@
+/* options_label_penalties - Shows on the Options screen YES or NO for a penalty shoot-out after a drawn friendly. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

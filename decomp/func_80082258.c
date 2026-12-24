@@ -1,3 +1,4 @@
+/* keeper_hold_choose_kick_task - While the goalkeeper holds the ball, waits up to 3 seconds for the human to choose a pass, kick or keeper special throw (then lets him charge its power), or for a computer keeper waits for the players to settle and picks the long kick. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef struct { u16 flags; u8 pad2[0x7E]; s16 unk80; u8 pad82[0x7E]; } Player;
 extern Player D_800F7D28[];

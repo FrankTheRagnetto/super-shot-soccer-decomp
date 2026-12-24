@@ -1,3 +1,4 @@
+/* special_fx_29_run - Plays the effect of goalkeeper special kind 29 (Paraguay's and the Netherlands' keeper move, probably "Charisma Punch" / "Orange Smash"): a spinning flash on the ball, sprites and two more 3D pieces. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

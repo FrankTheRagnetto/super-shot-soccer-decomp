@@ -1,3 +1,4 @@
+/* heading_turn_limited - Turns a direction slowly toward a wanted direction, or says no if the wanted direction is outside the allowed range. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

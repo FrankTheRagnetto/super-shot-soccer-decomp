@@ -1,3 +1,4 @@
+/* lineup_player_stats_get - Gives the ability record of the player in a given lineup position of a team. */
 typedef unsigned char u8; typedef int s32;
 
 typedef struct { u8 unk0[3]; u8 slot[20]; } Row;      /* 0x17 */

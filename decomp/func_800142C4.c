@@ -1,3 +1,4 @@
+/* movie_play - Loads the movie-player program from the disc and plays one movie; in the rebuilt code it is only used for the cup-winner ending movies. */
 
 typedef signed char s8;
 typedef unsigned char u8;

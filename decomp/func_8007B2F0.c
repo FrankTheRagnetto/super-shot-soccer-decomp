@@ -1,3 +1,4 @@
+/* ball_kick_curl_soft - Kicks the ball (a pass, not a shot) with one of 8 strengths from the charge bar, high and slowish, bending with the kicker's curve and steered by the stick afterwards. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

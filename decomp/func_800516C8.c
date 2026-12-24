@@ -1,3 +1,4 @@
+/* special_fx_00_setup - Prepares the pieces of the on-screen effect of special-shot kind 0 (8 parts (spinning ball flash, 8005D090, spinning 3D piece on the ball, flat sprite, camera-facing sprite, 8005EBB4, 8006EBEC, 80070E9C) and 20 scratchpad pointers) for one team, before special_fx_00_play runs it; kind 0 belongs to teams 12, 20 (record 8) and 34 (shots 0x00-0x02). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005ABBC();

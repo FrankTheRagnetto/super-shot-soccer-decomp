@@ -1,3 +1,4 @@
+/* fx_debris_spawn_a - Throws one bit (like a clod or spark) of special-shot effect kind 0 from a spot with a random sideways push, random upward speed and random spin. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

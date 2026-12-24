@@ -1,3 +1,4 @@
+/* match_period_reset - Resets the match for the start of a half, extra-time half or shoot-out round: nobody controlled or on the ball, clock back to zero with the length from the options, added time drawn, ball on the centre spot. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj { u8 pad[0x18]; s32 x; s32 y; u8 pad2[0x100 - 0x20]; } Obj;

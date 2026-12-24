@@ -1,3 +1,4 @@
+/* special_fx_13_setup - Prepares the pieces of the on-screen effect of special-shot kind 13 (shots 0x27-0x29, owned by teams 18, 19 and 26) for one team. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 void func_8005BBFC(void *, u16, u8, u8);

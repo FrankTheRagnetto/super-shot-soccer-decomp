@@ -1,3 +1,4 @@
+/* target_near_ball - Sets the player's run target to a spot next to the ball (from his own list of spots) and tells how far it is. */
 typedef int s32; typedef unsigned short u16;
 typedef struct { s32 x, z; } P2;
 typedef struct { char pad[0x18]; s32 x; s32 z; char pad2[0x6C]; s32 tx; s32 tz; char pad3[4]; P2 pts[1]; } O;

@@ -1,3 +1,4 @@
+/* special_fx_27_run - Plays the effect of special-move kind 27, the "Tower" move of France, Nigeria and England: six 3D pieces built on the player's spot, ending with a rising shape. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

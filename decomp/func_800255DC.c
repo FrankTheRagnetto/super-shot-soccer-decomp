@@ -1,3 +1,4 @@
+/* keeper_hold_shape - When the goalkeeper has caught the ball, puts both teams into the formation shape for "keeper holding the ball" and moves them there. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

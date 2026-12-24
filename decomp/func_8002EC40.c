@@ -1,3 +1,4 @@
+/* sort_ids_by_value - Puts a list of numbers (e.g. players) in order from the smallest to the largest of their matching values. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

@@ -1,3 +1,4 @@
+/* player_steer_to_ball_trail - While dribbling, steers the player toward where the ball will be a few steps ahead so he catches up with his own touch, or uses a fallback touch if that needs too sharp a turn. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

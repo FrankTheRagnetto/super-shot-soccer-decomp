@@ -1,3 +1,4 @@
+/* special_fx_21_run - Plays the on-screen effect of special-move kind 21 (a no-ball move of Korea, Portugal and Mexico, probably "Tiger Charge" / "Shark Splash" / "Sidewinder"): a 3D piece plus a rising 3D shape. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

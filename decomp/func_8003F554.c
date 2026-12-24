@@ -1,3 +1,4 @@
+/* human_shoot_button - When the human presses shoot with the ball, starts the shot; in the opponents' half, holding the button fills the power bar (up to 16) for a stronger shot, in his own half he shoots at once. */
 typedef unsigned char u8; typedef unsigned short u16;
 typedef struct { u8 pad0[2]; u8 unk2; u8 pad3[0xBC]; u8 unkBF; } Obj;
 extern u16 D_800F77BC[]; extern u16 D_800F7D0C[]; extern u8 D_800F0F42;

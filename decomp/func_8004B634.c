@@ -1,3 +1,4 @@
+/* obj_dist_to_point - Gives the distance from an object to a point on the pitch. */
 typedef int s32;
 typedef struct { char pad[0x18]; s32 x; s32 y; } S;
 int SquareRoot0_v3();

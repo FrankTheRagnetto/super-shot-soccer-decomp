@@ -1,3 +1,4 @@
+/* special_gauge_reset - At the start of a match sets both teams' special-shot bars to half (50 out of 100), clears their special shots and saves the normal colour palettes. */
 #include "m2c_macros.h"
 typedef unsigned char u8;
 extern int D_800FC368[2];

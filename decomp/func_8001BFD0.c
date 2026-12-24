@@ -1,3 +1,4 @@
+/* model_draw_all_parts_unused - Would draw every polygon group of a whole 3D model with the game's fast hand-written 3D routine; left-over code the shipped game never calls. */
 
 void func_80076070(int *, int, int, int);
 void func_8007614C(int *, int, int, int);

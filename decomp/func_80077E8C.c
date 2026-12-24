@@ -1,3 +1,4 @@
+/* camera_follow_update - Each frame moves the scripted camera after the object it follows (a player, or the ball/free path) and updates the view. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8;
 typedef int s32;
 

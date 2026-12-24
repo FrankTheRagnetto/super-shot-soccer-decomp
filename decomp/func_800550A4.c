@@ -1,3 +1,4 @@
+/* special_fx_15_setup - Prepares the pieces of the on-screen effect of special-shot kind 15 (shots 0x2D-0x2F, owned by teams 17 and 30) for one team. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 void func_80069748(void *, u16, u8, u8);

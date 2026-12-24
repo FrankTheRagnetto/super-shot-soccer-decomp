@@ -1,3 +1,4 @@
+/* ball_pass_to_player_b - Kicks a pass to a team-mate in the second style (a slightly higher arc, used at set pieces and by the goalkeeper), with or without the kick sound. */
 typedef unsigned char u8; typedef short s16; typedef int s32;
 
 typedef struct {

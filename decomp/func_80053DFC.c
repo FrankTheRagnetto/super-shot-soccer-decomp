@@ -1,3 +1,4 @@
+/* special_fx_09_setup - Prepares the pieces of the on-screen effect of special-shot kind 9 (piece 8005BBFC and a 3D piece fx_piece_reset_0x34) for one team, before special_fx_09_play runs it; kind 9 belongs to teams 9, 31 and 33, slot 1 (shots 0x1B-0x1D). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005BBFC();

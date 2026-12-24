@@ -1,3 +1,4 @@
+/* special_fx_32_run - Plays the effect of special-move kind 32 (Paraguay, Germany, Tunisia): two flat pictures and one more piece. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

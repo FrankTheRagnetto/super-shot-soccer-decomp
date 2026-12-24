@@ -1,3 +1,4 @@
+/* ball_place_penalty - Puts the ball still on the penalty spot and sets the penalty shape. */
 typedef unsigned short u16; typedef int s32;
 typedef struct {
     char p0[0x1718]; s32 x1718; s32 x171C; s32 x1720; s32 x1724; s32 x1728; s32 x172C; s32 x1730; s32 x1734;

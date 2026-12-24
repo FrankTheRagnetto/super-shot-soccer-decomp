@@ -1,3 +1,4 @@
+/* shotfx_fullscreen_flash_init - Prepares the full-screen picture flash of the team-spirit special move (kind 32: Paraguay, Germany, Tunisia) that appears bright and fades away in about a quarter of a second. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

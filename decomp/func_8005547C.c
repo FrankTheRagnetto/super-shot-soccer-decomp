@@ -1,3 +1,4 @@
+/* special_fx_16_play - Plays the on-screen effect of special-shot kind 16 (the spin dribble, ball hidden) for the team that used it, frame by frame until all its pieces and its sounds are done; kind 16 belongs to teams 22 and 28, slot 1 (shots 0x30-0x31). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

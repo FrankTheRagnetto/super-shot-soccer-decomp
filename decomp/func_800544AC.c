@@ -1,3 +1,4 @@
+/* special_fx_11_play - Plays the on-screen effect of special-shot kind 11 for the team that used it, frame by frame until all its pieces and its sounds are done; kind 11 belongs to team 0 (record 9) and team 21 (record 8) (shots 0x21-0x22). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

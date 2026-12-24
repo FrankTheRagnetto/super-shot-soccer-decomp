@@ -1,3 +1,4 @@
+/* squad_match_to_kept_team0 - After a competition match copies team 0's match squad back into the player's kept squad (cards, injuries, changes carry over) and stores his formation, style and camera mode. */
 typedef int s32; typedef unsigned char u8;
 typedef struct { u8 b[8]; } B8;
 typedef struct { u8 a, b, c, pad[3], d; } H;

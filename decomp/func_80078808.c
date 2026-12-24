@@ -1,3 +1,4 @@
+/* camera_smooth_apply - Moves the camera a step towards where it should be and eases its angles towards their targets, then writes the final camera position and viewing direction used to draw the match. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

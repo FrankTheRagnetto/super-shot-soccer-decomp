@@ -1,3 +1,4 @@
+/* special_fx_08_setup - Prepares the pieces of the on-screen effect of special-shot kind 8 (the ball trail, a colour, a spinning ball flash, 8005A508, a spark cloud and three more 3D pieces (8006DF1C, 8006E4EC, 8006F66C)) for one team, before special_fx_08_play runs it; kind 8 belongs to teams 14, 15 and 22 (record 8) (shots 0x18-0x1A). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005A508();

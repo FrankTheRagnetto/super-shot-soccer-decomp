@@ -1,3 +1,4 @@
+/* pad_steer_aim - While the player holds the direction pad, slowly turns his aim toward it (within a limit). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

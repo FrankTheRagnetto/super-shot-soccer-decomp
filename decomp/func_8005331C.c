@@ -1,3 +1,4 @@
+/* special_fx_07_setup - Prepares the pieces of the on-screen effect of special-shot kind 7 (a full-screen colour wash, 8005D090, two glowing pictures on the ball, a sparkle on the ball, a black-out, 8005EBB4 and 80070E9C) for one team, before special_fx_07_play runs it; kind 7 belongs to team 8 (record 5) and team 33 (record 1), both in slot 6 (shots 0x15-0x16). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 int func_8005B084();
