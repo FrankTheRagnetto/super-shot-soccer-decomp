@@ -10,7 +10,7 @@ You need your own copy of the disc; the tools read it (read-only) and check ever
 
 | program | functions | game code | identical in C |
 |---|---|---|---|
-| `SLUS_014.64` | 2,237 | 1,507 | **1,480 / 1,507** |
+| `SLUS_014.64` | 2,237 | 1,507 | **1,487 / 1,507** |
 
 Game code is everything below `0x80096904`; above that are Sony's PsyQ libraries.
 16 of the 1,507 game functions were hand-written assembly in the original (GTE math, task switching):
@@ -54,7 +54,7 @@ bin/psx-kit split "/path/to/Super Shot Soccer (USA).cue" --disc /SLUS_014.64 /tm
 
 # compile every C file and compare with the original
 .venv/bin/python -m psxkit.batch /tmp/sss_SLUS decomp /tmp/check.tsv
-# expected: 1480 MATCH of 1480 drafts
+# expected: 1487 MATCH of 1487 drafts
 
 # stricter: also resolve every symbol and compare the full words (which function is called, which global is read)
 .venv/bin/python tools/strict_syms.py /tmp/sss_SLUS decomp /tmp/strict.tsv
