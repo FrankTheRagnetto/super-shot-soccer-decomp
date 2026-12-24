@@ -10,7 +10,7 @@ You need your own copy of the disc; the tools read it (read-only) and check ever
 
 | program | functions | game code | identical in C |
 |---|---|---|---|
-| `SLUS_014.64` | 2,237 | 1,507 | **1,336 / 1,507** |
+| `SLUS_014.64` | 2,237 | 1,507 | **1,373 / 1,507** |
 
 Game code is everything below `0x80096904`; above that are Sony's PsyQ libraries.
 16 of the 1,507 game functions were hand-written assembly in the original (GTE math, task switching):
@@ -53,7 +53,7 @@ bin/psx-kit split "/path/to/Super Shot Soccer (USA).cue" --disc /SLUS_014.64 /tm
 
 # compile every C file and compare with the original
 .venv/bin/python -m psxkit.batch /tmp/sss_SLUS decomp /tmp/check.tsv
-# expected: 1336 MATCH of 1336 drafts
+# expected: 1373 MATCH of 1373 drafts
 ```
 
 `split` exits 0 only if its own rebuild of the executable has the same sha1 as the one on your disc,
