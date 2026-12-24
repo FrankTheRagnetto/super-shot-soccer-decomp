@@ -1,3 +1,4 @@
+/* shotfx_ball_trail_draw - Draws, each frame, the glowing trail of pictures left behind the ball during a special shot, dimmer the older they are, then lets it shrink away and says when it is gone. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

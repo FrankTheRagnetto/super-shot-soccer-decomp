@@ -1,3 +1,4 @@
+/* penalty_aim_get - Works out where a penalty is aimed from the kicker's chosen direction: one side of the goal, the middle or the other side, with a small random error. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 pad0[0x82]; s16 unk82; u8 pad84[0x7C]; } Obj;

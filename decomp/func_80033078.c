@@ -1,3 +1,4 @@
+/* jog_back_facing_ball - When the slow-moving player in control without the ball is asked to go backwards while facing the ball, he backs away keeping his eyes on it, then turns and runs; if he is not facing the ball he just turns round. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

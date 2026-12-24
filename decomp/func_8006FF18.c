@@ -1,3 +1,4 @@
+/* fx33_debris_init - Prepares the 20 small triangular bits of one burst of the common effect that follows most special shots: gives each its picture for both screen buffers and sets the start frame. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

@@ -1,3 +1,4 @@
+/* fx_ground_disc_init - Prepares a flat picture lying on the grass, made of four quarter tiles, centred on the player or on the ball, for special-shot effect kinds 15 and 18. */
 typedef int s32;
 typedef short s16;
 typedef unsigned char u8;

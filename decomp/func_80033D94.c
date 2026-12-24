@@ -1,3 +1,4 @@
+/* run_straight_move - The shared move that keeps a player without the ball running straight in a given direction for a few frames, stopping if the pad or his orders change. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

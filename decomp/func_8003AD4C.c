@@ -1,3 +1,4 @@
+/* set_piece_run_up_and_kick - Makes the taker of a corner, free kick or penalty run up to the ball and kick it as chosen (pass, pass into space, charged kick, shot or penalty); holding the button during the run-up adds power. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

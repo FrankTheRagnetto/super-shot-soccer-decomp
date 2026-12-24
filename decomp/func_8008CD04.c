@@ -1,3 +1,4 @@
+/* archive_entry_info_get - Looks up where a numbered file starts inside the game's big data file and how long it is. */
 typedef unsigned short u16; typedef int s32;
 typedef struct { s32 a, b; } Pair;
 extern u16 D_80104F9C;

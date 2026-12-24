@@ -1,3 +1,4 @@
+/* archive_read_entry_to - Reads one numbered file out of the game's big data file into memory, taking care not to write past the space available, and gives back its size. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

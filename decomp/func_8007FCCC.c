@@ -1,3 +1,4 @@
+/* keeper_with_ball_behaviour - The goalkeeper's behaviour while holding the ball: he walks out from his goal, bounces the ball or waits, then passes, kicks it long or fires a keeper special shot as chosen. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

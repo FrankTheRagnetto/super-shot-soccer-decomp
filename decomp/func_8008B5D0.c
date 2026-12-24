@@ -1,3 +1,4 @@
+/* goal_scene_pieces_move - Moves the 3D pieces of the goal scene through its steps: spiral in, line up in a row, fly away, and bring down the two side pieces; it says when each step is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

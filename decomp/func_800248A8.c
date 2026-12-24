@@ -1,3 +1,4 @@
+/* foul_card_check - After a foul, if it was bad enough, books or sends off the player who made it and plays the matching referee scene, then gets all players ready again. */
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
 typedef int s32; typedef unsigned int u32;
 extern s8 D_800F7D10;

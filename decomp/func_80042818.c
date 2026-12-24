@@ -1,3 +1,4 @@
+/* ai_long_ball_choose - Decides whether a computer player sends a long ball to a team-mate well ahead of him, choosing the one with the fewest players close to him. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

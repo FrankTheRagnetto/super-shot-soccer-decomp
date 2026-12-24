@@ -1,3 +1,4 @@
+/* shotfx_fullscreen_flash_draw - Draws, each frame, the full-screen picture flash of the team-spirit special move (kind 32), which starts bright and fades to black in about 13 frames, and says when it is over. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

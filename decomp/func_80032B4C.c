@@ -1,3 +1,4 @@
+/* run_slow_down - When the player in control without the ball lets go of the direction while running, he slows down for a few frames; if he was not really running he simply stops. */
 #include "m2c_macros.h"
 typedef struct { char pad0[0x30]; int f30; int f34; char pad38[0x36]; unsigned short f6E; } Obj;
 int func_8004E038();

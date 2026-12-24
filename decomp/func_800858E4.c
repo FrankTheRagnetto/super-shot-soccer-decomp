@@ -1,3 +1,4 @@
+/* keeper_nearest_to_loose_ball - Tells the goalkeeper whether he is the best placed player to get a loose ball: nobody is closer to it and, if it is rolling fast, it is not running away from him. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; u8 u2, action; s16 heading; u8 p6[0x30 - 6]; s32 speed; u8 p34[0xCC]; } Obj;

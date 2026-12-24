@@ -1,3 +1,4 @@
+/* special_shot_on_touch - Decides what happens to a special shot in flight when the ball bounces or a player touches it: depending on the kind it loses its power and becomes a normal ball, or stays too strong and answers 1 so that the player is knocked over. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

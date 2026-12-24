@@ -1,3 +1,4 @@
+/* stadium_flags_init - Puts the ten waving flags in their places around the stadium and gives each a random starting point and waving speed. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

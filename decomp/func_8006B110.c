@@ -1,3 +1,4 @@
+/* fx27_stunned_sparks_draw - Draws a flickering picture on the body of every player who is stumbling from the shockwave of special-move kind 27, for as long as at least one is still stumbling. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

@@ -1,3 +1,4 @@
+/* flag_cloth_wave - Bends the cloth of one stadium flag into a ripple by moving its corner points in and out along a wave. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

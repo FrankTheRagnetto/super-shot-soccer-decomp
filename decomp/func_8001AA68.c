@@ -1,3 +1,4 @@
+/* ball_draw - Draws the ball, spinning and at its current size, together with its shadow on the ground, and notes where the ball is on screen. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

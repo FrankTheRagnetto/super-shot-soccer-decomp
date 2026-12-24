@@ -1,3 +1,4 @@
+/* dribble_catch_up_ball - Before the next dribbling touch, keeps the player running until he has caught up with the ball he pushed ahead; reports failure if he loses it on the way. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

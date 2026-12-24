@@ -1,3 +1,4 @@
+/* ball_pass_aim_and_speed - Prepares a pass to a team-mate: guesses where he will run, aims at the spot ahead of him, and sets the ball's speed, lift, flight time and landing place. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

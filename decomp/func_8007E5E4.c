@@ -1,3 +1,4 @@
+/* object_ground_bounce - Handles the ball touching the ground: it bounces up lower and slower each time, then stops bouncing and rolls to a halt, and its next landing spot is updated. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

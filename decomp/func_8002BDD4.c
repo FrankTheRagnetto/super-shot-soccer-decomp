@@ -1,3 +1,4 @@
+/* replay_pause_task - The background job that runs during a whole match recording the last two seconds of play, opening the pause menu when Start is pressed and showing the action replays after goals, fouls and offsides. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

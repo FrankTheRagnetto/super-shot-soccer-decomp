@@ -1,3 +1,4 @@
+/* special19_pass_to_player - During special move kind 19, passes the ball very fast and dead straight to a team-mate, aiming ahead of him if he is running. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

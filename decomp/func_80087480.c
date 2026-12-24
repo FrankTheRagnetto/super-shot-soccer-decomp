@@ -1,3 +1,4 @@
+/* hud_shootout_board_draw - Draws the penalty shoot-out board: the two teams' names and five boxes each, with a scored or missed mark for every kick taken. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

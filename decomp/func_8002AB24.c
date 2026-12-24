@@ -1,3 +1,4 @@
+/* pitch_border_lines_draw - Draws up to four straight lines between four fixed points of the pitch as seen by the camera, trimmed neatly at the screen edges, as part of drawing the field. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

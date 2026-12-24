@@ -1,3 +1,4 @@
+/* fx33_debris_draw - Throws 20 small triangular bits all at once from the ball, the player or the special target point, and draws them tumbling, falling and bouncing until all are gone. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

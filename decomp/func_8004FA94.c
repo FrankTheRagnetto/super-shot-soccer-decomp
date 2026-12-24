@@ -1,3 +1,4 @@
+/* ball_trap_move_pick - Checks whether a player can bring the loose ball under control and picks the best trapping move for where it will be; if no move fits but the ball is right at his feet it can bounce off him. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

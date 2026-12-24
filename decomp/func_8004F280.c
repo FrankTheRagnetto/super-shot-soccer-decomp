@@ -1,3 +1,4 @@
+/* intercept_heading_get - Works out which way a player should run to meet the ball carrier, by following step by step where the carrier will be while the player speeds up toward him; if the carrier is almost still he aims at the ball. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

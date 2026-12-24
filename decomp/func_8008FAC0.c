@@ -1,3 +1,4 @@
+/* tournament_teams_draw - Draws the teams for a new League or Knockout competition: the player's team plus different random teams, with the player's team put in a random place. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u16 D_800F0E8E;

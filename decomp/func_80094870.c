@@ -1,3 +1,4 @@
+/* script_channel_run - Carries out the commands of one 2D screen animation channel until it has to wait or ends: creates, hides, moves, colours and scales pictures and texts, plays sounds and starts other channels. */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

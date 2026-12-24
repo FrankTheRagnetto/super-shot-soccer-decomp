@@ -1,3 +1,4 @@
+/* slide_tackle_fall_roll - Rolls the dice for how the tackled player goes down after a sliding tackle, depending on the kind of slide, the angle it came from and whether he was running. */
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned short u16;

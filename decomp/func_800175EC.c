@@ -1,3 +1,4 @@
+/* league_player_is_champion - Checks whether the player's team finished top of the League; if teams are level on points the player's team wins the tie. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

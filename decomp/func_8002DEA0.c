@@ -1,3 +1,4 @@
+/* ball_bounce_ground - When the ball hits the ground, makes it bounce up lower and slower, or just roll if it barely dropped, and works out where it will land next. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

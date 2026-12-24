@@ -1,3 +1,4 @@
+/* goal_scene_task - The background job of the goal celebration: plays the goal jingle, flies the 3D pieces in, lines them up and sends them off, then drops in the new score and the scorer's details and keeps them on screen until the job is stopped. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_800F7C70;

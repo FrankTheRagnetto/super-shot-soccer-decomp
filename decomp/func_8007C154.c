@@ -1,3 +1,4 @@
+/* ball_hit_loose - Knocks a loose ball on at first touch: in the given direction with one of five strengths, or, with no direction chosen, towards a picked team-mate or spot. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

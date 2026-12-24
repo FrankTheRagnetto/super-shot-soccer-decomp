@@ -1,3 +1,4 @@
+/* camera_script_state_reset - Clears every movement, target and shake setting of the scripted camera before a scene starts, keeps the current view angles, and notes whether the scene must be mirrored for the side in play. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 extern u8 D_801028E4, D_801028E5, D_801028E6, D_8010297E, D_801029B4, D_80102938, D_801028BC, D_801028D3, D_801028EE, D_80102906, D_8010296E;
 extern u8 D_800F0FA7, D_800F7C70;

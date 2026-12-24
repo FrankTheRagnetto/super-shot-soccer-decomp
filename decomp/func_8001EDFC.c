@@ -1,3 +1,4 @@
+/* player_model_draw - Draws one player in 3D: works out where each of his 15 body parts is from his current pose, draws them with his head and shadow, and notes where he is on screen. */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

@@ -1,3 +1,4 @@
+/* goal_scene_side_pieces_wave - Makes the two side pieces of the goal-scene 3D model ripple like cloth in the wind, one step per frame, and adjusts their shading to match. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern s16 D_800DDAB8[2];

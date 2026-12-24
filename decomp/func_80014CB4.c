@@ -1,3 +1,4 @@
+/* match_load_task - Background job that loads everything a match needs from the disc (pitch, stadium, kits, goalkeepers, referee, heads, effects, animations, sounds) while the pre-match screens are showing. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

@@ -1,3 +1,4 @@
+/* freekick_wall_player - Behaviour 18: a defender in the free-kick wall stands on his spot facing the ball until the kick is taken; about four times in ten he then plays a wall move, and a ball that hits him bounces off in a random direction. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

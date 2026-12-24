@@ -1,3 +1,4 @@
+/* goal_scorer_resolve - When a goal is scored works out who gets it: the last player to touch the ball, with the distance and the assisting team-mate, or an own goal if he belongs to the other team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

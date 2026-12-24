@@ -1,3 +1,4 @@
+/* lineup_subs_used_count - Counts how many substitutions a team has used, including those asked for but not yet made. */
 typedef unsigned char u8; typedef signed char s8;
 typedef struct { u8 pad[3]; u8 x[0x14]; } T;
 typedef struct { u8 pad[3]; s8 bonus; u8 pad2[3]; } U;

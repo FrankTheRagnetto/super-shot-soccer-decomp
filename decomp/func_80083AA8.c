@@ -1,3 +1,4 @@
+/* keeper_go_and_save - Sends the goalkeeper to the spot where he can meet the ball and, as soon as a save move fits, makes him do it; a special shot too strong to stop throws him backwards. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

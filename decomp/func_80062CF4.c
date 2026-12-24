@@ -1,3 +1,4 @@
+/* shotfx_run_streak_init - Prepares an upright streak as tall as the player that will stretch from the spot where he starts to wherever he runs (special moves 17 and 22), in the team's effect picture. */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

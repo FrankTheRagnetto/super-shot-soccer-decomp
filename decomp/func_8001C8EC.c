@@ -1,3 +1,4 @@
+/* players_anim_update - Each frame moves every player's body animation forward, turns his body toward the way he should face, and makes him turn his head to look at the ball. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

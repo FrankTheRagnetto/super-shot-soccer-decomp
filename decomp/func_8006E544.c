@@ -1,3 +1,4 @@
+/* fx08_model_to_receiver_draw - Draws, each frame, a 3D shape at the passer of the special pass (kind 8), turned toward the team-mate who will receive the ball, with a moving picture on its surface. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 /* proven where DEFINED, not always right for this caller (Z1 2/12): result used -> `int f();`; a narrow (s16/u8) argument the target does not extend -> no prototype; a scalar here may be indexed as an array */

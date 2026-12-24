@@ -1,3 +1,4 @@
+/* shotfx_sprite_trail_draw - Draws, each frame, a trail of small sparkle pictures that jitter, float upward and fade behind the ball or another followed point, during special-shot kind 4, and says when it is gone. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

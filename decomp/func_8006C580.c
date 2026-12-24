@@ -1,3 +1,4 @@
+/* fx_anchor_point_update - Each frame works out the spot where an effect must sit (the ball, the goalkeeper's hand, or a player's hand or head) in the 3D world and on the screen, for special kinds 4 and 29. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

@@ -1,3 +1,4 @@
+/* ball_trap_move_run - Carries out the trapping move chosen for a player: he moves so that the right part of his body meets the ball, plays the animation and, if the ball really arrives there, controls it, otherwise he just slows down and carries on. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

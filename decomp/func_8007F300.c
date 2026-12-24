@@ -1,3 +1,4 @@
+/* goal_net_bend - Bulges the goal net around the ball: the net point nearest the ball goes to the ball and the points around it are pulled part of the way. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 unk00; u8 state; u8 pad02[0x12]; s16 x[18]; s16 y[18]; s16 z[18]; } St;

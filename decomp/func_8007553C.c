@@ -1,3 +1,4 @@
+/* text_draw_glyphs - Draws a line of coded text letter by letter in the chosen colour, aligned left, centred or right, using one of the game's three fonts. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

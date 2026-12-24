@@ -1,3 +1,4 @@
+/* crowd_reaction_task - The background job that makes the crowd react to the match: cheering up at a shot, celebrating a goal, groaning at a miss, going quiet for a special shot, and reacting to a foul. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern s32 D_8010C550;

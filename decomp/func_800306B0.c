@@ -1,3 +1,4 @@
+/* dribble_follow_through - After a dribbling touch, keeps the player running with the ball at his feet for a few frames, ending early if he loses it, changes direction or changes between running and dashing. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_800F0F42;

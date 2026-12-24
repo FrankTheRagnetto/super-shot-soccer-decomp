@@ -1,3 +1,4 @@
+/* point_goal_area_code - Tells where a point is compared with the pitch and the goals: on the pitch, out at a side, behind a goal line, inside a goal, over its top or beside its posts. (name and description are a best reading, not yet confirmed) */
 typedef int s32;
 typedef unsigned short u16;
 u16 func_80026B70(s32, s32, s32, s32, s32, s32);

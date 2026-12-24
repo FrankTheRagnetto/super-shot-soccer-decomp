@@ -1,3 +1,4 @@
+/* shootout_kick_run - Runs one kick of the penalty shoot-out: places ball, kicker and goalkeeper, waits for the shot, decides whether it was scored or missed, makes the crowd react and updates the shoot-out score. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

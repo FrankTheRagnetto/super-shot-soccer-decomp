@@ -1,3 +1,4 @@
+/* fx14_flipbook_draw - Plays, picture by picture, the small animation of special-shot kind 14 on the spot where the player stood, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* ball_strike_loose_at_goal - Sends a loose ball at goal from a first-time strike, with speed and height depending on the kind of strike (ten kinds), the distance to goal and the player's volley power. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

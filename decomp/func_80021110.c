@@ -1,3 +1,4 @@
+/* match_period_wait_end - Waits for a half to finish, letting a promising attack go on a little after time is up; with the sudden-death extra time rule it stops as soon as a team is ahead. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

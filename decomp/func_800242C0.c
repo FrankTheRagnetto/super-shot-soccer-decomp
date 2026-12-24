@@ -1,3 +1,4 @@
+/* shootout_event_next - Takes the next waiting match event during a penalty shoot-out kick, giving its plain number, or 0 if nothing has happened. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

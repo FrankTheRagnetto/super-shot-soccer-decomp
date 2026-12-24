@@ -1,3 +1,4 @@
+/* special_barrier_wall_task - Background job for the specials that put something on the pitch or guard the goal: runs the barrier (kind 23), the two walls (kinds 24 and 25) or the goalkeeper's wall (kind 31), then ends the special. */
 typedef unsigned char u8; typedef int s32;
 void func_80045ADC(u8);
 void func_80049FCC(u8);

@@ -1,3 +1,4 @@
+/* player_anim_start_turned - Starts a new body animation on a player and, if the old move had clearly twisted his body round, makes him face that way first so he does not snap back; nearly every move uses it. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

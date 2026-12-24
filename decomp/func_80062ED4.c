@@ -1,3 +1,4 @@
+/* shotfx_run_streak_draw - Draws, each frame, the upright streak stretching from the spot where the player started to where he is now (special moves 17 and 22), and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

@@ -1,3 +1,4 @@
+/* cd_music_track_play - Starts playing a music track from the disc and remembers where it begins and ends, so it can be looped or stopped at the end. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

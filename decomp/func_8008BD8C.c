@@ -1,3 +1,4 @@
+/* goal_scene_draw - Draws the goal scene's 3D model each frame: four flying pieces, each followed by three copies that trail behind it, plus the two side pieces. */
 
 typedef signed char s8;
 typedef unsigned char u8;

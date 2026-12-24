@@ -1,3 +1,4 @@
+/* pad_read_set_piece_command - Reads what the human player chooses at a throw-in, corner, free kick, goal kick or with the ball in the goalkeeper's hands: pass, charged kick, shot, or (with L1) the team's set-piece special. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

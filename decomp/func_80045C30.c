@@ -1,3 +1,4 @@
+/* special_shot_interrupt - Cuts short the special shot of a player's team (he was knocked down, lost the ball, or the shot was stopped): puts back his normal abilities, plays the interrupted ending if that shot has one, clears the marks, stops the special camera shot and restores the normal colours. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

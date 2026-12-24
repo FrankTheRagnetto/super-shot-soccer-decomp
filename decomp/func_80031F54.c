@@ -1,3 +1,4 @@
+/* dribble_cut_turn - When the player in control running with the ball asks for a sharp change of direction, he makes a cutting move to that side with the ball and carries on dribbling the new way. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

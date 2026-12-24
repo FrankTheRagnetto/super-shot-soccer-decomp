@@ -1,3 +1,4 @@
+/* match_play_task - The referee's main loop during play: reacts to everything that happens (passes, shots, loose balls, offside, fouls, goals, throw-ins, corners, goal kicks) and starts the right action or restart. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { u16 unk0; u8 unk2; u8 unk3; u8 pad[0xFC]; } Player;

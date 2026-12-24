@@ -1,3 +1,4 @@
+/* ball_set_launch_angle - Launches the ball up or down at a given angle: splits its speed into forward and upward parts and works out when and where it will land. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

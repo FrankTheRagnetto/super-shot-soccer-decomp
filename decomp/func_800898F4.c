@@ -1,3 +1,4 @@
+/* result_match_stats_draw - Writes the match statistics of both teams on the result screen: shots, offsides, fouls, free kicks, corners, penalties and the percentage of ball possession. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

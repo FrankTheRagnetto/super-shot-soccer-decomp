@@ -1,3 +1,4 @@
+/* fx_model_on_ball_unused - Would draw a special-shot 3D shape sitting on the ball and tilted along its flight, but nothing in the game calls it. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

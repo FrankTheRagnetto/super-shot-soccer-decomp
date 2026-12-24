@@ -1,3 +1,4 @@
+/* lineup_swap_request - Swaps two players in a team's line-up, to be applied later; bringing on a reserve is refused once the team's three substitutions are used up, and players already substituted or sent off cannot be moved. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

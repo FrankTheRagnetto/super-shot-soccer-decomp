@@ -1,3 +1,4 @@
+/* fx29_keeper_model_draw - Draws, each frame, a waving 3D model in front of the goalkeeper who is doing special kind 29, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

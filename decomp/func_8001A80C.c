@@ -1,3 +1,4 @@
+/* frame_draw_match - Draws one whole frame of the match: camera, pitch and stadium, sky, flags, players, ball, markers, score display and weather, with slightly different steps for live play, pause or replay, and scripted scenes. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef int s32;          typedef unsigned int u32;
 typedef struct { u8 b[0x14]; } GsOT;

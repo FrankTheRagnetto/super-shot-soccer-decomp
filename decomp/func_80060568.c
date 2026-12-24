@@ -1,3 +1,4 @@
+/* shotfx_pass_target_lines_draw - Draws, each frame, a mark of two coloured lines on the pitch that glides quickly from the player doing the special pass (kind 8) to the team-mate who will receive it and then stays on him, and says when it is finished. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

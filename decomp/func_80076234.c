@@ -1,3 +1,4 @@
+/* camera_blend_start_unused - Would start a timed glide of the match camera from a given distance and angle back to the normal view; nothing in the game calls it. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { u16 id; u8 pad[0x12]; s32 a; s32 b; s32 c; s32 d; u8 pad2[0x34 - 0x24]; } S;
 typedef struct { s32 v0, v1, v2, v3; } T;

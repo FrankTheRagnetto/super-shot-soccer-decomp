@@ -1,3 +1,4 @@
+/* hud_radar_draw - Draws the small map of the pitch at the bottom of the screen, with a red dot for each player of one team, a blue dot for the other team's, and the ball. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

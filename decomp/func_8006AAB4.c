@@ -1,3 +1,4 @@
+/* fx02_model_orbit_draw - Draws, each frame, a 3D shape that circles around the shooter while spinning and changing size, for special-shot kind 2, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 /* proven where DEFINED, not always right for this caller (Z1 2/12): result used -> `int f();`; a narrow (s16/u8) argument the target does not extend -> no prototype; a scalar here may be indexed as an array */

@@ -1,3 +1,4 @@
+/* pad_buttons_default_set - Gives both controllers the standard match buttons (square to shoot, cross to pass, circle for the charged kick, and so on) and stops any rumble. */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* stadium_flags_draw - Each frame draws the stadium flags that are visible and far enough from the camera, swaying and rippling in the wind. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* ai_press_style_goal_side - Third pressing style of a computer defender: he stays on the straight line between the ball carrier and the goal he defends, giving ground at a set distance, until his waiting time runs out or the carrier gets near, then closes him down. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

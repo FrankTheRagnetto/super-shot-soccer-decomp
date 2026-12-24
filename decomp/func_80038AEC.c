@@ -1,3 +1,4 @@
+/* pass_receiver_wait_and_meet - Behaviour 6: the team-mate a pass is meant for gets ready (runs on toward the goal, or slows down and turns to the ball), then, once the pass is played, goes to where the ball will arrive and takes it, going back to normal play if somebody else gets it first. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* opponent_can_be_held_off - Tells whether the ball carrier may shoulder a nearby opponent away: not if that opponent is in a sliding tackle or his team has one particular special move running. (name and description are a best reading, not yet confirmed) */
 
 typedef unsigned char u8;
 typedef unsigned short u16;

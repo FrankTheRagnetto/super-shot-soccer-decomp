@@ -1,3 +1,4 @@
+/* keeper_chase_carrier - Makes the goalkeeper run to cut off the opponent who has the ball until he is near enough to dive at his feet, or switches to a save if the ball is kicked. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

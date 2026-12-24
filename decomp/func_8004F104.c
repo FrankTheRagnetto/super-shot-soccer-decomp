@@ -1,3 +1,4 @@
+/* ball_step_back_one_frame - Moves the ball back to where it was one frame earlier, so that it bounces off a player from outside his body. */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* league_opponent_on_matchday - Tells which team the player meets on a given matchday of the League. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #define NULL 0

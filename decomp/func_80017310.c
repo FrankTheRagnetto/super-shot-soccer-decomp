@@ -1,3 +1,4 @@
+/* competition_after_match - After each match decides what comes next in the competition: records the result, picks the next opponent, or sends the player to the winner's ending or the game-over screen. */
 typedef int s32;
 typedef unsigned char u8;
 typedef unsigned short u16;

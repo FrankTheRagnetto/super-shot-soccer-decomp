@@ -1,3 +1,4 @@
+/* shotfx_spark_stream_draw - Draws, each frame, a stream of up to 30 particles coming from the ball or from the player's foot, each drifting, fading and changing size, and says when the last one has gone. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

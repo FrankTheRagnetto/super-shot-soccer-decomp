@@ -1,3 +1,4 @@
+/* shotfx_gather_sprites_draw - Draws, each frame, the 16 small pictures that rush in towards the ball from all round it, fading in and shrinking on the way, and says when they are all gone. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

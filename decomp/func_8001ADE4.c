@@ -1,3 +1,4 @@
+/* player_markers_draw - Each frame draws the markers over the player each human controls and over the team's special-shot star, keeping them at the screen edge when the player is out of view. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

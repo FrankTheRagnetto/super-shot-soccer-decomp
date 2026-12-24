@@ -1,3 +1,4 @@
+/* player_ball_contact_get - Checks whether the ball is touching a player this frame, and tells whether it is at his body, at his tracked foot or at his tracked hand. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 x; s32 y; s32 z; } Vec;

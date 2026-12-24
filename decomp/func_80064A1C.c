@@ -1,3 +1,4 @@
+/* fx32_picture_spin_draw - Draws, each frame, two copies of a flat picture turning in the middle of the screen during special move kind 32, brightening and changing size until they line up, then fading out, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

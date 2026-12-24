@@ -1,3 +1,4 @@
+/* shotfx_sparkcloud_spawn - Starts one sparkle of the cloud around the ball at a random spot near it, with its starting brightness and speed. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { s16 v[3]; s16 x6; s16 x8; u8 xA; u8 xB; u8 xC; } S;
 u16 func_80075088(void);

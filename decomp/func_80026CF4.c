@@ -1,3 +1,4 @@
+/* formation_data_refresh - When a team's formation has changed loads its positioning data from the disc, and when its style or attitude has changed switches to the matching set of positions. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 a, b; } Pair;

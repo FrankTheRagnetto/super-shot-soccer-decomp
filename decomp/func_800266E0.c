@@ -1,3 +1,4 @@
+/* offside_players_mark - When a pass or shot is made, lists the kicker's team-mates who are beyond the offside line at that moment, with their positions. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

@@ -1,3 +1,4 @@
+/* fx_sound_script_step - Each frame checks the sound list of a special-shot effect, starts or stops the sounds whose moment has come, and says when the list is finished. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

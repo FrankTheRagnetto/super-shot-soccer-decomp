@@ -1,3 +1,4 @@
+/* hud_clock_draw - Draws the match clock in the box at the top of the screen, with the number of the half, or a special picture instead of the time once the regular time of that period is over. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

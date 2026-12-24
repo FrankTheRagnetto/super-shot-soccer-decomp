@@ -1,3 +1,4 @@
+/* shotfx_ball_sparkle_draw - Draws, each frame, a flickering sparkle on the ball, picking one of four pictures at random (or none) with a random turn and a size that changes over time, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

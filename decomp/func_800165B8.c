@@ -1,3 +1,4 @@
+/* bracket_markers_advance - Plays the bracket animation for one half: round by round, moves the markers of the teams that won up and inwards to where they now stand. */
 
 typedef signed char s8;
 typedef unsigned char u8;

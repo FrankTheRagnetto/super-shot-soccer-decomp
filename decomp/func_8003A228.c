@@ -1,3 +1,4 @@
+/* freekick_take - Behaviour 12 and 13: the player taking a free kick lines up behind the ball facing the goal, aims, and then passes, plays a long ball, shoots or uses the team's special free kick; the computer picks by distance to the goal and by chance. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

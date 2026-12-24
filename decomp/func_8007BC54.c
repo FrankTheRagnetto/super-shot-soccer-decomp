@@ -1,3 +1,4 @@
+/* ball_kick_long_or_throw - Sends the ball away with a charged long kick or a throw-in: along the given direction with strength from the charge and the player's passing power, or, with no direction chosen, to a picked team-mate or spot. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

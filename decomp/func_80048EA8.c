@@ -1,3 +1,4 @@
+/* special13_aura_knockdown - Special kind 13: for up to a second and a half, while the player keeps the ball, any opponent (not the goalkeeper) who comes close in front of him is knocked over. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

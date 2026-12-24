@@ -1,3 +1,4 @@
+/* special14_dash_with_ball - Special kind 14: the player shoots forward at very high speed with the (hidden) ball carried along with his body, then stops with the ball at his feet. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

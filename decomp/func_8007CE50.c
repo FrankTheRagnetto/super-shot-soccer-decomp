@@ -1,3 +1,4 @@
+/* ball_pass_constants_init - Works out once, by adding up the ball's shrinking bounces, the two factors later used to give passes the right lift and speed. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern s32 D_800DCD34[];

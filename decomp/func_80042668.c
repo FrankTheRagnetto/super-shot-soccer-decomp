@@ -1,3 +1,4 @@
+/* ai_clearance_choose - Decides whether a computer player under pressure from a nearby opponent kicks the ball away from his own goal, turning the kick toward the side when the opponent stands in the way. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

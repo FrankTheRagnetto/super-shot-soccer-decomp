@@ -1,3 +1,4 @@
+/* special_onball_start - Starts the special shot or move a player has chosen with the ball: takes its price from the team's special bar and launches the routine for that kind, waiting until it is under way or over. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

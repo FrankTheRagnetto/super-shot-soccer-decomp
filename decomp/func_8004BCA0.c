@@ -1,3 +1,4 @@
+/* player_pass_at_restart - Passes the ball to a chosen team-mate without checking that the player has it, in the normal or the slightly higher style; used at the throw-in and by the goalkeeper. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

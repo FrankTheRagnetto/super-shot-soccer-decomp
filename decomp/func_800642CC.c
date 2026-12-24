@@ -1,3 +1,4 @@
+/* fx26_scrolling_tiles_draw - Draws, each frame, the big tiled picture sweeping sideways across the whole screen during special move kind 26, fading in and out, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 u0, v0; u16 clut; s16 x1, y1; u8 u1, v1; u16 tpage;

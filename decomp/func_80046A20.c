@@ -1,3 +1,4 @@
+/* nearest_teammate_ahead_find - Finds the closest outfield team-mate who is further up the pitch than a player and not too near him, to receive the next pass of the automatic pass-chain special; answers "nobody" if there is none. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; u8 pad[0x16]; s32 x; u8 pad2[0xE4]; } Obj;

@@ -1,3 +1,4 @@
+/* fx27_column_init - Prepares the upright flickering column of special-move kind 27 on the player's spot: gets its five picture strips ready for both screen buffers and sets its start frame. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* tim_upload_offset - Copies one or more pictures and their colour palettes from memory into video memory, moved by the given offsets. */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* ai_onball_control - Runs a computer player who has the ball: every few frames (more often for stronger teams) decides whether to shoot, kick, pass or use a special shot and starts it, otherwise keeps choosing where to dribble and whether to sprint. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

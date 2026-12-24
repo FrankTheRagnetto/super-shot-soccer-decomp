@@ -1,3 +1,4 @@
+/* player_screen_pos_update - For a player who is not being drawn, only works out where he is on the screen, and where the marker over him goes if he is a controlled or marked player. */
 
 typedef signed char s8;
 typedef unsigned char u8;

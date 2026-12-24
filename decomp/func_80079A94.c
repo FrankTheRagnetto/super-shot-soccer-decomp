@@ -1,3 +1,4 @@
+/* lineup_player_has_special - Tells whether a player in the line-up is one of his team's special-shot players. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 c; u8 x1; u8 x2; s8 x3; u8 pad[4]; } Slot;

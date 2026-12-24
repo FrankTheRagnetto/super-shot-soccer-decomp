@@ -1,3 +1,4 @@
+/* most_advanced_player_x_unused - Unused leftover: would tell how far up the pitch the most advanced player of either team is, in the direction of the side in play; nothing in the game calls it. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef unsigned short u16; typedef int s32;
 typedef struct { u16 flags; char pad[0x16]; s32 v; char pad2[0x100 - 0x1C]; } P;

@@ -1,3 +1,4 @@
+/* keeper_goal_kick_behaviour - The goalkeeper's behaviour at a goal kick: he stands behind the ball, turns his aim with the camera following, then runs up and plays a pass, a short kick or a charged long kick. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

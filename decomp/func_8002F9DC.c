@@ -1,3 +1,4 @@
+/* opponent_sliding_near_ball - Tells whether any opponent is in the middle of a sliding tackle while this player is close to the ball; no use of it was found in the game. (name and description are a best reading, not yet confirmed) */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct { u16 flags; u8 pad[0x6C]; u16 anim; u8 pad2[0x90]; } P;
 extern P D_800F7D28[];

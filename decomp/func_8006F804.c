@@ -1,3 +1,4 @@
+/* fx08_quad_gather_draw - Draws, each frame, four flat picture tiles on the grass that rush in from four sides and join under the team-mate receiving the special pass (kind 8), and says when they are finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

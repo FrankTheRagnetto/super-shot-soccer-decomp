@@ -1,3 +1,4 @@
+/* competition_state_pack - Copies the progress of the current competition (group tables, knockout list and round) into a block of memory, apparently to be saved on the memory card, and tells how big it is. (name and description are a best reading, not yet confirmed) */
 typedef int s32;
 typedef struct { char d[0x640]; } A;
 typedef struct { char d[0x80]; } B;

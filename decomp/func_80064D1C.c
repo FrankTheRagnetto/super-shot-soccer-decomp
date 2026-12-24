@@ -1,3 +1,4 @@
+/* shotfx_circling_wall_init - Prepares the 10 upright picture pieces that will rise one after another in a circle around the player during special-shot kind 10, and works out the first point of the circle. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

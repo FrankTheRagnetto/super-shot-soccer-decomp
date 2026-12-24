@@ -1,3 +1,4 @@
+/* special_wall_block - Special kinds 24 and 25: a wall comes down across the pitch (kind 24 shakes the camera when it lands) and for up to 5 seconds, if the ball reaches it at the right height, throws it back and frees it. */
 
 typedef signed char s8;
 typedef unsigned char u8;

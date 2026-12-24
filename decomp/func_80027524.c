@@ -1,3 +1,4 @@
+/* team_positions_update_play - During open play follows the ball carrier or the ball's target, switches both teams to a new shape when the ball enters another zone of the pitch, and updates every player's planned position. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj { u16 flags; u8 pad02[0x16]; s32 x; s32 y; u8 pad20[0x8C - 0x20]; s32 unk8C; s32 unk90; u8 pad94[0x100 - 0x94]; } Obj;

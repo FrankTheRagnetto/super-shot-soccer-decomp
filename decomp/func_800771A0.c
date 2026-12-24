@@ -1,3 +1,4 @@
+/* camera_script_run - Plays a camera script: reads its commands one by one (place, turn, zoom, move or follow someone, wait, freeze the match, change colours) and carries them out until the end command. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { s16 x, y; } Rot;
 typedef struct { s32 a, b, c, d; } Vec4;

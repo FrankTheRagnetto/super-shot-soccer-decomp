@@ -1,3 +1,4 @@
+/* controlled_move_without_ball - While the player in control does not have the ball, picks every moment the right movement (stand, jog, run, dash, turn) from the pad direction, the dash button and his current speed. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern s32 D_800F9458;

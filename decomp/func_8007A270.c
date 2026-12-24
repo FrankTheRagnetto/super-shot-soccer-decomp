@@ -1,3 +1,4 @@
+/* ball_shoot_charged - Takes a normal shot: the fuller the power gauge and the better the player's shooting, the faster the ball, with the height set by the distance to goal; outside the attacking half it is just a fixed kick. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

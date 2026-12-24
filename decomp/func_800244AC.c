@@ -1,3 +1,4 @@
+/* shootout_is_decided - After each penalty kick tells whether the shoot-out is already won: a lead that cannot be caught up in the first five rounds, or a difference after a full round from the fifth on. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* keeper_try_parry - The goalkeeper pushes a loose ball away with his hands in a partly random direction and at least a minimum speed; if the shot is too strong to stop he is thrown back instead. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

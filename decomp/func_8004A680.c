@@ -1,3 +1,4 @@
+/* special21_sliding_tackle - Special kind 21 (without the ball): after a short run-up the player throws himself in a very fast tackle, aimed at where the ball carrier will be and correcting his course, trying to win the ball. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_800F0F42;

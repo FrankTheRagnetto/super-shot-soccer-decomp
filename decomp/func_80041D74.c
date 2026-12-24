@@ -1,3 +1,4 @@
+/* ai_shot_choose - Decides whether a computer player with the ball shoots now, and if so to which side of the goal (looking at where the goalkeeper stands or if he is down) and how strongly. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

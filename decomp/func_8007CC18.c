@@ -1,3 +1,4 @@
+/* shot_aim_into_goal - Turns one of eight stick directions into a shot direction at a spot across the goal line, with a little random error, and marks when the stick points away from the goal. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

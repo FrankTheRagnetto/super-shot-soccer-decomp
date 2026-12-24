@@ -1,3 +1,4 @@
+/* run_curve_move - The shared move that makes a jogging, running or sprinting player without the ball turn into a new direction over a few frames, leaning into the bend. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

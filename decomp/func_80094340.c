@@ -1,3 +1,4 @@
+/* script_frame_update - Runs one frame of the 2D screen animation system: advances its 9 script channels, moves, recolours and resizes the 200 screen objects, and draws them; it tells how many channels are still running. */
 
 typedef signed char s8;
 typedef unsigned char u8;

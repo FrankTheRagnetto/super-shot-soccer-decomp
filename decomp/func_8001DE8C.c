@@ -1,3 +1,4 @@
+/* replay_pose_blend_step - During an action replay, mixes the old move's pose with the new one for a player who is changing move, averaging it with the pose already shown so it stays smooth. (name and description are a best reading, not yet confirmed) */
 #include "m2c_macros.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;

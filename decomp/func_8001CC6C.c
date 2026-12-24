@@ -1,3 +1,4 @@
+/* players_pose_build - Each frame works out the position of every joint of each player's body from his current animation, filling in between stored poses and mirroring left and right when needed. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 x, y, z, pad; } Vec;

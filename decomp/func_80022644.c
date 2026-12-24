@@ -1,3 +1,4 @@
+/* keeper_hold_run - Runs the moment when the goalkeeper has the ball in his hands: puts both teams in shape, gives him control and waits until he releases it, or stops early if a goal or ball-out happens. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

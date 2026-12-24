@@ -1,3 +1,4 @@
+/* cup_group_screen - Runs the Cup group-table screen: the player's row blinks, left and right flip through the eight groups, and the menu offers play the match, save or quit; without the menu it just waits for Cross. */
 typedef int s32; typedef unsigned int u32;
 typedef signed char s8;
 typedef unsigned char u8;

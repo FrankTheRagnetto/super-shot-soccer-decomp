@@ -1,3 +1,4 @@
+/* dash_curve_run - The shared move that makes a dashing player without the ball bend his run round to a new direction over a given number of frames, stopping if the pad or his orders change. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

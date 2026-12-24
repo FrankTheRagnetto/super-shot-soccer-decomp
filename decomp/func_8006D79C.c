@@ -1,3 +1,4 @@
+/* fx28_falling_bit_spawn - Starts one of the small sinking pictures of special-move kind 28 at a random place near the given spot, with a random rocking speed. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

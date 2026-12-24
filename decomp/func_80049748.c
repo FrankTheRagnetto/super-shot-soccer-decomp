@@ -1,3 +1,4 @@
+/* special12_charge_run - The running part of special kind 12: the player gathers himself for half a second, then bursts forward with the ball for up to a second along the steered direction, stopping early if an opponent is right in front of him. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

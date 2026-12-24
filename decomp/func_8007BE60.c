@@ -1,3 +1,4 @@
+/* ball_shoot_penalty - Takes a penalty kick: aims at the chosen part of the goal with speed and height from the power gauge and the player's shooting power. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef unsigned int u32; typedef int s32;
 typedef struct { u8 data[0x100]; } Player;
 typedef struct {

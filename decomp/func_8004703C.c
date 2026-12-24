@@ -1,3 +1,4 @@
+/* special_pass_windup_and_pass - The job of a player doing the special passes (kinds 3, 8 and 18): he picks the most advanced team-mate as receiver, charges for half a second (a full second for kind 3), then kicks the special ball to him. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

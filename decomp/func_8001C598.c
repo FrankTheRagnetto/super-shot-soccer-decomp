@@ -1,3 +1,4 @@
+/* player_anim_start_add_turn - Starts a new body animation on a player, always adding the body turn reached in the old move to the way he faces, so spins and turns carry on smoothly. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

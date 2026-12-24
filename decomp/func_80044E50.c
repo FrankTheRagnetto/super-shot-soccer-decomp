@@ -1,3 +1,4 @@
+/* ball_low_meeting_frame - Looks along the ball's predicted path for the first moment when it will be low and at a distance the player can cover by then, and gives how many frames away it is (0 if never). */
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
 
 typedef struct { s32 x; s32 y; s32 r; s32 pad; } Spot;

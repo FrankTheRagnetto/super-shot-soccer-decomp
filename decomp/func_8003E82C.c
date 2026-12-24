@@ -1,3 +1,4 @@
+/* human_defend_steer - Turns a human-controlled player without the ball toward the pad direction, bending it onto a course that cuts off the ball carrier when he is close and in nearly the same direction; also says whether he runs or sprints. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

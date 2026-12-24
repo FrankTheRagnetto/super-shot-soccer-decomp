@@ -1,3 +1,4 @@
+/* match_scene_play_at_spot - Plays a scripted scene around the spot where the play is, such as a goal celebration or a referee's card, freezing the match until the scene ends or a player skips it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

@@ -1,3 +1,4 @@
+/* match_session_run - Runs one whole match from start to finish: shows the cup, league or knockout screen first, loads everything, starts the game, waits until it ends or the player quits, then cleans up. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

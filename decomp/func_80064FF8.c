@@ -1,3 +1,4 @@
+/* shotfx_circling_wall_draw - Draws, each frame, the upright animated pieces that sweep in a circle around the player during special-shot kind 10, each changing height and brightness with age, and says when the last one has gone. */
 #include "m2c_macros.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;

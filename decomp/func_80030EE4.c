@@ -1,3 +1,4 @@
+/* dribble_stop_trap_ball - When the player in control lets go of the direction while running with the ball, he catches up with it, stops it under his foot and comes to a halt. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

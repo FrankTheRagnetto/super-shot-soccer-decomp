@@ -1,3 +1,4 @@
+/* ball_landing_point_set - Works out how long the ball will stay in the air with its present speed and lift, and the spot where it will land. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

@@ -1,3 +1,4 @@
+/* team_sfx_fade_to - Makes one of the team-specific sounds, used by special shots, slide to a new loudness over a number of frames. */
 
 typedef signed char s8;
 typedef unsigned char u8;

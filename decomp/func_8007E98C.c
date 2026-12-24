@@ -1,3 +1,4 @@
+/* ball_zone_change_react - Reacts to the ball passing from one zone to another: reports it leaving the pitch or crossing the goal line, and bounces it off posts, crossbar and net with sound, or lets it into the net. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 pad[0x18]; s32 x18; s32 x1C; s32 x20; } Cam;

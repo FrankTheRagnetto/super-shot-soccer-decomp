@@ -1,3 +1,4 @@
+/* control_switch_cpu_team0 - Decides moment by moment which team-0 player is the computer's key player: the one with the ball, the one about to receive it, otherwise the best placed one. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* loose_ball_meeting_point - Works out where a player should run to meet a loose ball: a spot on its predicted path that he can reach in time and where the ball is low enough, otherwise where the ball will end up. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 x, y; } Vec2;

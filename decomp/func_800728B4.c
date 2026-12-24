@@ -1,3 +1,4 @@
+/* control_switch_human_team1 - Decides moment by moment which team-1 player the human controls: the one with the ball, the one about to receive it, otherwise the best placed one, and switches when the button is pressed. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

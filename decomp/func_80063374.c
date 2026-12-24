@@ -1,3 +1,4 @@
+/* shotfx_run_band_init - Prepares the upright band of 15 slices, as tall as the player, that will trail behind him as he runs during special moves 11, 12 and 28. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

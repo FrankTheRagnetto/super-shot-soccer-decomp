@@ -1,3 +1,4 @@
+/* fx27_beams_init - Prepares the eight beams that will spread from a point above the player down to the ground during the 'Tower' special move (kind 27), each with a random direction and turning speed. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

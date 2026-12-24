@@ -1,3 +1,4 @@
+/* anim_first_joint_angle_get_unused - Would read one turning angle of the first body joint from a given frame of a player animation; left-over code the shipped game never calls. (name and description are a best reading, not yet confirmed) */
 
 typedef unsigned char u8;
 typedef unsigned short u16;

@@ -1,3 +1,4 @@
+/* competition_state_unpack - Puts back the progress of a competition (group tables, knockout list and round) from a block of memory, apparently one loaded from the memory card, and completes the League's match calendar. (name and description are a best reading, not yet confirmed) */
 typedef int s32;
 typedef unsigned char u8;
 typedef struct { char d[0x640]; } A;

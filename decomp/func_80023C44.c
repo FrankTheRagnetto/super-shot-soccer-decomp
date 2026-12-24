@@ -1,3 +1,4 @@
+/* match_event_next - Takes the next waiting match event (pass, shot, foul, goal, ball out...) and turns it into the play state the match should go to, for the right team. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 a; u8 b; u8 c; } Ent;

@@ -1,3 +1,4 @@
+/* ball_trap_touch_and_follow - The controlling touch of a trap: the ball drops off the player's body toward a spot just ahead of him, he runs with it and takes it at his feet when it is low and close enough; a powerful special shot knocks him over instead. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Vec2 { s32 x; s32 y; } Vec2;

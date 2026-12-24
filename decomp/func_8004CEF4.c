@@ -1,3 +1,4 @@
+/* tackle_foul_roll - After a tackle hits an opponent, rolls the dice for a foul, and if it is one whether it is a plain foul, a yellow card or a sending-off; the odds depend on the kind of tackle and the angle, and the special tackles are never punished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32; typedef long long s64; typedef unsigned long long u64; typedef float f32; typedef double f64;
 #define NULL 0

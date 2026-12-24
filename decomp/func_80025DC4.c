@@ -1,3 +1,4 @@
+/* players_gather_at_restart_unused - Would send a chosen number of a team's outfield players to places close around the restart spot, perhaps to form a wall or a group at a free kick; left-over code the shipped game never calls. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

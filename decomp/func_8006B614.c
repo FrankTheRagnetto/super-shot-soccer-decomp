@@ -1,3 +1,4 @@
+/* fx14_flipbook_init - Prepares a small animated picture on the ground where the player stands, for special-shot kind 14: sets its place and start frame and rewinds it. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;
 typedef struct { char pad[0x18]; MATRIX mat; s16 x38; s16 x3A; s16 x3C; u16 x3E; char pad2[2]; u8 x42; u8 x43; } S;

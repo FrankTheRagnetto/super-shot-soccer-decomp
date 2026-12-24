@@ -1,3 +1,4 @@
+/* formation_targets_set - Works out where each of a team's 11 players should stand from where the ball is, sliding each one inside his own area as the ball moves. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

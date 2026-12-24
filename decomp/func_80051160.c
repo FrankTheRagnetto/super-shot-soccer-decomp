@@ -1,3 +1,4 @@
+/* ball_trap_spots_rate - Looks at where the ball will be in each of the next few frames and rates how well a point just in front of the player's body (moving on with him if he runs) meets it, by distance, side and ball height, so a suitable ball-control move can be picked. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

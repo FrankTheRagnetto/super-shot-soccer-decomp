@@ -1,3 +1,4 @@
+/* fx_model_grow_stretch_draw - Draws, each frame, a 3D shape on the player's spot that grows while spinning, stays for a while, then vanishes by stretching taller and getting thinner; used by special-move kinds 20 and 27. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

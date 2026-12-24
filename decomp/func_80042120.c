@@ -1,3 +1,4 @@
+/* ai_first_time_shot_aim - Aims a computer player's first-time shot at goal: usually to the side the goalkeeper leaves open, or straight if the goalkeeper is down or beaten, otherwise in a random direction. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

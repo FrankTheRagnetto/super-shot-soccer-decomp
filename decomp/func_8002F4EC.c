@@ -1,3 +1,4 @@
+/* player_shoot_task - Plays a shot at goal: the player swings his leg back while the shoot button is held to fill the power gauge, then strikes, with a different move for long, powerful or behind-him shots. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

@@ -1,3 +1,4 @@
+/* obstacle_ahead_find_unused - Unused leftover: would look for another player standing close in front of a player and in his way, and remember who, how far and in which direction; nothing in the game calls it. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

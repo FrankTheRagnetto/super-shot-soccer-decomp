@@ -1,3 +1,4 @@
+/* special_freekick_run_up_and_shoot - Carries out the special free kick: the player runs up while the crowd goes quiet, plays an extra animation before the strike, then fires the very fast flat special shot at the goal. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

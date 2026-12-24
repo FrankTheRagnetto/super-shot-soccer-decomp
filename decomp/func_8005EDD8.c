@@ -1,3 +1,4 @@
+/* shotfx_ball_light_rays_draw - Draws, each frame, the 14 light rays that shoot out from the ball on the screen, each one growing, turning, holding and fading, and says when the burst is over. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

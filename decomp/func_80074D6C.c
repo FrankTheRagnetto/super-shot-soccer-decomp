@@ -1,3 +1,4 @@
+/* mem_copy - Copies a block of memory from one place to another, a word at a time when it can. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

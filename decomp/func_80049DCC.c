@@ -1,3 +1,4 @@
+/* special31_keeper_wall_wait - Special kind 31: for up to about 5 seconds watches the ball in front of the goalkeeper and, as soon as its path is about to cross the wide line in front of him, stops it and makes him catch it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

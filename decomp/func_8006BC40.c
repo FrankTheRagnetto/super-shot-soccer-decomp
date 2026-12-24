@@ -1,3 +1,4 @@
+/* fx18_wake_draw - Draws, each frame, two jagged strips that open out like a wake on the left and right of the path of the curling special shot (kind 18), getting wider and taller the older they are. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

@@ -1,3 +1,4 @@
+/* ai_tackle_choose - Decides whether a computer defender near the ball carrier uses a special move, a sliding tackle or a standing challenge, or waits, by chances from his team's behaviour record adjusted for distance and for how the two players face. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

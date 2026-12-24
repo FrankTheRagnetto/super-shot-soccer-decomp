@@ -1,3 +1,4 @@
+/* replay_short_play - Shows one short action replay (a foul, an offside and similar moments) from a given camera, starting one to two seconds back, and lets the player skip it. */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* keeper_save_move_pick - Picks the goalkeeper's save move and its moment: a clean catch if possible, otherwise a parry, or a late attempt when the ball is already too close, matching the ball's predicted path to what each move can reach. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

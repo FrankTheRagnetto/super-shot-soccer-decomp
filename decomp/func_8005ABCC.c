@@ -1,3 +1,4 @@
+/* shotfx_ball_flash_draw - Draws, each frame, the spinning flash of a special-shot effect on the ball (or on a fixed screen spot), fading in and out, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

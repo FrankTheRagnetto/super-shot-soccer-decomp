@@ -1,3 +1,4 @@
+/* hud_special_gauge_bar_draw - Draws one team's special-shot gauge as a shaded coloured bar that gets longer as the gauge fills. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

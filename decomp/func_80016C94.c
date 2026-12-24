@@ -1,3 +1,4 @@
+/* league_table_screen - Runs the League table screen: the player's row blinks and, before a match, the menu offers play the match, save or quit; after the last match it just shows the final table until Cross is pressed. */
 
 typedef int s32;
 typedef signed char s8;

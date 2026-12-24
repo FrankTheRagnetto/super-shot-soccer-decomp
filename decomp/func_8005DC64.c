@@ -1,3 +1,4 @@
+/* shotfx_launch_model_draw - Draws, each frame, a 3D shape with a moving picture that stays at the spot the ball left from, turned the way the shooter faces and tilted along the ball's first movement (special-shot kinds 0 and 1), and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

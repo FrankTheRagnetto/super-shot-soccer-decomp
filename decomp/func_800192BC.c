@@ -1,3 +1,4 @@
+/* squad_prepare_next_match - Between competition matches updates the player's squad: ends served bans, bans players sent off or with three yellow cards, replaces banned starters with reserves, changes everyone's form, and builds the opponent's squad. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 
 typedef struct { s8 b0; s8 b1; s8 b2; s8 b3; s8 b4; s8 b5; s8 b6; s8 b7; } Ent;

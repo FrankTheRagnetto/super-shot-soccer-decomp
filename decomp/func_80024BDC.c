@@ -1,3 +1,4 @@
+/* players_ball_distances_update - Each frame works out how far every player is from the ball and in which direction, both now and for where the ball is about to be, so all the players' decisions can use it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

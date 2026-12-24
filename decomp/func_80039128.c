@@ -1,3 +1,4 @@
+/* one_two_return_pass_wait - Behaviour 25: the player receiving the first pass of a one-two runs to meet the ball and, as soon as he can, plays it straight back to the passer without stopping it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

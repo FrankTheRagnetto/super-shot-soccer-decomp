@@ -1,3 +1,4 @@
+/* ai_offball_control - Runs the computer's key player when he does not have the ball: tackles, blocks or presses the opponent who has it, and when the ball is loose runs to it and plays it first time or uses a special move. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

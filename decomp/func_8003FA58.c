@@ -1,3 +1,4 @@
+/* player_block_kick - The defender throws himself in the way of an opponent who is about to kick; if the ball then hits him it bounces off in a random direction. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* player_heads_refresh - After a substitution checks all 22 players on the pitch and reloads the head of each one who has changed, then redoes the players' looks. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

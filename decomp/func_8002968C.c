@@ -1,3 +1,4 @@
+/* formation_targets_set_mirrored - Same as the other formation routine but for the team playing towards the opposite goal: every place is turned around. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

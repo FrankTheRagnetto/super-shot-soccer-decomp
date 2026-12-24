@@ -1,3 +1,4 @@
+/* fx18_wake_init - Prepares the two long strips that trail on both sides of the curling special shot (kind 18): gets their pictures ready, empties the path memory and sets the start frame. */
 
 typedef signed char s8;
 typedef unsigned char u8;

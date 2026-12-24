@@ -1,3 +1,4 @@
+/* throwin_take - Behaviour 9: the player taking a throw-in holds the ball on the sideline, aims (with the pad, or by the computer's choice) and throws it short to a team-mate, short into space, long with extra power from the button, or as a special throw. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

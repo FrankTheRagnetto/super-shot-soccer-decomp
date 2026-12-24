@@ -1,3 +1,4 @@
+/* corner_take - Behaviour 10: the player taking a corner stands behind the ball, aims with the pad while the camera turns with him, and then passes, crosses or shoots; the computer aims a little at random and always crosses. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

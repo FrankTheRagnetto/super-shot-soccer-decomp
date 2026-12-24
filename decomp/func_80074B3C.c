@@ -1,3 +1,4 @@
+/* model_texture_retarget_unused - Would change a loaded 3D model so that it takes its pictures and colours from another place in video memory, but nothing in the game calls it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 p0[0xC]; u8 u0, v0; u16 clut; u8 p1[4]; u8 u1, v1; u16 tpage; u8 p2[4]; u8 u2, v2; u16 pd; u8 p3[4]; u8 u3, v3; } Prim;

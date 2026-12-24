@@ -1,3 +1,4 @@
+/* ai_throwin_target_choose - Chooses where a computer player throws the ball at a throw-in: half of the time to the team-mate found in front of him, otherwise toward a team-mate standing at medium distance on the goal side, or in a partly random direction. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

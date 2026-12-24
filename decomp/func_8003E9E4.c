@@ -1,3 +1,4 @@
+/* human_offball_input - Reads the human player's controller while he does not have the ball: runs him toward a loose ball by himself or where the pad points, and starts a tackle, a block, a special move or a first-time shot, pass or kick when a button asks for it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

@@ -1,3 +1,4 @@
+/* shotfx_grow_spin_model_draw - Draws, each frame, a team's 3D effect shape on the ball, the player or his goalkeeper: it grows while turning, keeps spinning, then stretches tall and thin until it vanishes, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

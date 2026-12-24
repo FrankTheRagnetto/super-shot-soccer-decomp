@@ -1,3 +1,4 @@
+/* cup_play_round - Plays out one round of the Cup: in the group stage simulates the other matches and records the player's result, and after the third matchday puts the top two of each group into the 16-team bracket. */
 typedef short s16; typedef int s32;
 typedef struct { s32 a; s32 b; } Pair;
 extern Pair D_800D086C[8];

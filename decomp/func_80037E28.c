@@ -1,3 +1,4 @@
+/* run_to_target_until_class_changes - Keeps a computer-moved player going toward his target spot, correcting his direction every frame, until he gets there, his situation changes or he is given a new action. (name and description are a best reading, not yet confirmed) */
 
 typedef signed char s8;
 typedef unsigned char u8;

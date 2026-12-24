@@ -1,3 +1,4 @@
+/* ball_straight_then_drop_task - The ball's every-frame job for two special kicks: it flies for its planned time, then loses its curve and starts to fall. */
 typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32;
 
 typedef struct Obj {

@@ -1,3 +1,4 @@
+/* keeper_ball_reach_zones_fill - Looks at the next 20 frames of the ball's predicted flight and marks, for each one, which of the goalkeeper's reach zones the ball will be in (by distance, side and height), then says how many of those moments he could reach. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

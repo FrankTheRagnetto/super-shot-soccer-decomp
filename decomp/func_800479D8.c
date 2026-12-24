@@ -1,3 +1,4 @@
+/* special11_juggle_run - Special kind 11: the player lifts the ball and juggles it forward in the air, hitting it on up to three times while he runs under it, then brings it down and has it at his feet again. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

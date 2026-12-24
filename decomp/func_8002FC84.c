@@ -1,3 +1,4 @@
+/* player_reach_ball_for_kick - Just before a pass, shot or special move, slows the ball and has a sprinting player catch up with it for up to 8 frames; reports failure if he loses the ball. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

@@ -1,3 +1,4 @@
+/* special_offball_steer_loop - Keeps a player moving while his no-ball special (kinds 23 and 28) is running: a human steers him with the d-pad, a computer player follows his own plan and, in kind 28, also lunges at the ball by himself. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u16 D_800E9750[];

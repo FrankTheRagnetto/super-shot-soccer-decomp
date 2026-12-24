@@ -1,3 +1,4 @@
+/* frame_buffers_reset - Sets up the two sets of drawing lists and drawing memory the game alternates between frame by frame, then empties the free memory and resets the 3D camera. */
 
 typedef int s32;
 typedef struct 

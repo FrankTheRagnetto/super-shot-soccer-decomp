@@ -1,3 +1,4 @@
+/* special_pass_release - Kicks the ball of a special pass to the receiver: kinds 3 and 8 send it in an arc to a spot ahead of him toward the goal he attacks, kind 18 fires it fast and flat; the crowd roars. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

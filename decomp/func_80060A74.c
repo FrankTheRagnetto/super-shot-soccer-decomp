@@ -1,3 +1,4 @@
+/* shotfx_ball_sparkcloud_draw - Draws, each frame, a cloud of sparkles that appear at random around the ball, sink towards the ground while brightening and then fading, and says when the last one has gone. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

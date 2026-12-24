@@ -1,3 +1,4 @@
+/* ai_press_style_cover_inside - Second pressing style of a computer defender: he stays level with the ball along the pitch but on its inner side, toward the middle, until his waiting time runs out or the ball gets near his line, then closes the carrier down. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

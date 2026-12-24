@@ -1,3 +1,4 @@
+/* goal_scene_info_draw - Draws the goal's details panel during the celebration: half, minute, shot distance, team name, scorer's name and the special shot's name if there was one, sliding it up into view. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u32 attribute; s16 x, y; u16 w, h; u16 tpage; u8 u, v; s16 cx, cy; u8 r, g, b; s16 mx, my; s16 scalex, scaley; s32 rotate; } GsSPRITE;

@@ -1,3 +1,4 @@
+/* goal_scene_side_pieces_flatten - Puts the two rippling side pieces of the goal-scene 3D model back to flat and restarts their wave from the beginning. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u16 D_800DDAB8[];

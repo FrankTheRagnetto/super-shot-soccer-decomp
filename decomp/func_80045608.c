@@ -1,3 +1,4 @@
+/* special_offball_move_start - Starts the special move a player uses without having the ball: takes its price from the special bar, then sets off the right routine for its kind (charge, tackle, barrier, wall, wind, shockwave, power-up, goalkeeper move). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

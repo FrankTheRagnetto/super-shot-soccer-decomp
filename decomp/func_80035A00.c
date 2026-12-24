@@ -1,3 +1,4 @@
+/* slide_tackle_contact_step - Each frame of a sliding tackle, checks whether the sliding foot reaches the ball or the opponent: a clean touch pokes the ball away and staggers him, hitting the man knocks him down. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

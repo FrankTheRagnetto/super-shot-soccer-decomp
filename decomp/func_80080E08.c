@@ -1,3 +1,4 @@
+/* keeper_position_behaviour - The goalkeeper's normal behaviour while he guards the goal: he keeps moving to his best spot by standing, turning, stepping, side-stepping, jogging or running, always ready to react to the ball. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

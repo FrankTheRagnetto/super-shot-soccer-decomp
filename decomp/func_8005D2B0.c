@@ -1,3 +1,4 @@
+/* shotfx_ball_ribbon_draw - Draws, each frame, the smooth ribbon streaming behind the ball during some special shots, then shortens it to nothing and says when it is gone. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

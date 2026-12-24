@@ -1,3 +1,4 @@
+/* shotfx_ground_ring_draw - Draws, each frame, the flat ring that spreads out on the pitch from the spot where the player stood, fading as it grows, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

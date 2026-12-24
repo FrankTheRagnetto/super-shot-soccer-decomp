@@ -1,3 +1,4 @@
+/* ball_rebound_off_player - The ball hits a player who is not controlling it and bounces back off him with part of its speed in a slightly random direction, or, if it is slower than he is, he can simply take it; a still-powerful special shot knocks him over. */
 
 typedef signed char s8;
 typedef unsigned char u8;

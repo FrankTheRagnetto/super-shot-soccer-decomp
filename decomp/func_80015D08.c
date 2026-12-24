@@ -1,3 +1,4 @@
+/* cup_group_table_draw - Draws the results grid of one four-team cup group: a win, draw or loss mark for every match played, and each team's points. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

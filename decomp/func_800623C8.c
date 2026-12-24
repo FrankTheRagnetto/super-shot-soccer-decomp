@@ -1,3 +1,4 @@
+/* fx_model_piece_draw - Draws, each frame, the 3D piece of special-shot effect kind 1 that comes from far off to a fixed place in front of the ball, on the side the shooter faces, then ripples there until its time is up. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

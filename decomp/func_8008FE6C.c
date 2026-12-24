@@ -1,3 +1,4 @@
+/* friendly_menu_run - Runs the friendly match menu, where the player chooses who controls the teams (player against computer, two players, or computer against computer), then goes to the team choice; Triangle goes back. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern char D_8009C4F8[];

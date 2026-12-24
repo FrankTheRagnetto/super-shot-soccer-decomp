@@ -1,3 +1,4 @@
+/* players_pose_build_replay - Works out the joints of the 22 players' bodies while the match is frozen or an action replay is running, using the animation and frame recorded for each player. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

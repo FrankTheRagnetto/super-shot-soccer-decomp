@@ -1,3 +1,4 @@
+/* ball_step_with_goal - Moves the ball one frame and checks five points along its way, so that it reacts when it crosses a line or meets the goal frame or net. */
 
 typedef signed char s8;
 typedef unsigned char u8;

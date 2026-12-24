@@ -1,3 +1,4 @@
+/* ball_place_corner - Puts the ball still at the corner of the pitch nearest to where it went out and sets both teams' shapes for the corner kick. */
 
 typedef signed char s8;
 typedef unsigned char u8;

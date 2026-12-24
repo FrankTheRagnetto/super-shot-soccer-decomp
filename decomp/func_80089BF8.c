@@ -1,3 +1,4 @@
+/* result_goal_list_rows_draw - Draws three rows of the goal list on the result screen: for each goal the two teams and the score at that moment, the period and minute, the scorer, the distance and, if it was a special shot, its name. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 x0; s16 x4; s16 x6; s16 x8, xA, xC, xE, x10; u16 x12; s32 rest[4]; } S;

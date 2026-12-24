@@ -1,3 +1,4 @@
+/* special04_pop_up_and_strike - Special kind 4: the player flicks the ball straight up in the air and, if it comes down at the right height and close to him, strikes it at goal before it lands. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u32 D_800E9780[];

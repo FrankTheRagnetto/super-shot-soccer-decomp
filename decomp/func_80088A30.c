@@ -1,3 +1,4 @@
+/* sub_notice_draw - Shows the waiting substitution notices one at a time for 60 frames each: the team's name, the player going off and the player coming on. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

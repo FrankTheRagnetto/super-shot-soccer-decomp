@@ -1,3 +1,4 @@
+/* special15_charge_knock_loop - The hitting part of the charge special (kind 15): for about half a second, while the player keeps the ball, everyone close to him from either team is knocked over, except the goalkeepers. */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

@@ -1,3 +1,4 @@
+/* player_marker_sprites_draw - Draws one marker over a player's head: the team's own tag with an arrow for the controlled player, a different symbol for the star player, or the tag with that symbol when he is both. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

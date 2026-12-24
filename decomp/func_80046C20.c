@@ -1,3 +1,4 @@
+/* special_shot_windup_and_shoot - The job of a player doing special shot kinds 0, 1, 2 and 6: the crowd hushes, he charges for three quarters of a second with the ball at his feet, then runs onto it and shoots at goal. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

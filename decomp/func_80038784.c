@@ -1,3 +1,4 @@
+/* run_to_ball_arrival_spot - Sends a player to the spot where the moving ball will arrive, at the speed needed to get there in time (jog, run or sprint), or stops him if he is already there; tells the caller which of these happened. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

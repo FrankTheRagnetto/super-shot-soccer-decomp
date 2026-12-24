@@ -1,3 +1,4 @@
+/* player_looks_setup - Gives every player his own look: loads the 12 skin-and-hair colour sets, colours each player's body and head with his own, and puts the shirt numbers on. */
 typedef unsigned char u8; typedef short s16; typedef unsigned int u32; typedef int s32;
 typedef struct { s16 x, y, w, h; } RECT;
 typedef struct Obj { u8 pad00[0x68]; u8 unk68; u8 unk69; u8 pad6A[0x100 - 0x6A]; } Obj;

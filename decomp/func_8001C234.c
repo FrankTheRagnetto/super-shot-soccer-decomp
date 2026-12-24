@@ -1,3 +1,4 @@
+/* model_draw_all_alt - Draws every piece of a 3D model like the normal routine but with a second set of drawing routines; used only by one special-shot effect. (name and description are a best reading, not yet confirmed) */
 
 typedef void (*PrimFn)();
 extern PrimFn D_800D09A0[];

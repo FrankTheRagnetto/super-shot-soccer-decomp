@@ -1,3 +1,4 @@
+/* screen_mode_set - Switches the picture mode between the low-resolution screen (384 by 240, used in matches) and the high-resolution one (640 by 480, used in menus), wiping the screen and adjusting button-repeat timings and fades to match. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

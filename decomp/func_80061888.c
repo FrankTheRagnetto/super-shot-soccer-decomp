@@ -1,3 +1,4 @@
+/* shotfx_particle_spawn_on_edge - Starts one particle of the kind-24 special effect at a random point along the outline of its patch of pitch. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 vx, vy, vz; } VEC;

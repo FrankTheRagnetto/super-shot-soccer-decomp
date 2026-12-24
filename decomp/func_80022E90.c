@@ -1,3 +1,4 @@
+/* restart_corner - Runs a corner kick: stops play, places the ball at the corner, picks the kicker, shows the caption and camera, then waits for the kick; sets it all up again if the kicker is changed. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

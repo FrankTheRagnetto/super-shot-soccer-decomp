@@ -1,3 +1,4 @@
+/* options_screen_run - Shows the Options screen and lets the player change its rows (difficulty, match length, day or night, weather, extra time, penalties, vibration and more), then stores the values and says whether anything changed. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_800ECDF9;

@@ -1,3 +1,4 @@
+/* foul_spot_set_unused - Would place the ball on the penalty spot if it is inside the attacked penalty area and remember that spot for the restart, otherwise remember where the ball is; left-over code the shipped game never calls. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj { u8 pad[0x18]; s32 x; s32 y; u8 pad2[0x100 - 0x20]; } Obj;

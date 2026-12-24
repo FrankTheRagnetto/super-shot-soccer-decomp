@@ -1,3 +1,4 @@
+/* pad_read_all - Reads both controllers every frame: which buttons are held, which were just pressed, the direction of the d-pad or left stick, and the automatic repeat when a button is kept held. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

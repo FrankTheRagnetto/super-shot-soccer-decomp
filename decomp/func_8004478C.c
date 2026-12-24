@@ -1,3 +1,4 @@
+/* special_shot_available - Tells whether a player can use one of his team's seven special shots or moves right now: the move belongs to him (or to the whole team), the situation of play suits it and the team's special bar holds enough to pay for it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj { u16 flags; u8 unk02; u8 action; s16 heading; s16 spin; u8 pad08[0x10]; s32 x; s32 y; u8 pad20[0xE0]; } Obj;

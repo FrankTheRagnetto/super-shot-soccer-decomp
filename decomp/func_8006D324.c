@@ -1,3 +1,4 @@
+/* fx28_falling_bits_draw - Shows, each frame, up to 30 small pictures that appear at random around the player, sink slowly while rocking from side to side and fade away, for special-move kind 28. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

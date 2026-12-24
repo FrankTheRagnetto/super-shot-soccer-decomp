@@ -1,3 +1,4 @@
+/* formation_script_run - Runs a team's tactics script: a list of small orders from the formation data that sends players to spots or runs, tests the situation (score, time, ball place, chance) and sets the team's behaviour. */
 typedef signed char s8;
 typedef unsigned char u8;
 typedef short s16;

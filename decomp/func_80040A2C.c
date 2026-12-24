@@ -1,3 +1,4 @@
+/* auto_tackle_in_reach - Tells whether a defender is close enough to the ball carrier to lunge for the ball automatically; he can do it from farther away when he comes from the front than from behind. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

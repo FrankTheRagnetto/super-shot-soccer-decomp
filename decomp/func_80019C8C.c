@@ -1,3 +1,4 @@
+/* lineup_changes_apply - Applies the line-up changes a team has asked for: records each substitution, counts it, and rearranges the match squad in the new order. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

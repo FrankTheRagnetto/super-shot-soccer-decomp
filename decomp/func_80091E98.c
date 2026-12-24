@@ -1,3 +1,4 @@
+/* match_records_clear - Wipes the match records before a new match: goals per period, the goal list, the team statistics and each player's shot tally. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

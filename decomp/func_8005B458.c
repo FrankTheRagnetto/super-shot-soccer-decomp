@@ -1,3 +1,4 @@
+/* shotfx_ball_follow_model_draw - Draws, each frame, a 3D shape with a moving picture on the ball, tilted along the way the ball is flying, during special-shot kind 0, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

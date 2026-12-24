@@ -1,3 +1,4 @@
+/* fx_ground_streak_draw - Draws, each frame, a streak on the grass under the path of the special shot's ball, wider when the ball is low, which then shortens and disappears; used by kinds 0, 7 and 18. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

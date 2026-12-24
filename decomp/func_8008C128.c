@@ -1,3 +1,4 @@
+/* cd_system_init - Prepares disc access at start-up: loads the index of the game's big data file, finds where that file is on the disc and starts the background job that serves file loads and music. */
 typedef unsigned char u8; typedef unsigned short u16; typedef int s32;
 typedef struct { u8 minute; u8 second; u8 sector; u8 track; } CdlLOC;
 typedef struct { CdlLOC pos; s32 size; char name[16]; } CdlFILE;

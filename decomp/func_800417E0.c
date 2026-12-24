@@ -1,3 +1,4 @@
+/* ai_dribble_direction - Chooses which way a computer player with the ball runs: his team's planned direction, bent aside when an opponent is in front of him and turned back in near the edges of the pitch. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

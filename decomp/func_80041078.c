@@ -1,3 +1,4 @@
+/* ai_loose_ball_choose_kick - Decides what a computer player does with a loose ball near him: a special move, a first-time shot, a first-time kick toward the front of the goal, a clearance away from his own goal or a kick straight at the goal, by chances from his team's behaviour record. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_800F7C5A;

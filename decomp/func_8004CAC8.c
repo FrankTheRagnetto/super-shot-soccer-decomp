@@ -1,3 +1,4 @@
+/* angle_blend_shortest - Gives a direction part of the way from one direction to another, always going round the shorter side; used to move the camera smoothly. */
 typedef short s16; typedef unsigned short u16; typedef int s32;
 
 static inline s16 mulfix(s32 x, u16 t) {

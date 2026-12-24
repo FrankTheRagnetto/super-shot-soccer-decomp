@@ -1,3 +1,4 @@
+/* match_scene_script_run - Reads and carries out the script of a match scene step by step: places and turns players, the referee and the ball, starts their moves, aims the camera, plays sounds and music, fades the screen and waits. */
 #include "m2c_macros.h"
 typedef unsigned char u8; typedef unsigned short u16; typedef short s16; typedef int s32; typedef signed char s8;
 typedef struct {

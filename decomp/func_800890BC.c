@@ -1,3 +1,4 @@
+/* pause_camera_select_run - Runs the camera choice of the pause menu: the player picks one of three views; Cross keeps it, Triangle goes back to the previous one. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

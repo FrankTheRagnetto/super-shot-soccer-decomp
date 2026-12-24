@@ -1,3 +1,4 @@
+/* shotfx_spark_stream_init - Prepares a stream of particles that will come from the ball or from one of the player's feet, by working out where that point is at the start (special moves 5, 12, 14, 21 and 28). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

@@ -1,3 +1,4 @@
+/* ball_forecast_rate_touches - Looks at 18 moments of the ball's predicted flight and grades each one for a first-time touch: whether the ball will be within reach, on which side of the player and at what height; tells how many are playable. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

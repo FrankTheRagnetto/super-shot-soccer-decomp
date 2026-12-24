@@ -1,3 +1,4 @@
+/* goal_scene_info_setup - Prepares the panel with the goal's details for the celebration: takes the goal just recorded, picks the panel of the scoring team and places it below the screen, centred. */
 
 typedef signed char s8;
 typedef unsigned char u8;

@@ -1,3 +1,4 @@
+/* fx_side_pieces_park - Puts the two side pieces of the goal-scene 3D model back in their usual place and hides them, after a special-shot effect or goal scene has borrowed them. */
 typedef unsigned char u8; typedef int s32; typedef unsigned int u32;
 
 typedef struct { u32 flags; int pad[4]; } V;

@@ -1,3 +1,4 @@
+/* special22_charge_tackle - Special kind 22, the charging tackle (without the ball): the player rushes at great speed at the ball carrier for up to 12 frames, following him, until he hits someone, then slows to a stop. */
 
 typedef signed char s8;
 typedef unsigned char u8;

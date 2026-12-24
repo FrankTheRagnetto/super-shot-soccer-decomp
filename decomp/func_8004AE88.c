@@ -1,3 +1,4 @@
+/* special27_shockwave_hit_loop - The hitting part of the shockwave special (kind 27): for a second and a half, every outfield player of either team who is near the spot and not too high in the air is made to stumble. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

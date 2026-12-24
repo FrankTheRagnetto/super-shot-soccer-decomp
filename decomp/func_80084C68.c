@@ -1,3 +1,4 @@
+/* keeper_rush_out - The goalkeeper throws himself out at the ball at an opponent's feet and grabs it if his hands reach it, then gets up holding it or empty-handed. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

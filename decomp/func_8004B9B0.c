@@ -1,3 +1,4 @@
+/* player_gain_ball - Gives the ball to a player who has just won or controlled it: ends any special shot it interrupts, tells the match who has it and resets both teams' plans if possession changed; if the ball is still an unstoppable special he is knocked over instead. */
 
 typedef signed char s8;
 typedef unsigned char u8;

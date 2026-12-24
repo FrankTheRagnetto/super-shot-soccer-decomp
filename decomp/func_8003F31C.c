@@ -1,3 +1,4 @@
+/* pad_read_defence_command - Reads what the human player asks while somebody has the ball and he is defending: one of his three special moves (L1 plus a button), a sliding tackle, a standing challenge, or a block when the opponent near him is kicking. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

@@ -1,3 +1,4 @@
+/* kickoff_take - Behaviour 1: the player taking the kick-off stands at the centre spot, waits for the go-ahead and passes to his partner when the human presses a kick button (or by himself after about 150 frames); a computer player does it after a short random wait. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

@@ -1,3 +1,4 @@
+/* shotfx_run_band_draw - Draws, each frame, the upright band as tall as the player that follows the path he has just run (special moves 11, 12 and 28), and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

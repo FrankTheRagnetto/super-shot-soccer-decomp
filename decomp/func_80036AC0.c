@@ -1,3 +1,4 @@
+/* move_situation_class - Sorts a computer-moved player's situation into a class, from how far his target spot is, how far he is from the ball and how much he must turn; this class decides whether he stands, turns, walks, jogs or runs. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

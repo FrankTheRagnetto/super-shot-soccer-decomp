@@ -1,3 +1,4 @@
+/* cup_bracket_screen - Runs the Cup's knockout bracket screen: shows who has gone through, left and right switch between the two halves, and the menu offers play the match, save or quit. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_8009FBCE[];

@@ -1,3 +1,4 @@
+/* star_players_pick - For each human team finds the star player who owns its first personal special shot, if he is on the pitch, so he can be shown with his own marker. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

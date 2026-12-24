@@ -1,3 +1,4 @@
+/* keeper_penalty_behaviour - The goalkeeper's behaviour at a penalty: he waits on his goal line while the kicker runs up, a side is chosen with the direction pad or at random for the computer, and then he goes for the save. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern s8 D_800ECDC8;

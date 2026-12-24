@@ -1,3 +1,4 @@
+/* special19_pass_chain - Special kind 19: a chain of automatic quick passes, each to the nearest team-mate further up the pitch; a human must press the pass button each time to keep it going, and it stops when nobody is ahead or a pass does not arrive. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

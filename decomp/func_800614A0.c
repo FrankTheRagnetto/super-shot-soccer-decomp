@@ -1,3 +1,4 @@
+/* shotfx_particles_draw - Draws, each frame, up to 30 small animated pictures popping up along the edges of a patch of pitch during special move kind 24 (the wall), and says when its time is over. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

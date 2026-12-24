@@ -1,3 +1,4 @@
+/* keeper_penalty_dive - Makes the goalkeeper dive at a penalty: to the side he chose or in the middle, saving it if the ball comes there and diving for nothing if he guessed wrong. */
 
 typedef signed char s8;
 typedef unsigned char u8;

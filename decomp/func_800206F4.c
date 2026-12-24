@@ -1,3 +1,4 @@
+/* model_kit_texture_set - Changes which picture and colours the shirt polygons of a player model use, so the second team's players wear their own kit instead of the first team's. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 p0[0xE]; u16 clut; u8 p1[6]; u16 tpage; } Prim;

@@ -1,3 +1,4 @@
+/* player_looks_undo - Before line-up changes are applied, puts every player's body and head back to the standard skin-and-hair colour slot so new colours can be assigned. */
 typedef unsigned char u8; typedef int s32;
 typedef struct Obj { u8 pad00[0x68]; u8 b68; u8 pad69[0x100 - 0x69]; } Obj;
 typedef struct { u8 b[0x18]; } Spr;

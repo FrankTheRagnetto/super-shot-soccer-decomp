@@ -1,3 +1,4 @@
+/* hud_special_panels_draw - Draws the special-shot part of the match overlay for both teams: the two gauge bars and three small button pictures each, which light up when the controlled player has a special shot he can use at that moment. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s32 x0; s16 x4; s16 x6; s16 x8, xA, xC, xE, x10; u16 x12; s32 rest[4]; } S;

@@ -1,3 +1,4 @@
+/* restart_foul_or_offside - Runs the restart after a foul or offside: shows any card, then sets up a penalty if the foul was inside the area or a free kick otherwise, and waits for the kick. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

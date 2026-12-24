@@ -1,3 +1,4 @@
+/* fx_ground_streak_init - Prepares the long streak that the ball leaves on the grass during special-shot kinds 0, 7 and 18: gives its 30 pieces their pictures (a special one for the newest piece) and empties it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

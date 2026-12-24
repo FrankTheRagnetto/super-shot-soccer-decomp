@@ -1,3 +1,4 @@
+/* ball_still_task - The ball's every-frame job when it has been placed or dropped: it keeps updating the ball and always marks the ball's own spot as its destination. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

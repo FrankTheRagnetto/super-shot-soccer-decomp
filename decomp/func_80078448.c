@@ -1,3 +1,4 @@
+/* camera_zoom_update - Updates the scripted camera's zoom each frame: either tied to the camera's distance, or changed at its own speed until it reaches the wanted value. */
 typedef unsigned char u8;
 typedef short s16;
 typedef int s32;

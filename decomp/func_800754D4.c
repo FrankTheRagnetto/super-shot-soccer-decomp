@@ -1,3 +1,4 @@
+/* text_draw_packed_plain_unused - Would write a ready-made coded text on screen in normal colour, but nothing in the game calls it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 #include "m2c_macros.h"

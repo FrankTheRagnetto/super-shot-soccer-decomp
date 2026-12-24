@@ -1,3 +1,4 @@
+/* shotfx_gather_sprites_init - Prepares 16 small pictures that will rush in towards the ball from all round it during a special-shot effect, each with a random direction and its own start point. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

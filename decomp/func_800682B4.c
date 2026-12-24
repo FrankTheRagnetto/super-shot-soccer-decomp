@@ -1,3 +1,4 @@
+/* fx27_ray_cone_draw - Draws, each frame, eight flickering beams that spread from a point high above the player's spot down to a circle on the ground and turn slowly, for special-move kind 27, and says when they are finished. */
 #include "m2c_macros.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;

@@ -1,3 +1,4 @@
+/* team_select_both - The team choice screen for friendlies: both teams are picked on the 3x12 grid, one after the other with one controller or at the same time by two players, and the same team cannot be taken twice. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern u8 D_800E9664;

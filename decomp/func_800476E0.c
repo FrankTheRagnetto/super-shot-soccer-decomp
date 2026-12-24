@@ -1,3 +1,4 @@
+/* special09_leap_dribble - Special kind 9: the player knocks the ball forward in the air, leaps after it, then sprints and takes it back when it comes down close to him (he has one second to do it). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

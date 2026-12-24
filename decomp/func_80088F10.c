@@ -1,3 +1,4 @@
+/* pause_team_settings_run - Opens the team settings from the pause menu, where formation and style can be changed, then applies the new choices to both teams and returns to the pause menu. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

@@ -1,3 +1,4 @@
+/* goal_celebration_run - After a goal stops play, makes the crowd cheer, shows the goal banner with the scorer and plays a celebration scene, with a different version for own goals. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

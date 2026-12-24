@@ -1,3 +1,4 @@
+/* cd_music_task - The background job that owns the CD drive: it loads the files waiting in its queue first, and otherwise carries out music requests (play, pause, resume, stop). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

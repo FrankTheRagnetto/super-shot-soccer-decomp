@@ -1,3 +1,4 @@
+/* fx00_debris_draw - Throws small triangular bits off the flying ball, one per frame, and draws them tumbling, falling and bouncing on the grass, for special-shot kind 0, until all are gone. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

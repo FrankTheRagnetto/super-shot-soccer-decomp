@@ -1,3 +1,4 @@
+/* fx31_catch_burst_draw - Draws, each frame, up to three copies of a glowing picture in front of the goalkeeper, each starting a little after the other, shrinking and brightening until they merge into one; goalkeeper special kind 31. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

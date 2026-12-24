@@ -1,3 +1,4 @@
+/* pose_blend_step - While a player changes from one move to another, brings his body position and 15 joints a step closer to the new move's pose so the change looks smooth. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

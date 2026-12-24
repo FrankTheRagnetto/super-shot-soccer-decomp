@@ -1,3 +1,4 @@
+/* fx32_picture_zoom_draw - Draws, each frame, a flat picture of special move kind 32 that appears in the middle of the screen changing size, holds, then moves to its final place on the screen, and says when it is finished. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct {

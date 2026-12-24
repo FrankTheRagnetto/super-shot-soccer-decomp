@@ -1,3 +1,4 @@
+/* dribble_jog_touch - While the player in control runs with the ball at normal speed, he taps it ahead with small touches, and uses his body to slow or push aside an opponent who gets too close. (name and description are a best reading, not yet confirmed) */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

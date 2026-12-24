@@ -1,3 +1,4 @@
+/* players_on_screen_update - Each frame notes which players and whether the ball are visible on screen, counts the visible players, and checks which players the ball is touching. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16; typedef int s32; typedef unsigned int u32;
 typedef struct Obj {
     u16 flags;       /* 0x00 proven: func_800213DC.c (+63).  meaning: names.tsv -- 0x8000 task alive

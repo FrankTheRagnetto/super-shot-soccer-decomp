@@ -1,3 +1,4 @@
+/* read_be16 - Reads a 2-byte number stored high byte first, as a positive number (0 to 65535). */
 
 typedef signed char s8;
 typedef unsigned char u8;

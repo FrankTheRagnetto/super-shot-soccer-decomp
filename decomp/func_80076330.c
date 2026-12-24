@@ -1,3 +1,4 @@
+/* camera_match_task - The normal match camera's never-ending job: every frame it follows the ball or the player who has it, eases distance, angle and pitch limits to the chosen view, looks ahead towards the attacked side and adds any shake. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

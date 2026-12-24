@@ -1,3 +1,4 @@
+/* control_switch_loop_team0 - The never-ending background job that keeps choosing which team-0 player is under control, with the human rules if a controller drives the team and the computer rules otherwise. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { u8 b[0x100]; } Obj;

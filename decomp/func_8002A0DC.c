@@ -1,3 +1,4 @@
+/* goal_scene_score_draw - Draws the big score numbers during the goal celebration, sliding them down into view while asked to. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

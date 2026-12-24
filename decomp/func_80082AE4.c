@@ -1,3 +1,4 @@
+/* keeper_decide_reaction - Decides what the goalkeeper should do about the ball right now: nothing, go and play it away, make a save in one of four ways, chase the player with the ball or rush out at him. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 extern s32 D_800F9458;

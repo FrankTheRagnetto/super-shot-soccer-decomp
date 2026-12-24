@@ -1,3 +1,4 @@
+/* penalty_take - Behaviour 11: the player taking a penalty, in the match or in the shoot-out, waits for the shoot button (or about 300 frames), aims with the direction held on the pad, then runs up and shoots; the computer picks one of three directions at random. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

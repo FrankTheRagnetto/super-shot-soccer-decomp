@@ -1,3 +1,4 @@
+/* model_draw_all - Draws every piece of a 3D model, sending each group of polygons to the drawing routine for its kind; used for the pitch, stadium, flags, shadows and special-shot effects. */
 
 typedef void (*PrimFn)();
 extern PrimFn D_800D0960[];

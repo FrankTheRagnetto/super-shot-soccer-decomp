@@ -1,3 +1,4 @@
+/* bounce_shot_burst_draw - Draws, each frame, the turning rings that spread out on the ground at each spot where the bouncing special shot (kind 6) hits the pitch. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;
