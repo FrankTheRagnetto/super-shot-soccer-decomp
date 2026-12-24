@@ -1,4 +1,8 @@
 /* goal_scene_score_draw - Draws the big score numbers during the goal celebration, sliding them down into view while asked to. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: The line `u3 = (u32)i / 10;`: the next line overwrites `u3`, so this division is never used.
+   Why: Without it 223 of the 235 words come out identical. The original loads the constant gcc uses to divide by 10 (0xCCCCCCCD) before the loop; gcc moves a constant out of a loop only when its own count of the gain reaches the size of the loop, here 9 against 12, and a second division is what raises it. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

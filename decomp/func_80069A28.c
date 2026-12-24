@@ -1,4 +1,8 @@
 /* fx_ground_disc_draw - Draws, each frame, a flat picture on the grass that grows outward around the player or the ball and then stays at full size while following him or it, and says when it is finished. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: Five of the six `arg0->f176 = 0;` in a row near the end. One is real, the other five repeat it and the compiler throws them away.
+   Why: Without them 358 of the 375 words come out identical. The order of the stack places follows the size of an internal table of gcc, which is half the number of instructions after its first pass: the natural C has 355 instructions and the original order only comes out with 360 to 367 (about 1,700 natural variants tried). */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

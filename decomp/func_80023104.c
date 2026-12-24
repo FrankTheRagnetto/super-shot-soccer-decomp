@@ -1,4 +1,8 @@
 /* restart_foul_or_offside - Runs the restart after a foul or offside: shows any card, then sets up a penalty if the foul was inside the area or a free kick otherwise, and waits for the kick. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: The variable `one` (`one = 1;`, then `first == one` twice and `D_800FB585 = one;`) in place of a plain 1, and `r = 7; D_800FBE5C = r;` in place of a plain 7.
+   Why: The natural C gives 342 of the 381 words. The original reloads the constant 1 at each use, which gcc does only for a variable that found no free register; and keeping the 7 in a variable stops gcc from merging two endings that the original keeps apart. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

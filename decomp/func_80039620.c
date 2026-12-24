@@ -1,4 +1,8 @@
 /* throwin_take - Behaviour 9: the player taking a throw-in holds the ball on the sideline, aims (with the pad, or by the computer's choice) and throws it short to a team-mate, short into space, long with extra power from the button, or as a special throw. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: In `case 1`, the line `do { p = (Obj *)((s32)p - -off); } while (0);` (a plain read of one field of the player table, written as a pointer stepped inside a loop that runs once), and in `case 0xBC` the two locals `x` and `y` read just before the call.
+   Why: Without them 374 of the 380 words come out identical, with two registers swapped. gcc gives the table and the index the same weight when it hands out registers; the do-while tips it, because a use inside a loop weighs more. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

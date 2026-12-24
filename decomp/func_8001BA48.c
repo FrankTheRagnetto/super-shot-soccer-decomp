@@ -1,4 +1,8 @@
 /* stadium_flags_init - Puts the ten waving flags in their places around the stadium and gives each a random starting point and waving speed. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: The label `top:` with `m = (MATRIX *)&&top;` just above it (the address of a label, a GNU C extension; the value is never used), and the `do { ... } while (0)` wrapped around the first two loops.
+   Why: Without them 84 of the 96 words come out identical: gcc moves part of the register saves away from the start of the function. They stay together, as in the original, only with the label kept alive and the two loops inside the do-while. */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;

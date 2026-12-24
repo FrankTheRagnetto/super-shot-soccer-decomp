@@ -1,4 +1,8 @@
 /* match_load_task - Background job that loads everything a match needs from the disc (pitch, stadium, kits, goalkeepers, referee, heads, effects, animations, sounds) while the pre-match screens are showing. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: Inside the last loop, `u16 k; k = j;` and the line `if (i) q = 0;` (`q` is never read after it, so the test leaves no code).
+   Why: Without them 176 of the 181 words come out identical: one instruction (an `andi`) lands a few lines away. It keeps its place only if gcc sees a branch there while it works, and the dead test gives it one that later disappears. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct Obj {

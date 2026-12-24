@@ -1,4 +1,8 @@
 /* keeper_save_run - Carries out the goalkeeper's chosen save: he steps or dives to meet the ball, catches it, parries it or misses, then lands and gets up, holding the ball if he caught it. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: 13 of the 14 `p->vy = 0;` in a row (one is real), the `do { p->f79 = 0; } while (0);`, and `last = anim & 1` tested again as `last & 1`; `anim & 1` and `kind < 2` are also worked out again at each use where one variable would do.
+   Why: Without the repeats 781 of the 811 words come out identical. As in the other long pieces, the stack places follow the size of an internal table of gcc, and the original needs 13 to 16 more instructions before that pass (gcse) than the natural C gives. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 

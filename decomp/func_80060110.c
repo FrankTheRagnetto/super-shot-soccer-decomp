@@ -1,4 +1,8 @@
 /* shotfx_debris_burst_draw - Draws, each frame, the 15 small flying bits that spring out from one spot, slowing down and shrinking as they go, and says when all have played. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: The label `L:`, the third parameter narrowed to 8 bits just below it (`s32 arg2_` and `arg2 = arg2_;`), the empty `do { } while (0);`, and near the end the never-true `if (arg2 & 0x100) { tp = (u16 *)&&L; }` that takes the address of the label.
+   Why: Without them 246 of the 253 words come out identical: the first instructions and the register saves come out in another order. The original order needs gcc to see a break in the code right there, and only a label that something still points to gives one. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 typedef struct { s16 m[3][3]; s32 t[3]; } MATRIX;

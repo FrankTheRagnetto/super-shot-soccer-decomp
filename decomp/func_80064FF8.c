@@ -1,4 +1,8 @@
 /* shotfx_circling_wall_draw - Draws, each frame, the upright animated pieces that sweep in a circle around the player during special-shot kind 10, each changing height and brightness with age, and says when the last one has gone. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: The eight lines `otz = 1;` to `otz = 8;` at the top of the function. Nothing reads those values and the compiler throws them away.
+   Why: Without them 681 of the 711 words come out identical. gcc 2.95.2 picks the stack places of the values it has to park from the size of an internal table, and that size follows the number of instructions it sees before one of its passes (gcse). The original needs 7 to 10 more instructions there than the natural C gives. */
 #include "m2c_macros.h"
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;

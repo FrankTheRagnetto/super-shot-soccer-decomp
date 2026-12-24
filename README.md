@@ -84,6 +84,13 @@ Drafts by [m2c](https://github.com/matt-kempster/m2c), then automatic fixes, the
 Whatever the route, a piece enters `decomp/` only after it compiles to the identical words, checked again
 after trimming, and it contains no inline assembly and no `#pragma`.
 
+<!-- invented-lines -->
+**11 of the 1,491 identical pieces hold invented lines**: lines that surely were not in the original source,
+written only to steer the compiler to the same bytes (a store nobody reads, a variable in place of a plain number, a loop that runs once).
+Each of these files says on top which lines they are and why, from what was measured:
+[80064FF8](decomp/func_80064FF8.c) `shotfx_circling_wall_draw`, [8001BA48](decomp/func_8001BA48.c) `stadium_flags_init`, [80069A28](decomp/func_80069A28.c) `fx_ground_disc_draw`, [80039620](decomp/func_80039620.c) `throwin_take`, [80023104](decomp/func_80023104.c) `restart_foul_or_offside`, [80088F10](decomp/func_80088F10.c) `pause_team_settings_run`, [80014CB4](decomp/func_80014CB4.c) `match_load_task`, [8002A0DC](decomp/func_8002A0DC.c) `goal_scene_score_draw`, [80083E10](decomp/func_80083E10.c) `keeper_save_run`, [8002090C](decomp/func_8002090C.c) `match_flow_task`, [80060110](decomp/func_80060110.c) `shotfx_debris_burst_draw`.
+<!-- /invented-lines -->
+
 ## Not affiliated
 
 Not affiliated with or endorsed by Tecmo / Koei Tecmo or Sony. Super Shot Soccer is a trademark of its owners.

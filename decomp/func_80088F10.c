@@ -1,4 +1,8 @@
 /* pause_team_settings_run - Opens the team settings from the pause menu, where formation and style can be changed, then applies the new choices to both teams and returns to the pause menu. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: The line `R3(R3(R5(...)))` with its two helper macros: it repeats the store `D_800F7C5F = D_800DF5E4.b;` 90 times, and the compiler throws all 90 away.
+   Why: Without it everything is identical except two registers that come out swapped. gcc orders them by a number worked out from the NAME of each global, in an internal table whose size follows the amount of code: with these names the natural C gives a table of 51 places and the original order needs 23 or 97. The repeats grow it to 97. */
 typedef signed char s8;   typedef unsigned char u8;
 typedef short s16;        typedef unsigned short u16;
 typedef int s32;          typedef unsigned int u32;

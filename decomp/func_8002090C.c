@@ -1,4 +1,8 @@
 /* match_flow_task - Runs a whole match from start to finish: kick-off scene, two halves, extra time and penalty shoot-out if needed, then the winner or draw scene and the result screen. */
+/* INVENTED LINES: this piece compiles to the identical bytes, but some of its lines were written only to steer the compiler.
+   The original source surely did not have them.
+   Which: The local `k` (`k = 0;` at the top of the function), used once far below as `side(k)` where a plain 0 would do.
+   Why: Without it 469 of the 473 words come out identical. gcc hands out the registers of that stretch by how long each value lives, and the original order needs the zero to live one instruction longer than a plain 0 does. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;
 
