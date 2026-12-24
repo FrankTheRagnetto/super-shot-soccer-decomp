@@ -10,7 +10,7 @@ You need your own copy of the disc; the tools read it (read-only) and check ever
 
 | program | functions | game code | identical in C |
 |---|---|---|---|
-| `SLUS_014.64` | 2,237 | 1,507 | **1,304 / 1,507** |
+| `SLUS_014.64` | 2,237 | 1,507 | **1,336 / 1,507** |
 
 Game code is everything below `0x80096904`; above that are Sony's PsyQ libraries.
 16 of the 1,507 game functions were hand-written assembly in the original (GTE math, task switching):
@@ -45,13 +45,15 @@ TC=~/.local/share/decompnet/toolchains
 mkdir -p $TC/gcc-2.95.2-psx
 curl -L https://github.com/decompals/old-gcc/releases/download/0.17/gcc-2.95.2-psx.tar.gz | tar xz -C $TC/gcc-2.95.2-psx
 git clone https://github.com/mkst/maspsx $TC/maspsx
+# one-line fix for maspsx (a `lui` was taken for a load that uses $at, so a nop before `mult` went missing)
+patch -d $TC/maspsx -p1 < maspsx-lui.patch
 
 # split your disc (the work folder holds game bytes: keep it OUTSIDE the repo)
 bin/psx-kit split "/path/to/Super Shot Soccer (USA).cue" --disc /SLUS_014.64 /tmp/sss_SLUS --starts split-starts.txt
 
 # compile every C file and compare with the original
 .venv/bin/python -m psxkit.batch /tmp/sss_SLUS decomp /tmp/check.tsv
-# expected: 1304 MATCH of 1304 drafts
+# expected: 1336 MATCH of 1336 drafts
 ```
 
 `split` exits 0 only if its own rebuild of the executable has the same sha1 as the one on your disc,

@@ -1,0 +1,54 @@
+typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
+typedef int s32; typedef unsigned int u32;
+
+typedef struct { s8 a; s8 pad1[3]; s8 b; s8 pad5; } TeamCfg;
+typedef struct Obj {
+    u8 pad00[0x30];
+    s32 speed;
+    u8 pad34[0x100 - 0x34];
+} Obj;
+
+extern u8 D_800F0F42;
+extern u8 D_800F7C71;
+extern u8 D_800F0EE5;
+extern u8 D_800E9624;
+extern u8 D_800FC1E0;
+extern TeamCfg D_80102850[];
+extern Obj D_800F7D28[];
+extern void func_8004EF9C(s32, s32, s32, s32);
+extern void func_8002E9EC(s32, s32, s32);
+extern int func_80046804(s32);
+extern void func_8007C35C(s32, s32);
+extern void func_8007C2E8(s32, s32);
+
+void func_8004BB44(s32 arg0, u8 who, u16 kind, u8 obj)
+{
+    s32 t;
+    s32 speed;
+
+    if (D_800F0F42 == who) {
+        D_800F7C71 = who;
+        func_8004EF9C(arg0, who, 0, 0);
+        D_800F0EE5 = D_800F0F42 = 0x17;
+        D_800E9624 = 4;
+        func_8002E9EC((u8)kind, who, obj);
+        if (kind == 2) {
+            D_800FC1E0 = who;
+        }
+        t = (who < 11) ^ 1;
+        if (D_80102850[t].a == 1) {
+            if (D_80102850[t].b == 1) {
+                speed = D_800F7D28[obj].speed;
+            } else {
+                speed = D_800F7D28[obj].speed / 10;
+            }
+        } else {
+            speed = D_800F7D28[obj].speed / 10;
+        }
+        if (func_80046804(who) == 0x13) {
+            func_8007C35C(who, obj);
+        } else {
+            func_8007C2E8(obj, speed);
+        }
+    }
+}
