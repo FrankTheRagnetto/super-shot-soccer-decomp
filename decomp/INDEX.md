@@ -1577,3 +1577,26 @@
 | [800179B4](func_800179B4.c) | `opening_logo_screen` | Shows an opening still-and-animation screen at start-up and waits until it ends or the player presses Start/Cross; with argument 1 it just draws it without waiting. (name and description are a best reading, not yet confirmed) |
 | [8008D4F0](func_8008D4F0.c) | `exec_program_by_index` | Leaves the main program and starts one of the game's other programs on the disc (e.g. ANIM.EXE) chosen by number. |
 | [8008D524](func_8008D524.c) | `exec_program` | Loads another PlayStation program from the disc and jumps into it, ending the main game program. |
+
+## hand-written assembler, read as C (16)
+
+These were written in assembler in 1999 and stay assembler in the identical build. [hand-written/](hand-written/) holds C that does the same thing: a reading, not byte-identical, not counted above.
+
+| piece | name | what it does |
+|---|---|---|
+| [80014850](hand-written/func_80014850.c) | `task_switch_to_new` | Starts a waiting job for the first time: puts the scheduler aside, switches to the job's own stack and jumps into its routine with its starting values. |
+| [80014914](hand-written/func_80014914.c) | `task_switch_to_sleeping` | Wakes a sleeping job: puts the scheduler aside and carries on the job exactly where it had stopped. |
+| [800149AC](hand-written/func_800149AC.c) | `task_sleep` | Pauses the current job for a given number of frames and lets the other jobs run; the most used routine of the game (660 calls). |
+| [80014A48](hand-written/func_80014A48.c) | `task_park` | Pauses the current job with no frame count and goes back to the scheduler; the twin of task_sleep, which nothing in the C calls. |
+| [80014AE0](hand-written/func_80014AE0.c) | `task_exit` | Ends the current job for good and goes back to the scheduler. |
+| [80014B34](hand-written/func_80014B34.c) | `task_yield_to_scheduler` | Leaves the current job without saving where it was and goes back to the scheduler; used when a job restarts its own slot with a new routine. |
+| [80075D48](hand-written/func_80075D48.c) | `fixed_mul` | Multiplies two numbers with a fractional part; the game's basic multiplication, used in 366 places. |
+| [80075D64](hand-written/func_80075D64.c) | `fixed_div` | Divides two numbers with a fractional part, answering 0 instead of failing when either one is zero. |
+| [80075D9C](hand-written/func_80075D9C.c) | `div_or_zero` | Divides one whole number by another, answering 0 instead of failing when dividing by zero. |
+| [80075DB8](hand-written/func_80075DB8.c) | `matrix_position_get` | Reads from a 3D object's placement the point where it stands as seen by the camera, ready to be turned into a screen position. |
+| [80075E38](hand-written/func_80075E38.c) | `point_project_to_screen` | Turns a point seen by the camera into its position on the screen, with its depth. |
+| [80075EBC](hand-written/func_80075EBC.c) | `matrix_set_translation` | Sets the position part of a 3D object's placement, leaving its rotation alone. |
+| [80075ED8](hand-written/func_80075ED8.c) | `gte_set_matrix` | Loads a 3D object's rotation and position into the console's 3D chip before its shape is drawn. |
+| [80075F1C](hand-written/func_80075F1C.c) | `matrix_compose_gte` | Combines two 3D placements into one, for example the camera's with the ball's, using the console's 3D chip. |
+| [80076070](hand-written/func_80076070.c) | `model_draw_triangles_gte` | Draws the textured triangles of a 3D model part, skipping those turned away from the camera, and sorts them by distance. |
+| [8007614C](hand-written/func_8007614C.c) | `model_draw_quads_gte` | Draws the textured four-sided faces of a 3D model part, skipping those turned away from the camera, and sorts them by distance. |

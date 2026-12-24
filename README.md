@@ -74,6 +74,9 @@ and one line on what each does; the same line opens each file.
 Inside the C the functions are called by those names; [decomp/symbol_addrs.txt](decomp/symbol_addrs.txt) gives the address of each name,
 and the two checks below read it, so every piece is still compared with the original by address.
 
+The 16 remaining functions were hand-written assembler in 1999 and cannot come out of a C compiler byte for byte.
+[decomp/hand-written/](decomp/hand-written/) has each of them as readable C that does the same thing; they are a reading, not identical, and are not in the count above.
+
 ## How the C was written
 
 Drafts by [m2c](https://github.com/matt-kempster/m2c), then automatic fixes, then

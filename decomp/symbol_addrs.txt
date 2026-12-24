@@ -44,6 +44,7 @@ task_stack_table_end_get = 0x8001483C;
 task_switch_to_new = 0x80014850;
 task_switch_to_sleeping = 0x80014914;
 task_sleep = 0x800149AC;
+task_park = 0x80014A48;
 task_exit = 0x80014AE0;
 task_yield_to_scheduler = 0x80014B34;
 archive_read_entry = 0x80014B7C;
