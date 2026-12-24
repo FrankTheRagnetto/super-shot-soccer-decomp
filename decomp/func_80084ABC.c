@@ -1,0 +1,76 @@
+typedef signed char s8;   typedef unsigned char u8;
+typedef short s16;        typedef unsigned short u16;
+typedef int s32;          typedef unsigned int u32;
+
+typedef struct {
+    u16 flags;
+    u8 unk02;
+    u8 unk03;
+    u8 pad04[0x8C - 0x04];
+    s32 unk8C;
+    s32 unk90;
+    u8 pad94[0x100 - 0x94];
+} Obj;
+
+extern u32 D_800E9780[];
+extern s32 D_800FC3D4;
+extern s32 D_800FC3D8;
+
+int func_80074FF8();
+int func_80079248();
+int func_80046804();
+void func_8004F194();
+void func_80085478();
+u8 func_80082AE4();
+void func_80083AA8();
+void func_80084C68();
+void func_800149AC();
+
+void func_80084ABC(Obj *arg0, u8 arg1) {
+    u8 a;
+    u8 b;
+    u32 dist;
+    s32 power;
+    u8 n;
+    s32 r;
+    s32 t;
+
+    dist = func_80074FF8() + 0x1DD;
+    a = 0;
+    power = func_80079248(arg1);
+    r = func_80046804(arg1);
+    dist = dist * dist;
+    n = 0;
+    if (r == 0x1E) {
+        power = 0x64000;
+    }
+    arg0->flags |= 0x800;
+    do {
+        func_8004F194(arg0, arg1);
+        arg0->unk8C = D_800FC3D4;
+        arg0->unk90 = D_800FC3D8;
+        func_80085478(arg0, arg1, 0x1B4, &a, power);
+        t = n + 1;
+        n = t;
+        if (n > 10) {
+            n = 0;
+            a = 0;
+        }
+        if (D_800E9780[arg1] < dist) {
+            goto end7;
+        }
+        r = func_80082AE4(arg0, arg1, &b, 0);
+        if (r != 6) {
+            if ((u8)(r - 2) < 4) {
+                func_80083AA8(arg0, arg1, r, b);
+            } else if (r == 7) {
+            end7:
+                func_80084C68(arg0, arg1);
+            }
+            break;
+        }
+        func_800149AC(1);
+        t = arg0->unk02;
+    } while (t == arg0->unk03);
+    arg0->flags &= 0xF7FF;
+}
