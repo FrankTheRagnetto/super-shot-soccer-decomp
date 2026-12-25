@@ -12,7 +12,7 @@ import struct
 import subprocess
 import tempfile
 
-TC = os.path.expanduser("~/.local/share/decompnet/toolchains")
+TC = os.environ.get("PSXKIT_TOOLCHAINS") or os.path.expanduser("~/.local/share/decompnet/toolchains")
 LINE = re.compile(r"/\* [0-9A-F]+ ([0-9A-F]{8}) ([0-9A-F]{8}) \*/")
 R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16 = 4, 5, 6, 7
 
@@ -20,7 +20,7 @@ R_MIPS_26, R_MIPS_HI16, R_MIPS_LO16, R_MIPS_GPREL16 = 4, 5, 6, 7
 def body_words(lines):
     """(vram of the first word, words) of one function's assembly lines, up to the next glabel/endlabel.
     A data label right after `jr $ra` + its delay slot, followed only by pointers, is data parked in .text
-    (SSS 0x8001484C = &func_800147E4, read by hand-written asm): not the C's job (30/11).
+    (SSS 0x8001484C = &func_800147E4, read by hand-written asm): not the C's job.
     Code after such a label (SSS D_80049A68, a function reached by pointer) stays."""
     words, vram = [], None
     for k, line in enumerate(lines):
@@ -65,6 +65,42 @@ def _elf(path):
     return data, secs, out, nm
 
 
+_LOAD = re.compile(r"\t(?:lw|lh|lhu|lb|lbu)\t(\$\w+),")
+_MULT = re.compile(r"\tmult(u?)\t\$(\d+),\$(\d+)\s*$")
+
+
+def sony_as(text):
+    """gcc's assembly text, changed so that GNU as 2.6 writes what Sony's library assembler wrote (CMR2's
+    Sony-library code built without maspsx). as 2.6 adds two nops the original does not have:
+    1. after a load, when a `.set noreorder` block (a branch with its slot already filled) comes next: the load goes
+       inside the block, unless the branch itself reads the loaded register (then the nop is real). The loads right
+       above it go in too (the nop comes back after the one left outside), up to a `#nop` of gcc (a real wait);
+    2. before `mult`/`multu` that follow a `mflo`/`mfhi` closely: the instruction is written as its word."""
+    lines, out = text.split("\n"), []
+    for i, line in enumerate(lines):
+        m = _MULT.match(line)
+        if m:
+            out.append("\t.word\t0x%08x" % (int(m.group(2)) << 21 | int(m.group(3)) << 16 | (0x19 if m.group(1) else 0x18)))
+            continue
+        out.append(line)
+        if line.strip() != ".set\tnoreorder":
+            continue
+        j = len(out) - 2
+        while j >= 0 and (not out[j].strip() or out[j].lstrip().startswith("#")):
+            j -= 1
+        load = _LOAD.match(out[j]) if j >= 0 else None
+        branch = next((x for x in lines[i + 1:] if x.strip() and not x.lstrip().startswith((".", "#"))), "")
+        if not load or re.search(re.escape(load.group(1)) + r"(?!\w)", branch):
+            continue
+        first = j
+        while first > 0 and _LOAD.match(out[first - 1]):
+            first -= 1
+        run = [x for x in out[first:j + 1]]
+        del out[first:j + 1]
+        out.extend(run)
+    return "\n".join(out)
+
+
 def build(c_file, compiler="gcc-2.7.2-psx", flags=("-O2", "-G8"), aspsx=None, include=(), maspsx=True, maspsx_args=(),
           assembler="as"):
     tc = os.path.join(TC, compiler)
@@ -72,7 +108,15 @@ def build(c_file, compiler="gcc-2.7.2-psx", flags=("-O2", "-G8"), aspsx=None, in
         s, ms, o = (os.path.join(t, x) for x in ("a.s", "m.s", "a.o"))
         inc = [f"-I{d}" for d in include]
         if not maspsx:  # decomp.wtf's PS1 recipe: GCC drives its own assembler
-            r = subprocess.run([f"{tc}/gcc", f"-B{tc}/", "-c", "-Wa,-EL", *flags, "-fno-builtin", *inc, "-o", o, c_file],
+            src = c_file
+            if assembler == "sonyas":  # same road, with sony_as() between the compiler and the assembler
+                r = subprocess.run([f"{tc}/gcc", f"-B{tc}/", "-S", *flags, "-fno-builtin", *inc, "-o", s, c_file],
+                                   capture_output=True, text=True)
+                if r.returncode:
+                    raise RuntimeError("compile: " + r.stderr[-2000:])
+                open(ms, "w").write(sony_as(open(s).read()))
+                src, flags = ms, (*flags, "-mno-mips-tfile")  # -mmips-as would run mips-tfile on a .s: there is none
+            r = subprocess.run([f"{tc}/gcc", f"-B{tc}/", "-c", "-Wa,-EL", *flags, "-fno-builtin", *inc, "-o", o, src],
                                capture_output=True, text=True)
             if r.returncode:
                 raise RuntimeError("compile: " + r.stderr[-2000:])
@@ -115,7 +159,7 @@ def _function_words(o, name):
         st_name, value, size, info, other, shndx = struct.unpack_from("<IIIBBH", data, symtab[4] + k * 16)
         name_ = nm(st_name, strtab) if st_name else ""
         # GCC 2.x + as 2.6 mark functions OBJECT/NOTYPE: any named symbol in .text that is not a local label
-        if shndx == ti and info & 0xF in (0, 1, 2) and name_ and not name_.startswith(("$", ".L", "L", "__gnu_compiled")) \
+        if shndx == ti and info & 0xF in (0, 1, 2) and name_ and not re.match(r"\$|\.L|L\d|__gnu_compiled", name_) \
                 and "gcc2_compiled" not in name_:
             funcs.append((name_, value, size))
     relocs = {}
@@ -195,7 +239,7 @@ def _mc(words):
 
 def disasm(words):
     """One line per word (llvm-mc, MIPS I); a word it cannot read shows as .word.
-    ONE llvm-mc call for the whole list — one process per word cost 2-4 min on 700-900 word pieces (#y9xx 1/12);
+    ONE llvm-mc call for the whole list — one process per word cost 2-4 min on 700-900 word pieces;
     when the lines do not pair 1:1 with the words (a word llvm-mc cannot read), split in two down to the lone word,
     which answers exactly as the old one-word call did."""
     if not words:
@@ -232,7 +276,7 @@ def _keys(target, built, relocs):
 
 
 def near_kind(target, built, relocs):
-    """What is left between a near miss and the original, for an agent who must know when to stop (2/12: the
+    """What is left between a near miss and the original, for an agent who must know when to stop (the
     helpers spent most tokens on register and order swaps a free tool closes): "regs" = only register numbers differ
     (regs_only), "order" = the same instructions, registers aside, in another order; None = something else differs."""
     while len(built) > len(target) and built[-1] == 0:

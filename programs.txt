@@ -1,0 +1,6 @@
+# program  name  path on the disc  load address (- = written in the file)
+program SLUS /SLUS_014.64 -
+# compiler (decompals/old-gcc 0.17)
+gcc gcc-2.95.2-psx
+# maspsx commit (our `lui` fix, #167, is inside)
+maspsx b2f31e9

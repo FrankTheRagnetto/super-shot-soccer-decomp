@@ -1580,7 +1580,7 @@
 
 ## hand-written assembler, read as C (16)
 
-These were written in assembler in 1999 and stay assembler in the identical build. [hand-written/](hand-written/) holds C that does the same thing: a reading, not byte-identical, not counted above.
+These were written in assembler by the original team and stay assembler in the identical build. [hand-written/](hand-written/) holds C that does the same thing: a reading, not byte-identical, not counted above.
 
 | piece | name | what it does |
 |---|---|---|

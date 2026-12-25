@@ -156,16 +156,23 @@ def hidden_starts(code, layout):
     return out
 
 
+def _starts_lines(path):
+    return [f for f in (line.split("#")[0].split() for line in _read(path).splitlines()) if f]
+
+
 def load_starts(path):
     """Addresses from a starts file: one hex address per line (`0x` optional), `#` starts a comment. A per-game list of
     functions the heuristics cannot see (SSS 2/12, 23 leaf functions glued after a `jr ra`, found by
-    ports/sss/tools/known_sheet.py `starts()`), so the global rules (and MMV3/CMR2) stay as they are."""
-    out = []
-    for line in _read(path).splitlines():
-        line = line.split("#")[0].strip()
-        if line:
-            out.append(int(line, 16))
-    return out
+    ports/sss/tools/known_sheet.py `starts()`), so the global rules (and MMV3/CMR2) stay as they are.
+    A line `ADDR size:BYTES` is not a start (load_sizes)."""
+    return [int(f[0], 16) for f in _starts_lines(path) if len(f) == 1]
+
+
+def load_sizes(path):
+    """{address: bytes} from the lines `ADDR size:BYTES` (hex) of a starts file: a function splat cut in two because a
+    stray word elsewhere looks like a `jal` into its middle (CMR2 GAME 0x80083390, the data word 0x0C020D0C).
+    With its true size the false start becomes a plain label inside it."""
+    return {int(f[0], 16): int(f[1][5:], 16) for f in _starts_lines(path) if len(f) == 2 and f[1].startswith("size:")}
 
 
 def write_config(work, name, info, layout, symbol_file="symbol_addrs.txt"):
@@ -366,12 +373,14 @@ def asm_stats(work):
     return funcs, ins, words
 
 
-def run(exe_path, work, use_signatures=True, base=None, head_data=False, starts=()):
+def run(exe_path, work, use_signatures=True, base=None, head_data=False, starts=(), sizes=None):
     """The whole F1 on one executable. Returns the report dict (also written
     to <work>/report.json). `base` = load address of a headerless overlay
     (no PS-X EXE header: the whole file is loaded there). `starts` = extra
     function addresses (load_starts): each gets its own label, unless a Sony
-    function or a hidden start already covers it; outside the code = SplitError."""
+    function or a hidden start already covers it; outside the code = SplitError.
+    `sizes` = {function address: its true size in bytes} (load_sizes)."""
+    sizes = dict(sizes or {})
     t0 = time.time()
     listed = sorted(set(starts))  # `starts` is reused below for the Sony signature offsets
     with open(exe_path, "rb") as f:
@@ -422,12 +431,15 @@ def run(exe_path, work, use_signatures=True, base=None, head_data=False, starts=
         if a % 4 or not asm_at(a):
             raise SplitError(f"start 0x{a:08X} is not a code word of this program")
     extra = [a for a in listed if a not in hidden and not inside_sony(a)]
-    if sony or hidden or extra:
+    for a in sizes:
+        if a % 4 or not asm_at(a) or inside_sony(a):
+            raise SplitError(f"size given for 0x{a:08X}, which is not a game function of this program")
+    if sony or hidden or extra or sizes:
         with open(os.path.join(work, "symbol_addrs.txt"), "w") as f:
             for addr, s in sorted(sony.items()):
                 f.write(f"{s['name']} = 0x{addr:08X}; // type:func size:0x{s['size']:X}\n")
-            for addr in sorted(set(hidden) | set(extra)):
-                f.write(f"func_{addr:08X} = 0x{addr:08X}; // type:func\n")
+            for addr in sorted(set(hidden) | set(extra) | set(sizes)):
+                f.write(f"func_{addr:08X} = 0x{addr:08X}; // type:func" + (f" size:0x{sizes[addr]:X}" if addr in sizes else "") + "\n")
         out, patched = one_pass(work, name, info, layout, log)
 
     funcs, ins, words = asm_stats(work)

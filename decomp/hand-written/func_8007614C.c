@@ -1,5 +1,5 @@
 /* model_draw_quads_gte - Draws the textured four-sided faces of a 3D model part, skipping those turned away from the camera, and sorts them by distance. */
-/* Hand-written assembler in the 1999 game. This C is a reading of it that does the same thing;
+/* Hand-written assembler in the original game. This C is a reading of it that does the same thing;
    it is NOT byte-identical and is not counted among the identical pieces. The original loads the next face's corners while the chip is still busy with this one; the order below is the plain one. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;

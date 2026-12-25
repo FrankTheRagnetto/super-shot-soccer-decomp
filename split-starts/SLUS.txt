@@ -1,6 +1,5 @@
 # Super Shot Soccer SLUS_014.64: functions the split cannot see on its own.
 # Leaf functions right after a jr ra + delay slot that nothing in the piece branches to.
-# Used as: bin/psx-kit split <cue> --disc /SLUS_014.64 <work> --starts split-starts.txt
 # One hex address per line; the comment says the piece it was glued to.
 80013530  # in func_80013324
 80017BAC  # in func_80017B5C

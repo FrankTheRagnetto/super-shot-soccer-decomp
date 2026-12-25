@@ -54,7 +54,7 @@ for f in os.listdir(os.path.join(work, "asm")):
                 asm[name].append(re.sub(r"/\*.*?\*/", "", line).rstrip())
 COMPILE = f"""#!/bin/bash
 set -e
-IN="$1"; OUT="$3"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT  # a failed compile (set -e) left its temp dir in /tmp (2/12: thousands)
+IN="$1"; OUT="$3"; T=$(mktemp -d); trap 'rm -rf "$T"' EXIT  # a failed compile (set -e) left its temp dir in /tmp (thousands)
 {TC}/gcc-CC-psx/gcc -B{TC}/gcc-CC-psx/ -S FLAGS -fno-builtin -I{INC} -o $T/a.s "$IN"
 python3 {TC}/maspsx/maspsx.py --expand-div --dont-expand-li GFLAG < $T/a.s | sed -E 's/\\bbreak[[:space:]]+0x0,[[:space:]]*0x7/.word 0x1CD/' > $T/m.s
 {TC}/gcc-2.95.2-psx/as -EL -mips1 GFLAG -o "$OUT" $T/m.s

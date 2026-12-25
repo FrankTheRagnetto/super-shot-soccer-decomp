@@ -1,5 +1,5 @@
 /* task_switch_to_new - Starts a waiting job for the first time: puts the scheduler aside, switches to the job's own stack and jumps into its routine with its starting values. */
-/* Hand-written assembler in the 1999 game. This C is a reading of it that does the same thing;
+/* Hand-written assembler in the original game. This C is a reading of it that does the same thing;
    it is NOT byte-identical and is not counted among the identical pieces. A job whose routine returns goes to the address kept at D_8001484C (0x800147E4). The second half of this piece (from 0x800148C0) is the way back: scheduler's stack, state 0, frame restored. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;

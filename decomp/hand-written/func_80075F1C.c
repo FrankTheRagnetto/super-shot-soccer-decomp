@@ -1,5 +1,5 @@
 /* matrix_compose_gte - Combines two 3D placements into one, for example the camera's with the ball's, using the console's 3D chip. */
-/* Hand-written assembler in the 1999 game. This C is a reading of it that does the same thing;
+/* Hand-written assembler in the original game. This C is a reading of it that does the same thing;
    it is NOT byte-identical and is not counted among the identical pieces. Same job as the SDK's CompMatrix. The chip does the four multiplications (mvmva); here they are written out. As in the original, b's position is cut to 16 bits before it is rotated. */
 typedef signed char s8; typedef unsigned char u8; typedef short s16; typedef unsigned short u16;
 typedef int s32; typedef unsigned int u32;

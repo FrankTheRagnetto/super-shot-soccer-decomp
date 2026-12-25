@@ -142,7 +142,8 @@ def cmd_split(args):
     try:
         r = splitmod.run(exe_path, work, use_signatures=not args.no_sony,
                          base=int(args.base, 16) if args.base else None, head_data=args.head_data,
-                         starts=splitmod.load_starts(args.starts) if args.starts else ())
+                         starts=splitmod.load_starts(args.starts) if args.starts else (),
+                         sizes=splitmod.load_sizes(args.starts) if args.starts else None)
     except splitmod.SplitError as e:
         print(f"error: {e} (log: {os.path.join(work, 'split.log')})", file=sys.stderr)
         return 1
@@ -309,7 +310,8 @@ def main(argv=None):
     s.add_argument("--head-data", action="store_true",
                    help="data before the first function (tables, texts) becomes its own data stretch (SSS voce 563)")
     s.add_argument("--starts", metavar="FILE",
-                   help="per-game list of function starts the split cannot see (one hex address per line, # comments)")
+                   help="per-game list of function starts the split cannot see (one hex address per line, # comments; "
+                        "`ADDR size:BYTES` = a function the split cut in two)")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_split)
     s = sub.add_parser("recomp-profile", help="F2: aot/overlays.json for PSXRecomp from the disc's executables")
@@ -324,11 +326,11 @@ def main(argv=None):
     s = sub.add_parser("match", help="F4: does a C function rebuild to the original words? (exit 0 = MATCH)")
     s.add_argument("work", help="split work folder of the program (psx-kit split)")
     s.add_argument("c_file", help="C file; the function is named like the file unless --func")
-    s.add_argument("--func"); s.add_argument("--cc", default="2.7.2", choices=["2.6.3", "2.7.2", "2.8.1", "2.91.66", "2.95.2"])
+    s.add_argument("--func"); s.add_argument("--cc", default="2.7.2", help="gcc version: any gcc-<version>-psx folder of the toolchains (psxkit.match.TC)")
     s.add_argument("--flags", help='compiler flags, default "-O2 -G8"'); s.add_argument("--maspsx", action="store_true")
     s.add_argument("--maspsx-args", default="", help='extra maspsx options, e.g. "--dont-expand-li"')
     s.add_argument("--include", "-I", action="append", default=[], help="extra header folder (repeatable)")
-    s.add_argument("--assembler", choices=["as", "llvm"], default="as",
+    s.add_argument("--assembler", choices=["as", "llvm", "sonyas"], default="as",
                    help="as = GNU as 2.6 of the toolchain; llvm = llvm-mc (no hazard nops under noreorder, like Sony's)")
     s.set_defaults(fn=cmd_match)
     s = sub.add_parser("calls", help="call tree (or callers) of a function in a split work folder")

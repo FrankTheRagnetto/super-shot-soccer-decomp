@@ -19,7 +19,7 @@ def trim(src, name):
         return src
     head, body = src[:m.start()], src[m.start():]
     used = set(re.findall(r"\w+", body))
-    # a name used only inside a macro the function expands is used too (1/12: 65D94's DRAW lost D_800D5950)
+    # a name used only inside a macro the function expands is used too (65D94's DRAW lost D_800D5950)
     cont = False
     for line in head.splitlines():
         if cont or line.lstrip().startswith("#define"):
@@ -32,7 +32,7 @@ def trim(src, name):
         names = [m.group(1) for m in (DECL.match(x.strip() + ";") for x in s.split(";") if x.strip()) if m]
         d = DECL.match(s)
         # inside braces (a struct's fields, an earlier function) every line stays: a dropped field changes the
-        # struct's size (29/11: Slot lost `s32 pad[4];`, the build went 16/29)
+        # struct's size (Slot lost `s32 pad[4];`, the build went 16/29)
         if (depth or s.startswith(("typedef", "#")) or not s.endswith(";") or not d or s.startswith("struct")
                 or any(n in used for n in names)):
             keep.append(line)
